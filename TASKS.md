@@ -11,19 +11,19 @@ Untagged items are open to the nightly task.
 ## Phase 0 — setup
 
 - [x] [swarm] Repo rules (`AGENTS.md`, `CLAUDE.md`, `TASKS.md`, roadmap, sprint-01, Data Safety draft) + brief `docs/pipeline/00-brief.md` (this PR)
-- [ ] [swarm] Flutter scaffold copied from FitPix core (theme, router, prefs, killable isolate) + pro feature (paywall, entitlement, free limits, RevenueCat) — in progress in a separate PR
-- [ ] [swarm] CI: `dart format`, gen-l10n check, `flutter analyze`, `flutter test`, manifest allow-list, R8 release AAB
+- [x] [swarm] Flutter scaffold copied from FitPix core (theme, router, prefs, killable isolate) + pro feature (paywall, entitlement, free limits, RevenueCat) — PR #2
+- [x] [swarm] CI: `dart format`, gen-l10n check, `flutter analyze`, `flutter test`, manifest allow-list, R8 release AAB — PR #2
 - [ ] [manual] Decide applicationId (proposed `com.snapcallabs.snapcal`; permanent after first upload)
 
 ## Phase 1 — core
 
 - [ ] [swarm] Capture / import: in-app camera or Android Photo Picker; resize in an isolate
-- [ ] [swarm] AI estimate via the approach chosen in the brief (backend proxy or on-device)
+- [ ] [swarm] AI estimate: Gemini 3.1 Pro through our Vercel proxy in `backend/` (SNC-07a app domain, SNC-07b proxy, SNC-07c app client)
 - [ ] [swarm] Result screen: calorie range + macros with "estimate" label; edit portion size and items
 - [ ] [swarm] Meal log (local storage on the device)
 - [ ] [swarm] Daily summary (range totals, neutral wording, "hide numbers" mode)
 - [ ] [swarm] Onboarding: age gate (18+), "not medical advice" disclaimer, optional target with the 1,200 kcal floor and low-target caution
-- [ ] [manual] Create backend project + AI provider API key (only if cloud AI is chosen)
+- [ ] [manual] Create Vercel project `snapcal-proxy` (Root Directory `backend`, region `sin1`) + env `GEMINI_API_KEY` (Sensitive) and `GEMINI_MODEL`
 
 ## Phase 2 — advanced
 
