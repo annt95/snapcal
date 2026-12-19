@@ -351,6 +351,7 @@ void main() {
       if (line.contains('READ_MEDIA_IMAGES') ||
           line.contains('READ_MEDIA_VIDEO') ||
           line.contains('READ_EXTERNAL_STORAGE') ||
+          line.contains('WRITE_EXTERNAL_STORAGE') ||
           line.contains('RECORD_AUDIO')) {
         expect(line, contains('tools:node="remove"'), reason: line);
       }
@@ -380,9 +381,8 @@ void main() {
       expect(entry.value, 'false', reason: '${entry.key} must be optional');
     }
     // No ML Kit module, and no storage write: SnapCal never saves to the
-    // gallery.
+    // gallery, so a plugin's WRITE_EXTERNAL_STORAGE is removed (checked above).
     expect(manifest, isNot(contains('com.google.mlkit')));
-    expect(manifest, isNot(contains('WRITE_EXTERNAL_STORAGE')));
   });
 
   test('MainActivity turns Flutter deep linking off (security F-4)', () {
