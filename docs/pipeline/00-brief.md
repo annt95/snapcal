@@ -55,6 +55,8 @@ Published accuracy of LLMs on food photos (why ranges are mandatory):
 - Gemini 2.5 Flash carbs MAPE 56.6% from phone photos, 20% when true weight is given (ODU).
 - Context (location, menu, dish names) lowers error (arXiv 2507.07048, Finnish cafeteria study).
 
+> **Superseded on 2026-12-20:** see "Decisions (An, 2026-12-20)" below (Gemini 3.1 Pro, Vercel). Kept for the record.
+
 **Recommendation for v1: (a) cloud vision LLM behind our proxy**, model-agnostic adapter,
 default **Gemini 3.1 Flash-Lite** (stable price, structured JSON output) with **Claude
 Haiku 5.5** as the A/B alternative (cheaper on paper). Pick the default after a
@@ -65,6 +67,8 @@ range narrower than ±20% (rule in domain code, unit-tested). Use the **paid** G
 on the free tier, prompts and responses can be used to improve Google's products.
 
 ## Cost model & limits
+
+> **Superseded on 2026-12-20:** these figures assume Flash-Lite. For Gemini 3.1 Pro see "Cost warning" below; the caps here are open questions, not decisions.
 
 Per-scan cost assumed **$0.0015** (Gemini 3.1 Flash-Lite upper estimate) and **$0.0085**
 (Flash, stress case). Play service fee on subscriptions assumed 15% *unverified here*.
@@ -115,6 +119,8 @@ v1: no bundled database; the LLM returns values, the app sums and widens ranges.
 v1.1: a small curated table (~200 dishes) built only from CC0 / permitted sources.
 
 ## Backend proxy
+
+> **Superseded on 2026-12-20:** An chose Vercel Functions in `backend/`. The abuse-protection list below still applies; the proxy never logs request bodies (images) or request headers.
 
 | Option | Cost | Notes |
 | --- | --- | --- |
@@ -193,6 +199,7 @@ used in the cost model above.
 | Weekly plan net ≈ 3.64 USD / month | 41% of net at 5/day | > net at 5/day |
 | Yearly plan net ≈ 0.71 USD / month | **> net at 5/day (loss)** | **loss** |
 | Free user, 2 scans/day | 0.60 USD / month | 1.80 USD / month |
+| Free user, 3 scans/day (scaffold `kFreeScansPerDay = 3`) | 0.90 USD / month | 2.70 USD / month |
 
 At this price the yearly and lifetime plans lose money unless Pro limits are much lower
 than the brief's 20/day, the free tier is very small, or the proxy keeps thinking low
@@ -211,9 +218,11 @@ Still open after 2026-12-20; agents ask in the PR that needs the answer and do n
 5. **Daily spend cap?** Maximum AI spend per day before the proxy's kill switch trips.
 6. **Where the counters live on Vercel?** e.g. Upstash Redis through the Vercel
    Marketplace (a new service and dependency; needs An's approval).
-7. **Eval photos?** Recommended: An collects 50 home meals (VN first) with rough weights.
-8. **Play Integrity quota increase?** Recommended: request it when the closed test starts.
-9. **Vietnamese FCT permission?** Recommended: skip for v1.
+7. **Vercel plan?** Hobby is non-commercial only; a paid app likely needs Vercel Pro
+   (about 20 USD/month, *unverified*). Confirm before the first production deploy.
+8. **Eval photos?** Recommended: An collects 50 home meals (VN first) with rough weights.
+9. **Play Integrity quota increase?** Recommended: request it when the closed test starts.
+10. **Vietnamese FCT permission?** Recommended: skip for v1.
 
 Closed: default model (Gemini 3.1 Pro) and backend host (Vercel, `backend/`).
 

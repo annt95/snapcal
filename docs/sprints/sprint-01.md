@@ -39,7 +39,7 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
 - [x] ⚠ **SNC-02** [swarm] Scaffold Flutter chép từ FitPix: `lib/core` (theme, router, prefs,
   killable isolate) + feature pro (paywall, entitlement, free limits, RevenueCat), ARB 5
   ngôn ngữ, manifest chỉ có quyền cho phép. Kết quả: PR #2 (analyze / test xanh trên CI và
-  máy lead; chạy trên máy thật thuộc SNC-13).
+  máy lead). Chưa kiểm "app mở được trên máy thật": để lại cho SNC-13.
   Nghiệm thu: `flutter analyze` / `flutter test` xanh; app mở được trên máy.
 - [x] **SNC-03** [swarm] CI: `ci.yml` (quyền `contents: read`) chạy format, kiểm l10n,
   analyze, test, manifest allow-list, build release AAB với R8. Kết quả: PR #2.
@@ -57,7 +57,8 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
 - [ ] ⚠ **SNC-07** [swarm, cần SNC-05 nếu cloud] Ước tính calo theo cách brief đã chọn
   (proxy backend hoặc model on-device). Key không bao giờ nằm trong app. Chia 3 PR:
   SNC-07a (domain + parser trong app), SNC-07b (`backend/` proxy Vercel), SNC-07c
-  (client HTTP trong app + Data Safety).
+  (client HTTP trong app + Data Safety). Proxy không lưu và không log ảnh, body hay
+  header của request.
   Nghiệm thu: trả về danh sách món + khoảng calo + macro; lỗi mạng / không nhận ra món có
   thông báo rõ ràng; unit test phần parse kết quả.
 - [ ] **SNC-08** [swarm] Màn kết quả: khoảng calo (vd. "450–600 kcal") + macro, nhãn
