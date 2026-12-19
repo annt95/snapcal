@@ -1,0 +1,94 @@
+{
+  "@@locale": "en",
+  "appTitle": "SnapCal",
+  "actionSettings": "Settings",
+  "actionClose": "Close",
+  "actionRetry": "Retry",
+  "homeGoPro": "Go Pro",
+  "homeTodayTitle": "Today",
+  "homeNoMeals": "No meals yet",
+  "homeSnapMeal": "Snap a meal",
+  "homeScansLeft": "{count, plural, =1{1 free AI scan left today} other{{count} free AI scans left today}}",
+  "@homeScansLeft": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "homeTakePhoto": "Take a photo",
+  "homeChooseFromGallery": "Choose from gallery",
+  "mealPreviewTitle": "Your meal",
+  "mealPhotoSemantics": "Meal photo",
+  "mealComingSoonTitle": "Coming soon: AI estimate",
+  "mealComingSoonBody": "SnapCal will soon estimate the calories in this meal from your photo.",
+  "paywallTitle": "SnapCal Pro",
+  "paywallSubtitle": "Scan every meal with no daily limit.",
+  "paywallBenefitUnlimited": "Unlimited AI meal scans every day",
+  "paywallBenefitMacros": "A calorie estimate for every meal you snap",
+  "paywallPlanWeekly": "Weekly",
+  "paywallPlanYearly": "Yearly",
+  "paywallPlanLifetime": "Lifetime",
+  "paywallWeeklyPrice": "{price}/week",
+  "@paywallWeeklyPrice": {
+    "placeholders": {"price": {"type": "String"}}
+  },
+  "paywallYearlyPrice": "{price}/year",
+  "@paywallYearlyPrice": {
+    "placeholders": {"price": {"type": "String"}}
+  },
+  "paywallTrialDaysPrice": "{days, plural, =1{1-day free trial, then {price}} other{{days}-day free trial, then {price}}}",
+  "@paywallTrialDaysPrice": {
+    "placeholders": {"days": {"type": "int"}, "price": {"type": "String"}}
+  },
+  "paywallTrialGenericPrice": "Free trial, then {price}",
+  "@paywallTrialGenericPrice": {
+    "placeholders": {"price": {"type": "String"}}
+  },
+  "paywallLifetimePrice": "{price} one-time",
+  "@paywallLifetimePrice": {
+    "placeholders": {"price": {"type": "String"}}
+  },
+  "paywallContinue": "Continue",
+  "paywallRestore": "Restore purchases",
+  "paywallAutoRenewNote": "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period in Google Play.",
+  "paywallUnavailable": "Purchases aren't available in this build.",
+  "paywallOffersLoadFailed": "Couldn't load the plans. Check your connection and try again.",
+  "paywallPurchasePending": "Purchase pending",
+  "paywallPurchaseFailed": "Couldn't complete the purchase. Try again.",
+  "paywallAlreadyOwnedTitle": "Already owned",
+  "paywallAlreadyOwnedBody": "Your Google Play account already owns this plan. Tap Restore purchases to activate SnapCal Pro.",
+  "paywallNoEntitlementTitle": "Purchase received",
+  "paywallNoEntitlementBody": "Your payment went through, but SnapCal Pro isn't active yet. Tap Restore purchases to check your access, or wait a moment and check Settings.",
+  "paywallUnconfirmedTitle": "Purchase not confirmed",
+  "paywallUnconfirmedBody": "We couldn't confirm your purchase. If you were charged, tap Restore purchases; you don't need to buy again.",
+  "paywallRestoreNothing": "No purchases found",
+  "paywallRestoreFailed": "Couldn't restore purchases. Check your connection and try again.",
+  "paywallRestoreSuccess": "SnapCal Pro restored",
+  "paywallPrivacyPolicy": "Privacy policy",
+  "paywallManageSubscription": "Manage subscription",
+  "manageSubscriptionFallback": "To manage or cancel your subscription, open Google Play Store → Payments & subscriptions.",
+  "settingsTitle": "Settings",
+  "settingsPlanSection": "Subscription",
+  "settingsStatusFree": "Free plan",
+  "settingsStatusPro": "SnapCal Pro active",
+  "settingsPlanDetail": "Plan: {plan}",
+  "@settingsPlanDetail": {
+    "placeholders": {"plan": {"type": "String"}}
+  },
+  "settingsRenewsOn": "Renews on {date}",
+  "@settingsRenewsOn": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "settingsExpiresOn": "Expires on {date}",
+  "@settingsExpiresOn": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "settingsLifetimeAccess": "Lifetime access",
+  "settingsUpgradeToPro": "Upgrade to SnapCal Pro",
+  "settingsAboutSection": "About",
+  "settingsVersion": "Version",
+  "settingsPaywallStatsTitle": "Pro screen statistics",
+  "@settingsPaywallStatsTitle": {
+    "description": "Settings switch for paywall impression recording (FR-TRK-05)"
+  },
+  "settingsPaywallStatsSubtitle": "Tells RevenueCat when the Pro screen is shown and which feature opened it. No photos or file info. Turning this off does not delete data already sent.",
+  "privacyPolicyTitle": "Privacy policy",
+  "privacyPolicyLoadFailed": "Couldn't load the privacy policy."
+}

@@ -1,0 +1,157 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:snapcal/core/prefs.dart';
+import 'package:snapcal/features/pro/data/revenuecat_service.dart';
+import 'package:snapcal/features/pro/domain/paywall_source.dart';
+import 'package:snapcal/features/pro/presentation/open_paywall.dart';
+import 'package:snapcal/features/pro/presentation/paywall_screen.dart';
+import 'package:snapcal/features/pro/presentation/pro_controller.dart';
+import 'package:snapcal/l10n/app_localizations.dart';
+
+/// Settings / Pro status screen (FR-SET-01).
+class SettingsScreen extends ConsumerStatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  bool _restoring = false;
+
+  Future<void> _restore() async {
+    if (_restoring) return;
+    setState(() => _restoring = true);
+    final pro = ref.read(proProvider.notifier);
+    final response = await ref.read(revenueCatServiceProvider).restore();
+    if (response.outcome == RestoreOutcome.restored &&
+        response.status != null) {
+      await pro.applyStatus(
+        response.status!,
+        managementUrl: response.managementUrl,
+      );
+    }
+    if (!mounted) return;
+    setState(() => _restoring = false);
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    switch (response.outcome) {
+      case RestoreOutcome.restored:
+        messenger.showSnackBar(
+          SnackBar(content: Text(l.paywallRestoreSuccess)),
+        );
+      case RestoreOutcome.nothingFound:
+        messenger.showSnackBar(
+          SnackBar(content: Text(l.paywallRestoreNothing)),
+        );
+      case RestoreOutcome.failed:
+        messenger.showSnackBar(SnackBar(content: Text(l.paywallRestoreFailed)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final pro = ref.watch(proProvider);
+    final status = pro.status;
+
+    String? dateLine;
+    if (pro.isPro) {
+      final expires = status?.expiresAt;
+      if (expires == null) {
+        dateLine = l.settingsLifetimeAccess;
+      } else {
+        final formatted = DateFormat.yMMMd(
+          l.localeName,
+        ).format(expires.toLocal());
+        dateLine = status!.willRenew
+            ? l.settingsRenewsOn(formatted)
+            : l.settingsExpiresOn(formatted);
+      }
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l.settingsTitle)),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(l.settingsPlanSection, style: theme.textTheme.labelLarge),
+          const SizedBox(height: 8),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    pro.isPro ? l.settingsStatusPro : l.settingsStatusFree,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  if (pro.isPro && status?.planId != null) ...[
+                    const SizedBox(height: 4),
+                    Text(l.settingsPlanDetail(status!.planId!)),
+                  ],
+                  if (dateLine != null) ...[
+                    const SizedBox(height: 4),
+                    Text(dateLine, style: theme.textTheme.bodyMedium),
+                  ],
+                  if (!pro.isPro) ...[
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      style: const ButtonStyle(
+                        minimumSize: WidgetStatePropertyAll(Size(0, 48)),
+                      ),
+                      onPressed: () =>
+                          openPaywall(context, PaywallSource.settings),
+                      child: Text(l.settingsUpgradeToPro),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.restore),
+            title: Text(l.paywallRestore),
+            enabled: !_restoring,
+            onTap: _restore,
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.subscriptions_outlined),
+            title: Text(l.paywallManageSubscription),
+            onTap: () => openManageSubscription(context, ref),
+          ),
+          const Divider(height: 24),
+          Text(l.settingsAboutSection, style: theme.textTheme.labelLarge),
+          const SizedBox(height: 4),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            secondary: const Icon(Icons.insights_outlined),
+            title: Text(l.settingsPaywallStatsTitle),
+            subtitle: Text(l.settingsPaywallStatsSubtitle),
+            value: ref.watch(paywallStatsProvider),
+            onChanged: (v) => ref.read(paywallStatsProvider.notifier).set(v),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(l.paywallPrivacyPolicy),
+            onTap: () => context.push('/privacy'),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.info_outline),
+            title: Text(l.settingsVersion),
+            subtitle: Text(kAppVersion),
+          ),
+        ],
+      ),
+    );
+  }
+}

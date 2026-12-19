@@ -1,0 +1,12 @@
+# FPX-04i: workflow actions are pinned to commit SHAs; Dependabot opens a PR
+# when a newer release exists so the pins do not go stale. Actions only:
+# pub and Gradle dependencies stay manual (An approves every dependency).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: ci

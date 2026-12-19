@@ -1,0 +1,234 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Vietnamese (`vi`).
+class AppLocalizationsVi extends AppLocalizations {
+  AppLocalizationsVi([String locale = 'vi']) : super(locale);
+
+  @override
+  String get appTitle => 'SnapCal';
+
+  @override
+  String get actionSettings => 'Cài đặt';
+
+  @override
+  String get actionClose => 'Đóng';
+
+  @override
+  String get actionRetry => 'Thử lại';
+
+  @override
+  String get homeGoPro => 'Nâng cấp Pro';
+
+  @override
+  String get homeTodayTitle => 'Hôm nay';
+
+  @override
+  String get homeNoMeals => 'Chưa có bữa ăn nào';
+
+  @override
+  String get homeSnapMeal => 'Chụp món ăn';
+
+  @override
+  String homeScansLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Còn $count lượt quét AI miễn phí hôm nay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeTakePhoto => 'Chụp ảnh';
+
+  @override
+  String get homeChooseFromGallery => 'Chọn từ thư viện';
+
+  @override
+  String get mealPreviewTitle => 'Bữa ăn của bạn';
+
+  @override
+  String get mealPhotoSemantics => 'Ảnh món ăn';
+
+  @override
+  String get mealComingSoonTitle => 'Sắp ra mắt: AI ước tính';
+
+  @override
+  String get mealComingSoonBody =>
+      'SnapCal sắp có thể ước tính lượng calo của bữa ăn này từ ảnh bạn chụp.';
+
+  @override
+  String get paywallTitle => 'SnapCal Pro';
+
+  @override
+  String get paywallSubtitle => 'Quét mọi bữa ăn, không giới hạn mỗi ngày.';
+
+  @override
+  String get paywallBenefitUnlimited =>
+      'Quét món ăn bằng AI không giới hạn mỗi ngày';
+
+  @override
+  String get paywallBenefitMacros => 'Ước tính calo cho mọi bữa ăn bạn chụp';
+
+  @override
+  String get paywallPlanWeekly => 'Theo tuần';
+
+  @override
+  String get paywallPlanYearly => 'Theo năm';
+
+  @override
+  String get paywallPlanLifetime => 'Trọn đời';
+
+  @override
+  String paywallWeeklyPrice(String price) {
+    return '$price/tuần';
+  }
+
+  @override
+  String paywallYearlyPrice(String price) {
+    return '$price/năm';
+  }
+
+  @override
+  String paywallTrialDaysPrice(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Dùng thử miễn phí $days ngày, sau đó $price',
+      one: 'Dùng thử miễn phí 1 ngày, sau đó $price',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paywallTrialGenericPrice(String price) {
+    return 'Dùng thử miễn phí, sau đó $price';
+  }
+
+  @override
+  String paywallLifetimePrice(String price) {
+    return '$price một lần';
+  }
+
+  @override
+  String get paywallContinue => 'Tiếp tục';
+
+  @override
+  String get paywallRestore => 'Khôi phục giao dịch';
+
+  @override
+  String get paywallAutoRenewNote =>
+      'Gói đăng ký tự động gia hạn trừ khi hủy ít nhất 24 giờ trước khi kết thúc chu kỳ hiện tại trên Google Play.';
+
+  @override
+  String get paywallUnavailable => 'Bản dựng này chưa hỗ trợ mua hàng.';
+
+  @override
+  String get paywallOffersLoadFailed =>
+      'Không tải được các gói. Hãy kiểm tra kết nối và thử lại.';
+
+  @override
+  String get paywallPurchasePending => 'Giao dịch đang chờ xử lý';
+
+  @override
+  String get paywallPurchaseFailed =>
+      'Không thể hoàn tất giao dịch. Vui lòng thử lại.';
+
+  @override
+  String get paywallAlreadyOwnedTitle => 'Đã sở hữu';
+
+  @override
+  String get paywallAlreadyOwnedBody =>
+      'Tài khoản Google Play của bạn đã sở hữu gói này. Hãy chạm Khôi phục giao dịch để kích hoạt SnapCal Pro.';
+
+  @override
+  String get paywallNoEntitlementTitle => 'Đã nhận thanh toán';
+
+  @override
+  String get paywallNoEntitlementBody =>
+      'Thanh toán của bạn đã hoàn tất nhưng SnapCal Pro chưa được kích hoạt. Hãy chạm Khôi phục giao dịch để kiểm tra quyền truy cập, hoặc đợi một lát rồi kiểm tra trong Cài đặt.';
+
+  @override
+  String get paywallUnconfirmedTitle => 'Chưa xác nhận giao dịch';
+
+  @override
+  String get paywallUnconfirmedBody =>
+      'Chúng tôi chưa thể xác nhận giao dịch của bạn. Nếu bạn đã bị trừ tiền, hãy chạm Khôi phục giao dịch; bạn không cần mua lại.';
+
+  @override
+  String get paywallRestoreNothing => 'Không tìm thấy giao dịch nào';
+
+  @override
+  String get paywallRestoreFailed =>
+      'Không thể khôi phục giao dịch. Hãy kiểm tra kết nối và thử lại.';
+
+  @override
+  String get paywallRestoreSuccess => 'Đã khôi phục SnapCal Pro';
+
+  @override
+  String get paywallPrivacyPolicy => 'Chính sách quyền riêng tư';
+
+  @override
+  String get paywallManageSubscription => 'Quản lý gói đăng ký';
+
+  @override
+  String get manageSubscriptionFallback =>
+      'Để quản lý hoặc hủy gói đăng ký, hãy mở Google Play Store → Thanh toán và gói đăng ký.';
+
+  @override
+  String get settingsTitle => 'Cài đặt';
+
+  @override
+  String get settingsPlanSection => 'Gói đăng ký';
+
+  @override
+  String get settingsStatusFree => 'Gói miễn phí';
+
+  @override
+  String get settingsStatusPro => 'SnapCal Pro đang hoạt động';
+
+  @override
+  String settingsPlanDetail(String plan) {
+    return 'Gói: $plan';
+  }
+
+  @override
+  String settingsRenewsOn(String date) {
+    return 'Gia hạn vào $date';
+  }
+
+  @override
+  String settingsExpiresOn(String date) {
+    return 'Hết hạn vào $date';
+  }
+
+  @override
+  String get settingsLifetimeAccess => 'Quyền truy cập trọn đời';
+
+  @override
+  String get settingsUpgradeToPro => 'Nâng cấp lên SnapCal Pro';
+
+  @override
+  String get settingsAboutSection => 'Giới thiệu';
+
+  @override
+  String get settingsVersion => 'Phiên bản';
+
+  @override
+  String get settingsPaywallStatsTitle => 'Thống kê màn hình Pro';
+
+  @override
+  String get settingsPaywallStatsSubtitle =>
+      'Cho RevenueCat biết khi màn hình Pro hiện ra và tính năng nào đã mở nó. Không gửi ảnh hay thông tin tệp. Tắt đi không xoá dữ liệu đã gửi.';
+
+  @override
+  String get privacyPolicyTitle => 'Chính sách quyền riêng tư';
+
+  @override
+  String get privacyPolicyLoadFailed =>
+      'Không tải được chính sách quyền riêng tư.';
+}

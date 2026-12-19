@@ -1,0 +1,149 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    # PRs that only touch internal Markdown docs skip CI (copied from FitPix
+    # FPX-04m). Markdown only: never list a file a test reads.
+    paths-ignore:
+      - 'docs/pipeline/**/*.md'
+      - 'docs/sprints/**/*.md'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'TASKS.md'
+      - 'README.md'
+
+# Least privilege (FitPix FPX-04a): PR builds run third-party actions and package
+# build scripts, so the token can read the repo and nothing else.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-and-test:
+    name: Format, l10n, analyze & unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: '3.41.7'
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify generated l10n is in sync with ARBs
+        run: |
+          flutter gen-l10n
+          git diff --exit-code lib/l10n
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+
+      - name: Run unit & widget tests
+        run: flutter test
+
+  android-verify:
+    name: Android manifest permissions, resources & Kotlin
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '17'
+          # FPX-04m: reuse Gradle wrapper and dependency downloads between runs.
+          cache: gradle
+
+      # android/gradle.properties asks for -Xmx8G (fine on a dev machine), but the
+      # GitHub runner has 7 GB RAM and R8 got the Gradle daemon killed (exit 143).
+      # ~/.gradle/gradle.properties wins over the project file, so CI alone gets a
+      # smaller heap; local builds are unchanged.
+      - name: Cap Gradle JVM memory for the 7 GB runner
+        run: |
+          mkdir -p ~/.gradle
+          echo 'org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError' >> ~/.gradle/gradle.properties
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: '3.41.7'
+          channel: stable
+          cache: true
+
+      - name: Install dependencies & generate Gradle wrapper
+        run: |
+          flutter pub get
+          flutter build apk --debug --config-only
+
+      # Kotlin is compiled by the release AAB build below (FPX-04m: the debug
+      # compile built every plugin a second time).
+      - name: Merge release manifest, compile resources
+        working-directory: android
+        run: ./gradlew :app:processReleaseMainManifest :app:processDebugResources
+
+      - name: Verify merged release manifest permission allow-list
+        # The merged-manifest tests print a NOTICE and still pass when the merged
+        # file is missing, so prove it exists and that no check was skipped.
+        run: |
+          set -o pipefail
+          test -s build/app/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml
+          flutter test test/architecture_test.dart 2>&1 | tee "$RUNNER_TEMP/arch.log"
+          if grep -q "NOTICE:" "$RUNNER_TEMP/arch.log"; then
+            echo "::error::a merged-manifest check was skipped (NOTICE in the test output)"
+            exit 1
+          fi
+
+      - name: Verify release build fails fast without android/key.properties
+        working-directory: android
+        run: |
+          set +e
+          output=$(./gradlew :app:assembleRelease 2>&1)
+          status=$?
+          set -e
+          echo "$output"
+          if [ "$status" -eq 0 ]; then
+            echo "ERROR: assembleRelease succeeded without key.properties"
+            exit 1
+          fi
+          echo "$output" | grep -q "android/key.properties is missing"
+
+      - name: Verify R8 release AAB build with ephemeral test keystore (FR-REL-03)
+        run: |
+          keytool -genkey -v \
+            -keystore /tmp/ci-ephemeral.jks \
+            -alias ci-test \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 1 \
+            -storepass ci_test_pass \
+            -keypass ci_test_pass \
+            -dname "CN=SnapCal CI, OU=QA, O=SnapCal Labs, L=Test, ST=Test, C=US"
+          cat > android/key.properties <<'KEYEOF'
+          storePassword=ci_test_pass
+          keyPassword=ci_test_pass
+          keyAlias=ci-test
+          storeFile=/tmp/ci-ephemeral.jks
+          KEYEOF
+          # arm64 only (FitPix FPX-04m): one ABI proves R8, signing and
+          # packaging. The signed release workflow is a later ticket.
+          flutter build appbundle --release --target-platform android-arm64 --dart-define=APP_VERSION=1.0.0+1-ci
+          aab=build/app/outputs/bundle/release/app-release.aab
+          test -s "$aab"
+          echo "app-release.aab = $(stat -c %s "$aab") bytes"
+
+      - name: Clean up ephemeral CI keystore
+        if: always()
+        run: rm -f /tmp/ci-ephemeral.jks android/key.properties

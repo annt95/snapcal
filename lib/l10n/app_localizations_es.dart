@@ -1,0 +1,237 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class AppLocalizationsEs extends AppLocalizations {
+  AppLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get appTitle => 'SnapCal';
+
+  @override
+  String get actionSettings => 'Ajustes';
+
+  @override
+  String get actionClose => 'Cerrar';
+
+  @override
+  String get actionRetry => 'Reintentar';
+
+  @override
+  String get homeGoPro => 'Hazte Pro';
+
+  @override
+  String get homeTodayTitle => 'Hoy';
+
+  @override
+  String get homeNoMeals => 'Aún no hay comidas';
+
+  @override
+  String get homeSnapMeal => 'Fotografía una comida';
+
+  @override
+  String homeScansLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Te quedan $count escaneos con IA gratis hoy',
+      one: 'Te queda 1 escaneo con IA gratis hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeTakePhoto => 'Hacer una foto';
+
+  @override
+  String get homeChooseFromGallery => 'Elegir de la galería';
+
+  @override
+  String get mealPreviewTitle => 'Tu comida';
+
+  @override
+  String get mealPhotoSemantics => 'Foto de la comida';
+
+  @override
+  String get mealComingSoonTitle => 'Próximamente: estimación con IA';
+
+  @override
+  String get mealComingSoonBody =>
+      'SnapCal pronto estimará las calorías de esta comida a partir de tu foto.';
+
+  @override
+  String get paywallTitle => 'SnapCal Pro';
+
+  @override
+  String get paywallSubtitle => 'Escanea todas tus comidas sin límite diario.';
+
+  @override
+  String get paywallBenefitUnlimited =>
+      'Escaneos de comidas con IA ilimitados cada día';
+
+  @override
+  String get paywallBenefitMacros =>
+      'Una estimación de calorías para cada comida que fotografíes';
+
+  @override
+  String get paywallPlanWeekly => 'Semanal';
+
+  @override
+  String get paywallPlanYearly => 'Anual';
+
+  @override
+  String get paywallPlanLifetime => 'De por vida';
+
+  @override
+  String paywallWeeklyPrice(String price) {
+    return '$price/semana';
+  }
+
+  @override
+  String paywallYearlyPrice(String price) {
+    return '$price/año';
+  }
+
+  @override
+  String paywallTrialDaysPrice(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Prueba gratis de $days días y luego $price',
+      one: 'Prueba gratis de 1 día y luego $price',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paywallTrialGenericPrice(String price) {
+    return 'Prueba gratis y luego $price';
+  }
+
+  @override
+  String paywallLifetimePrice(String price) {
+    return '$price pago único';
+  }
+
+  @override
+  String get paywallContinue => 'Continuar';
+
+  @override
+  String get paywallRestore => 'Restaurar compras';
+
+  @override
+  String get paywallAutoRenewNote =>
+      'Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes del final del periodo actual en Google Play.';
+
+  @override
+  String get paywallUnavailable =>
+      'Las compras no están disponibles en esta versión.';
+
+  @override
+  String get paywallOffersLoadFailed =>
+      'No se pudieron cargar los planes. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get paywallPurchasePending => 'Compra pendiente';
+
+  @override
+  String get paywallPurchaseFailed =>
+      'No se pudo completar la compra. Inténtalo de nuevo.';
+
+  @override
+  String get paywallAlreadyOwnedTitle => 'Ya tienes este plan';
+
+  @override
+  String get paywallAlreadyOwnedBody =>
+      'Tu cuenta de Google Play ya posee este plan. Toca Restaurar compras para activar SnapCal Pro.';
+
+  @override
+  String get paywallNoEntitlementTitle => 'Pago recibido';
+
+  @override
+  String get paywallNoEntitlementBody =>
+      'Tu pago se realizó correctamente, pero SnapCal Pro aún no está activo. Toca Restaurar compras para comprobar tu acceso o espera un momento y revisa Ajustes.';
+
+  @override
+  String get paywallUnconfirmedTitle => 'Compra sin confirmar';
+
+  @override
+  String get paywallUnconfirmedBody =>
+      'No pudimos confirmar tu compra. Si se realizó el cobro, toca Restaurar compras; no necesitas volver a comprar.';
+
+  @override
+  String get paywallRestoreNothing => 'No se encontraron compras';
+
+  @override
+  String get paywallRestoreFailed =>
+      'No se pudieron restaurar las compras. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get paywallRestoreSuccess => 'SnapCal Pro restaurado';
+
+  @override
+  String get paywallPrivacyPolicy => 'Política de privacidad';
+
+  @override
+  String get paywallManageSubscription => 'Gestionar suscripción';
+
+  @override
+  String get manageSubscriptionFallback =>
+      'Para gestionar o cancelar tu suscripción, abre Google Play Store → Pagos y suscripciones.';
+
+  @override
+  String get settingsTitle => 'Ajustes';
+
+  @override
+  String get settingsPlanSection => 'Suscripción';
+
+  @override
+  String get settingsStatusFree => 'Plan gratuito';
+
+  @override
+  String get settingsStatusPro => 'SnapCal Pro activo';
+
+  @override
+  String settingsPlanDetail(String plan) {
+    return 'Plan: $plan';
+  }
+
+  @override
+  String settingsRenewsOn(String date) {
+    return 'Se renueva el $date';
+  }
+
+  @override
+  String settingsExpiresOn(String date) {
+    return 'Vence el $date';
+  }
+
+  @override
+  String get settingsLifetimeAccess => 'Acceso de por vida';
+
+  @override
+  String get settingsUpgradeToPro => 'Mejorar a SnapCal Pro';
+
+  @override
+  String get settingsAboutSection => 'Acerca de';
+
+  @override
+  String get settingsVersion => 'Versión';
+
+  @override
+  String get settingsPaywallStatsTitle => 'Estadísticas de la pantalla Pro';
+
+  @override
+  String get settingsPaywallStatsSubtitle =>
+      'Indica a RevenueCat cuándo se muestra la pantalla Pro y qué función la abrió. Sin fotos ni datos de archivos. Desactivarlo no borra los datos ya enviados.';
+
+  @override
+  String get privacyPolicyTitle => 'Política de privacidad';
+
+  @override
+  String get privacyPolicyLoadFailed =>
+      'No se pudo cargar la política de privacidad.';
+}
