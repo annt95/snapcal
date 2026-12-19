@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Centred splash mark for light mode (pre-Android 12). -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M24,18 L84,18 C87.31,18 90,20.69 90,24 L90,84 C90,87.31 87.31,90 84,90 L24,90 C20.69,90 18,87.31 18,84 L18,24 C18,20.69 20.69,18 24,18 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,30 L74,30 C76.21,30 78,31.79 78,34 L78,74 C78,76.21 76.21,78 74,78 L34,78 C31.79,78 30,76.21 30,74 L30,34 C30,31.79 31.79,30 34,30 Z M36,36 L36,72 L72,72 L72,36 Z" />
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M40,66 L50,53 L58,62 L63,56 L68,66 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M61,44 A4,4 0 1,1 61,52 A4,4 0 1,1 61,44 Z" />
+</vector>

@@ -1,0 +1,364 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:snapcal/app.dart';
+import 'package:snapcal/core/platform/picker_service.dart';
+import 'package:snapcal/core/platform/url_opener.dart';
+import 'package:snapcal/core/prefs.dart';
+import 'package:snapcal/features/pro/data/revenuecat_service.dart';
+import 'package:snapcal/features/pro/domain/entitlement.dart';
+import 'package:snapcal/features/pro/domain/paywall_source.dart';
+import 'package:snapcal/features/pro/presentation/paywall_screen.dart';
+import 'package:snapcal/l10n/app_localizations.dart';
+
+class FakePickerService implements PickerService {
+  String? result;
+
+  /// Sources asked for, in call order.
+  final sources = <MealPhotoSource>[];
+
+  @override
+  Future<String?> pickMealPhoto(MealPhotoSource source) async {
+    sources.add(source);
+    return result;
+  }
+}
+
+class FakeUrlOpener implements UrlOpener {
+  final openedUrls = <String>[];
+  bool result = true;
+
+  @override
+  Future<bool> openUrl(String url) async {
+    openedUrls.add(url);
+    return result;
+  }
+}
+
+/// Stands in for RevenueCat without touching the platform channel.
+class FakeRevenueCatService implements RevenueCatService {
+  FakeRevenueCatService({
+    this.configured = false,
+    bool? hasApiKey,
+    this.offering,
+    this.statusSnapshot,
+    this.configureGate,
+  }) : _hasApiKey = hasApiKey {
+    if (configured) _configuredCompleter.complete();
+  }
+
+  bool configured;
+  final bool? _hasApiKey;
+  PaywallOffering? offering;
+  StatusSnapshot? statusSnapshot;
+
+  /// When set, [ensureConfigured] waits for it; a `true` result flips
+  /// [configured] to true, `false` leaves it false (timeout or error).
+  Completer<bool>? configureGate;
+
+  /// When set, [fetchStatus] awaits this future instead of returning
+  /// [statusSnapshot] immediately (FPX-04c).
+  Completer<StatusSnapshot?>? fetchGate;
+  PurchaseResponse purchaseResponse = const PurchaseResponse(
+    outcome: PurchaseOutcome.purchased,
+  );
+  RestoreResponse restoreResponse = const RestoreResponse(
+    outcome: RestoreOutcome.nothingFound,
+  );
+
+  int ensureConfiguredCalls = 0;
+  int fetchCalls = 0;
+  int offeringCalls = 0;
+  int addListenerCalls = 0;
+  int removeListenerCalls = 0;
+  final purchasedIds = <String>[];
+  final purchaseSources = <PaywallSource?>[];
+  int restoreCalls = 0;
+
+  /// Sources passed to [trackPaywallImpression], in call order.
+  final impressions = <PaywallSource>[];
+
+  /// When set, an impression is recorded and then hangs on this future.
+  Completer<void>? impressionGate;
+
+  /// When set, an impression is recorded and then throws this.
+  Object? impressionError;
+
+  Future<void>? _configureFuture;
+  final Completer<void> _configuredCompleter = Completer<void>();
+  final List<void Function(StatusSnapshot)> _statusListeners = [];
+
+  /// Number of active status listeners currently registered (FPX-04c).
+  int get statusListenerCount => _statusListeners.length;
+
+  @override
+  bool get hasApiKey => _hasApiKey ?? (configured || configureGate != null);
+
+  @override
+  bool get isConfigured => configured;
+
+  @override
+  Future<void> get whenConfigured {
+    if (configured && !_configuredCompleter.isCompleted) {
+      _configuredCompleter.complete();
+    }
+    return _configuredCompleter.future;
+  }
+
+  /// Marks the fake configured and completes [whenConfigured], simulating a
+  /// slow SDK `configure` call finishing after [kConfigureTimeout] (FPX-04f).
+  void markConfiguredLate() {
+    configured = true;
+    if (!_configuredCompleter.isCompleted) {
+      _configuredCompleter.complete();
+    }
+  }
+
+  @override
+  Future<void> ensureConfigured() {
+    ensureConfiguredCalls++;
+    if (configured || !hasApiKey) return Future<void>.value();
+    final gate = configureGate;
+    if (gate == null) return Future<void>.value();
+    return _configureFuture ??= gate.future.then((ok) {
+      if (ok) {
+        configured = true;
+        if (!_configuredCompleter.isCompleted) {
+          _configuredCompleter.complete();
+        }
+      } else {
+        _configureFuture = null;
+      }
+    });
+  }
+
+  @override
+  Future<void> configure() => ensureConfigured();
+
+  @override
+  void addStatusListener(void Function(StatusSnapshot) listener) {
+    addListenerCalls++;
+    if (!configured) return;
+    if (!_statusListeners.contains(listener)) {
+      _statusListeners.add(listener);
+    }
+  }
+
+  @override
+  void removeStatusListener(void Function(StatusSnapshot) listener) {
+    removeListenerCalls++;
+    _statusListeners.remove(listener);
+  }
+
+  /// Delivers [snapshot] to all active status listeners (FPX-04c).
+  void emitStatus(StatusSnapshot snapshot) {
+    for (final listener in List<void Function(StatusSnapshot)>.of(
+      _statusListeners,
+    )) {
+      listener(snapshot);
+    }
+  }
+
+  @override
+  Future<StatusSnapshot?> fetchStatus() async {
+    await ensureConfigured();
+    fetchCalls++;
+    if (!configured) return null;
+    final gate = fetchGate;
+    if (gate != null) return gate.future;
+    return statusSnapshot;
+  }
+
+  @override
+  Future<PaywallOffering?> currentOffering() async {
+    await ensureConfigured();
+    offeringCalls++;
+    // Like the real service: no key, no offering.
+    if (!configured) return null;
+    return offering;
+  }
+
+  @override
+  Future<PurchaseResponse> purchase(
+    String packageId, {
+    PaywallSource? source,
+  }) async {
+    await ensureConfigured();
+    purchasedIds.add(packageId);
+    purchaseSources.add(source);
+    return purchaseResponse;
+  }
+
+  @override
+  Future<RestoreResponse> restore() async {
+    await ensureConfigured();
+    restoreCalls++;
+    return restoreResponse;
+  }
+
+  @override
+  Future<void> trackPaywallImpression(PaywallSource source) async {
+    if (!configured) return;
+    impressions.add(source);
+    final error = impressionError;
+    if (error != null) throw error;
+    final gate = impressionGate;
+    if (gate != null) await gate.future;
+  }
+}
+
+/// Standard 3-plan test offering with Play-formatted price strings.
+PaywallOffering testOffering() => const PaywallOffering([
+  PaywallPackage(id: 'weekly', kind: PlanKind.weekly, priceString: r'$1.99'),
+  PaywallPackage(
+    id: 'yearly',
+    kind: PlanKind.yearly,
+    priceString: r'$19.99',
+    trialDays: 3,
+  ),
+  PaywallPackage(
+    id: 'lifetime',
+    kind: PlanKind.lifetime,
+    priceString: r'$39.99',
+  ),
+]);
+
+Future<SharedPreferences> freshPrefs([Map<String, Object> values = const {}]) {
+  SharedPreferences.setMockInitialValues(values);
+  return SharedPreferences.getInstance();
+}
+
+/// Prefs holding a cached lifetime Pro status, plus [values].
+Future<SharedPreferences> proPrefs([Map<String, Object> values = const {}]) =>
+    freshPrefs({
+      ...values,
+      kProStatusKey: ProStatus(
+        isPro: true,
+        checkedAt: DateTime.utc(2026, 11, 28),
+      ).toJsonString(),
+    });
+
+Future<SharedPreferences> _defaultPrefs({required bool isPro}) {
+  final values = <String, Object>{};
+  if (isPro) {
+    values[kProStatusKey] = ProStatus(
+      isPro: true,
+      checkedAt: DateTime.utc(2026, 11, 28),
+      planId: 'snapcal_yearly',
+      willRenew: true,
+    ).toJsonString();
+  }
+  return freshPrefs(values);
+}
+
+/// Pumps the whole app (real router) with fakes in place of every platform service.
+Future<void> pumpApp(
+  WidgetTester tester, {
+  FakePickerService? picker,
+  FakeRevenueCatService? revenueCat,
+  FakeUrlOpener? urlOpener,
+  SharedPreferences? prefs,
+  bool isPro = false,
+  List<Override> overrides = const [],
+  Locale locale = const Locale('en'),
+  double textScale = 1.0,
+  Brightness brightness = Brightness.light,
+}) async {
+  final preferences = prefs ?? await _defaultPrefs(isPro: isPro);
+  _configureView(
+    tester,
+    locale: locale,
+    textScale: textScale,
+    brightness: brightness,
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        pickerServiceProvider.overrideWithValue(picker ?? FakePickerService()),
+        revenueCatServiceProvider.overrideWithValue(
+          revenueCat ?? FakeRevenueCatService(),
+        ),
+        urlOpenerProvider.overrideWithValue(urlOpener ?? FakeUrlOpener()),
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        ...overrides,
+      ],
+      child: const SnapCalApp(),
+    ),
+  );
+  await tester.pump();
+}
+
+/// Asserts that exactly one Pro screen is open and that it was opened from
+/// [source] (FR-TRK-03).
+void expectPaywallFrom(WidgetTester tester, PaywallSource source) {
+  expect(find.byType(PaywallScreen), findsOneWidget);
+  expect(
+    tester.widget<PaywallScreen>(find.byType(PaywallScreen)).source,
+    source,
+  );
+}
+
+/// Pumps one screen on its own (no router), with the localisation delegates.
+Future<void> pumpScreen(
+  WidgetTester tester,
+  Widget screen, {
+  FakePickerService? picker,
+  FakeRevenueCatService? revenueCat,
+  FakeUrlOpener? urlOpener,
+  SharedPreferences? prefs,
+  bool isPro = false,
+  List<Override> overrides = const [],
+  Locale locale = const Locale('en'),
+  double textScale = 1.0,
+  Brightness brightness = Brightness.light,
+}) async {
+  final preferences = prefs ?? await _defaultPrefs(isPro: isPro);
+  _configureView(
+    tester,
+    locale: locale,
+    textScale: textScale,
+    brightness: brightness,
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        pickerServiceProvider.overrideWithValue(picker ?? FakePickerService()),
+        revenueCatServiceProvider.overrideWithValue(
+          revenueCat ?? FakeRevenueCatService(),
+        ),
+        urlOpenerProvider.overrideWithValue(urlOpener ?? FakeUrlOpener()),
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        ...overrides,
+      ],
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: locale,
+        home: screen,
+      ),
+    ),
+  );
+  await tester.pump();
+}
+
+/// A phone-sized view, so overflow shows up the way it would on a device.
+void _configureView(
+  WidgetTester tester, {
+  required Locale locale,
+  required double textScale,
+  required Brightness brightness,
+}) {
+  tester.view.physicalSize = const Size(360, 780);
+  tester.view.devicePixelRatio = 1.0;
+  tester.platformDispatcher.localesTestValue = [locale];
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  tester.platformDispatcher.platformBrightnessTestValue = brightness;
+  addTearDown(() {
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
+    tester.platformDispatcher.clearAllTestValues();
+  });
+}

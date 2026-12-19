@@ -1,0 +1,234 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Indonesian (`id`).
+class AppLocalizationsId extends AppLocalizations {
+  AppLocalizationsId([String locale = 'id']) : super(locale);
+
+  @override
+  String get appTitle => 'SnapCal';
+
+  @override
+  String get actionSettings => 'Pengaturan';
+
+  @override
+  String get actionClose => 'Tutup';
+
+  @override
+  String get actionRetry => 'Coba lagi';
+
+  @override
+  String get homeGoPro => 'Jadi Pro';
+
+  @override
+  String get homeTodayTitle => 'Hari ini';
+
+  @override
+  String get homeNoMeals => 'Belum ada makanan';
+
+  @override
+  String get homeSnapMeal => 'Foto makanan';
+
+  @override
+  String homeScansLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sisa $count pindaian AI gratis hari ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeTakePhoto => 'Ambil foto';
+
+  @override
+  String get homeChooseFromGallery => 'Pilih dari galeri';
+
+  @override
+  String get mealPreviewTitle => 'Makanan Anda';
+
+  @override
+  String get mealPhotoSemantics => 'Foto makanan';
+
+  @override
+  String get mealComingSoonTitle => 'Segera hadir: perkiraan AI';
+
+  @override
+  String get mealComingSoonBody =>
+      'SnapCal akan segera memperkirakan kalori makanan ini dari foto Anda.';
+
+  @override
+  String get paywallTitle => 'SnapCal Pro';
+
+  @override
+  String get paywallSubtitle => 'Pindai setiap makanan tanpa batas harian.';
+
+  @override
+  String get paywallBenefitUnlimited =>
+      'Pindaian makanan AI tanpa batas setiap hari';
+
+  @override
+  String get paywallBenefitMacros =>
+      'Perkiraan kalori untuk setiap makanan yang Anda foto';
+
+  @override
+  String get paywallPlanWeekly => 'Mingguan';
+
+  @override
+  String get paywallPlanYearly => 'Tahunan';
+
+  @override
+  String get paywallPlanLifetime => 'Seumur hidup';
+
+  @override
+  String paywallWeeklyPrice(String price) {
+    return '$price/minggu';
+  }
+
+  @override
+  String paywallYearlyPrice(String price) {
+    return '$price/tahun';
+  }
+
+  @override
+  String paywallTrialDaysPrice(int days, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Uji coba gratis $days hari, lalu $price',
+      one: 'Uji coba gratis 1 hari, lalu $price',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paywallTrialGenericPrice(String price) {
+    return 'Uji coba gratis, lalu $price';
+  }
+
+  @override
+  String paywallLifetimePrice(String price) {
+    return '$price sekali bayar';
+  }
+
+  @override
+  String get paywallContinue => 'Lanjutkan';
+
+  @override
+  String get paywallRestore => 'Pulihkan pembelian';
+
+  @override
+  String get paywallAutoRenewNote =>
+      'Langganan diperpanjang otomatis kecuali dibatalkan setidaknya 24 jam sebelum akhir periode berjalan di Google Play.';
+
+  @override
+  String get paywallUnavailable => 'Pembelian tidak tersedia di build ini.';
+
+  @override
+  String get paywallOffersLoadFailed =>
+      'Tidak dapat memuat paket. Periksa koneksi lalu coba lagi.';
+
+  @override
+  String get paywallPurchasePending => 'Pembelian tertunda';
+
+  @override
+  String get paywallPurchaseFailed =>
+      'Tidak dapat menyelesaikan pembelian. Coba lagi.';
+
+  @override
+  String get paywallAlreadyOwnedTitle => 'Sudah dimiliki';
+
+  @override
+  String get paywallAlreadyOwnedBody =>
+      'Akun Google Play Anda sudah memiliki paket ini. Ketuk Pulihkan pembelian untuk mengaktifkan SnapCal Pro.';
+
+  @override
+  String get paywallNoEntitlementTitle => 'Pembayaran diterima';
+
+  @override
+  String get paywallNoEntitlementBody =>
+      'Pembayaran Anda berhasil, tetapi SnapCal Pro belum aktif. Ketuk Pulihkan pembelian untuk memeriksa akses Anda, atau tunggu sebentar lalu periksa di Pengaturan.';
+
+  @override
+  String get paywallUnconfirmedTitle => 'Pembelian belum dikonfirmasi';
+
+  @override
+  String get paywallUnconfirmedBody =>
+      'Kami tidak dapat mengonfirmasi pembelian Anda. Jika saldo Anda sudah terpotong, ketuk Pulihkan pembelian; Anda tidak perlu membeli lagi.';
+
+  @override
+  String get paywallRestoreNothing => 'Tidak ada pembelian ditemukan';
+
+  @override
+  String get paywallRestoreFailed =>
+      'Tidak dapat memulihkan pembelian. Periksa koneksi lalu coba lagi.';
+
+  @override
+  String get paywallRestoreSuccess => 'SnapCal Pro dipulihkan';
+
+  @override
+  String get paywallPrivacyPolicy => 'Kebijakan privasi';
+
+  @override
+  String get paywallManageSubscription => 'Kelola langganan';
+
+  @override
+  String get manageSubscriptionFallback =>
+      'Untuk mengelola atau membatalkan langganan, buka Google Play Store → Pembayaran & langganan.';
+
+  @override
+  String get settingsTitle => 'Pengaturan';
+
+  @override
+  String get settingsPlanSection => 'Langganan';
+
+  @override
+  String get settingsStatusFree => 'Paket gratis';
+
+  @override
+  String get settingsStatusPro => 'SnapCal Pro aktif';
+
+  @override
+  String settingsPlanDetail(String plan) {
+    return 'Paket: $plan';
+  }
+
+  @override
+  String settingsRenewsOn(String date) {
+    return 'Diperpanjang pada $date';
+  }
+
+  @override
+  String settingsExpiresOn(String date) {
+    return 'Berakhir pada $date';
+  }
+
+  @override
+  String get settingsLifetimeAccess => 'Akses seumur hidup';
+
+  @override
+  String get settingsUpgradeToPro => 'Upgrade ke SnapCal Pro';
+
+  @override
+  String get settingsAboutSection => 'Tentang';
+
+  @override
+  String get settingsVersion => 'Versi';
+
+  @override
+  String get settingsPaywallStatsTitle => 'Statistik layar Pro';
+
+  @override
+  String get settingsPaywallStatsSubtitle =>
+      'Memberi tahu RevenueCat saat layar Pro ditampilkan dan fitur mana yang membukanya. Tanpa foto atau info file. Mematikannya tidak menghapus data yang sudah dikirim.';
+
+  @override
+  String get privacyPolicyTitle => 'Kebijakan privasi';
+
+  @override
+  String get privacyPolicyLoadFailed => 'Tidak dapat memuat kebijakan privasi.';
+}

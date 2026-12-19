@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:snapcal/core/platform/picker_service.dart';
+import 'package:snapcal/core/prefs.dart';
+import 'package:snapcal/features/home/presentation/home_screen.dart';
+import 'package:snapcal/features/home/presentation/meal_preview_screen.dart';
+import 'package:snapcal/features/pro/domain/free_limits.dart';
+import 'package:snapcal/features/pro/domain/paywall_source.dart';
+import 'package:snapcal/features/pro/presentation/pro_controller.dart';
+
+import '../../helpers/fakes.dart';
+
+void main() {
+  testWidgets('free user sees the empty day, Snap a meal and scans left', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text('SnapCal'), findsOneWidget);
+    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('No meals yet'), findsOneWidget);
+    expect(find.text('Snap a meal'), findsOneWidget);
+    expect(find.text('3 free AI scans left today'), findsOneWidget);
+    expect(find.text('Go Pro'), findsOneWidget);
+  });
+
+  testWidgets('Pro user sees no scan count and no Go Pro button', (
+    tester,
+  ) async {
+    await pumpApp(tester, isPro: true);
+    expect(find.text('Snap a meal'), findsOneWidget);
+    expect(find.textContaining('free AI scan'), findsNothing);
+    expect(find.text('Go Pro'), findsNothing);
+  });
+
+  testWidgets('Go Pro opens the paywall from home', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Go Pro'));
+    await tester.pumpAndSettle();
+    expectPaywallFrom(tester, PaywallSource.home);
+  });
+
+  testWidgets('Snap a meal offers camera and gallery', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Snap a meal'));
+    await tester.pumpAndSettle();
+    expect(find.text('Take a photo'), findsOneWidget);
+    expect(find.text('Choose from gallery'), findsOneWidget);
+  });
+
+  testWidgets('a cancelled pick stays on home', (tester) async {
+    final picker = FakePickerService();
+    await pumpApp(tester, picker: picker);
+    await tester.tap(find.text('Snap a meal'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Take a photo'));
+    await tester.pumpAndSettle();
+    expect(picker.sources, [MealPhotoSource.camera]);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(MealPreviewScreen), findsNothing);
+  });
+
+  testWidgets('a picked photo opens the coming-soon screen', (tester) async {
+    final picker = FakePickerService()..result = '/cache/meal.jpg';
+    await pumpApp(tester, picker: picker);
+    await tester.tap(find.text('Snap a meal'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Choose from gallery'));
+    await tester.pumpAndSettle();
+    expect(picker.sources, [MealPhotoSource.gallery]);
+    expect(find.byType(MealPreviewScreen), findsOneWidget);
+    expect(find.text('Coming soon: AI estimate'), findsOneWidget);
+  });
+
+  testWidgets('no free scans left opens the paywall instead of the picker', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    final used = ScanCounter(date: localDateKey(now), count: kFreeScansPerDay);
+    final prefs = await freshPrefs({kScanCounterKey: used.toJsonString()});
+    final picker = FakePickerService();
+    await pumpApp(
+      tester,
+      prefs: prefs,
+      picker: picker,
+      overrides: [clockProvider.overrideWithValue(() => now)],
+    );
+    expect(find.text('0 free AI scans left today'), findsOneWidget);
+    await tester.tap(find.text('Snap a meal'));
+    await tester.pumpAndSettle();
+    expectPaywallFrom(tester, PaywallSource.scanLimit);
+    expect(picker.sources, isEmpty);
+  });
+
+  testWidgets('Vietnamese strings show on home', (tester) async {
+    await pumpApp(tester, locale: const Locale('vi'));
+    expect(find.text('Chụp món ăn'), findsOneWidget);
+    expect(
+      find.text('Còn 3 lượt quét AI miễn phí hôm nay'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('text scale 2.0 does not overflow home', (tester) async {
+    await pumpApp(tester, textScale: 2.0);
+    expect(find.text('Snap a meal'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

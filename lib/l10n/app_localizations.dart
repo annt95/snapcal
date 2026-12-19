@@ -1,0 +1,512 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_vi.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('es'),
+    Locale('id'),
+    Locale('pt'),
+    Locale('vi'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal'**
+  String get appTitle;
+
+  /// No description provided for @actionSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get actionSettings;
+
+  /// No description provided for @actionClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get actionClose;
+
+  /// No description provided for @actionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get actionRetry;
+
+  /// No description provided for @homeGoPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Pro'**
+  String get homeGoPro;
+
+  /// No description provided for @homeTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get homeTodayTitle;
+
+  /// No description provided for @homeNoMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'No meals yet'**
+  String get homeNoMeals;
+
+  /// No description provided for @homeSnapMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap a meal'**
+  String get homeSnapMeal;
+
+  /// No description provided for @homeScansLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 free AI scan left today} other{{count} free AI scans left today}}'**
+  String homeScansLeft(int count);
+
+  /// No description provided for @homeTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get homeTakePhoto;
+
+  /// No description provided for @homeChooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get homeChooseFromGallery;
+
+  /// No description provided for @mealPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meal'**
+  String get mealPreviewTitle;
+
+  /// No description provided for @mealPhotoSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal photo'**
+  String get mealPhotoSemantics;
+
+  /// No description provided for @mealComingSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon: AI estimate'**
+  String get mealComingSoonTitle;
+
+  /// No description provided for @mealComingSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal will soon estimate the calories in this meal from your photo.'**
+  String get mealComingSoonBody;
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal Pro'**
+  String get paywallTitle;
+
+  /// No description provided for @paywallSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan every meal with no daily limit.'**
+  String get paywallSubtitle;
+
+  /// No description provided for @paywallBenefitUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited AI meal scans every day'**
+  String get paywallBenefitUnlimited;
+
+  /// No description provided for @paywallBenefitMacros.
+  ///
+  /// In en, this message translates to:
+  /// **'A calorie estimate for every meal you snap'**
+  String get paywallBenefitMacros;
+
+  /// No description provided for @paywallPlanWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get paywallPlanWeekly;
+
+  /// No description provided for @paywallPlanYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get paywallPlanYearly;
+
+  /// No description provided for @paywallPlanLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime'**
+  String get paywallPlanLifetime;
+
+  /// No description provided for @paywallWeeklyPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/week'**
+  String paywallWeeklyPrice(String price);
+
+  /// No description provided for @paywallYearlyPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/year'**
+  String paywallYearlyPrice(String price);
+
+  /// No description provided for @paywallTrialDaysPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1-day free trial, then {price}} other{{days}-day free trial, then {price}}}'**
+  String paywallTrialDaysPrice(int days, String price);
+
+  /// No description provided for @paywallTrialGenericPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial, then {price}'**
+  String paywallTrialGenericPrice(String price);
+
+  /// No description provided for @paywallLifetimePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} one-time'**
+  String paywallLifetimePrice(String price);
+
+  /// No description provided for @paywallContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get paywallContinue;
+
+  /// No description provided for @paywallRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get paywallRestore;
+
+  /// No description provided for @paywallAutoRenewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period in Google Play.'**
+  String get paywallAutoRenewNote;
+
+  /// No description provided for @paywallUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases aren\'t available in this build.'**
+  String get paywallUnavailable;
+
+  /// No description provided for @paywallOffersLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the plans. Check your connection and try again.'**
+  String get paywallOffersLoadFailed;
+
+  /// No description provided for @paywallPurchasePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase pending'**
+  String get paywallPurchasePending;
+
+  /// No description provided for @paywallPurchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t complete the purchase. Try again.'**
+  String get paywallPurchaseFailed;
+
+  /// No description provided for @paywallAlreadyOwnedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Already owned'**
+  String get paywallAlreadyOwnedTitle;
+
+  /// No description provided for @paywallAlreadyOwnedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Google Play account already owns this plan. Tap Restore purchases to activate SnapCal Pro.'**
+  String get paywallAlreadyOwnedBody;
+
+  /// No description provided for @paywallNoEntitlementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase received'**
+  String get paywallNoEntitlementTitle;
+
+  /// No description provided for @paywallNoEntitlementBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment went through, but SnapCal Pro isn\'t active yet. Tap Restore purchases to check your access, or wait a moment and check Settings.'**
+  String get paywallNoEntitlementBody;
+
+  /// No description provided for @paywallUnconfirmedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase not confirmed'**
+  String get paywallUnconfirmedTitle;
+
+  /// No description provided for @paywallUnconfirmedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t confirm your purchase. If you were charged, tap Restore purchases; you don\'t need to buy again.'**
+  String get paywallUnconfirmedBody;
+
+  /// No description provided for @paywallRestoreNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases found'**
+  String get paywallRestoreNothing;
+
+  /// No description provided for @paywallRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore purchases. Check your connection and try again.'**
+  String get paywallRestoreFailed;
+
+  /// No description provided for @paywallRestoreSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal Pro restored'**
+  String get paywallRestoreSuccess;
+
+  /// No description provided for @paywallPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get paywallPrivacyPolicy;
+
+  /// No description provided for @paywallManageSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get paywallManageSubscription;
+
+  /// No description provided for @manageSubscriptionFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'To manage or cancel your subscription, open Google Play Store → Payments & subscriptions.'**
+  String get manageSubscriptionFallback;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsPlanSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get settingsPlanSection;
+
+  /// No description provided for @settingsStatusFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan'**
+  String get settingsStatusFree;
+
+  /// No description provided for @settingsStatusPro.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal Pro active'**
+  String get settingsStatusPro;
+
+  /// No description provided for @settingsPlanDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan: {plan}'**
+  String settingsPlanDetail(String plan);
+
+  /// No description provided for @settingsRenewsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on {date}'**
+  String settingsRenewsOn(String date);
+
+  /// No description provided for @settingsExpiresOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires on {date}'**
+  String settingsExpiresOn(String date);
+
+  /// No description provided for @settingsLifetimeAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime access'**
+  String get settingsLifetimeAccess;
+
+  /// No description provided for @settingsUpgradeToPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to SnapCal Pro'**
+  String get settingsUpgradeToPro;
+
+  /// No description provided for @settingsAboutSection.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAboutSection;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get settingsVersion;
+
+  /// Settings switch for paywall impression recording (FR-TRK-05)
+  ///
+  /// In en, this message translates to:
+  /// **'Pro screen statistics'**
+  String get settingsPaywallStatsTitle;
+
+  /// No description provided for @settingsPaywallStatsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells RevenueCat when the Pro screen is shown and which feature opened it. No photos or file info. Turning this off does not delete data already sent.'**
+  String get settingsPaywallStatsSubtitle;
+
+  /// No description provided for @privacyPolicyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyTitle;
+
+  /// No description provided for @privacyPolicyLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the privacy policy.'**
+  String get privacyPolicyLoadFailed;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es', 'id', 'pt', 'vi'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'id':
+      return AppLocalizationsId();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'vi':
+      return AppLocalizationsVi();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
