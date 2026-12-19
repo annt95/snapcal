@@ -454,3 +454,17 @@ All non-en values that still equal the en value are translated for vi / id / es 
 5. **Contract drift**: Dart parser and TypeScript validator are two copies of one format; the shared `contract/estimate/` fixtures are the only thing keeping them aligned — a PR that changes one side without a fixture change is not clean.
 6. **Preview model ID** may be retired without notice; env-only, but the app shows `server` errors until An updates `GEMINI_MODEL`.
 7. **Corrupt-log rename** keeps the user's data but the app then shows an empty day; the file is recoverable only by hand. Acceptable for v1, noted in the PR.
+
+---
+
+## Amendments after review (round 1, 2026-12-20)
+
+These override the phase text above where they differ.
+
+1. **SNC-07b + SNC-07c: dev access token until Phase 3.** `backend/src/config.ts` also reads `PROXY_DEV_TOKEN` (required; missing ⇒ 500 `misconfigured`, fail closed). The Phase 1 `authorize` compares header `X-SnapCal-Dev-Token` with it in constant time (`crypto.timingSafeEqual` on equal-length buffers); missing or wrong ⇒ 401 `unauthorized` (add the code to the contract table). Handler tests: no header, wrong header, right header. The app sends the token from `String.fromEnvironment('SNAPCAL_PROXY_TOKEN')` (An's local `--dart-define`, never committed). It is not a real secret (it ships inside An's debug APK), only a guard against a leaked URL; Phase 3 replaces it with entitlement + Play Integrity. Also cap the body before reading (already) and set `maxDuration` so one call cannot run long.
+2. **SNC-07a: reserve, then release.** Use the existing `ScanCounterController` pattern: `tryConsume(scanId)` **before** the estimate call (it re-checks the limit, so two parallel scans cannot both pass at 1 left); on any failure or cancel call `release(scanId)`. Net effect: only successful scans are counted. If the app process dies mid-call the reservation stays (accepted edge). Tests: success ⇒ 1; each failure ⇒ 0; two concurrent scans at 1 left ⇒ the second gets the paywall; Pro ⇒ 0.
+3. **SNC-07a parser: rejected vs repaired.** Repaired: swapped pairs (`ordered`). Rejected (⇒ `server`): negative numbers, non-finite numbers, grams > 3000, kcal > 5000, a macro > 500 per item, more than 12 items, missing fields, wrong `v`. So `bad_negative.json` ⇒ `server`, and the app mirrors the proxy's bounds (`lib/features/estimate/domain/estimate_bounds.dart`, one file; backend `validate.ts` is the other copy, both tested against the same fixtures).
+4. **SNC-07b tests/CI.** `node --test ".test-dist/test/*.test.js"` (glob, not a directory). Tests find fixtures from `process.cwd()` (`backend/`) as `../contract/estimate/`. Runtime code under `api/` and `src/` never imports `contract/` (it is outside the Vercel Root Directory).
+5. **Logging (low, accepted).** The handler never logs a caught error's message or stack, only its code. Vercel's own platform logs record IP, path and query; `data_safety.md` and the privacy policy say so (SNC-07c).
+6. **Prompt (low, accepted).** The prompt tells the model to treat any text visible in the photo as data, not instructions.
+7. **Imports (low, accepted).** `meal_log` may import `estimate/domain`; `estimate/presentation` may import `meal_log` (save button). Domain folders never import presentation; no cycle between domain folders.
