@@ -55,6 +55,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get mealPhotoSemantics => 'Foto makanan';
 
   @override
+  String get capturePreparing => 'Preparing photo…';
+
+  @override
+  String get captureUnreadable =>
+      'This photo couldn\'t be read. Try another one.';
+
+  @override
+  String get captureTooLarge =>
+      'This photo is too large to scan. Try another one.';
+
+  @override
+  String mealPhotoSize(String size, int width, int height) {
+    return '$size, $width×$height';
+  }
+
+  @override
   String get mealComingSoonTitle => 'Segera hadir: perkiraan AI';
 
   @override

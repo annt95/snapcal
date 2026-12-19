@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:snapcal/core/platform/picker_service.dart';
+import 'package:snapcal/features/capture/data/photo_prep_service.dart';
+import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/pro/domain/free_limits.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/open_paywall.dart';
@@ -28,7 +32,43 @@ class HomeScreen extends ConsumerWidget {
     final path = await ref.read(pickerServiceProvider).pickMealPhoto(source);
     // Nothing chosen: stay on Home, say nothing.
     if (path == null || !context.mounted) return;
-    await context.push('/meal', extra: path);
+    final prepared = await _prepare(context, ref, path);
+    if (prepared == null || !context.mounted) return;
+    await context.push('/meal', extra: prepared);
+  }
+
+  /// Shrinks and cleans the photo in the worker isolate behind a progress
+  /// dialog. Null (with a SnackBar) when the photo cannot be used.
+  Future<PreparedPhoto?> _prepare(
+    BuildContext context,
+    WidgetRef ref,
+    String path,
+  ) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context, rootNavigator: true);
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => const _PreparingDialog(),
+      ),
+    );
+    try {
+      return await ref.read(photoPrepServiceProvider).prepare(path);
+    } on PhotoPrepException catch (e) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(switch (e.failure) {
+            PhotoPrepFailure.unreadable => l.captureUnreadable,
+            PhotoPrepFailure.tooLarge => l.captureTooLarge,
+          }),
+        ),
+      );
+      return null;
+    } finally {
+      navigator.pop();
+    }
   }
 
   @override
@@ -112,6 +152,32 @@ class _PhotoSourceSheet extends StatelessWidget {
             onTap: () => Navigator.of(context).pop(MealPhotoSource.gallery),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Blocking progress while the photo is prepared (a second or less).
+class _PreparingDialog extends StatelessWidget {
+  const _PreparingDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return PopScope(
+      canPop: false,
+      child: AlertDialog(
+        content: Row(
+          children: [
+            const SizedBox(
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(strokeWidth: 3),
+            ),
+            const SizedBox(width: 16),
+            Expanded(child: Text(l.capturePreparing)),
+          ],
+        ),
       ),
     );
   }

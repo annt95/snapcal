@@ -49,14 +49,29 @@ void main() {
   Iterable<String> filesWhere(bool Function(String path) test) =>
       sources.keys.where(test);
 
-  test('nothing in lib imports package:image yet', () {
-    // Downscaling before upload is a later ticket; it must run in an isolate
-    // (FitPix's killable isolate), so this becomes "only the worker files".
+  test('only photo_prep_worker.dart imports package:image', () {
     final offenders = [
       for (final e in sources.entries)
         if (e.value.any((l) => l.contains("import 'package:image/"))) e.key,
     ];
-    expect(offenders, isEmpty);
+    expect(offenders, ['lib/features/capture/data/photo_prep_worker.dart']);
+  });
+
+  test('preparePhotoSync is called only inside runKillable in the service', () {
+    final callers = {
+      for (final e in sources.entries)
+        if (e.key != 'lib/features/capture/data/photo_prep_worker.dart' &&
+            e.value.any((l) => l.contains('preparePhotoSync(')))
+          e.key: e.value,
+    };
+    expect(callers.keys, ['lib/features/capture/data/photo_prep_service.dart']);
+    final code = callers.values.single.join('\n');
+    // The call sits in the closure handed to runKillable.
+    expect(
+      RegExp(r'runKillable\(\s*\(\)\s*=>\s*_prepareFile').hasMatch(code),
+      isTrue,
+    );
+    expect(code, contains('return preparePhotoSync('));
   });
 
   test('no ML Kit in lib or pubspec.yaml', () {
@@ -319,11 +334,13 @@ void main() {
     }
   });
 
-  test('picker_service.dart passes no maxWidth, maxHeight or imageQuality', () {
+  test('picker passes exactly kPickerMaxEdge / kPickerQuality', () {
     final code = sources['lib/core/platform/picker_service.dart']!.join('\n');
-    expect(code, isNot(contains('maxWidth')));
-    expect(code, isNot(contains('maxHeight')));
-    expect(code, isNot(contains('imageQuality')));
+    expect(code, contains('const int kPickerMaxEdge = 2048;'));
+    expect(code, contains('const int kPickerQuality = 92;'));
+    expect(code, contains('maxWidth: kPickerMaxEdge.toDouble()'));
+    expect(code, contains('maxHeight: kPickerMaxEdge.toDouble()'));
+    expect(code, contains('imageQuality: kPickerQuality'));
   });
 
   test(

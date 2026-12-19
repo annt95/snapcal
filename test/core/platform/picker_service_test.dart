@@ -42,12 +42,12 @@ void main() {
       expect(platform.sources, [ImageSource.camera, ImageSource.gallery]);
     });
 
-    test('asks for the original bytes (no resize, no re-encode)', () async {
+    test('asks for a native 2048 px, quality 92 JPEG (HEIC to JPEG)', () async {
       await const PickerService().pickMealPhoto(MealPhotoSource.gallery);
       final options = platform.options.single;
-      expect(options.maxWidth, isNull);
-      expect(options.maxHeight, isNull);
-      expect(options.imageQuality, isNull);
+      expect(options.maxWidth, 2048);
+      expect(options.maxHeight, 2048);
+      expect(options.imageQuality, 92);
     });
 
     test('returns the picked path', () async {

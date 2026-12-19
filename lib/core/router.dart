@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/home/presentation/home_screen.dart';
 import 'package:snapcal/features/home/presentation/meal_preview_screen.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
@@ -32,11 +33,12 @@ final routerProvider = Provider<GoRouter>(
         routes: [
           GoRoute(
             path: 'meal',
-            // `extra` (the photo path) is lost on process death or a deep
+            // `extra` (the prepared photo) is lost on process death or a deep
             // link: back to Home.
-            redirect: (context, state) => state.extra is! String ? '/' : null,
+            redirect: (context, state) =>
+                state.extra is! PreparedPhoto ? '/' : null,
             builder: (context, state) =>
-                MealPreviewScreen(photoPath: state.extra! as String),
+                MealPreviewScreen(photo: state.extra! as PreparedPhoto),
           ),
         ],
       ),
