@@ -162,22 +162,64 @@ Abuse protection, in order:
 
 Fixed in `AGENTS.md` → "Responsible design (calorie app)"; every screen and string follows it.
 
+## Decisions (An, 2026-12-20, in chat)
+
+These override the recommendations above where they differ.
+
+- **Recognition:** option (a), cloud vision LLM behind our proxy. Model **Gemini 3.1
+  Pro**, paid tier (no free tier exists for it in the API). The proxy reads the model ID
+  from the env var `GEMINI_MODEL`; the ID in Google's docs on 2026-12-20 is
+  `gemini-3.1-pro-preview` (the only 3.1 Pro ID listed; no stable ID and no shutdown date
+  shown). The app never names a model.
+- **Backend:** Vercel Functions (TypeScript) in `backend/` of this repo, Vercel project
+  `snapcal-proxy`, Root Directory `backend`, region `sin1`. Key in the env var
+  `GEMINI_API_KEY` (Sensitive), added by An on Vercel; never in the app, repo, logs or PRs.
+  Note from the table above: Vercel Hobby is non-commercial only, so a paid app needs
+  Vercel Pro (about 20 USD/month) *unverified for An's account*.
+
+### Cost warning: Gemini 3.1 Pro
+
+Price on Google's pricing page (2026-12-20), standard paid tier, prompts ≤200k tokens:
+**2.00 USD per 1M input tokens, 12.00 USD per 1M output tokens; thinking tokens are
+billed as output.** Rough scan: ~1,100 image + ~600 prompt tokens in (≈0.0034 USD), and
+400 JSON tokens plus 400–2,000 thinking tokens out (≈0.01–0.03 USD). So one scan costs
+about **0.01–0.03 USD** (*estimate, not measured*), **7–20 times** the Flash-Lite figure
+used in the cost model above.
+
+| Item | at 0.01 USD/scan | at 0.03 USD/scan |
+| --- | --- | --- |
+| Pro user, 5 scans/day (150/month) | 1.50 USD / month | 4.50 USD / month |
+| Pro user, 20 scans/day (600/month) | 6.00 USD / month | 18.00 USD / month |
+| Weekly plan net ≈ 3.64 USD / month | 41% of net at 5/day | > net at 5/day |
+| Yearly plan net ≈ 0.71 USD / month | **> net at 5/day (loss)** | **loss** |
+| Free user, 2 scans/day | 0.60 USD / month | 1.80 USD / month |
+
+At this price the yearly and lifetime plans lose money unless Pro limits are much lower
+than the brief's 20/day, the free tier is very small, or the proxy keeps thinking low
+(`thinking_level: low`) and the output short. The PR that adds the limits restates this
+for An to settle.
+
 ## Open questions for An
 
-1. **Default model?** Recommended: Gemini 3.1 Flash-Lite, Haiku 5.5 as A/B, final after the eval set.
-2. **Lifetime plan?** Recommended: keep at 19.99 with fair use 10/day, 200/month (option B).
-3. **Free limit?** Recommended: 2 scans/day + 3 bonus on day one.
-4. **Pro fair use?** Recommended: 20/day, 400/month, soft message.
-5. **Backend host?** Recommended: Supabase Edge Functions, code in `backend/` in this repo.
-6. **applicationId?** Recommended: `com.snapcallabs.snapcal` (can never change).
-7. **Eval photos?** Recommended: An collects 50 home meals (VN first) with rough weights before choosing the model.
+Still open after 2026-12-20; agents ask in the PR that needs the answer and do not pick.
+
+1. **applicationId?** (SNC-04) Recommended: `com.snapcallabs.snapcal` (can never change).
+2. **Lifetime plan?** Keep, drop or cap. With Gemini 3.1 Pro, option D (drop at launch)
+   or a low cap is the safe choice.
+3. **Free limit?** Number of free scans per day (scaffold has `kFreeScansPerDay = 3`).
+4. **Pro fair use?** Scans per day and per month.
+5. **Daily spend cap?** Maximum AI spend per day before the proxy's kill switch trips.
+6. **Where the counters live on Vercel?** e.g. Upstash Redis through the Vercel
+   Marketplace (a new service and dependency; needs An's approval).
+7. **Eval photos?** Recommended: An collects 50 home meals (VN first) with rough weights.
 8. **Play Integrity quota increase?** Recommended: request it when the closed test starts.
-9. **Vietnamese FCT permission?** Recommended: skip for v1; ask the National Institute of Nutrition only if v1.1 grounding needs it.
-10. **Daily spend cap?** Recommended: $10/day at launch, alert at 50%.
+9. **Vietnamese FCT permission?** Recommended: skip for v1.
+
+Closed: default model (Gemini 3.1 Pro) and backend host (Vercel, `backend/`).
 
 ## Sources (opened 2026-12-19)
 
-- Gemini pricing: https://aistudio.google.com/docs/pricing
+- Gemini pricing: https://aistudio.google.com/docs/pricing ; Gemini 3.1 Pro model page (opened 2026-12-20): https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview
 - Gemini media resolution / image tokens: https://ai.google.dev/gemini-api/docs/media-resolution
 - Claude pricing: https://platform.claude.com/docs/en/about-claude/pricing
 - Haiku 5.5 image tier (third-party): https://mixed-news.com/en/claude-haiku-5-5-high-resolution-image-tier-visual-tokens-2-5-times/

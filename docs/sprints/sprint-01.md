@@ -36,23 +36,28 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
 - [x] **SNC-01** [swarm] Luật repo + brief: `AGENTS.md`, `CLAUDE.md`, `TASKS.md`, roadmap,
   file này, bản nháp `docs/store/data_safety.md`, `docs/pipeline/00-brief.md`.
   Nghiệm thu: `AGENTS.md` nêu sprint hiện tại. Kết quả: PR `chore/snapcal-setup`.
-- [ ] ⚠ **SNC-02** [swarm] Scaffold Flutter chép từ FitPix: `lib/core` (theme, router, prefs,
+- [x] ⚠ **SNC-02** [swarm] Scaffold Flutter chép từ FitPix: `lib/core` (theme, router, prefs,
   killable isolate) + feature pro (paywall, entitlement, free limits, RevenueCat), ARB 5
-  ngôn ngữ, manifest chỉ có quyền cho phép. Đang làm trong PR riêng.
+  ngôn ngữ, manifest chỉ có quyền cho phép. Kết quả: PR #2 (analyze / test xanh trên CI và
+  máy lead; chạy trên máy thật thuộc SNC-13).
   Nghiệm thu: `flutter analyze` / `flutter test` xanh; app mở được trên máy.
-- [ ] **SNC-03** [swarm] CI: `ci.yml` (quyền `contents: read`) chạy format, kiểm l10n,
-  analyze, test, manifest allow-list, build release AAB với R8.
+- [x] **SNC-03** [swarm] CI: `ci.yml` (quyền `contents: read`) chạy format, kiểm l10n,
+  analyze, test, manifest allow-list, build release AAB với R8. Kết quả: PR #2.
 - [ ] **SNC-04** [owner] Chốt applicationId (đề xuất `com.snapcallabs.snapcal`; không đổi
   được sau lần upload đầu).
 - [ ] **SNC-05** [owner] Nếu brief chọn cloud AI: tạo project backend + API key của nhà
-  cung cấp AI, chốt backend nằm ở `backend/` hay repo riêng.
+  cung cấp AI, chốt backend nằm ở `backend/` hay repo riêng. Đã chốt 2026-12-20: Gemini
+  3.1 Pro, Vercel `snapcal-proxy` (Root Directory `backend`, region `sin1`), code ở
+  `backend/`. Còn lại: An tạo project + env `GEMINI_API_KEY` (Sensitive), `GEMINI_MODEL`.
 
 ### B — Lõi (Phase 1)
 - [ ] **SNC-06** [swarm] Chụp / nhập ảnh: camera trong app (chỉ xin `CAMERA` khi mở camera,
   không micro) hoặc Android Photo Picker; thu nhỏ ảnh trong isolate.
   Nghiệm thu: không có `READ_MEDIA_*` / `READ_EXTERNAL_STORAGE`; test kích thước ảnh.
 - [ ] ⚠ **SNC-07** [swarm, cần SNC-05 nếu cloud] Ước tính calo theo cách brief đã chọn
-  (proxy backend hoặc model on-device). Key không bao giờ nằm trong app.
+  (proxy backend hoặc model on-device). Key không bao giờ nằm trong app. Chia 3 PR:
+  SNC-07a (domain + parser trong app), SNC-07b (`backend/` proxy Vercel), SNC-07c
+  (client HTTP trong app + Data Safety).
   Nghiệm thu: trả về danh sách món + khoảng calo + macro; lỗi mạng / không nhận ra món có
   thông báo rõ ràng; unit test phần parse kết quả.
 - [ ] **SNC-08** [swarm] Màn kết quả: khoảng calo (vd. "450–600 kcal") + macro, nhãn

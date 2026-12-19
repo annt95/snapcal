@@ -23,17 +23,36 @@ It is app 3 of an 11-app portfolio. Reuse FitPix's core (theme, router, prefs, k
 isolate) and pro feature (paywall, entitlement, free limits, RevenueCat) instead of
 writing new ones, and keep shared code easy to copy into the next apps.
 
-How the photo is recognised (AI vision API behind a small backend proxy, or an
-on-device model) is decided in `docs/pipeline/00-brief.md`. Agents follow the brief and
-do not re-open that choice.
+How the photo is recognised is decided in `docs/pipeline/00-brief.md`: a cloud AI
+vision model (Gemini 3.1 Pro) behind our own proxy in `backend/` (Vercel Functions).
+Agents follow the brief and do not re-open that choice.
 
 ## Decisions An needs to make
 
-- **applicationId.** Proposed `com.snapcallabs.snapcal`. It can never change after the
-  first Play upload.
-- **Lifetime plan.** Keep, drop or cap it: every scan may cost money on the AI side.
-- **Where the backend lives** (only if cloud AI is chosen): a `backend/` folder in this
-  repo or a separate repo.
+Decided by An on 2026-12-20 (chat), recorded in `docs/pipeline/00-brief.md`:
+
+- **Recognition:** cloud AI through our own proxy. Model **Gemini 3.1 Pro**, paid tier.
+  The proxy reads the model ID from the env var `GEMINI_MODEL` (today
+  `gemini-3.1-pro-preview`); the app never names a model.
+- **Backend:** Vercel Functions (TypeScript) in `backend/` of this repo. Vercel project
+  `snapcal-proxy`, Root Directory `backend`, region `sin1`. The key is the env var
+  `GEMINI_API_KEY` (Sensitive), added by An on Vercel. The key is never in the app, the
+  repo, a log or a PR.
+
+Still open (agents never pick these; they ask An in the PR that needs the answer):
+
+- **applicationId** (SNC-04). Proposed `com.snapcallabs.snapcal`. It can never change
+  after the first Play upload.
+- **Lifetime plan.** Keep, drop or cap it: every scan costs money on the AI side.
+- **Free and Pro scan limits** (free per day, Pro fair use per day / month).
+- **Maximum AI spend per day** (kill switch on the proxy).
+- **Where the scan-limit counters live on Vercel** (e.g. Upstash Redis through the
+  Vercel Marketplace: a new service and a new dependency, so An approves it first).
+- **Cost warning (to settle with the limits).** Gemini 3.1 Pro costs about
+  **0.01–0.03 USD per scan** (estimate, not measured: 2 USD in / 12 USD out per 1M
+  tokens, thinking tokens billed as output), 7–20 times the Flash-Lite figure in the
+  brief. At that cost the yearly plan (about 0.71 USD net a month) can lose money for a
+  user who scans a few times a day. The PR that adds the limits restates this.
 
 ## Who does what
 
@@ -146,11 +165,12 @@ do not re-open that choice.
 - State: Riverpod. Routing: go_router
 - Payments: RevenueCat (`purchases_flutter`); products: weekly 0.99 USD, yearly 9.99 USD
   (3-day trial), lifetime 19.99 USD (open decision, see above)
-- Food recognition: as decided in `docs/pipeline/00-brief.md` — either an AI vision API
-  called **only through our backend proxy** (the API key never ships in the app), or an
-  on-device model. No ML Kit segmentation.
-- Backend proxy (cloud option only): lives in `backend/` or a separate repo (decision
-  above); it holds the AI key, checks the RevenueCat entitlement and enforces scan limits
+- Food recognition: Gemini 3.1 Pro (paid tier) called **only through our backend
+  proxy** (the API key never ships in the app); model ID from the proxy's
+  `GEMINI_MODEL` env var. No ML Kit segmentation, no on-device model in v1.
+- Backend proxy: Vercel Functions (TypeScript, Node) in `backend/`; it holds the AI key,
+  checks the RevenueCat entitlement and enforces scan limits. The proxy URL reaches the
+  app through `--dart-define`, never hard-coded
 - Heavy work (image decode / resize before upload or inference) runs in isolates
   (`Isolate.run` / `compute`, or FitPix's killable isolate); the UI thread never decodes
   or encodes images
