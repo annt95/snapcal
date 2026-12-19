@@ -95,10 +95,7 @@ void main() {
   testWidgets('Vietnamese strings show on home', (tester) async {
     await pumpApp(tester, locale: const Locale('vi'));
     expect(find.text('Chụp món ăn'), findsOneWidget);
-    expect(
-      find.text('Còn 3 lượt quét AI miễn phí hôm nay'),
-      findsOneWidget,
-    );
+    expect(find.text('Còn 3 lượt quét AI miễn phí hôm nay'), findsOneWidget);
   });
 
   testWidgets('text scale 2.0 does not overflow home', (tester) async {

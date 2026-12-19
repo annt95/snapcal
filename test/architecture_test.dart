@@ -444,7 +444,7 @@ void main() {
     }
 
     void expectAllowed(Map<String, String?> permissions) {
-      expect(allowed.containsAll(permissions.keys), isTrue);
+      expect(permissions.keys.toSet().difference(allowed), isEmpty);
       expect(permissions.keys.toSet().containsAll(mustHave), isTrue);
       for (final name in permissions.keys) {
         expect(name, isNot(endsWith('RECORD_AUDIO')));
