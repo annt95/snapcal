@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:snapcal/app.dart';
 import 'package:snapcal/core/platform/picker_service.dart';
 import 'package:snapcal/core/prefs.dart';
+import 'package:snapcal/features/capture/data/picker_cache_sweeper.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
 
 Future<void> main() async {
@@ -29,5 +30,7 @@ Future<void> main() async {
   // startup (FitPix FPX-04f).
   WidgetsBinding.instance.addPostFrameCallback((_) {
     unawaited(revenueCat.ensureConfigured());
+    // Photos the picker copied last session and never got to clean up.
+    unawaited(const PickerCacheSweeper().sweep());
   });
 }

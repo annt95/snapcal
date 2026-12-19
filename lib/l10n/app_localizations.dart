@@ -194,6 +194,12 @@ abstract class AppLocalizations {
   /// **'This photo couldn\'t be read. Try another one.'**
   String get captureUnreadable;
 
+  /// No description provided for @captureCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get captureCancel;
+
   /// No description provided for @captureTooLarge.
   ///
   /// In en, this message translates to:

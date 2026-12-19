@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:snapcal/core/killable_isolate.dart';
 import 'package:snapcal/core/platform/picker_service.dart';
 import 'package:snapcal/features/capture/data/photo_prep_service.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
@@ -47,15 +48,21 @@ class HomeScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context, rootNavigator: true);
+    final token = CancelToken();
     unawaited(
       showDialog<void>(
         context: context,
         barrierDismissible: false,
-        builder: (_) => const _PreparingDialog(),
+        builder: (_) => _PreparingDialog(onCancel: token.cancel),
       ),
     );
     try {
-      return await ref.read(photoPrepServiceProvider).prepare(path);
+      return await ref
+          .read(photoPrepServiceProvider)
+          .prepare(path, token: token);
+    } on CancelledException {
+      // The user backed out: back to Home, no message.
+      return null;
     } on PhotoPrepException catch (e) {
       messenger.showSnackBar(
         SnackBar(
@@ -65,6 +72,10 @@ class HomeScreen extends ConsumerWidget {
           }),
         ),
       );
+      return null;
+    } on Object {
+      // Worker died or anything unexpected: never show the raw error.
+      messenger.showSnackBar(SnackBar(content: Text(l.captureUnreadable)));
       return null;
     } finally {
       navigator.pop();
@@ -159,7 +170,9 @@ class _PhotoSourceSheet extends StatelessWidget {
 
 /// Blocking progress while the photo is prepared (a second or less).
 class _PreparingDialog extends StatelessWidget {
-  const _PreparingDialog();
+  const _PreparingDialog({required this.onCancel});
+
+  final VoidCallback onCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -178,6 +191,9 @@ class _PreparingDialog extends StatelessWidget {
             Expanded(child: Text(l.capturePreparing)),
           ],
         ),
+        actions: [
+          TextButton(onPressed: onCancel, child: Text(l.captureCancel)),
+        ],
       ),
     );
   }

@@ -135,4 +135,138 @@ void main() {
       ),
     );
   });
+
+  test('a photo exactly at the limit is not resized', () {
+    final out = preparePhotoSync(_jpg(_gradient(1024, 768)));
+    expect((out.width, out.height), (1024, 768));
+  });
+
+  test('a 1x1 photo survives', () {
+    final out = preparePhotoSync(_jpg(_gradient(1, 1)));
+    expect((out.width, out.height), (1, 1));
+  });
+
+  test('an extreme panorama keeps at least one pixel on the short edge', () {
+    final out = preparePhotoSync(_jpg(_gradient(6000, 2)));
+    expect(out.width, 1024);
+    expect(out.height, greaterThanOrEqualTo(1));
+    expect(img.decodeJpg(out.jpeg), isNotNull);
+  });
+
+  test('EXIF orientation 8 and 3 are baked', () {
+    for (final (orientation, w, h) in [(8, 200, 400), (3, 400, 200)]) {
+      final source = _gradient(400, 200);
+      source.exif.imageIfd.orientation = orientation;
+      final out = preparePhotoSync(_jpg(source));
+      expect(
+        (out.width, out.height),
+        (w, h),
+        reason: 'orientation $orientation',
+      );
+    }
+  });
+
+  test('a large oriented photo is rotated and then limited', () {
+    final source = _gradient(3000, 1500);
+    source.exif.imageIfd.orientation = 6;
+    final out = preparePhotoSync(_jpg(source));
+    expect(out.height, 1024);
+    expect((out.width - 512).abs(), lessThanOrEqualTo(1));
+  });
+
+  test('a PNG with alpha is accepted and encoded as JPEG', () {
+    final source = img.Image(width: 300, height: 200, numChannels: 4);
+    img.fill(source, color: img.ColorRgba8(10, 200, 30, 0));
+    final out = preparePhotoSync(img.encodePng(source));
+    expect(out.jpeg[0], 0xFF);
+    expect(out.jpeg[1], 0xD8);
+    expect((out.width, out.height), (300, 200));
+  });
+
+  test('an empty input is unreadable', () {
+    expect(
+      () => preparePhotoSync(Uint8List(0)),
+      throwsA(isA<PhotoPrepException>()),
+    );
+  });
+
+  test('a truncated JPEG is a PhotoPrepException or still decodes', () {
+    final full = _jpg(_noise(256, 256));
+    final cut = Uint8List.sublistView(full, 0, full.length ~/ 2);
+    try {
+      final out = preparePhotoSync(cut);
+      expect(out.jpeg.length, lessThanOrEqualTo(kUploadMaxBytes));
+    } on PhotoPrepException {
+      // acceptable: typed failure
+    }
+  });
+
+  test('a tall extreme strip also keeps one pixel', () {
+    final out = preparePhotoSync(_jpg(_gradient(2, 6000)));
+    expect(out.height, 1024);
+    expect(out.width, greaterThanOrEqualTo(1));
+  });
+
+  test('a PNG header claiming a huge canvas is rejected before decoding', () {
+    // 30000x30000 trips package:image's own cap; 10000x10000 (100 MP) only ours.
+    for (final side in [30000, 10000]) {
+      expect(
+        () => preparePhotoSync(_pngHeaderOnly(side, side)),
+        throwsA(
+          isA<PhotoPrepException>().having(
+            (e) => e.failure,
+            'failure',
+            PhotoPrepFailure.tooLarge,
+          ),
+        ),
+        reason: '${side}x$side',
+      );
+    }
+  });
+
+  test('input over the byte cap is rejected', () {
+    expect(
+      () => preparePhotoSync(Uint8List(kSourceMaxBytes + 1)),
+      throwsA(
+        isA<PhotoPrepException>().having(
+          (e) => e.failure,
+          'failure',
+          PhotoPrepFailure.tooLarge,
+        ),
+      ),
+    );
+  });
+}
+
+/// A PNG signature plus a valid IHDR chunk that claims [w]x[h], then IEND.
+/// No pixel data: a decoder that trusted the header would try to allocate it.
+Uint8List _pngHeaderOnly(int w, int h) {
+  final ihdr = ByteData(13)
+    ..setUint32(0, w)
+    ..setUint32(4, h)
+    ..setUint8(8, 8)
+    ..setUint8(9, 2);
+  final b = BytesBuilder()
+    ..add([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
+  _pngChunk(b, 'IHDR', ihdr.buffer.asUint8List());
+  _pngChunk(b, 'IEND', Uint8List(0));
+  return b.toBytes();
+}
+
+void _pngChunk(BytesBuilder b, String type, Uint8List data) {
+  final body = Uint8List.fromList([...type.codeUnits, ...data]);
+  b.add((ByteData(4)..setUint32(0, data.length)).buffer.asUint8List());
+  b.add(body);
+  b.add((ByteData(4)..setUint32(0, _crc32(body))).buffer.asUint8List());
+}
+
+int _crc32(List<int> bytes) {
+  var crc = 0xFFFFFFFF;
+  for (final byte in bytes) {
+    crc ^= byte;
+    for (var i = 0; i < 8; i++) {
+      crc = (crc & 1) != 0 ? (crc >> 1) ^ 0xEDB88320 : crc >> 1;
+    }
+  }
+  return crc ^ 0xFFFFFFFF;
 }

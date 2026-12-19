@@ -62,6 +62,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'This photo couldn\'t be read. Try another one.';
 
   @override
+  String get captureCancel => 'Cancel';
+
+  @override
   String get captureTooLarge =>
       'This photo is too large to scan. Try another one.';
 

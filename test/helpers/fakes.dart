@@ -43,12 +43,28 @@ final Uint8List kTinyJpeg = base64Decode(
 class FakePhotoPrepService implements PhotoPrepService {
   PhotoPrepFailure? failure;
 
+  /// Thrown as-is when set (e.g. a worker that died).
+  Object? error;
+
+  /// Waits until the token is cancelled, then throws [CancelledException].
+  bool hold = false;
+  CancelToken? lastToken;
+
   /// Paths passed to [prepare], in call order.
   final paths = <String>[];
 
   @override
   Future<PreparedPhoto> prepare(String path, {CancelToken? token}) async {
     paths.add(path);
+    lastToken = token;
+    if (hold) {
+      final completer = Completer<void>();
+      token!.onCancel(completer.complete);
+      await completer.future;
+      throw const CancelledException();
+    }
+    final e = error;
+    if (e != null) throw e;
     final f = failure;
     if (f != null) throw PhotoPrepException(f);
     return PreparedPhoto(jpeg: kTinyJpeg, width: 1, height: 1);

@@ -15,6 +15,7 @@
   "mealPhotoSemantics": "Ảnh món ăn",
   "capturePreparing": "Preparing photo…",
   "captureUnreadable": "This photo couldn't be read. Try another one.",
+  "captureCancel": "Cancel",
   "captureTooLarge": "This photo is too large to scan. Try another one.",
   "mealPhotoSize": "{size}, {width}×{height}",
   "@mealPhotoSize": {

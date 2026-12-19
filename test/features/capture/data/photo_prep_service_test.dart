@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:snapcal/core/killable_isolate.dart';
 import 'package:snapcal/features/capture/data/photo_prep_service.dart';
+import 'package:snapcal/features/capture/data/picker_cache_sweeper.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 
 void main() {
@@ -60,5 +61,26 @@ void main() {
       const PhotoPrepService().prepare(file.path, token: token),
       throwsA(isA<CancelledException>()),
     );
+  });
+
+  test('sweeps picker leftovers after a prepare, success or failure', () async {
+    final service = PhotoPrepService(
+      sweeper: PickerCacheSweeper(directory: () async => dir),
+    );
+    final good = write(
+      'meal.jpg',
+      img.encodeJpg(img.Image(width: 64, height: 64)),
+    );
+    final leftover = write('scaled_meal.jpg', [1]);
+    await service.prepare(good.path);
+    expect(leftover.existsSync(), isFalse);
+
+    final again = write('scaled_other.jpg', [1]);
+    final bad = write('junk.jpg', [1, 2, 3]);
+    await expectLater(
+      service.prepare(bad.path),
+      throwsA(isA<PhotoPrepException>()),
+    );
+    expect(again.existsSync(), isFalse);
   });
 }
