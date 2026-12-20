@@ -14,6 +14,10 @@
   },
   "homeTakePhoto": "Take a photo",
   "homeChooseFromGallery": "Choose from gallery",
+  "photoUploadNotice": "Your photo is sent to our server and Google Gemini to estimate the meal. It isn't stored.",
+  "@photoUploadNotice": {
+    "description": "Shown under the camera / gallery choice: the photo leaves the phone to be estimated."
+  },
   "mealPreviewTitle": "Your meal",
   "mealPhotoSemantics": "Meal photo",
   "capturePreparing": "Preparing photo…",

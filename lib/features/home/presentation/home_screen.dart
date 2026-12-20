@@ -162,6 +162,13 @@ class _PhotoSourceSheet extends StatelessWidget {
             title: Text(l.homeChooseFromGallery),
             onTap: () => Navigator.of(context).pop(MealPhotoSource.gallery),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
+            child: Text(
+              l.photoUploadNotice,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
         ],
       ),
     );

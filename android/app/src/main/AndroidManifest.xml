@@ -10,6 +10,9 @@
     <!-- Meal photo camera: CAMERA only. The photo is taken, not recorded:
          no audio, so the camera plugin's microphone permission is removed. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- The meal photo goes to our proxy over HTTPS (estimate), so SnapCal asks
+         for the network itself instead of relying on a plugin's merge. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
     <!-- CAMERA implies required camera hardware, and Play would hide SnapCal from
          devices without one. The gallery flow works everywhere. camera.any needs

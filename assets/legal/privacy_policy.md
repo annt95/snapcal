@@ -1,13 +1,13 @@
 # SnapCal Privacy Policy
 
-DRAFT for the Phase 0 scaffold. Must be reviewed and rewritten before the AI
-calorie estimate ships, because that feature will send meal photos to a server.
+DRAFT. Must be reviewed and finalised before release (Phase 4).
 
 Last updated: 2026-12-19
 
 ## Your meal photos
 
-- In this version, SnapCal only shows the meal photo you take or choose. Nothing is uploaded and no calorie estimate is made yet.
+- To estimate a meal, SnapCal sends the photo you scan over HTTPS to our server (hosted on Vercel, Singapore region), which passes it to Google Gemini to produce the estimate. We do not store the photo and we do not log it; the estimate is returned to your phone. Your meal log stays on your phone.
+- Our hosting platform keeps ordinary request logs (IP address, time, request path and the app language) for a limited time. They never contain your photo.
 - SnapCal does not require an account.
 - Photos you choose from your gallery are picked with the Android Photo Picker, so SnapCal never gets access to the rest of your photos.
 

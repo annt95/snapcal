@@ -11,6 +11,7 @@
   "homeScansLeft": "{count, plural, other{Còn {count} lượt quét AI miễn phí hôm nay}}",
   "homeTakePhoto": "Chụp ảnh",
   "homeChooseFromGallery": "Chọn từ thư viện",
+  "photoUploadNotice": "Your photo is sent to our server and Google Gemini to estimate the meal. It isn't stored.",
   "mealPreviewTitle": "Bữa ăn của bạn",
   "mealPhotoSemantics": "Ảnh món ăn",
   "capturePreparing": "Preparing photo…",

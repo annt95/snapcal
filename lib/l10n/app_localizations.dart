@@ -170,6 +170,12 @@ abstract class AppLocalizations {
   /// **'Choose from gallery'**
   String get homeChooseFromGallery;
 
+  /// Shown under the camera / gallery choice: the photo leaves the phone to be estimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo is sent to our server and Google Gemini to estimate the meal. It isn\'t stored.'**
+  String get photoUploadNotice;
+
   /// No description provided for @mealPreviewTitle.
   ///
   /// In en, this message translates to:

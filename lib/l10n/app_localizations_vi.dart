@@ -49,6 +49,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get homeChooseFromGallery => 'Chọn từ thư viện';
 
   @override
+  String get photoUploadNotice =>
+      'Your photo is sent to our server and Google Gemini to estimate the meal. It isn\'t stored.';
+
+  @override
   String get mealPreviewTitle => 'Bữa ăn của bạn';
 
   @override

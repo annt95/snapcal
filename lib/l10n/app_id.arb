@@ -11,6 +11,7 @@
   "homeScansLeft": "{count, plural, other{Sisa {count} pindaian AI gratis hari ini}}",
   "homeTakePhoto": "Ambil foto",
   "homeChooseFromGallery": "Pilih dari galeri",
+  "photoUploadNotice": "Your photo is sent to our server and Google Gemini to estimate the meal. It isn't stored.",
   "mealPreviewTitle": "Makanan Anda",
   "mealPhotoSemantics": "Foto makanan",
   "capturePreparing": "Preparing photo…",
