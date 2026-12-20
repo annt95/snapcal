@@ -327,7 +327,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsPaywallStatsSubtitle =>
-      'Cho RevenueCat biết khi màn hình Pro hiện ra và tính năng nào đã mở nó. Không gửi ảnh hay thông tin tệp. Tắt đi không xoá dữ liệu đã gửi.';
+      'Cho RevenueCat biết khi màn hình Pro hiện ra và tính năng nào đã mở nó. Không gửi ảnh hay thông tin tệp. Tắt đi không xóa dữ liệu đã gửi.';
 
   @override
   String get privacyPolicyTitle => 'Chính sách quyền riêng tư';

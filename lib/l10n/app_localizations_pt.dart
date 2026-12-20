@@ -71,7 +71,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get captureTooLarge =>
-      'Esta foto é grande demais para ser escaneada. Tente outra.';
+      'Esta foto é grande demais para ser analisada. Tente outra.';
 
   @override
   String get estimateLabel => 'Estimativa';
@@ -117,8 +117,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não conseguimos reconhecer comida nesta foto. Tente uma foto mais nítida da sua refeição.';
 
   @override
-  String get estimateErrorQuota =>
-      'Você já usou os escaneamentos grátis de hoje.';
+  String get estimateErrorQuota => 'Você já usou as análises grátis de hoje.';
 
   @override
   String get estimateErrorServer =>
@@ -247,7 +246,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get paywallPurchaseFailed =>
-      'Não foi possível concluir a compra. Tente de novo.';
+      'Não foi possível concluir a compra. Tente novamente.';
 
   @override
   String get paywallAlreadyOwnedTitle => 'Já adquirido';
@@ -359,11 +358,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get logDeleteConfirmTitle => 'Excluir esta refeição?';
 
   @override
-  String get logDeleteConfirmBody => 'Isso a remove do seu registro.';
+  String get logDeleteConfirmBody => 'Ela será removida do seu registro.';
 
   @override
   String logMoreItems(int count) {
-    return '+$count a mais';
+    return '+$count mais';
   }
 
   @override
@@ -426,7 +425,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get blockedBody =>
-      'Obrigado pelo seu interesse. O SnapCal é apenas para pessoas com 18 anos ou mais.';
+      'Agradecemos o seu interesse. O SnapCal é apenas para pessoas com 18 anos ou mais.';
 
   @override
   String get onboardingDisclaimerTitle => 'Antes de começar';

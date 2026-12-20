@@ -265,7 +265,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywallUnconfirmedBody =>
-      'Kami tidak dapat mengonfirmasi pembelian Anda. Jika saldo Anda sudah terpotong, ketuk Pulihkan pembelian; Anda tidak perlu membeli lagi.';
+      'Kami tidak dapat mengonfirmasi pembelian Anda. Jika Anda sudah ditagih, ketuk Pulihkan pembelian; Anda tidak perlu membeli lagi.';
 
   @override
   String get paywallRestoreNothing => 'Tidak ada pembelian ditemukan';
@@ -318,7 +318,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsLifetimeAccess => 'Akses seumur hidup';
 
   @override
-  String get settingsUpgradeToPro => 'Upgrade ke SnapCal Pro';
+  String get settingsUpgradeToPro => 'Tingkatkan ke SnapCal Pro';
 
   @override
   String get settingsAboutSection => 'Tentang';

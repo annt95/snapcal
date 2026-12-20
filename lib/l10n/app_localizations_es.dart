@@ -12,7 +12,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appTitle => 'SnapCal';
 
   @override
-  String get actionSettings => 'Ajustes';
+  String get actionSettings => 'Configuración';
 
   @override
   String get actionClose => 'Cerrar';
@@ -44,7 +44,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get homeTakePhoto => 'Hacer una foto';
+  String get homeTakePhoto => 'Tomar una foto';
 
   @override
   String get homeChooseFromGallery => 'Elegir de la galería';
@@ -258,7 +258,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallNoEntitlementBody =>
-      'Tu pago se realizó correctamente, pero SnapCal Pro aún no está activo. Toca Restaurar compras para comprobar tu acceso o espera un momento y revisa Ajustes.';
+      'Tu pago se realizó correctamente, pero SnapCal Pro aún no está activo. Toca Restaurar compras para comprobar tu acceso o espera un momento y revisa Configuración.';
 
   @override
   String get paywallUnconfirmedTitle => 'Compra sin confirmar';
@@ -288,7 +288,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Para gestionar o cancelar tu suscripción, abre Google Play Store → Pagos y suscripciones.';
 
   @override
-  String get settingsTitle => 'Ajustes';
+  String get settingsTitle => 'Configuración';
 
   @override
   String get settingsPlanSection => 'Suscripción';
@@ -436,7 +436,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardingTargetBody =>
-      'Puedes fijar un objetivo diario de calorías u omitir este paso. Puedes cambiarlo cuando quieras en Ajustes.';
+      'Puedes fijar un objetivo diario de calorías u omitir este paso. Puedes cambiarlo cuando quieras en Configuración.';
 
   @override
   String get onboardingSkip => 'Omitir';
