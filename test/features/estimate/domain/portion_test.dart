@@ -113,6 +113,75 @@ void main() {
     });
   });
 
+  group('scaleItem bounds keep the range wide', () {
+    void expectWideAndInBounds(EstimatedItem s) {
+      final ranges = {
+        'grams': (s.grams, kMaxGramsPerItem),
+        'kcal': (s.kcal, kMaxKcalPerItem),
+        'protein': (s.protein, kMaxMacroGramsPerItem),
+        'carbs': (s.carbs, kMaxMacroGramsPerItem),
+        'fat': (s.fat, kMaxMacroGramsPerItem),
+      };
+      ranges.forEach((name, e) {
+        final (r, bound) = e;
+        expect(r.high, lessThanOrEqualTo(bound), reason: name);
+        expect(
+          (r.high - r.low) / 2,
+          greaterThanOrEqualTo(kMinRelativeHalfWidth * r.mid - 1e-9),
+          reason: name,
+        );
+      });
+    }
+
+    test('kcal 2000-3000 at 2.5 keeps +-20% under the kcal bound', () {
+      final s = scaleItem(item(kcal: const NutrientRange(2000, 3000)), 2.5);
+      expectWideAndInBounds(s);
+      expect(s.kcal.high, lessThanOrEqualTo(kMaxKcalPerItem));
+    });
+
+    test('huge grams limit the factor for every range', () {
+      final s = scaleItem(
+        item(
+          grams: const NutrientRange(2000, 3000),
+          kcal: const NutrientRange(2000, 3000),
+        ),
+        kMaxPortionFactor,
+      );
+      expectWideAndInBounds(s);
+      expect(s.portion, 1.0); // 3000 g high is already at the bound
+    });
+
+    test('typing 1 g on a 1000 g item gives the 0.1 clamp', () {
+      final base = item(grams: const NutrientRange(900, 1100));
+      final f = factorForGrams(base, 1);
+      expect(f, closeTo(0.001, 1e-9));
+      expect(scaleItem(base, f).portion, kMinPortionFactor);
+    });
+  });
+
+  group('scaleItem edge cases (QA)', () {
+    test('scaling is idempotent and never negative at the smallest factor', () {
+      final s = scaleItem(item(kcal: const NutrientRange(0, 0)), 0.1);
+      expect(s.kcal, NutrientRange.zero);
+      expect(s.portion, 0.1);
+    });
+
+    test('a huge typed weight is clamped to factor 5, not rejected', () {
+      expect(
+        scaleItem(item(), factorForGrams(item(), 9999)).portion,
+        kMaxPortionFactor,
+      );
+    });
+
+    test('negative or infinite typed weight gives a usable factor', () {
+      expect(factorForGrams(item(), double.infinity), 1.0);
+      expect(
+        scaleItem(item(), factorForGrams(item(), -50)).portion,
+        kMinPortionFactor,
+      );
+    });
+  });
+
   group('factorForGrams', () {
     test('200 g on 150-250 g is exactly regular', () {
       expect(factorForGrams(item(), 200), 1.0);
@@ -146,6 +215,12 @@ void main() {
       expect(renameItem(m, 0, '  \u200B '), same(m));
       expect(renameItem(m, 5, 'x'), same(m));
       expect(renameItem(m, -1, 'x'), same(m));
+    });
+
+    test('rename strips bidi marks, separators and invisible characters', () {
+      const bad = '\u200E\u200F\u061C\u2028\u2029\u2060\u00AD';
+      final r = renameItem(meal([item(name: 'a')]), 0, 'No${bad}odles');
+      expect(r.items.single.name, 'Noodles');
     });
 
     test('rename keeps at most kMaxNameLength characters', () {

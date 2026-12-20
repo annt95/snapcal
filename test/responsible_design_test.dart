@@ -45,6 +45,21 @@ void main() {
     expect(banned.hasMatch('Estimates only'), isFalse);
   });
 
+  test('the alarm-colour guard really matches (QA)', () {
+    final alarm = RegExp(
+      r'Colors\.red|colorScheme\.error|Colors\.redAccent|errorContainer',
+    );
+    for (final s in [
+      'color: Colors.red',
+      'theme.colorScheme.error',
+      'Colors.redAccent',
+      'errorContainer',
+    ]) {
+      expect(alarm.hasMatch(s), isTrue, reason: s);
+    }
+    expect(alarm.hasMatch('colorScheme.primary'), isFalse);
+  });
+
   test('food screens use no error or red colours', () {
     final files = [
       for (final feature in ['estimate', 'meal_log', 'summary', 'onboarding'])

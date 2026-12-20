@@ -34,14 +34,40 @@ NutrientRange _scale(
   return NutrientRange(min(r.low, high), high);
 }
 
+/// Largest factor that keeps `base.high * factor` within [max].
+double _maxFactor(NutrientRange base, double max) =>
+    base.high <= 0 ? double.infinity : max / base.high;
+
 /// [base] scaled to [factor]. Always computed from the original item, never
 /// from an already-scaled one, so S then L equals L. Only the amounts change:
 /// scaling keeps the relative width of a range and rounding is outward, so the
 /// +-20% minimum survives (the minimum itself is `NutrientRange.widened`).
 EstimatedItem scaleItem(EstimatedItem base, double factor) {
-  final f = factor.isFinite
+  final requested = factor.isFinite
       ? factor.clamp(kMinPortionFactor, kMaxPortionFactor).toDouble()
       : 1.0;
+  // Cutting only `high` at a bound would narrow the range below +-20%, so the
+  // factor itself is limited until every scaled `high` fits its bound. The
+  // 0.1 floor still wins; `_scale` then keeps the item storable.
+  final f = max(
+    kMinPortionFactor,
+    min(
+      requested,
+      min(
+        min(
+          _maxFactor(base.grams, kMaxGramsPerItem),
+          _maxFactor(base.kcal, kMaxKcalPerItem),
+        ),
+        min(
+          _maxFactor(base.protein, kMaxMacroGramsPerItem),
+          min(
+            _maxFactor(base.carbs, kMaxMacroGramsPerItem),
+            _maxFactor(base.fat, kMaxMacroGramsPerItem),
+          ),
+        ),
+      ),
+    ),
+  );
   return base.copyWith(
     grams: _scale(base.grams, f, kGramsRoundStep, kMaxGramsPerItem),
     kcal: _scale(base.kcal, f, kKcalRoundStep, kMaxKcalPerItem),
@@ -53,7 +79,9 @@ EstimatedItem scaleItem(EstimatedItem base, double factor) {
 }
 
 /// Factor for a user-typed weight of [grams] against the model's guess; 1.0
-/// when the guess has no weight to compare with.
+/// when the guess has no weight to compare with. Typing 1 g on a 1000 g item
+/// gives 0.001, which `scaleItem` raises to its 0.1 floor: the smallest
+/// portion is a tenth of the guess, whatever is typed.
 double factorForGrams(EstimatedItem base, double grams) {
   final mid = base.grams.mid;
   if (mid <= 0 || !grams.isFinite) return 1.0;

@@ -6,7 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
+import 'package:snapcal/core/killable_isolate.dart';
 import 'package:snapcal/features/estimate/domain/estimate_failure.dart';
+import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/presentation/meal_result_screen.dart';
 import 'package:snapcal/features/pro/domain/free_limits.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
@@ -132,6 +134,56 @@ void main() {
     expect(find.text('190–300 kcal'), findsOneWidget);
   });
 
+  testWidgets('grams 0 and empty are ignored, huge is clamped (QA)', (
+    tester,
+  ) async {
+    await pumpResult(tester);
+    await tallScreen(tester);
+    Future<void> typeGrams(String text) async {
+      await tester.tap(find.text('Set grams').first);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), text);
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+    }
+
+    await typeGrams('0');
+    expect(find.text('540–820 kcal'), findsOneWidget);
+    await typeGrams('');
+    expect(find.text('540–820 kcal'), findsOneWidget);
+    // Letters, signs and a decimal comma are filtered out by the field.
+    await typeGrams('-5,5x');
+    expect(find.text('Undo changes'), findsOneWidget);
+    await typeGrams('9999');
+    // Pho 390-590 x5 = 1950-2950 (clamped factor), Quay unchanged.
+    expect(find.text('1,950–2,950 kcal'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('12 items with 80-char names at text scale 2.0 do not overflow', (
+    tester,
+  ) async {
+    final base = ScriptedMealEstimator.meal().items.first;
+    final big = MealEstimate(
+      items: [
+        for (var i = 0; i < 12; i++) base.copyWith(name: 'N$i${'x' * 77}'),
+      ],
+      confidence: EstimateConfidence.low,
+    );
+    await pumpResult(tester, estimator: _FixedEstimator(big), textScale: 2.0);
+    expect(find.text('Estimate'), findsOneWidget);
+    expect(
+      find.text('Hard to tell from this photo, so the range is wide.'),
+      findsOneWidget,
+    );
+    await tester.scrollUntilVisible(
+      find.text('Estimates only. Not medical advice.'),
+      500,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('loading shows Cancel', (tester) async {
     final gate = Completer<void>();
     await pumpResult(tester, estimator: ScriptedMealEstimator(gate: gate));
@@ -227,4 +279,17 @@ void main() {
     expect(find.text('Estimate'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+}
+
+class _FixedEstimator extends ScriptedMealEstimator {
+  _FixedEstimator(this.fixed);
+
+  final MealEstimate fixed;
+
+  @override
+  Future<MealEstimate> estimate(
+    PreparedPhoto photo, {
+    required String locale,
+    CancelToken? cancel,
+  }) async => fixed;
 }
