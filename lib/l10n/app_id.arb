@@ -97,5 +97,17 @@
   "settingsPaywallStatsTitle": "Statistik layar Pro",
   "settingsPaywallStatsSubtitle": "Memberi tahu RevenueCat saat layar Pro ditampilkan dan fitur mana yang membukanya. Tanpa foto atau info file. Mematikannya tidak menghapus data yang sudah dikirim.",
   "privacyPolicyTitle": "Kebijakan privasi",
-  "privacyPolicyLoadFailed": "Tidak dapat memuat kebijakan privasi."
+  "privacyPolicyLoadFailed": "Tidak dapat memuat kebijakan privasi.",
+  "logSave": "Save to log",
+  "logSaved": "Saved to your log",
+  "logSaveChanges": "Save changes",
+  "logDelete": "Delete",
+  "logDeleteConfirmTitle": "Delete this meal?",
+  "logDeleteConfirmBody": "This removes it from your log.",
+  "logMoreItems": "+{count} more",
+  "@logMoreItems": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "logSaveFailed": "Couldn't save. Try again.",
+  "logLoadFailed": "Couldn't load your log."
 }

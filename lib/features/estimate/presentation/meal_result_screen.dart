@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:snapcal/core/widgets/medical_disclaimer.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/estimate/domain/estimate_bounds.dart';
@@ -14,13 +15,16 @@ import 'package:snapcal/features/estimate/presentation/estimate_controller.dart'
 import 'package:snapcal/features/estimate/presentation/estimate_error_text.dart';
 import 'package:snapcal/features/estimate/presentation/meal_edit_controller.dart';
 import 'package:snapcal/features/estimate/presentation/range_format.dart';
+import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
+import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/open_paywall.dart';
 import 'package:snapcal/l10n/app_localizations.dart';
 
 /// Photo, then the estimate for it: loading with Cancel, a failure with Retry,
 /// or the ranges, which the user can correct (portion, grams, name, remove).
-/// Nothing is saved from here.
+/// "Save to log" is the only thing that stores the meal; the photo is never
+/// stored.
 class MealResultScreen extends ConsumerStatefulWidget {
   const MealResultScreen({super.key, required this.photo});
 
@@ -91,7 +95,17 @@ class _MealResultScreenState extends ConsumerState<MealResultScreen> {
               },
             ),
             EstimateFailed(:final kind) => _Failure(kind: kind, onRetry: _run),
-            EstimateReady(:final estimate) => _Result(estimate: estimate),
+            EstimateReady(:final estimate) => _Result(
+              estimate: estimate,
+              actions: (edit) => [
+                _ActionButton(
+                  label: l.logSave,
+                  onPressed: (ref) =>
+                      ref.read(mealLogTodayProvider.notifier).save(edit.edited),
+                  successText: l.logSaved,
+                ),
+              ],
+            ),
           },
         ],
       ),
@@ -145,9 +159,12 @@ class _Failure extends StatelessWidget {
 }
 
 class _Result extends ConsumerWidget {
-  const _Result({required this.estimate});
+  const _Result({required this.estimate, required this.actions});
 
   final MealEstimate estimate;
+
+  /// Buttons under the items; they see the user's current edits.
+  final List<Widget> Function(MealEditState edit) actions;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -229,6 +246,8 @@ class _Result extends ConsumerWidget {
               label: Text(l.editReset),
             ),
           ),
+        const SizedBox(height: 12),
+        ...actions(edit),
         const SizedBox(height: 12),
         const MedicalDisclaimer(),
       ],
@@ -393,6 +412,179 @@ class _TextDialogState extends State<_TextDialog> {
         FilledButton(
           onPressed: () => Navigator.of(context).pop(_field.text),
           child: Text(l.actionDone),
+        ),
+      ],
+    );
+  }
+}
+
+/// A saved meal, opened from Home: the same editable ranges as the result
+/// screen, with "Save changes" and "Delete" in place of "Save to log".
+class MealEntryScreen extends ConsumerStatefulWidget {
+  const MealEntryScreen({super.key, required this.entryId});
+
+  final String entryId;
+
+  @override
+  ConsumerState<MealEntryScreen> createState() => _MealEntryScreenState();
+}
+
+class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
+  // Taken once: the edit controller is keyed by this exact estimate object, so
+  // it must not change when the log list is rebuilt under us.
+  MealEntry? _entry;
+  MealEstimate? _base;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    if (_entry == null) {
+      final entries = ref.watch(mealLogTodayProvider);
+      final found = entries.valueOrNull
+          ?.where((e) => e.id == widget.entryId)
+          .firstOrNull;
+      if (found != null) {
+        _entry = found;
+        // Portion choices are relative to the meal as saved ("Regular" = as
+        // saved): the original, un-scaled amounts are not stored.
+        _base = MealEstimate(
+          items: [for (final i in found.meal.items) i.copyWith(portion: 1.0)],
+          confidence: found.meal.confidence,
+        );
+      } else if (!entries.isLoading) {
+        // Deleted, or not from today: nothing to edit.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) context.go('/');
+        });
+      }
+    }
+    final entry = _entry;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.mealPreviewTitle)),
+      body: entry == null
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                _Result(
+                  estimate: _base!,
+                  actions: (edit) => [
+                    _ActionButton(
+                      label: l.logSaveChanges,
+                      onPressed: edit.isEdited
+                          ? (ref) => ref
+                                .read(mealLogTodayProvider.notifier)
+                                .saveChanges(entry.copyWith(meal: edit.edited))
+                          : null,
+                    ),
+                    const SizedBox(height: 8),
+                    _ActionButton(
+                      label: l.logDelete,
+                      icon: Icons.delete_outline,
+                      outlined: true,
+                      confirm: true,
+                      onPressed: (ref) => ref
+                          .read(mealLogTodayProvider.notifier)
+                          .delete(entry.id),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+/// A button that runs a log write, then closes the screen. A failed write
+/// keeps the screen open and says so; the button is off while it runs so a
+/// double tap cannot save twice.
+class _ActionButton extends ConsumerStatefulWidget {
+  const _ActionButton({
+    required this.label,
+    required this.onPressed,
+    this.successText,
+    this.icon,
+    this.outlined = false,
+    this.confirm = false,
+  });
+
+  final String label;
+
+  /// Null disables the button.
+  final Future<void> Function(WidgetRef ref)? onPressed;
+  final String? successText;
+  final IconData? icon;
+  final bool outlined;
+
+  /// Ask "Delete this meal?" first.
+  final bool confirm;
+
+  @override
+  ConsumerState<_ActionButton> createState() => _ActionButtonState();
+}
+
+class _ActionButtonState extends ConsumerState<_ActionButton> {
+  bool _busy = false;
+
+  Future<void> _press() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    if (widget.confirm) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (_) => const _ConfirmDeleteDialog(),
+      );
+      if (ok != true || !mounted) return;
+    }
+    setState(() => _busy = true);
+    try {
+      await widget.onPressed!(ref);
+    } on Object {
+      if (mounted) setState(() => _busy = false);
+      messenger.showSnackBar(SnackBar(content: Text(l.logSaveFailed)));
+      return;
+    }
+    final text = widget.successText;
+    if (text != null) messenger.showSnackBar(SnackBar(content: Text(text)));
+    if (mounted) navigator.pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final onPressed = widget.onPressed == null || _busy ? null : _press;
+    final icon = widget.icon;
+    final label = Text(widget.label);
+    if (widget.outlined) {
+      return icon == null
+          ? OutlinedButton(onPressed: onPressed, child: label)
+          : OutlinedButton.icon(
+              onPressed: onPressed,
+              icon: Icon(icon),
+              label: label,
+            );
+    }
+    return FilledButton(onPressed: onPressed, child: label);
+  }
+}
+
+class _ConfirmDeleteDialog extends StatelessWidget {
+  const _ConfirmDeleteDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l.logDeleteConfirmTitle),
+      content: Text(l.logDeleteConfirmBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l.estimateCancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(l.logDelete),
         ),
       ],
     );

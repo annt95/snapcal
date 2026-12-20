@@ -7,14 +7,17 @@ import 'package:snapcal/core/killable_isolate.dart';
 import 'package:snapcal/core/platform/picker_service.dart';
 import 'package:snapcal/features/capture/data/photo_prep_service.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
+import 'package:snapcal/features/estimate/presentation/range_format.dart';
+import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
+import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
 import 'package:snapcal/features/pro/domain/free_limits.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/open_paywall.dart';
 import 'package:snapcal/features/pro/presentation/pro_controller.dart';
 import 'package:snapcal/l10n/app_localizations.dart';
 
-/// Today's summary and the "Snap a meal" entry point. A picked photo opens the
-/// estimate screen; the meal log is a later ticket.
+/// Today's meals and the "Snap a meal" entry point. A picked photo opens the
+/// estimate screen; a saved meal opens for editing or deleting.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -112,12 +115,7 @@ class HomeScreen extends ConsumerWidget {
         children: [
           Text(l.homeTodayTitle, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(l.homeNoMeals, style: theme.textTheme.bodyLarge),
-            ),
-          ),
+          _TodayMeals(entries: ref.watch(mealLogTodayProvider)),
           const SizedBox(height: 16),
           FilledButton.icon(
             style: const ButtonStyle(
@@ -203,5 +201,58 @@ class _PreparingDialog extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Today's saved meals, or the empty card.
+class _TodayMeals extends StatelessWidget {
+  const _TodayMeals({required this.entries});
+
+  final AsyncValue<List<MealEntry>> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final list = entries.valueOrNull;
+    // Nothing while the (tiny) file is being read: no flash of "No meals yet".
+    if (list == null && entries.isLoading) return const SizedBox.shrink();
+    if (list == null || list.isEmpty) {
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text(
+            list == null ? l.logLoadFailed : l.homeNoMeals,
+            style: theme.textTheme.bodyLarge,
+          ),
+        ),
+      );
+    }
+    final fmt = RangeFormatter(
+      l,
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+    return Column(
+      children: [
+        for (final entry in list)
+          Card(
+            child: ListTile(
+              title: Text(_title(l, entry), maxLines: 2),
+              subtitle: Text(fmt.kcal(entry.meal.totals.kcal)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/meal/entry/${entry.id}'),
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// Names of the first two items, then "+N more".
+  String _title(AppLocalizations l, MealEntry entry) {
+    final items = entry.meal.items;
+    final names = items.take(2).map((i) => i.name).join(', ');
+    return items.length > 2
+        ? '$names ${l.logMoreItems(items.length - 2)}'
+        : names;
   }
 }

@@ -336,4 +336,33 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get privacyPolicyLoadFailed =>
       'Không tải được chính sách quyền riêng tư.';
+
+  @override
+  String get logSave => 'Save to log';
+
+  @override
+  String get logSaved => 'Saved to your log';
+
+  @override
+  String get logSaveChanges => 'Save changes';
+
+  @override
+  String get logDelete => 'Delete';
+
+  @override
+  String get logDeleteConfirmTitle => 'Delete this meal?';
+
+  @override
+  String get logDeleteConfirmBody => 'This removes it from your log.';
+
+  @override
+  String logMoreItems(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get logSaveFailed => 'Couldn\'t save. Try again.';
+
+  @override
+  String get logLoadFailed => 'Couldn\'t load your log.';
 }

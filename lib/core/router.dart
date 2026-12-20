@@ -40,6 +40,11 @@ final routerProvider = Provider<GoRouter>(
             builder: (context, state) =>
                 MealResultScreen(photo: state.extra! as PreparedPhoto),
           ),
+          GoRoute(
+            path: 'meal/entry/:id',
+            builder: (context, state) =>
+                MealEntryScreen(entryId: state.pathParameters['id']!),
+          ),
         ],
       ),
     ],

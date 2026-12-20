@@ -130,5 +130,17 @@
   },
   "settingsPaywallStatsSubtitle": "Tells RevenueCat when the Pro screen is shown and which feature opened it. No photos or file info. Turning this off does not delete data already sent.",
   "privacyPolicyTitle": "Privacy policy",
-  "privacyPolicyLoadFailed": "Couldn't load the privacy policy."
+  "privacyPolicyLoadFailed": "Couldn't load the privacy policy.",
+  "logSave": "Save to log",
+  "logSaved": "Saved to your log",
+  "logSaveChanges": "Save changes",
+  "logDelete": "Delete",
+  "logDeleteConfirmTitle": "Delete this meal?",
+  "logDeleteConfirmBody": "This removes it from your log.",
+  "logMoreItems": "+{count} more",
+  "@logMoreItems": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "logSaveFailed": "Couldn't save. Try again.",
+  "logLoadFailed": "Couldn't load your log."
 }

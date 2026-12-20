@@ -68,7 +68,8 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
   "ước tính", sửa khẩu phần và món, disclaimer "không phải tư vấn y tế".
   Nghiệm thu: unit test tính khoảng theo khẩu phần; widget test có nhãn ước tính.
   Kết quả: PR #12.
-- [ ] **SNC-09** [swarm] Nhật ký bữa ăn lưu trên máy (thêm / sửa / xoá).
+- [x] **SNC-09** [swarm] Nhật ký bữa ăn lưu trên máy (thêm / sửa / xoá).
+  Kết quả: PR snc-09-meal-log.
 - [ ] **SNC-10** [swarm] Tổng kết ngày: tổng khoảng calo + macro, chữ và màu trung tính
   (không cảnh báo đỏ "vượt"), chế độ "ẩn số".
 - [ ] **SNC-11** [swarm] Onboarding: cổng tuổi 18+, disclaimer, mục tiêu tuỳ chọn không bao

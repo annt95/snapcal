@@ -97,5 +97,17 @@
   "settingsPaywallStatsTitle": "Thống kê màn hình Pro",
   "settingsPaywallStatsSubtitle": "Cho RevenueCat biết khi màn hình Pro hiện ra và tính năng nào đã mở nó. Không gửi ảnh hay thông tin tệp. Tắt đi không xoá dữ liệu đã gửi.",
   "privacyPolicyTitle": "Chính sách quyền riêng tư",
-  "privacyPolicyLoadFailed": "Không tải được chính sách quyền riêng tư."
+  "privacyPolicyLoadFailed": "Không tải được chính sách quyền riêng tư.",
+  "logSave": "Save to log",
+  "logSaved": "Saved to your log",
+  "logSaveChanges": "Save changes",
+  "logDelete": "Delete",
+  "logDeleteConfirmTitle": "Delete this meal?",
+  "logDeleteConfirmBody": "This removes it from your log.",
+  "logMoreItems": "+{count} more",
+  "@logMoreItems": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "logSaveFailed": "Couldn't save. Try again.",
+  "logLoadFailed": "Couldn't load your log."
 }

@@ -97,5 +97,17 @@
   "settingsPaywallStatsTitle": "Estadísticas de la pantalla Pro",
   "settingsPaywallStatsSubtitle": "Indica a RevenueCat cuándo se muestra la pantalla Pro y qué función la abrió. Sin fotos ni datos de archivos. Desactivarlo no borra los datos ya enviados.",
   "privacyPolicyTitle": "Política de privacidad",
-  "privacyPolicyLoadFailed": "No se pudo cargar la política de privacidad."
+  "privacyPolicyLoadFailed": "No se pudo cargar la política de privacidad.",
+  "logSave": "Save to log",
+  "logSaved": "Saved to your log",
+  "logSaveChanges": "Save changes",
+  "logDelete": "Delete",
+  "logDeleteConfirmTitle": "Delete this meal?",
+  "logDeleteConfirmBody": "This removes it from your log.",
+  "logMoreItems": "+{count} more",
+  "@logMoreItems": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "logSaveFailed": "Couldn't save. Try again.",
+  "logLoadFailed": "Couldn't load your log."
 }
