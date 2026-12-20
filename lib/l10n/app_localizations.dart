@@ -308,6 +308,78 @@ abstract class AppLocalizations {
   /// **'Estimates only. Not medical advice.'**
   String get disclaimerShort;
 
+  /// No description provided for @portionSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get portionSmall;
+
+  /// No description provided for @portionRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String get portionRegular;
+
+  /// No description provided for @portionLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get portionLarge;
+
+  /// No description provided for @portionGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'Set grams'**
+  String get portionGrams;
+
+  /// No description provided for @portionGramsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Grams for this item'**
+  String get portionGramsHint;
+
+  /// No description provided for @itemRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get itemRename;
+
+  /// No description provided for @itemRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get itemRemove;
+
+  /// No description provided for @estimateTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total (estimate)'**
+  String get estimateTotal;
+
+  /// No description provided for @confidenceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard to tell from this photo, so the range is wide.'**
+  String get confidenceLow;
+
+  /// No description provided for @disclaimerLong.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal shows estimates from a photo. They can be wrong. SnapCal is not medical advice and does not diagnose or treat any condition. Talk to a health professional for advice about your diet.'**
+  String get disclaimerLong;
+
+  /// No description provided for @editReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo changes'**
+  String get editReset;
+
+  /// No description provided for @actionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get actionDone;
+
   /// No description provided for @paywallTitle.
   ///
   /// In en, this message translates to:

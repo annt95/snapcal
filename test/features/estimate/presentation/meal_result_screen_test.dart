@@ -54,6 +54,84 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsNothing);
   });
 
+  // The edit cards make the result taller than the default test screen.
+  Future<void> tallScreen(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(360, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pump();
+  }
+
+  testWidgets('tapping Large updates the total and the item', (tester) async {
+    await pumpResult(tester);
+    await tallScreen(tester);
+    await tester.tap(find.text('Large').first);
+    await tester.pump();
+    // Only the first item (Pho) changes: 390-590 (widened) x1.25 =
+    // 487.5-737.5 -> 480-740; Quay stays 150-230; total 630-970.
+    expect(find.text('480–740 kcal'), findsOneWidget);
+    expect(find.text('630–970 kcal'), findsOneWidget);
+    expect(find.text('Undo changes'), findsOneWidget);
+    await tester.tap(find.text('Undo changes'));
+    await tester.pump();
+    expect(find.text('540–820 kcal'), findsOneWidget);
+    expect(find.text('Undo changes'), findsNothing);
+  });
+
+  testWidgets('Small scales down and Regular goes back', (tester) async {
+    await pumpResult(tester);
+    await tallScreen(tester);
+    await tester.tap(find.text('Small').first);
+    await tester.pump();
+    // Pho 390-590 x0.75 -> 290-450; Quay unchanged; total 440-680.
+    expect(find.text('440–680 kcal'), findsOneWidget);
+    await tester.tap(find.text('Regular').first);
+    await tester.pump();
+    expect(find.text('540–820 kcal'), findsOneWidget);
+  });
+
+  testWidgets('removing an item updates the total; the last cannot go', (
+    tester,
+  ) async {
+    await pumpResult(tester);
+    await tallScreen(tester);
+    await tester.tap(find.text('Remove').first);
+    await tester.pump();
+    expect(find.text('Phở bò'), findsNothing);
+    expect(find.text('Quẩy'), findsOneWidget);
+    // Total equals the one remaining item, so the range shows twice.
+    expect(find.text('150–230 kcal'), findsNWidgets(2));
+    final remove = tester.widget<TextButton>(
+      find.ancestor(of: find.text('Remove'), matching: find.byType(TextButton)),
+    );
+    expect(remove.onPressed, isNull);
+  });
+
+  testWidgets('renaming an item keeps its numbers', (tester) async {
+    await pumpResult(tester);
+    await tallScreen(tester);
+    await tester.tap(find.text('Rename').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Phở gà');
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.text('Phở gà'), findsOneWidget);
+    expect(find.text('Phở bò'), findsNothing);
+    expect(find.text('390–590 kcal'), findsOneWidget);
+  });
+
+  testWidgets('typing grams scales from the model guess', (tester) async {
+    await pumpResult(tester);
+    await tallScreen(tester);
+    await tester.tap(find.text('Set grams').first);
+    await tester.pumpAndSettle();
+    // Pho guess is 320-480 g after widening (mid 400): 200 g is half.
+    await tester.enterText(find.byType(TextField), '200');
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.text('190–300 kcal'), findsOneWidget);
+  });
+
   testWidgets('loading shows Cancel', (tester) async {
     final gate = Completer<void>();
     await pumpResult(tester, estimator: ScriptedMealEstimator(gate: gate));

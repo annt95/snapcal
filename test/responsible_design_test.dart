@@ -1,0 +1,86 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+/// Responsible-design guards (AGENTS.md, plan section 1.5): ranges only, no
+/// shame words, no alarm colours around food.
+void main() {
+  // Purchase-failure keys talk about payments, not about food.
+  const allowed = {'paywallPurchaseFailed', 'paywallRestoreFailed'};
+  final banned = RegExp(
+    r'\bbad\b|cheat|guilt|\bfail(ed)?\b|over budget|exceed|too much|streak|reward|badge',
+    caseSensitive: false,
+  );
+
+  test('English strings contain no shame, scoring or streak words', () {
+    final arb =
+        jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+            as Map<String, dynamic>;
+    final offenders = <String>[];
+    for (final e in arb.entries) {
+      final value = e.value;
+      if (e.key.startsWith('@') || value is! String) continue;
+      if (allowed.contains(e.key)) continue;
+      if (banned.hasMatch(value)) offenders.add('${e.key}: $value');
+    }
+    expect(offenders, isEmpty);
+  });
+
+  test('the guard words really match (the check is not vacuous)', () {
+    for (final s in [
+      'bad food',
+      'You cheated',
+      'Feel guilty',
+      'Failed',
+      'Over budget',
+      'exceeded',
+      'too much',
+      '5 day streak',
+      'Earn a reward',
+      'New badge',
+    ]) {
+      expect(banned.hasMatch(s), isTrue, reason: s);
+    }
+    expect(banned.hasMatch('Estimates only'), isFalse);
+  });
+
+  test('food screens use no error or red colours', () {
+    final files = [
+      for (final feature in ['estimate', 'meal_log', 'summary', 'onboarding'])
+        ...() {
+          final dir = Directory('lib/features/$feature/presentation');
+          return dir.existsSync()
+              ? dir
+                    .listSync(recursive: true)
+                    .whereType<File>()
+                    .where((f) => f.path.endsWith('.dart'))
+              : <File>[];
+        }(),
+    ];
+    expect(files, isNotEmpty);
+    final alarm = RegExp(
+      r'Colors\.red|colorScheme\.error|Colors\.redAccent|errorContainer',
+    );
+    final offenders = [
+      for (final f in files)
+        if (alarm.hasMatch(f.readAsStringSync())) f.path,
+    ];
+    expect(offenders, isEmpty);
+  });
+
+  test('ranges are formatted only in range_format.dart', () {
+    final offenders = [
+      for (final f in Directory('lib').listSync(recursive: true))
+        if (f is File &&
+            f.path.endsWith('.dart') &&
+            !f.path.replaceAll(r'\', '/').startsWith('lib/l10n/') &&
+            !f.path.replaceAll(r'\', '/').endsWith('/range_format.dart') &&
+            RegExp(
+              r'\.(kcalRange|gramsRange)\(',
+            ).hasMatch(f.readAsStringSync()))
+          f.path,
+    ];
+    expect(offenders, isEmpty);
+  });
+}
