@@ -78,5 +78,6 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
   Cài đặt có link tài nguyên hỗ trợ.
   Nghiệm thu: unit test ngưỡng 1.200 kcal và luồng xác nhận.
   Kết quả: PR #15 (chờ An chốt link hỗ trợ D7).
-- [ ] **SNC-12** [agy] Chuỗi ARB vi / id / es / pt cho các màn SNC-06..11 theo bản en.
+- [x] **SNC-12** [agy → lead + swarm review (agy unavailable)] Chuỗi ARB vi / id / es / pt cho các màn SNC-06..11 theo bản en.
+  Kết quả: PR snc-12-translations.
 - [ ] **SNC-13** [owner] Chạy thử trên máy thật: chụp 10 bữa ăn khác nhau, ghi kết quả.

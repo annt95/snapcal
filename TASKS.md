@@ -52,3 +52,4 @@ Untagged items are open to the nightly task.
 - [ ] [manual] Play Console health apps declaration
 - [ ] [manual] Native-speaker review of vi / id / es / pt strings
 - [ ] [manual] Native-speaker review of the store listing (id / es / pt)
+- [ ] [manual] Native-speaker review of id / es / pt strings (SNC-12)

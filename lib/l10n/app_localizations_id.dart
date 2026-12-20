@@ -50,7 +50,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get photoUploadNotice =>
-      'Your photo is sent to our server and Google Gemini to estimate the meal. It isn\'t stored.';
+      'Foto Anda dikirim ke server kami dan Google Gemini untuk memperkirakan makanan. Foto tidak disimpan.';
 
   @override
   String get mealPreviewTitle => 'Makanan Anda';
@@ -59,21 +59,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get mealPhotoSemantics => 'Foto makanan';
 
   @override
-  String get capturePreparing => 'Preparing photo…';
+  String get capturePreparing => 'Menyiapkan foto…';
 
   @override
   String get captureUnreadable =>
-      'This photo couldn\'t be read. Try another one.';
+      'Foto ini tidak dapat dibaca. Coba foto lain.';
 
   @override
-  String get captureCancel => 'Cancel';
+  String get captureCancel => 'Batal';
 
   @override
   String get captureTooLarge =>
-      'This photo is too large to scan. Try another one.';
+      'Foto ini terlalu besar untuk dipindai. Coba foto lain.';
 
   @override
-  String get estimateLabel => 'Estimate';
+  String get estimateLabel => 'Estimasi';
 
   @override
   String kcalRange(String low, String high) {
@@ -92,79 +92,81 @@ class AppLocalizationsId extends AppLocalizations {
   String get estimateProtein => 'Protein';
 
   @override
-  String get estimateCarbs => 'Carbs';
+  String get estimateCarbs => 'Karbohidrat';
 
   @override
-  String get estimateFat => 'Fat';
+  String get estimateFat => 'Lemak';
 
   @override
-  String get estimateLoading => 'Estimating your meal…';
+  String get estimateLoading => 'Memperkirakan makanan Anda…';
 
   @override
-  String get estimateCancel => 'Cancel';
+  String get estimateCancel => 'Batal';
 
   @override
   String get estimateErrorNetwork =>
-      'No connection. Check your internet and try again.';
+      'Tidak ada koneksi. Periksa internet Anda dan coba lagi.';
 
   @override
-  String get estimateErrorTimeout => 'This is taking too long. Try again.';
+  String get estimateErrorTimeout =>
+      'Proses ini memakan waktu lama. Coba lagi.';
 
   @override
   String get estimateErrorNotFood =>
-      'We couldn\'t recognise food in this photo. Try a clearer photo of your meal.';
+      'Kami tidak dapat mengenali makanan di foto ini. Coba foto makanan Anda yang lebih jelas.';
 
   @override
-  String get estimateErrorQuota => 'You\'ve used today\'s free scans.';
+  String get estimateErrorQuota =>
+      'Anda telah menggunakan pemindaian gratis hari ini.';
 
   @override
   String get estimateErrorServer =>
-      'Something went wrong on our side. Try again in a moment.';
+      'Terjadi masalah di pihak kami. Coba lagi sebentar lagi.';
 
   @override
   String get estimateErrorUnavailable =>
-      'Estimates aren\'t available in this build.';
+      'Estimasi belum tersedia di versi ini.';
 
   @override
-  String get disclaimerShort => 'Estimates only. Not medical advice.';
+  String get disclaimerShort => 'Hanya estimasi. Bukan saran medis.';
 
   @override
-  String get portionSmall => 'Small';
+  String get portionSmall => 'Kecil';
 
   @override
-  String get portionRegular => 'Regular';
+  String get portionRegular => 'Sedang';
 
   @override
-  String get portionLarge => 'Large';
+  String get portionLarge => 'Besar';
 
   @override
-  String get portionGrams => 'Set grams';
+  String get portionGrams => 'Atur gram';
 
   @override
-  String get portionGramsHint => 'Grams for this item';
+  String get portionGramsHint => 'Gram untuk item ini';
 
   @override
-  String get itemRename => 'Rename';
+  String get itemRename => 'Ganti nama';
 
   @override
-  String get itemRemove => 'Remove';
+  String get itemRemove => 'Hapus';
 
   @override
-  String get estimateTotal => 'Total (estimate)';
+  String get estimateTotal => 'Total (estimasi)';
 
   @override
   String get confidenceLow =>
-      'Hard to tell from this photo, so the range is wide.';
+      'Sulit dipastikan dari foto ini, sehingga rentangnya lebar.';
 
   @override
   String get disclaimerLong =>
-      'SnapCal shows estimates from a photo. They can be wrong. SnapCal is not medical advice and does not diagnose or treat any condition. Talk to a health professional for advice about your diet.';
+      'SnapCal menampilkan estimasi dari sebuah foto. Estimasi bisa saja keliru. SnapCal bukan saran medis dan tidak mendiagnosis atau mengobati kondisi apa pun. Bicaralah dengan tenaga kesehatan untuk mendapatkan saran tentang pola makan Anda.';
 
   @override
-  String get editReset => 'Undo changes';
+  String get editReset => 'Batalkan perubahan';
 
   @override
-  String get actionDone => 'Done';
+  String get actionDone => 'Selesai';
 
   @override
   String get paywallTitle => 'SnapCal Pro';
@@ -338,113 +340,115 @@ class AppLocalizationsId extends AppLocalizations {
   String get privacyPolicyLoadFailed => 'Tidak dapat memuat kebijakan privasi.';
 
   @override
-  String get logSave => 'Save to log';
+  String get logSave => 'Simpan ke catatan';
 
   @override
-  String get logSaved => 'Saved to your log';
+  String get logSaved => 'Disimpan ke catatan Anda';
 
   @override
-  String get logSaveChanges => 'Save changes';
+  String get logSaveChanges => 'Simpan perubahan';
 
   @override
-  String get logDelete => 'Delete';
+  String get logDelete => 'Hapus';
 
   @override
-  String get logDeleteConfirmTitle => 'Delete this meal?';
+  String get logDeleteConfirmTitle => 'Hapus makanan ini?';
 
   @override
-  String get logDeleteConfirmBody => 'This removes it from your log.';
+  String get logDeleteConfirmBody =>
+      'Makanan ini akan dihapus dari catatan Anda.';
 
   @override
   String logMoreItems(int count) {
-    return '+$count more';
+    return '+$count lagi';
   }
 
   @override
-  String get logSaveFailed => 'Couldn\'t save. Try again.';
+  String get logSaveFailed => 'Tidak dapat menyimpan. Coba lagi.';
 
   @override
-  String get logLoadFailed => 'Couldn\'t load your log.';
+  String get logLoadFailed => 'Tidak dapat memuat catatan Anda.';
 
   @override
-  String get logEntryGone => 'That meal is no longer in your log.';
+  String get logEntryGone => 'Makanan itu sudah tidak ada di catatan Anda.';
 
   @override
-  String get summaryTodayTitle => 'Today (estimate)';
+  String get summaryTodayTitle => 'Hari ini (estimasi)';
 
   @override
   String summaryMeals(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count meals',
-      one: '1 meal',
-      zero: 'No meals yet',
+      other: '$count makanan',
+      one: '1 makanan',
+      zero: 'Belum ada makanan',
     );
     return '$_temp0';
   }
 
   @override
   String summaryTarget(String kcal) {
-    return 'Your target: $kcal kcal';
+    return 'Target Anda: $kcal kcal';
   }
 
   @override
-  String get settingsLogSection => 'Your log';
+  String get settingsLogSection => 'Catatan Anda';
 
   @override
-  String get settingsHideNumbersTitle => 'Hide calorie numbers';
+  String get settingsHideNumbersTitle => 'Sembunyikan angka kalori';
 
   @override
   String get settingsHideNumbersSubtitle =>
-      'Show your meals without calories or macros.';
+      'Tampilkan makanan Anda tanpa kalori atau makro.';
 
   @override
-  String get settingsSaveFailed => 'Could not save the setting. Try again.';
+  String get settingsSaveFailed =>
+      'Tidak dapat menyimpan pengaturan. Coba lagi.';
 
   @override
-  String get onboardingAgeTitle => 'Are you 18 or older?';
+  String get onboardingAgeTitle => 'Apakah Anda berusia 18 tahun ke atas?';
 
   @override
-  String get onboardingAgeBody => 'SnapCal is made for adults.';
+  String get onboardingAgeBody => 'SnapCal dibuat untuk orang dewasa.';
 
   @override
-  String get onboardingYes => 'Yes, I\'m 18 or older';
+  String get onboardingYes => 'Ya, saya berusia 18 tahun ke atas';
 
   @override
-  String get onboardingNo => 'No';
+  String get onboardingNo => 'Tidak';
 
   @override
-  String get blockedTitle => 'SnapCal is for adults';
+  String get blockedTitle => 'SnapCal untuk orang dewasa';
 
   @override
   String get blockedBody =>
-      'Thanks for your interest. SnapCal is only for people aged 18 and over.';
+      'Terima kasih atas minat Anda. SnapCal hanya untuk orang berusia 18 tahun ke atas.';
 
   @override
-  String get onboardingDisclaimerTitle => 'Before you start';
+  String get onboardingDisclaimerTitle => 'Sebelum memulai';
 
   @override
-  String get onboardingUnderstand => 'I understand';
+  String get onboardingUnderstand => 'Saya mengerti';
 
   @override
-  String get onboardingTargetTitle => 'Daily target (optional)';
+  String get onboardingTargetTitle => 'Target harian (opsional)';
 
   @override
   String get onboardingTargetBody =>
-      'You can set a daily calorie target, or skip this. You can change it any time in Settings.';
+      'Anda dapat menetapkan target kalori harian, atau lewati langkah ini. Anda dapat mengubahnya kapan saja di Pengaturan.';
 
   @override
-  String get onboardingSkip => 'Skip';
+  String get onboardingSkip => 'Lewati';
 
   @override
-  String get targetCustomHint => 'Your own number (kcal)';
+  String get targetCustomHint => 'Angka Anda sendiri (kcal)';
 
   @override
-  String get targetSave => 'Save target';
+  String get targetSave => 'Simpan target';
 
   @override
-  String get targetInvalid => 'Enter a whole number.';
+  String get targetInvalid => 'Masukkan bilangan bulat.';
 
   @override
   String targetOutOfRange(int min, int max) {
@@ -457,11 +461,11 @@ class AppLocalizationsId extends AppLocalizations {
     );
     final String maxString = maxNumberFormat.format(max);
 
-    return 'Enter a number between $minString and $maxString.';
+    return 'Masukkan angka antara $minString dan $maxString.';
   }
 
   @override
-  String get targetLowCautionTitle => 'This target is very low';
+  String get targetLowCautionTitle => 'Target ini sangat rendah';
 
   @override
   String targetLowCautionBody(int min) {
@@ -470,37 +474,37 @@ class AppLocalizationsId extends AppLocalizations {
     );
     final String minString = minNumberFormat.format(min);
 
-    return 'Targets under $minString kcal a day are below what is generally recommended for adults. Please talk to a health professional before using a target this low. Do you still want to use it?';
+    return 'Target di bawah $minString kcal per hari berada di bawah yang umumnya dianjurkan untuk orang dewasa. Bicaralah dengan tenaga kesehatan sebelum menggunakan target serendah ini. Apakah Anda tetap ingin menggunakannya?';
   }
 
   @override
-  String get targetUseAnyway => 'Use this target';
+  String get targetUseAnyway => 'Gunakan target ini';
 
   @override
-  String get targetChange => 'Change it';
+  String get targetChange => 'Ubah';
 
   @override
-  String get targetRemove => 'Remove target';
+  String get targetRemove => 'Hapus target';
 
   @override
-  String get settingsTarget => 'Daily target';
+  String get settingsTarget => 'Target harian';
 
   @override
-  String get settingsTargetNone => 'Not set';
+  String get settingsTargetNone => 'Belum diatur';
 
   @override
-  String get settingsDisclaimer => 'Not medical advice';
+  String get settingsDisclaimer => 'Bukan saran medis';
 
   @override
-  String get settingsHelpResources => 'Help and support resources';
+  String get settingsHelpResources => 'Bantuan dan sumber dukungan';
 
   @override
   String get settingsHelpResourcesSubtitle =>
-      'If food or eating feels hard, support is available.';
+      'Jika soal makanan atau makan terasa sulit, dukungan tersedia untuk Anda.';
 
   @override
-  String get settingsHelpOpenFailed => 'Couldn\'t open the link.';
+  String get settingsHelpOpenFailed => 'Tidak dapat membuka tautan.';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'Tutup';
 }

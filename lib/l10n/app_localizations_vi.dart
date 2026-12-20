@@ -50,7 +50,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get photoUploadNotice =>
-      'Your photo is sent to our server and Google Gemini to estimate the meal. It isn\'t stored.';
+      'Ảnh của bạn được gửi tới máy chủ của chúng tôi và Google Gemini để ước tính bữa ăn. Ảnh không được lưu lại.';
 
   @override
   String get mealPreviewTitle => 'Bữa ăn của bạn';
@@ -59,21 +59,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mealPhotoSemantics => 'Ảnh món ăn';
 
   @override
-  String get capturePreparing => 'Preparing photo…';
+  String get capturePreparing => 'Đang chuẩn bị ảnh…';
 
   @override
-  String get captureUnreadable =>
-      'This photo couldn\'t be read. Try another one.';
+  String get captureUnreadable => 'Không đọc được ảnh này. Hãy thử ảnh khác.';
 
   @override
-  String get captureCancel => 'Cancel';
+  String get captureCancel => 'Hủy';
 
   @override
-  String get captureTooLarge =>
-      'This photo is too large to scan. Try another one.';
+  String get captureTooLarge => 'Ảnh này quá lớn để quét. Hãy thử ảnh khác.';
 
   @override
-  String get estimateLabel => 'Estimate';
+  String get estimateLabel => 'Ước tính';
 
   @override
   String kcalRange(String low, String high) {
@@ -89,82 +87,83 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gramsZero => '0 g';
 
   @override
-  String get estimateProtein => 'Protein';
+  String get estimateProtein => 'Chất đạm';
 
   @override
-  String get estimateCarbs => 'Carbs';
+  String get estimateCarbs => 'Tinh bột';
 
   @override
-  String get estimateFat => 'Fat';
+  String get estimateFat => 'Chất béo';
 
   @override
-  String get estimateLoading => 'Estimating your meal…';
+  String get estimateLoading => 'Đang ước tính bữa ăn của bạn…';
 
   @override
-  String get estimateCancel => 'Cancel';
+  String get estimateCancel => 'Hủy';
 
   @override
   String get estimateErrorNetwork =>
-      'No connection. Check your internet and try again.';
+      'Không có kết nối. Hãy kiểm tra internet và thử lại.';
 
   @override
-  String get estimateErrorTimeout => 'This is taking too long. Try again.';
+  String get estimateErrorTimeout =>
+      'Việc này mất nhiều thời gian. Hãy thử lại.';
 
   @override
   String get estimateErrorNotFood =>
-      'We couldn\'t recognise food in this photo. Try a clearer photo of your meal.';
+      'Chúng tôi không nhận ra món ăn trong ảnh này. Hãy thử ảnh rõ hơn về bữa ăn của bạn.';
 
   @override
-  String get estimateErrorQuota => 'You\'ve used today\'s free scans.';
+  String get estimateErrorQuota =>
+      'Bạn đã dùng hết lượt quét miễn phí hôm nay.';
 
   @override
   String get estimateErrorServer =>
-      'Something went wrong on our side. Try again in a moment.';
+      'Đã có sự cố từ phía chúng tôi. Hãy thử lại sau ít phút.';
 
   @override
-  String get estimateErrorUnavailable =>
-      'Estimates aren\'t available in this build.';
+  String get estimateErrorUnavailable => 'Bản này chưa có tính năng ước tính.';
 
   @override
-  String get disclaimerShort => 'Estimates only. Not medical advice.';
+  String get disclaimerShort => 'Chỉ là ước tính. Không phải lời khuyên y tế.';
 
   @override
-  String get portionSmall => 'Small';
+  String get portionSmall => 'Nhỏ';
 
   @override
-  String get portionRegular => 'Regular';
+  String get portionRegular => 'Vừa';
 
   @override
-  String get portionLarge => 'Large';
+  String get portionLarge => 'Lớn';
 
   @override
-  String get portionGrams => 'Set grams';
+  String get portionGrams => 'Nhập số gam';
 
   @override
-  String get portionGramsHint => 'Grams for this item';
+  String get portionGramsHint => 'Số gam cho món này';
 
   @override
-  String get itemRename => 'Rename';
+  String get itemRename => 'Đổi tên';
 
   @override
-  String get itemRemove => 'Remove';
+  String get itemRemove => 'Xóa';
 
   @override
-  String get estimateTotal => 'Total (estimate)';
+  String get estimateTotal => 'Tổng (ước tính)';
 
   @override
   String get confidenceLow =>
-      'Hard to tell from this photo, so the range is wide.';
+      'Khó xác định từ ảnh này nên khoảng ước tính khá rộng.';
 
   @override
   String get disclaimerLong =>
-      'SnapCal shows estimates from a photo. They can be wrong. SnapCal is not medical advice and does not diagnose or treat any condition. Talk to a health professional for advice about your diet.';
+      'SnapCal đưa ra ước tính từ một bức ảnh. Ước tính có thể chưa chính xác. SnapCal không phải lời khuyên y tế và không chẩn đoán hay điều trị bất kỳ bệnh lý nào. Hãy hỏi chuyên gia y tế để được tư vấn về chế độ ăn của bạn.';
 
   @override
-  String get editReset => 'Undo changes';
+  String get editReset => 'Hoàn tác thay đổi';
 
   @override
-  String get actionDone => 'Done';
+  String get actionDone => 'Xong';
 
   @override
   String get paywallTitle => 'SnapCal Pro';
@@ -338,113 +337,113 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không tải được chính sách quyền riêng tư.';
 
   @override
-  String get logSave => 'Save to log';
+  String get logSave => 'Lưu vào nhật ký';
 
   @override
-  String get logSaved => 'Saved to your log';
+  String get logSaved => 'Đã lưu vào nhật ký của bạn';
 
   @override
-  String get logSaveChanges => 'Save changes';
+  String get logSaveChanges => 'Lưu thay đổi';
 
   @override
-  String get logDelete => 'Delete';
+  String get logDelete => 'Xóa';
 
   @override
-  String get logDeleteConfirmTitle => 'Delete this meal?';
+  String get logDeleteConfirmTitle => 'Xóa bữa ăn này?';
 
   @override
-  String get logDeleteConfirmBody => 'This removes it from your log.';
+  String get logDeleteConfirmBody => 'Bữa ăn sẽ bị xóa khỏi nhật ký của bạn.';
 
   @override
   String logMoreItems(int count) {
-    return '+$count more';
+    return '+$count món nữa';
   }
 
   @override
-  String get logSaveFailed => 'Couldn\'t save. Try again.';
+  String get logSaveFailed => 'Không lưu được. Hãy thử lại.';
 
   @override
-  String get logLoadFailed => 'Couldn\'t load your log.';
+  String get logLoadFailed => 'Không tải được nhật ký của bạn.';
 
   @override
-  String get logEntryGone => 'That meal is no longer in your log.';
+  String get logEntryGone => 'Bữa ăn đó không còn trong nhật ký của bạn.';
 
   @override
-  String get summaryTodayTitle => 'Today (estimate)';
+  String get summaryTodayTitle => 'Hôm nay (ước tính)';
 
   @override
   String summaryMeals(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count meals',
-      one: '1 meal',
-      zero: 'No meals yet',
+      other: '$count bữa',
+      one: '1 bữa',
+      zero: 'Chưa có bữa nào',
     );
     return '$_temp0';
   }
 
   @override
   String summaryTarget(String kcal) {
-    return 'Your target: $kcal kcal';
+    return 'Mục tiêu của bạn: $kcal kcal';
   }
 
   @override
-  String get settingsLogSection => 'Your log';
+  String get settingsLogSection => 'Nhật ký của bạn';
 
   @override
-  String get settingsHideNumbersTitle => 'Hide calorie numbers';
+  String get settingsHideNumbersTitle => 'Ẩn số calo';
 
   @override
   String get settingsHideNumbersSubtitle =>
-      'Show your meals without calories or macros.';
+      'Hiển thị bữa ăn của bạn mà không có calo hay chất dinh dưỡng.';
 
   @override
-  String get settingsSaveFailed => 'Could not save the setting. Try again.';
+  String get settingsSaveFailed => 'Không lưu được cài đặt. Hãy thử lại.';
 
   @override
-  String get onboardingAgeTitle => 'Are you 18 or older?';
+  String get onboardingAgeTitle => 'Bạn từ 18 tuổi trở lên chứ?';
 
   @override
-  String get onboardingAgeBody => 'SnapCal is made for adults.';
+  String get onboardingAgeBody => 'SnapCal dành cho người trưởng thành.';
 
   @override
-  String get onboardingYes => 'Yes, I\'m 18 or older';
+  String get onboardingYes => 'Vâng, tôi từ 18 tuổi trở lên';
 
   @override
-  String get onboardingNo => 'No';
+  String get onboardingNo => 'Không';
 
   @override
-  String get blockedTitle => 'SnapCal is for adults';
+  String get blockedTitle => 'SnapCal dành cho người trưởng thành';
 
   @override
   String get blockedBody =>
-      'Thanks for your interest. SnapCal is only for people aged 18 and over.';
+      'Cảm ơn bạn đã quan tâm. SnapCal chỉ dành cho người từ 18 tuổi trở lên.';
 
   @override
-  String get onboardingDisclaimerTitle => 'Before you start';
+  String get onboardingDisclaimerTitle => 'Trước khi bắt đầu';
 
   @override
-  String get onboardingUnderstand => 'I understand';
+  String get onboardingUnderstand => 'Tôi hiểu';
 
   @override
-  String get onboardingTargetTitle => 'Daily target (optional)';
+  String get onboardingTargetTitle => 'Mục tiêu mỗi ngày (không bắt buộc)';
 
   @override
   String get onboardingTargetBody =>
-      'You can set a daily calorie target, or skip this. You can change it any time in Settings.';
+      'Bạn có thể đặt mục tiêu calo mỗi ngày hoặc bỏ qua. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt.';
 
   @override
-  String get onboardingSkip => 'Skip';
+  String get onboardingSkip => 'Bỏ qua';
 
   @override
-  String get targetCustomHint => 'Your own number (kcal)';
+  String get targetCustomHint => 'Số của riêng bạn (kcal)';
 
   @override
-  String get targetSave => 'Save target';
+  String get targetSave => 'Lưu mục tiêu';
 
   @override
-  String get targetInvalid => 'Enter a whole number.';
+  String get targetInvalid => 'Hãy nhập một số nguyên.';
 
   @override
   String targetOutOfRange(int min, int max) {
@@ -457,11 +456,11 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     final String maxString = maxNumberFormat.format(max);
 
-    return 'Enter a number between $minString and $maxString.';
+    return 'Hãy nhập một số từ $minString đến $maxString.';
   }
 
   @override
-  String get targetLowCautionTitle => 'This target is very low';
+  String get targetLowCautionTitle => 'Mục tiêu này rất thấp';
 
   @override
   String targetLowCautionBody(int min) {
@@ -470,37 +469,37 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     final String minString = minNumberFormat.format(min);
 
-    return 'Targets under $minString kcal a day are below what is generally recommended for adults. Please talk to a health professional before using a target this low. Do you still want to use it?';
+    return 'Mục tiêu dưới $minString kcal mỗi ngày thấp hơn mức thường được khuyến nghị cho người trưởng thành. Hãy trao đổi với chuyên gia y tế trước khi dùng mục tiêu thấp như vậy. Bạn vẫn muốn dùng mục tiêu này chứ?';
   }
 
   @override
-  String get targetUseAnyway => 'Use this target';
+  String get targetUseAnyway => 'Dùng mục tiêu này';
 
   @override
-  String get targetChange => 'Change it';
+  String get targetChange => 'Đổi lại';
 
   @override
-  String get targetRemove => 'Remove target';
+  String get targetRemove => 'Xóa mục tiêu';
 
   @override
-  String get settingsTarget => 'Daily target';
+  String get settingsTarget => 'Mục tiêu mỗi ngày';
 
   @override
-  String get settingsTargetNone => 'Not set';
+  String get settingsTargetNone => 'Chưa đặt';
 
   @override
-  String get settingsDisclaimer => 'Not medical advice';
+  String get settingsDisclaimer => 'Không phải lời khuyên y tế';
 
   @override
-  String get settingsHelpResources => 'Help and support resources';
+  String get settingsHelpResources => 'Hỗ trợ và nguồn trợ giúp';
 
   @override
   String get settingsHelpResourcesSubtitle =>
-      'If food or eating feels hard, support is available.';
+      'Nếu việc ăn uống khiến bạn thấy khó khăn, luôn có nơi để bạn tìm sự hỗ trợ.';
 
   @override
-  String get settingsHelpOpenFailed => 'Couldn\'t open the link.';
+  String get settingsHelpOpenFailed => 'Không mở được liên kết.';
 
   @override
-  String get closeLabel => 'Close';
+  String get closeLabel => 'Đóng';
 }
