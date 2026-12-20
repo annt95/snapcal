@@ -97,6 +97,26 @@ void main() {
     expect(find.byType(PrivacyScreen), findsOneWidget);
   });
 
+  testWidgets('a failed hide-numbers write reverts and tells the user', (
+    tester,
+  ) async {
+    final prefs = await freshPrefs();
+    await pumpApp(
+      tester,
+      prefs: prefs,
+      overrides: [appPrefsProvider.overrideWithValue(_FailingHidePrefs(prefs))],
+    );
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+
+    final hide = find.widgetWithText(SwitchListTile, 'Hide calorie numbers');
+    await tester.scrollUntilVisible(hide, 200);
+    await tester.tap(hide);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(hide).value, isFalse);
+    expect(find.text('Could not save the setting. Try again.'), findsOneWidget);
+  });
+
   testWidgets('text scale 2.0 does not overflow settings', (tester) async {
     await pumpApp(tester, textScale: 2.0);
     await tester.tap(find.byTooltip('Settings'));
@@ -118,10 +138,7 @@ void main() {
         find.textContaining('Tells RevenueCat when the Pro screen'),
         findsOneWidget,
       );
-      expect(
-        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-        isTrue,
-      );
+      expect(tester.widget<SwitchListTile>(_statsSwitch).value, isTrue);
       expect(
         tester.getTopLeft(title).dy,
         lessThan(tester.getTopLeft(find.text('Privacy policy')).dy),
@@ -135,25 +152,19 @@ void main() {
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.byType(SwitchListTile), 200);
-    await tester.tap(find.byType(SwitchListTile));
+    await tester.scrollUntilVisible(_statsSwitch, 200);
+    await tester.tap(_statsSwitch);
     await tester.pumpAndSettle();
     expect(prefs.getBool(kPaywallStatsKey), isFalse);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      isFalse,
-    );
+    expect(tester.widget<SwitchListTile>(_statsSwitch).value, isFalse);
 
     // Same stored value, fresh app: the switch is still off.
     await tester.pumpWidget(const SizedBox());
     await pumpApp(tester, prefs: prefs);
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byType(SwitchListTile), 200);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      isFalse,
-    );
+    await tester.scrollUntilVisible(_statsSwitch, 200);
+    expect(tester.widget<SwitchListTile>(_statsSwitch).value, isFalse);
   });
 
   testWidgets('security: a corrupt stored switch value still renders, as OFF', (
@@ -163,11 +174,21 @@ void main() {
     await pumpApp(tester, prefs: prefs);
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byType(SwitchListTile), 200);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      isFalse,
-    );
+    await tester.scrollUntilVisible(_statsSwitch, 200);
+    expect(tester.widget<SwitchListTile>(_statsSwitch).value, isFalse);
     expect(tester.takeException(), isNull);
   });
+}
+
+/// The paywall-statistics switch; Settings also has the hide-numbers switch.
+final _statsSwitch = find.widgetWithText(
+  SwitchListTile,
+  'Pro screen statistics',
+);
+
+class _FailingHidePrefs extends AppPrefs {
+  const _FailingHidePrefs(super.prefs);
+
+  @override
+  Future<bool> setHideNumbers(bool value) async => false;
 }

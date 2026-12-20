@@ -130,6 +130,46 @@ void main() {
       expect(real.getBool(kPaywallStatsKey), isNull);
     }
   });
+
+  test(
+    'hide numbers defaults OFF, round-trips and survives a restart',
+    () async {
+      final prefs = await freshPrefs();
+      final container = containerWith(prefs);
+      expect(container.read(hideNumbersProvider), isFalse);
+
+      expect(
+        await container.read(hideNumbersProvider.notifier).set(true),
+        isTrue,
+      );
+      expect(container.read(hideNumbersProvider), isTrue);
+      expect(prefs.getBool(kHideNumbersKey), isTrue);
+
+      final restarted = containerWith(await SharedPreferences.getInstance());
+      expect(restarted.read(hideNumbersProvider), isTrue);
+    },
+  );
+
+  test('a corrupt hide-numbers value fails closed (numbers hidden)', () async {
+    for (final bad in <Object>[5, 'false', 0.5]) {
+      final prefs = await freshPrefs({kHideNumbersKey: bad});
+      expect(AppPrefs(prefs).hideNumbers, isTrue, reason: '$bad');
+      expect(containerWith(prefs).read(hideNumbersProvider), isTrue);
+    }
+  });
+
+  test('a failed hide-numbers write rolls back to the stored value', () async {
+    for (final throws in [false, true]) {
+      final real = await freshPrefs();
+      final container = containerWith(_FailingWritePrefs(real, throws: throws));
+      expect(container.read(hideNumbersProvider), isFalse);
+      final saved = await container
+          .read(hideNumbersProvider.notifier)
+          .set(true);
+      expect(container.read(hideNumbersProvider), isFalse);
+      expect(saved, isFalse);
+    }
+  });
 }
 
 /// Reads go to [_real]; each write waits on a completer the test resolves.

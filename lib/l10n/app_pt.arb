@@ -110,5 +110,18 @@
   },
   "logSaveFailed": "Couldn't save. Try again.",
   "logLoadFailed": "Couldn't load your log.",
-  "logEntryGone": "That meal is no longer in your log."
+  "logEntryGone": "That meal is no longer in your log.",
+  "summaryTodayTitle": "Today (estimate)",
+  "summaryMeals": "{count, plural, =0{No meals yet} =1{1 meal} other{{count} meals}}",
+  "@summaryMeals": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "summaryTarget": "Your target: {kcal} kcal",
+  "@summaryTarget": {
+    "placeholders": {"kcal": {"type": "String"}}
+  },
+  "settingsLogSection": "Your log",
+  "settingsHideNumbersTitle": "Hide calorie numbers",
+  "settingsHideNumbersSubtitle": "Show your meals without calories or macros.",
+  "settingsSaveFailed": "Could not save the setting. Try again."
 }

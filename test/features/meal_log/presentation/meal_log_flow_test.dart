@@ -57,7 +57,8 @@ void main() {
     expect(find.text('Saved to your log'), findsOneWidget);
     expect(find.text('No meals yet'), findsNothing);
     expect(find.textContaining('Phở bò'), findsOneWidget);
-    expect(find.text('540–820 kcal'), findsOneWidget);
+    // The day's total and the meal's own line.
+    expect(find.text('540–820 kcal'), findsNWidgets(2));
     expect(store.entries, hasLength(1));
   });
 

@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snapcal/features/meal_log/data/meal_log_store.dart';
@@ -123,4 +124,72 @@ void main() {
     expect(await ids(), isEmpty);
     expect(store.entries, hasLength(1));
   });
+
+  test('a failed read after midnight is retried on the next resume', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    void resume() {
+      // resumed-to-resumed is not a change, so step out of it first.
+      WidgetsBinding.instance.handleAppLifecycleStateChanged(
+        AppLifecycleState.inactive,
+      );
+      WidgetsBinding.instance.handleAppLifecycleStateChanged(
+        AppLifecycleState.resumed,
+      );
+    }
+
+    final tomorrow = _entryOnSync('2026-12-21', store);
+    expect(await ids(), isEmpty);
+
+    now = DateTime(2026, 12, 21, 8);
+    store.failNextRead = true;
+    resume();
+    await Future<void>.delayed(Duration.zero);
+    // Still the old day on screen, and the failure did not surface as error.
+    expect(container.read(mealLogTodayProvider).value, isEmpty);
+
+    resume();
+    await Future<void>.delayed(Duration.zero);
+    expect(container.read(mealLogTodayProvider).value, [tomorrow]);
+  });
+
+  testWidgets('a midnight timer that fires on the same day re-arms', (
+    tester,
+  ) async {
+    final tomorrow = _entryOnSync('2026-12-21', store);
+    // Own container: the pending midnight timer must be cancelled before the
+    // test ends, which the shared one (disposed in tearDown) does too late.
+    final local = ProviderContainer(
+      overrides: [
+        mealLogStoreProvider.overrideWithValue(store),
+        mealLogClockProvider.overrideWithValue(() => now),
+      ],
+    );
+    local.read(mealLogTodayProvider);
+    await tester.pump();
+    expect(local.read(mealLogTodayProvider).value, isEmpty);
+
+    // First timer fires with the clock unchanged (clock change / DST).
+    await tester.pump(const Duration(hours: 12, seconds: 1));
+    expect(local.read(mealLogTodayProvider).value, isEmpty);
+
+    // The device date really moves on; the re-armed timer must notice.
+    now = DateTime(2026, 12, 21, 0, 0, 5);
+    await tester.pump(const Duration(hours: 12, seconds: 1));
+    await tester.pump();
+    expect(local.read(mealLogTodayProvider).value, [tomorrow]);
+    local.dispose();
+  });
+}
+
+MealEntry _entryOnSync(String dateKey, FakeMealLogStore store) {
+  final at = DateTime.parse('${dateKey}T10:00:00');
+  final entry = MealEntry(
+    id: 'future-$dateKey',
+    eatenAt: at.toUtc(),
+    dateKey: dateKey,
+    meal: ScriptedMealEstimator.meal(),
+    updatedAt: at.toUtc(),
+  );
+  store.entries.add(entry);
+  return entry;
 }

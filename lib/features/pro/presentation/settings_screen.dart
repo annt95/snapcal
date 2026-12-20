@@ -21,6 +21,14 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   bool _restoring = false;
 
+  Future<void> _setHideNumbers(bool value) async {
+    final saved = await ref.read(hideNumbersProvider.notifier).set(value);
+    if (saved || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).settingsSaveFailed)),
+    );
+  }
+
   Future<void> _restore() async {
     if (_restoring) return;
     setState(() => _restoring = true);
@@ -126,6 +134,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             leading: const Icon(Icons.subscriptions_outlined),
             title: Text(l.paywallManageSubscription),
             onTap: () => openManageSubscription(context, ref),
+          ),
+          const Divider(height: 24),
+          Text(l.settingsLogSection, style: theme.textTheme.labelLarge),
+          const SizedBox(height: 4),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            secondary: const Icon(Icons.visibility_off_outlined),
+            title: Text(l.settingsHideNumbersTitle),
+            subtitle: Text(l.settingsHideNumbersSubtitle),
+            value: ref.watch(hideNumbersProvider),
+            onChanged: _setHideNumbers,
           ),
           const Divider(height: 24),
           Text(l.settingsAboutSection, style: theme.textTheme.labelLarge),

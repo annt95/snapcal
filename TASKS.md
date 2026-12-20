@@ -21,7 +21,7 @@ Untagged items are open to the nightly task.
 - [ ] [swarm] AI estimate: Gemini 3.1 Pro through our Vercel proxy in `backend/` (SNC-07a app domain, SNC-07b proxy, SNC-07c app client)
 - [x] [swarm] Result screen: calorie range + macros with "estimate" label; edit portion size and items
 - [x] [swarm] Meal log (local storage on the device)
-- [ ] [swarm] Daily summary (range totals, neutral wording, "hide numbers" mode)
+- [x] [swarm] Daily summary (range totals, neutral wording, "hide numbers" mode)
 - [ ] [swarm] Onboarding: age gate (18+), "not medical advice" disclaimer, optional target with the 1,200 kcal floor and low-target caution
 - [ ] [manual] Create Vercel project `snapcal-proxy` (Root Directory `backend`, region `sin1`) + env `GEMINI_API_KEY` (Sensitive) and `GEMINI_MODEL`
 

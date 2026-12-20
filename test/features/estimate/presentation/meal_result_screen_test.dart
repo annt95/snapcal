@@ -134,6 +134,30 @@ void main() {
     expect(find.text('190–300 kcal'), findsOneWidget);
   });
 
+  testWidgets(
+    'Set grams starts pre-filled, and empty when numbers are hidden',
+    (tester) async {
+      String fieldText() =>
+          tester.widget<TextField>(find.byType(TextField)).controller!.text;
+
+      await pumpResult(tester);
+      await tallScreen(tester);
+      await tester.tap(find.text('Set grams').first);
+      await tester.pumpAndSettle();
+      expect(fieldText(), '400');
+
+      await tester.pumpWidget(const SizedBox());
+      await pumpResult(
+        tester,
+        prefs: await freshPrefs({kHideNumbersKey: true}),
+      );
+      await tallScreen(tester);
+      await tester.tap(find.text('Set grams').first);
+      await tester.pumpAndSettle();
+      expect(fieldText(), isEmpty);
+    },
+  );
+
   testWidgets('grams 0 and empty are ignored, huge is clamped (QA)', (
     tester,
   ) async {
