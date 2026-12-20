@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:snapcal/core/killable_isolate.dart';
 import 'package:snapcal/core/platform/picker_service.dart';
+import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/capture/data/photo_prep_service.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/estimate/presentation/range_format.dart';
@@ -14,6 +15,8 @@ import 'package:snapcal/features/pro/domain/free_limits.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/open_paywall.dart';
 import 'package:snapcal/features/pro/presentation/pro_controller.dart';
+import 'package:snapcal/features/summary/domain/daily_summary.dart';
+import 'package:snapcal/features/summary/presentation/today_card.dart';
 import 'package:snapcal/l10n/app_localizations.dart';
 
 /// Today's meals and the "Snap a meal" entry point. A picked photo opens the
@@ -113,9 +116,10 @@ class HomeScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(l.homeTodayTitle, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          _TodayMeals(entries: ref.watch(mealLogTodayProvider)),
+          _TodayMeals(
+            entries: ref.watch(mealLogTodayProvider),
+            todayKey: localDateKey(ref.watch(mealLogClockProvider)()),
+          ),
           const SizedBox(height: 16),
           FilledButton.icon(
             style: const ButtonStyle(
@@ -204,41 +208,41 @@ class _PreparingDialog extends StatelessWidget {
   }
 }
 
-/// Today's saved meals, or the empty card.
-class _TodayMeals extends StatelessWidget {
-  const _TodayMeals({required this.entries});
+/// Today's summary card and the saved meals under it.
+class _TodayMeals extends ConsumerWidget {
+  const _TodayMeals({required this.entries, required this.todayKey});
 
   final AsyncValue<List<MealEntry>> entries;
+  final String todayKey;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final list = entries.valueOrNull;
     // Nothing while the (tiny) file is being read: no flash of "No meals yet".
     if (list == null && entries.isLoading) return const SizedBox.shrink();
-    if (list == null || list.isEmpty) {
+    if (list == null) {
       return Card(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Text(
-            list == null ? l.logLoadFailed : l.homeNoMeals,
-            style: theme.textTheme.bodyLarge,
-          ),
+          child: Text(l.logLoadFailed, style: theme.textTheme.bodyLarge),
         ),
       );
     }
     final fmt = RangeFormatter(
       l,
       Localizations.localeOf(context).toLanguageTag(),
+      hidden: ref.watch(hideNumbersProvider),
     );
     return Column(
       children: [
+        TodayCard(summary: summarise(list, todayKey)),
         for (final entry in list)
           Card(
             child: ListTile(
               title: Text(_title(l, entry), maxLines: 2),
-              subtitle: Text(fmt.kcal(entry.meal.totals.kcal)),
+              subtitle: _kcalLine(fmt.kcal(entry.meal.totals.kcal)),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/meal/entry/${entry.id}'),
             ),
@@ -246,6 +250,8 @@ class _TodayMeals extends StatelessWidget {
       ],
     );
   }
+
+  Widget? _kcalLine(String? kcal) => kcal == null ? null : Text(kcal);
 
   /// Names of the first two items, then "+N more".
   String _title(AppLocalizations l, MealEntry entry) {

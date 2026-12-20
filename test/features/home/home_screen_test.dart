@@ -19,7 +19,7 @@ void main() {
     await pumpApp(tester);
     expect(find.byType(HomeScreen), findsOneWidget);
     expect(find.text('SnapCal'), findsOneWidget);
-    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('Today (estimate)'), findsOneWidget);
     expect(find.text('No meals yet'), findsOneWidget);
     expect(find.text('Snap a meal'), findsOneWidget);
     expect(find.text('3 free AI scans left today'), findsOneWidget);
@@ -107,6 +107,8 @@ void main() {
 
   testWidgets('text scale 2.0 does not overflow home', (tester) async {
     await pumpApp(tester, textScale: 2.0);
+    // The summary card is taller at this size; the button is one scroll away.
+    await tester.scrollUntilVisible(find.text('Snap a meal'), 100);
     expect(find.text('Snap a meal'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

@@ -98,4 +98,63 @@ void main() {
     ];
     expect(offenders, isEmpty);
   });
+
+  // Hide-numbers mode (SNC-10): one formatter decides, so no screen may build
+  // a calorie or macro figure another way.
+  List<File> dartFiles(String dir) => [
+    for (final f in Directory(dir).listSync(recursive: true))
+      if (f is File &&
+          f.path.endsWith('.dart') &&
+          !f.path.replaceAll(r'\', '/').contains('/l10n/'))
+        f,
+  ];
+
+  test('every RangeFormatter is built with the hide-numbers setting', () {
+    final offenders = <String>[];
+    for (final f in dartFiles('lib')) {
+      final path = f.path.replaceAll(r'\', '/');
+      if (path.endsWith('/range_format.dart')) continue;
+      final text = f.readAsStringSync();
+      for (final m in RegExp(r'RangeFormatter\(([^;]*?)\);').allMatches(text)) {
+        if (!m.group(1)!.contains('hidden:')) offenders.add(path);
+      }
+    }
+    expect(offenders, isEmpty);
+  });
+
+  test('screens do not format numbers themselves', () {
+    final offenders = [
+      for (final f in dartFiles('lib/features'))
+        if (f.path.replaceAll(r'\', '/').contains('/presentation/') &&
+            !f.path.replaceAll(r'\', '/').endsWith('/range_format.dart') &&
+            RegExp(r'NumberFormat').hasMatch(f.readAsStringSync()))
+          f.path,
+    ];
+    expect(offenders, isEmpty);
+  });
+
+  test('summary strings never say left, remaining or over', () {
+    final arb =
+        jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+            as Map<String, dynamic>;
+    final words = RegExp(r'\b(left|remaining|over|under|saved you)\b');
+    final offenders = [
+      for (final e in arb.entries)
+        if (e.key.startsWith('summary') &&
+            e.value is String &&
+            words.hasMatch(e.value as String))
+          e.key,
+    ];
+    expect(offenders, isEmpty);
+    expect(arb.keys.where((k) => k.startsWith('summary')), isNotEmpty);
+  });
+
+  test('the summary card has no progress bar or alarm colour', () {
+    final text = File(
+      'lib/features/summary/presentation/today_card.dart',
+    ).readAsStringSync();
+    expect(text, isNot(contains('ProgressIndicator')));
+    expect(text, isNot(contains('errorContainer')));
+    expect(text, isNot(contains('Colors.')));
+  });
 }

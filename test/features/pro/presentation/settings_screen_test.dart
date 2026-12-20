@@ -118,10 +118,7 @@ void main() {
         find.textContaining('Tells RevenueCat when the Pro screen'),
         findsOneWidget,
       );
-      expect(
-        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-        isTrue,
-      );
+      expect(tester.widget<SwitchListTile>(_statsSwitch).value, isTrue);
       expect(
         tester.getTopLeft(title).dy,
         lessThan(tester.getTopLeft(find.text('Privacy policy')).dy),
@@ -135,25 +132,19 @@ void main() {
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
 
-    await tester.scrollUntilVisible(find.byType(SwitchListTile), 200);
-    await tester.tap(find.byType(SwitchListTile));
+    await tester.scrollUntilVisible(_statsSwitch, 200);
+    await tester.tap(_statsSwitch);
     await tester.pumpAndSettle();
     expect(prefs.getBool(kPaywallStatsKey), isFalse);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      isFalse,
-    );
+    expect(tester.widget<SwitchListTile>(_statsSwitch).value, isFalse);
 
     // Same stored value, fresh app: the switch is still off.
     await tester.pumpWidget(const SizedBox());
     await pumpApp(tester, prefs: prefs);
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byType(SwitchListTile), 200);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      isFalse,
-    );
+    await tester.scrollUntilVisible(_statsSwitch, 200);
+    expect(tester.widget<SwitchListTile>(_statsSwitch).value, isFalse);
   });
 
   testWidgets('security: a corrupt stored switch value still renders, as OFF', (
@@ -163,11 +154,14 @@ void main() {
     await pumpApp(tester, prefs: prefs);
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byType(SwitchListTile), 200);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      isFalse,
-    );
+    await tester.scrollUntilVisible(_statsSwitch, 200);
+    expect(tester.widget<SwitchListTile>(_statsSwitch).value, isFalse);
     expect(tester.takeException(), isNull);
   });
 }
+
+/// The paywall-statistics switch; Settings also has the hide-numbers switch.
+final _statsSwitch = find.widgetWithText(
+  SwitchListTile,
+  'Pro screen statistics',
+);

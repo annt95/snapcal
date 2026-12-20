@@ -368,4 +368,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logEntryGone => 'That meal is no longer in your log.';
+
+  @override
+  String get summaryTodayTitle => 'Today (estimate)';
+
+  @override
+  String summaryMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meals',
+      one: '1 meal',
+      zero: 'No meals yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryTarget(String kcal) {
+    return 'Your target: $kcal kcal';
+  }
+
+  @override
+  String get settingsLogSection => 'Your log';
+
+  @override
+  String get settingsHideNumbersTitle => 'Hide calorie numbers';
+
+  @override
+  String get settingsHideNumbersSubtitle =>
+      'Show your meals without calories or macros.';
 }

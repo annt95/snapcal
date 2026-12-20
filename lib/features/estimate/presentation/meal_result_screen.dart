@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/core/widgets/medical_disclaimer.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/estimate/domain/estimate_bounds.dart';
 import 'package:snapcal/features/estimate/domain/estimate_failure.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
-import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
 import 'package:snapcal/features/estimate/domain/portion.dart';
 import 'package:snapcal/features/estimate/presentation/estimate_controller.dart';
 import 'package:snapcal/features/estimate/presentation/estimate_error_text.dart';
@@ -177,13 +177,22 @@ class _Result extends ConsumerWidget {
     final fmt = RangeFormatter(
       l,
       Localizations.localeOf(context).toLanguageTag(),
+      hidden: ref.watch(hideNumbersProvider),
     );
     final provider = mealEditControllerProvider(estimate);
     final edit = ref.watch(provider);
     final controller = ref.read(provider.notifier);
     final meal = edit.edited;
     final totals = meal.totals;
-    String macro(String label, NutrientRange r) => '$label ${fmt.grams(r)}';
+    final kcal = fmt.kcal(totals.kcal);
+    final macros = [
+      for (final (label, range) in [
+        (l.estimateProtein, totals.protein),
+        (l.estimateCarbs, totals.carbs),
+        (l.estimateFat, totals.fat),
+      ])
+        if (fmt.grams(range) case final text?) '$label $text',
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -207,22 +216,22 @@ class _Result extends ConsumerWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  fmt.kcal(totals.kcal),
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    color: theme.colorScheme.primary,
+                if (kcal != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    kcal,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      color: theme.colorScheme.primary,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Wrap(
-                  spacing: 16,
-                  children: [
-                    Text(macro(l.estimateProtein, totals.protein)),
-                    Text(macro(l.estimateCarbs, totals.carbs)),
-                    Text(macro(l.estimateFat, totals.fat)),
-                  ],
-                ),
+                ],
+                if (macros.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 16,
+                    children: [for (final m in macros) Text(m)],
+                  ),
+                ],
                 if (meal.confidence == EstimateConfidence.low) ...[
                   const SizedBox(height: 8),
                   Text(l.confidenceLow, style: theme.textTheme.bodySmall),
@@ -235,6 +244,7 @@ class _Result extends ConsumerWidget {
         for (var i = 0; i < meal.items.length; i++)
           _ItemCard(
             item: meal.items[i],
+            hidden: fmt.hidden,
             canRemove: meal.items.length > 1,
             onPortion: (size) => controller.setPortion(i, size),
             onGrams: (grams) => controller.setGrams(i, grams),
@@ -262,6 +272,7 @@ class _Result extends ConsumerWidget {
 class _ItemCard extends StatelessWidget {
   const _ItemCard({
     required this.item,
+    required this.hidden,
     required this.canRemove,
     required this.onPortion,
     required this.onGrams,
@@ -270,6 +281,7 @@ class _ItemCard extends StatelessWidget {
   });
 
   final EstimatedItem item;
+  final bool hidden;
   final bool canRemove;
   final ValueChanged<PortionSize> onPortion;
   final ValueChanged<double> onGrams;
@@ -283,7 +295,10 @@ class _ItemCard extends StatelessWidget {
     final fmt = RangeFormatter(
       l,
       Localizations.localeOf(context).toLanguageTag(),
+      hidden: hidden,
     );
+    final kcal = fmt.kcal(item.kcal);
+    final grams = fmt.grams(item.grams);
     // No segment is selected once the user has typed their own grams.
     final selected = PortionSize.values
         .where((s) => s.factor == item.portion)
@@ -302,8 +317,8 @@ class _ItemCard extends StatelessWidget {
             // Stacked, not side by side: a long name and a range do not fit in
             // one row at large text sizes.
             Text(item.name, style: theme.textTheme.titleMedium),
-            Text(fmt.kcal(item.kcal), style: theme.textTheme.titleMedium),
-            Text(fmt.grams(item.grams)),
+            if (kcal != null) Text(kcal, style: theme.textTheme.titleMedium),
+            if (grams != null) Text(grams),
             const SizedBox(height: 8),
             // Chips in a Wrap, not a SegmentedButton: three labels in one row
             // overflow at large text sizes.

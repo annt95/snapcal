@@ -715,6 +715,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That meal is no longer in your log.'**
   String get logEntryGone;
+
+  /// No description provided for @summaryTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today (estimate)'**
+  String get summaryTodayTitle;
+
+  /// No description provided for @summaryMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No meals yet} =1{1 meal} other{{count} meals}}'**
+  String summaryMeals(int count);
+
+  /// No description provided for @summaryTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Your target: {kcal} kcal'**
+  String summaryTarget(String kcal);
+
+  /// No description provided for @settingsLogSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your log'**
+  String get settingsLogSection;
+
+  /// No description provided for @settingsHideNumbersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide calorie numbers'**
+  String get settingsHideNumbersTitle;
+
+  /// No description provided for @settingsHideNumbersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show your meals without calories or macros.'**
+  String get settingsHideNumbersSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -128,6 +128,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             onTap: () => openManageSubscription(context, ref),
           ),
           const Divider(height: 24),
+          Text(l.settingsLogSection, style: theme.textTheme.labelLarge),
+          const SizedBox(height: 4),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            secondary: const Icon(Icons.visibility_off_outlined),
+            title: Text(l.settingsHideNumbersTitle),
+            subtitle: Text(l.settingsHideNumbersSubtitle),
+            value: ref.watch(hideNumbersProvider),
+            onChanged: (v) => ref.read(hideNumbersProvider.notifier).set(v),
+          ),
+          const Divider(height: 24),
           Text(l.settingsAboutSection, style: theme.textTheme.labelLarge),
           const SizedBox(height: 4),
           SwitchListTile(
