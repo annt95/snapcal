@@ -107,6 +107,15 @@ class HttpMealEstimator implements MealEstimator {
       throw const EstimateFailure(EstimateFailureKind.network);
     } on FormatException {
       throw const EstimateFailure(EstimateFailureKind.server);
+    } on EstimateFailure {
+      rethrow;
+    } on CancelledException {
+      rethrow;
+    } catch (_) {
+      // Nothing raw may escape: a throwing extraHeaders or any other
+      // unexpected error is a server-side failure to the caller.
+      _throwIfCancelled(cancel);
+      throw const EstimateFailure(EstimateFailureKind.server);
     } finally {
       client.close(force: true);
     }
@@ -135,6 +144,11 @@ class HttpMealEstimator implements MealEstimator {
     Map<String, String> extra,
   ) async {
     final request = await client.postUrl(_uri(locale));
+    // Never follow a redirect: dart:io may turn a 303 into a GET and resend
+    // custom headers (the dev token) to wherever `Location` points.
+    request
+      ..followRedirects = false
+      ..maxRedirects = 0;
     extra.forEach(request.headers.set);
     request.headers
       ..set(HttpHeaders.contentTypeHeader, 'image/jpeg')
@@ -142,6 +156,10 @@ class HttpMealEstimator implements MealEstimator {
     request.contentLength = photo.jpeg.length;
     request.add(photo.jpeg);
     final response = await request.close();
+    if (response.statusCode >= 300 && response.statusCode < 400) {
+      await response.drain<void>();
+      throw const EstimateFailure(EstimateFailureKind.server);
+    }
     final body = await _readCapped(response);
     if (response.statusCode == HttpStatus.ok) {
       return switch (parseEstimateResponse(body)) {

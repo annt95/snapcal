@@ -261,4 +261,135 @@ void main() {
       EstimateFailureKind.notFood,
     );
   });
+
+  test(
+    'QA: chunked body without content-length over 64 KiB is server',
+    () async {
+      handler = (r) async {
+        r.response.statusCode = 200;
+        for (var i = 0; i < 80; i++) {
+          r.response.add(List.filled(1024, 120));
+        }
+        await r.response.close();
+      };
+      expect(
+        await failureOf(HttpMealEstimator.forTest(base())),
+        EstimateFailureKind.server,
+      );
+    },
+  );
+
+  test('QA: connection dropped mid-body is network or server, not a raw '
+      'exception', () async {
+    handler = (r) async {
+      final socket = await r.response.detachSocket(writeHeaders: false);
+      socket.add(
+        'HTTP/1.1 200 OK\r\ncontent-length: 5000\r\n\r\n{"v"'.codeUnits,
+      );
+      await socket.flush();
+      socket.destroy();
+    };
+    final kind = await failureOf(HttpMealEstimator.forTest(base()));
+    expect(
+      kind,
+      anyOf(EstimateFailureKind.network, EstimateFailureKind.server),
+    );
+  });
+
+  test('QA: empty and non-utf8 200 bodies are server failures', () async {
+    reply(200, '');
+    expect(
+      await failureOf(HttpMealEstimator.forTest(base())),
+      EstimateFailureKind.server,
+    );
+    handler = (r) async {
+      r.response
+        ..statusCode = 200
+        ..add([0xff, 0xfe, 0xfd]);
+      await r.response.close();
+    };
+    expect(
+      await failureOf(HttpMealEstimator.forTest(base())),
+      EstimateFailureKind.server,
+    );
+  });
+
+  test('QA: a redirect is not followed with the photo', () async {
+    handler = (r) async {
+      r.response
+        ..statusCode = 307
+        ..headers.set('location', 'http://127.0.0.1:1/x');
+      await r.response.close();
+    };
+    expect(
+      await failureOf(HttpMealEstimator.forTest(base())),
+      EstimateFailureKind.server,
+    );
+  });
+
+  test('QA: base path prefix is kept', () async {
+    reply(200, _fixture('not_food.json'));
+    await failureOf(HttpMealEstimator.forTest(base().replace(path: '/v1/')));
+    expect(seen.path, '/v1/api/estimate');
+  });
+
+  test('QA: extra headers cannot spoof X-SnapCal-Client', () async {
+    reply(200, _fixture('not_food.json'));
+    await failureOf(
+      HttpMealEstimator.forTest(
+        base(),
+        extraHeaders: () async => {'X-SnapCal-Client': 'evil'},
+      ),
+    );
+    expect(seen.client, startsWith('android/'));
+  });
+
+  test(
+    'QA: a throwing extraHeaders is a server failure, not a raw error',
+    () async {
+      reply(200, _fixture('ok_pho.json'));
+      expect(
+        await failureOf(
+          HttpMealEstimator.forTest(
+            base(),
+            extraHeaders: () async => throw StateError('no token'),
+          ),
+        ),
+        EstimateFailureKind.server,
+      );
+    },
+  );
+
+  test('302 and 303 are never followed and the token is not resent', () async {
+    final target = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => target.close(force: true));
+    var targetHits = 0;
+    String? targetToken;
+    target.listen((request) async {
+      targetHits++;
+      targetToken = request.headers.value('x-snapcal-dev-token');
+      await request.response.close();
+    });
+    for (final status in [302, 303]) {
+      handler = (r) async {
+        r.response
+          ..statusCode = status
+          ..headers.set('location', 'http://127.0.0.1:${target.port}/x');
+        await r.response.close();
+      };
+      expect(
+        await failureOf(
+          HttpMealEstimator.forTest(
+            base(),
+            extraHeaders: () async => {'X-SnapCal-Dev-Token': 'tok'},
+          ),
+        ),
+        EstimateFailureKind.server,
+        reason: '$status',
+      );
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(targetHits, 0);
+    expect(targetToken, isNull);
+  });
 }

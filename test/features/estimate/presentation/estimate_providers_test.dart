@@ -22,11 +22,19 @@ void main() {
     }
   });
 
-  test('a non-https URL is refused', () {
-    expect(
-      () => buildMealEstimator(url: 'http://proxy.example'),
-      throwsArgumentError,
-    );
+  test('a non-https or unparsable URL does not crash the build', () {
+    for (final url in ['http://proxy.example', 'https://', 'http://[', ':::']) {
+      expect(
+        buildMealEstimator(url: url, debug: true),
+        isA<FakeMealEstimator>(),
+        reason: url,
+      );
+      expect(
+        buildMealEstimator(url: url, debug: false),
+        isA<UnavailableMealEstimator>(),
+        reason: url,
+      );
+    }
   });
 
   test('the test build has no URL or token baked in', () {

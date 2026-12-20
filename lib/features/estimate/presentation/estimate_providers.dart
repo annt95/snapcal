@@ -22,12 +22,17 @@ MealEstimator buildMealEstimator({
   bool debug = kDebugMode,
 }) {
   if (url.isNotEmpty) {
-    return HttpMealEstimator(
-      Uri.parse(url),
-      extraHeaders: token.isEmpty
-          ? null
-          : () async => {'X-SnapCal-Dev-Token': token},
-    );
+    // A bad define must not crash provider build: fall through to the
+    // no-URL behaviour instead.
+    final base = Uri.tryParse(url);
+    if (base != null && base.scheme == 'https' && base.host.isNotEmpty) {
+      return HttpMealEstimator(
+        base,
+        extraHeaders: token.isEmpty
+            ? null
+            : () async => {'X-SnapCal-Dev-Token': token},
+      );
+    }
   }
   return debug ? const FakeMealEstimator() : const UnavailableMealEstimator();
 }
