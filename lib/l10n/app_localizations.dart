@@ -751,6 +751,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show your meals without calories or macros.'**
   String get settingsHideNumbersSubtitle;
+
+  /// No description provided for @settingsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the setting. Try again.'**
+  String get settingsSaveFailed;
 }
 
 class _AppLocalizationsDelegate

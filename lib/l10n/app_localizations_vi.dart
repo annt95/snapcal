@@ -398,4 +398,7 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsHideNumbersSubtitle =>
       'Show your meals without calories or macros.';
+
+  @override
+  String get settingsSaveFailed => 'Could not save the setting. Try again.';
 }

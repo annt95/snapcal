@@ -120,14 +120,16 @@ class HideNumbersNotifier extends Notifier<bool> {
     return stored;
   }
 
-  Future<void> set(bool value) async {
+  /// Returns false when this write did not reach the disk (the switch is put
+  /// back), so the caller can say so.
+  Future<bool> set(bool value) async {
     state = value;
     _pending++;
+    var ok = false;
     final write = _queue.then((_) async {
       try {
-        if (await ref.read(appPrefsProvider).setHideNumbers(value)) {
-          _persisted = value;
-        }
+        ok = await ref.read(appPrefsProvider).setHideNumbers(value);
+        if (ok) _persisted = value;
       } catch (_) {}
     });
     _queue = write;
@@ -137,6 +139,7 @@ class HideNumbersNotifier extends Notifier<bool> {
         state = _persisted;
       } catch (_) {} // disposed meanwhile: nothing left to show
     }
+    return ok;
   }
 }
 

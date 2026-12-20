@@ -97,6 +97,26 @@ void main() {
     expect(find.byType(PrivacyScreen), findsOneWidget);
   });
 
+  testWidgets('a failed hide-numbers write reverts and tells the user', (
+    tester,
+  ) async {
+    final prefs = await freshPrefs();
+    await pumpApp(
+      tester,
+      prefs: prefs,
+      overrides: [appPrefsProvider.overrideWithValue(_FailingHidePrefs(prefs))],
+    );
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+
+    final hide = find.widgetWithText(SwitchListTile, 'Hide calorie numbers');
+    await tester.scrollUntilVisible(hide, 200);
+    await tester.tap(hide);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(hide).value, isFalse);
+    expect(find.text('Could not save the setting. Try again.'), findsOneWidget);
+  });
+
   testWidgets('text scale 2.0 does not overflow settings', (tester) async {
     await pumpApp(tester, textScale: 2.0);
     await tester.tap(find.byTooltip('Settings'));
@@ -165,3 +185,10 @@ final _statsSwitch = find.widgetWithText(
   SwitchListTile,
   'Pro screen statistics',
 );
+
+class _FailingHidePrefs extends AppPrefs {
+  const _FailingHidePrefs(super.prefs);
+
+  @override
+  Future<bool> setHideNumbers(bool value) async => false;
+}

@@ -337,7 +337,11 @@ class _ItemCard extends StatelessWidget {
               children: [
                 TextButton.icon(
                   onPressed: () async {
-                    final grams = await _askGrams(context, item);
+                    final grams = await _askGrams(
+                      context,
+                      item,
+                      hidden: hidden,
+                    );
                     if (grams != null) onGrams(grams);
                   },
                   icon: const Icon(Icons.scale_outlined),
@@ -365,11 +369,19 @@ class _ItemCard extends StatelessWidget {
   }
 }
 
-Future<double?> _askGrams(BuildContext context, EstimatedItem item) async {
+/// With numbers hidden the field starts empty: a pre-filled value would show
+/// the very number the user chose not to see.
+Future<double?> _askGrams(
+  BuildContext context,
+  EstimatedItem item, {
+  required bool hidden,
+}) async {
   final text = await showDialog<String>(
     context: context,
-    builder: (_) =>
-        _TextDialog(initial: item.grams.mid.round().toString(), numeric: true),
+    builder: (_) => _TextDialog(
+      initial: hidden ? '' : item.grams.mid.round().toString(),
+      numeric: true,
+    ),
   );
   return text == null ? null : double.tryParse(text);
 }

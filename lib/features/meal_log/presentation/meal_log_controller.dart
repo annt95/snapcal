@@ -48,11 +48,17 @@ class MealLogController extends AsyncNotifier<List<MealEntry>> {
   /// Re-reads the list when the local date is no longer the one loaded.
   Future<void> _followDate() async {
     final now = ref.read(mealLogClockProvider)();
-    if (localDateKey(now) == _day) return;
+    if (localDateKey(now) == _day) {
+      // The timer fired early (clock change, DST): the day is the same, so
+      // wait for the next midnight.
+      _armMidnight(now);
+      return;
+    }
     try {
       state = AsyncData(await _readToday());
     } catch (_) {
-      // Keep what is shown; the next resume or midnight tries again.
+      // Keep what is shown. `_day` is still the old day, so the next resume
+      // tries again.
     }
   }
 
@@ -68,11 +74,13 @@ class MealLogController extends AsyncNotifier<List<MealEntry>> {
   Future<List<MealEntry>> _readToday() async {
     final now = ref.read(mealLogClockProvider)();
     final today = localDateKey(now);
-    _day = today;
     _armMidnight(now);
     final month = await ref
         .read(mealLogStoreProvider)
         .month(monthOfDateKey(today));
+    // Only after the read worked: a failed read must not mark the new day as
+    // loaded, or the next resume would think there is nothing to do.
+    _day = today;
     return [
       for (final e in month)
         if (e.dateKey == today) e,

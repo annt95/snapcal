@@ -124,11 +124,22 @@ class FakeMealLogStore implements MealLogStore {
   /// Thrown by writes when set.
   Object? writeError;
 
+  /// Makes the next [month] call throw, once.
+  bool failNextRead = false;
+
   @override
   Directory get root => throw UnimplementedError();
 
   @override
-  Future<List<MealEntry>> month(String yyyyMm) async => [
+  Future<List<MealEntry>> month(String yyyyMm) async {
+    if (failNextRead) {
+      failNextRead = false;
+      throw const FileSystemException('read failed');
+    }
+    return _month(yyyyMm);
+  }
+
+  List<MealEntry> _month(String yyyyMm) => [
     for (final e in entries)
       if (monthOfDateKey(e.dateKey) == yyyyMm) e,
   ];

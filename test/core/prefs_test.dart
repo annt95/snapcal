@@ -138,7 +138,10 @@ void main() {
       final container = containerWith(prefs);
       expect(container.read(hideNumbersProvider), isFalse);
 
-      await container.read(hideNumbersProvider.notifier).set(true);
+      expect(
+        await container.read(hideNumbersProvider.notifier).set(true),
+        isTrue,
+      );
       expect(container.read(hideNumbersProvider), isTrue);
       expect(prefs.getBool(kHideNumbersKey), isTrue);
 
@@ -160,8 +163,11 @@ void main() {
       final real = await freshPrefs();
       final container = containerWith(_FailingWritePrefs(real, throws: throws));
       expect(container.read(hideNumbersProvider), isFalse);
-      await container.read(hideNumbersProvider.notifier).set(true);
+      final saved = await container
+          .read(hideNumbersProvider.notifier)
+          .set(true);
       expect(container.read(hideNumbersProvider), isFalse);
+      expect(saved, isFalse);
     }
   });
 }

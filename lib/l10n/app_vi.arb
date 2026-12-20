@@ -122,5 +122,6 @@
   },
   "settingsLogSection": "Your log",
   "settingsHideNumbersTitle": "Hide calorie numbers",
-  "settingsHideNumbersSubtitle": "Show your meals without calories or macros."
+  "settingsHideNumbersSubtitle": "Show your meals without calories or macros.",
+  "settingsSaveFailed": "Could not save the setting. Try again."
 }
