@@ -23,11 +23,25 @@ class MealLogWriteException implements Exception {
 /// writes never interleave. A write goes to `<month>.json.tmp` and is renamed
 /// over the month file: a crash or a full disk leaves the old file whole.
 class MealLogStore {
-  MealLogStore(this.root, {Future<void> Function(File from, String to)? rename})
-    : _rename = rename ?? ((from, to) async => from.rename(to));
+  MealLogStore(
+    this.root, {
+    Future<void> Function(File from, String to)? rename,
+    List<Duration> renameRetryDelays = defaultRenameRetryDelays,
+  }) : _rename = rename ?? ((from, to) async => from.rename(to)),
+       _renameRetryDelays = renameRetryDelays;
+
+  /// Waits between the attempts to rename the temp file over the month file.
+  static const defaultRenameRetryDelays = [
+    Duration(milliseconds: 20),
+    Duration(milliseconds: 40),
+    Duration(milliseconds: 80),
+    Duration(milliseconds: 160),
+    Duration(milliseconds: 320),
+  ];
 
   final Directory root;
   final Future<void> Function(File from, String to) _rename;
+  final List<Duration> _renameRetryDelays;
 
   Future<void> _queue = Future<void>.value();
 
@@ -115,7 +129,7 @@ class MealLogStore {
     try {
       await root.create(recursive: true);
       await tmp.writeAsString(encodeMonth(entries), flush: true);
-      await _rename(tmp, target.path);
+      await _renameWithRetry(tmp, target.path);
     } on Object catch (e) {
       try {
         if (await tmp.exists()) await tmp.delete();
@@ -124,6 +138,20 @@ class MealLogStore {
       }
       if (e is MealLogWriteException) rethrow;
       throw MealLogWriteException('could not write $yyyyMm: $e');
+    }
+  }
+
+  /// On Windows, Defender or the indexer can hold the file we just wrote for a
+  /// moment and the rename fails with "access denied"; a short wait clears it.
+  Future<void> _renameWithRetry(File from, String to) async {
+    for (var attempt = 0; ; attempt++) {
+      try {
+        await _rename(from, to);
+        return;
+      } on FileSystemException {
+        if (attempt >= _renameRetryDelays.length) rethrow;
+        await Future<void>.delayed(_renameRetryDelays[attempt]);
+      }
     }
   }
 

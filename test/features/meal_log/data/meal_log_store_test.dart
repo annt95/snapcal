@@ -201,6 +201,7 @@ void main() {
       final failing = MealLogStore(
         root,
         rename: (from, to) async => throw const FileSystemException('disk'),
+        renameRetryDelays: const [Duration.zero, Duration.zero],
       );
       await expectLater(
         failing.upsert(entry('b')),
@@ -220,6 +221,7 @@ void main() {
           if (fail) throw const FileSystemException('disk');
           await from.rename(to);
         },
+        renameRetryDelays: const [Duration.zero],
       );
       await expectLater(
         store.upsert(entry('a')),
@@ -228,6 +230,27 @@ void main() {
       fail = false;
       await store.upsert(entry('b'));
       expect([for (final e in await store.month('2026-12')) e.id], ['b']);
+    });
+
+    test('a rename that fails twice and then works is retried', () async {
+      var calls = 0;
+      final store = MealLogStore(
+        root,
+        rename: (from, to) async {
+          if (++calls <= 2) {
+            throw const PathAccessException(
+              'x',
+              OSError('Access is denied', 5),
+            );
+          }
+          await from.rename(to);
+        },
+        renameRetryDelays: const [Duration.zero, Duration.zero],
+      );
+      await store.upsert(entry('a'));
+      expect(calls, 3);
+      expect([for (final e in await store.month('2026-12')) e.id], ['a']);
+      expect(names(), ['2026-12.json']);
     });
 
     test('an unwritable directory fails cleanly', () async {
