@@ -90,7 +90,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get estimateProtein => 'Chất đạm';
 
   @override
-  String get estimateCarbs => 'Tinh bột';
+  String get estimateCarbs => 'Carb';
 
   @override
   String get estimateFat => 'Chất béo';
@@ -408,7 +408,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingAgeBody => 'SnapCal dành cho người trưởng thành.';
 
   @override
-  String get onboardingYes => 'Vâng, tôi từ 18 tuổi trở lên';
+  String get onboardingYes => 'Có, tôi từ 18 tuổi trở lên';
 
   @override
   String get onboardingNo => 'Không';
