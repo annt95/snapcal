@@ -19,6 +19,9 @@ import 'package:snapcal/features/estimate/domain/estimate_parser.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimator.dart';
 import 'package:snapcal/features/estimate/presentation/estimate_providers.dart';
+import 'package:snapcal/features/meal_log/data/meal_log_store.dart';
+import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
+import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
 import 'package:snapcal/features/pro/domain/entitlement.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
@@ -110,6 +113,42 @@ class ScriptedMealEstimator implements MealEstimator {
     final f = failure;
     if (f != null) throw EstimateFailure(f);
     return meal();
+  }
+}
+
+/// A [MealLogStore] in memory. Widget tests run in fake time, where the real
+/// store's file futures never complete; its file behaviour has its own tests.
+class FakeMealLogStore implements MealLogStore {
+  final entries = <MealEntry>[];
+
+  /// Thrown by writes when set.
+  Object? writeError;
+
+  @override
+  Directory get root => throw UnimplementedError();
+
+  @override
+  Future<List<MealEntry>> month(String yyyyMm) async => [
+    for (final e in entries)
+      if (monthOfDateKey(e.dateKey) == yyyyMm) e,
+  ];
+
+  @override
+  Future<void> upsert(MealEntry entry) async {
+    final error = writeError;
+    if (error != null) throw error;
+    entries
+      ..removeWhere((e) => e.id == entry.id)
+      ..add(entry);
+  }
+
+  @override
+  Future<void> delete(String id, String yyyyMm) async {
+    final error = writeError;
+    if (error != null) throw error;
+    entries.removeWhere(
+      (e) => e.id == id && monthOfDateKey(e.dateKey) == yyyyMm,
+    );
   }
 }
 
@@ -348,6 +387,7 @@ Future<void> pumpApp(
   FakeRevenueCatService? revenueCat,
   FakeUrlOpener? urlOpener,
   MealEstimator? estimator,
+  FakeMealLogStore? mealLog,
   SharedPreferences? prefs,
   bool isPro = false,
   List<Override> overrides = const [],
@@ -376,6 +416,7 @@ Future<void> pumpApp(
         mealEstimatorProvider.overrideWithValue(
           estimator ?? ScriptedMealEstimator(),
         ),
+        mealLogStoreProvider.overrideWithValue(mealLog ?? FakeMealLogStore()),
         sharedPreferencesProvider.overrideWithValue(preferences),
         ...overrides,
       ],
@@ -404,6 +445,7 @@ Future<void> pumpScreen(
   FakeRevenueCatService? revenueCat,
   FakeUrlOpener? urlOpener,
   MealEstimator? estimator,
+  FakeMealLogStore? mealLog,
   SharedPreferences? prefs,
   bool isPro = false,
   List<Override> overrides = const [],
@@ -432,6 +474,7 @@ Future<void> pumpScreen(
         mealEstimatorProvider.overrideWithValue(
           estimator ?? ScriptedMealEstimator(),
         ),
+        mealLogStoreProvider.overrideWithValue(mealLog ?? FakeMealLogStore()),
         sharedPreferencesProvider.overrideWithValue(preferences),
         ...overrides,
       ],

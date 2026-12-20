@@ -655,6 +655,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load the privacy policy.'**
   String get privacyPolicyLoadFailed;
+
+  /// No description provided for @logSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to log'**
+  String get logSave;
+
+  /// No description provided for @logSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your log'**
+  String get logSaved;
+
+  /// No description provided for @logSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get logSaveChanges;
+
+  /// No description provided for @logDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get logDelete;
+
+  /// No description provided for @logDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this meal?'**
+  String get logDeleteConfirmTitle;
+
+  /// No description provided for @logDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes it from your log.'**
+  String get logDeleteConfirmBody;
+
+  /// No description provided for @logMoreItems.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String logMoreItems(int count);
+
+  /// No description provided for @logSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Try again.'**
+  String get logSaveFailed;
+
+  /// No description provided for @logLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your log.'**
+  String get logLoadFailed;
+
+  /// No description provided for @logEntryGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That meal is no longer in your log.'**
+  String get logEntryGone;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,85 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
+import 'package:snapcal/features/meal_log/data/meal_log_store.dart';
+import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
+import 'package:snapcal/features/pro/domain/free_limits.dart';
+
+/// Overridden in `main` after `getApplicationSupportDirectory()`.
+final mealLogStoreProvider = Provider<MealLogStore>(
+  (ref) => throw UnimplementedError('override in main'),
+);
+
+/// The device clock; tests replace it to cross midnight and month ends.
+final mealLogClockProvider = Provider<DateTime Function()>(
+  (ref) => DateTime.now,
+);
+
+/// Today's meals, oldest first. Today is the device-local calendar day; the
+/// list is read once and then follows this controller's own writes.
+class MealLogController extends AsyncNotifier<List<MealEntry>> {
+  @override
+  Future<List<MealEntry>> build() => _readToday();
+
+  Future<List<MealEntry>> _readToday() async {
+    final today = localDateKey(ref.read(mealLogClockProvider)());
+    final month = await ref
+        .read(mealLogStoreProvider)
+        .month(monthOfDateKey(today));
+    return [
+      for (final e in month)
+        if (e.dateKey == today) e,
+    ];
+  }
+
+  /// Saves [meal] as a new entry eaten now. Throws [MealLogWriteException]
+  /// when it cannot be written; the log is then unchanged.
+  Future<MealEntry> save(MealEstimate meal) async {
+    final now = ref.read(mealLogClockProvider)();
+    final entry = MealEntry(
+      id: newMealId(now),
+      eatenAt: now.toUtc(),
+      dateKey: localDateKey(now),
+      meal: meal,
+      updatedAt: now.toUtc(),
+    );
+    await ref.read(mealLogStoreProvider).upsert(entry);
+    state = AsyncData(await _readToday());
+    return entry;
+  }
+
+  /// Replaces an entry's meal (same id, same day). Not `update`: that name
+  /// belongs to AsyncNotifier. Acts on the entry's own month, not today's
+  /// list, so a screen left open across midnight still works. Returns false
+  /// when the entry is no longer in the log; nothing is written then.
+  Future<bool> saveChanges(MealEntry entry) async {
+    final store = ref.read(mealLogStoreProvider);
+    if (!await _exists(entry)) return false;
+    final now = ref.read(mealLogClockProvider)();
+    await store.upsert(entry.copyWith(updatedAt: now.toUtc()));
+    state = AsyncData(await _readToday());
+    return true;
+  }
+
+  /// Deletes [entry] from its own day's month, whichever day that is. Returns
+  /// false when it is no longer in the log.
+  Future<bool> delete(MealEntry entry) async {
+    if (!await _exists(entry)) return false;
+    await ref
+        .read(mealLogStoreProvider)
+        .delete(entry.id, monthOfDateKey(entry.dateKey));
+    state = AsyncData(await _readToday());
+    return true;
+  }
+
+  Future<bool> _exists(MealEntry entry) async {
+    final month = await ref
+        .read(mealLogStoreProvider)
+        .month(monthOfDateKey(entry.dateKey));
+    return month.any((e) => e.id == entry.id);
+  }
+}
+
+final mealLogTodayProvider =
+    AsyncNotifierProvider<MealLogController, List<MealEntry>>(
+      MealLogController.new,
+    );
