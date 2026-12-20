@@ -67,7 +67,7 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
 - [x] **SNC-08** [swarm] Màn kết quả: khoảng calo (vd. "450–600 kcal") + macro, nhãn
   "ước tính", sửa khẩu phần và món, disclaimer "không phải tư vấn y tế".
   Nghiệm thu: unit test tính khoảng theo khẩu phần; widget test có nhãn ước tính.
-  Kết quả: PR snc-08-result-edit.
+  Kết quả: PR #12.
 - [ ] **SNC-09** [swarm] Nhật ký bữa ăn lưu trên máy (thêm / sửa / xoá).
 - [ ] **SNC-10** [swarm] Tổng kết ngày: tổng khoảng calo + macro, chữ và màu trung tính
   (không cảnh báo đỏ "vượt"), chế độ "ẩn số".
