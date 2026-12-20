@@ -13,8 +13,8 @@ import 'package:snapcal/features/pro/presentation/open_paywall.dart';
 import 'package:snapcal/features/pro/presentation/pro_controller.dart';
 import 'package:snapcal/l10n/app_localizations.dart';
 
-/// Today's summary and the "Snap a meal" entry point. Meals and the AI
-/// estimate are later tickets; for now a picked photo opens a placeholder.
+/// Today's summary and the "Snap a meal" entry point. A picked photo opens the
+/// estimate screen; the meal log is a later ticket.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 

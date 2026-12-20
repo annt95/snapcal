@@ -17,12 +17,28 @@
   "captureUnreadable": "This photo couldn't be read. Try another one.",
   "captureCancel": "Cancel",
   "captureTooLarge": "This photo is too large to scan. Try another one.",
-  "mealPhotoSize": "{size}, {width}×{height}",
-  "@mealPhotoSize": {
-    "placeholders": {"size": {"type": "String"}, "width": {"type": "int"}, "height": {"type": "int"}}
+  "estimateLabel": "Estimate",
+  "kcalRange": "{low}–{high} kcal",
+  "@kcalRange": {
+    "placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}
   },
-  "mealComingSoonTitle": "Próximamente: estimación con IA",
-  "mealComingSoonBody": "SnapCal pronto estimará las calorías de esta comida a partir de tu foto.",
+  "gramsRange": "{low}–{high} g",
+  "@gramsRange": {
+    "placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}
+  },
+  "gramsZero": "0 g",
+  "estimateProtein": "Protein",
+  "estimateCarbs": "Carbs",
+  "estimateFat": "Fat",
+  "estimateLoading": "Estimating your meal…",
+  "estimateCancel": "Cancel",
+  "estimateErrorNetwork": "No connection. Check your internet and try again.",
+  "estimateErrorTimeout": "This is taking too long. Try again.",
+  "estimateErrorNotFood": "We couldn't recognise food in this photo. Try a clearer photo of your meal.",
+  "estimateErrorQuota": "You've used today's free scans.",
+  "estimateErrorServer": "Something went wrong on our side. Try again in a moment.",
+  "estimateErrorUnavailable": "Estimates aren't available in this build.",
+  "disclaimerShort": "Estimates only. Not medical advice.",
   "paywallTitle": "SnapCal Pro",
   "paywallSubtitle": "Escanea todas tus comidas sin límite diario.",
   "paywallBenefitUnlimited": "Escaneos de comidas con IA ilimitados cada día",

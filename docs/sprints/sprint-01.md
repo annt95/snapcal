@@ -62,6 +62,7 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
   header của request.
   Nghiệm thu: trả về danh sách món + khoảng calo + macro; lỗi mạng / không nhận ra món có
   thông báo rõ ràng; unit test phần parse kết quả.
+  SNC-07a: PR snc-07a-estimate-domain (chưa tick; tick ở SNC-07c).
 - [ ] **SNC-08** [swarm] Màn kết quả: khoảng calo (vd. "450–600 kcal") + macro, nhãn
   "ước tính", sửa khẩu phần và món, disclaimer "không phải tư vấn y tế".
   Nghiệm thu: unit test tính khoảng theo khẩu phần; widget test có nhãn ước tính.

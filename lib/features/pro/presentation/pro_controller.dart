@@ -324,7 +324,9 @@ final proProvider = NotifierProvider<ProController, ProState>(
 );
 
 /// Single authority for daily free-tier AI scan counting (FR-LIM-02..04).
-/// Counts once per scan id when a scan is started, never counts Pro scans,
+/// Counts once per scan id: `EstimateController` reserves a scan before the
+/// estimate call and releases it on failure, so only a successful estimate
+/// stays counted. Never counts Pro scans,
 /// and resets only when the local calendar date advances (clock rollbacks
 /// keep the count, FR-LIM-03).
 class ScanCounterController extends Notifier<ScanCounter> {
