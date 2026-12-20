@@ -203,6 +203,96 @@ void main() {
     expect(find.text('Enter a whole number.'), findsOneWidget);
   });
 
+  testWidgets('Home shows no target in hide-numbers mode', (tester) async {
+    final prefs = await freshPrefs({
+      ...onboardedValues,
+      kDailyTargetKey: 1800,
+      kHideNumbersKey: true,
+    });
+    await pumpApp(tester, prefs: prefs);
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.textContaining('Your target'), findsNothing);
+    expect(find.textContaining('1,800'), findsNothing);
+  });
+
+  testWidgets('Home shows a stored target as plain text', (tester) async {
+    final prefs = await freshPrefs({...onboardedValues, kDailyTargetKey: 2200});
+    await pumpApp(tester, prefs: prefs);
+    await tester.pumpAndSettle();
+    expect(find.text('Your target: 2,200 kcal'), findsOneWidget);
+  });
+
+  testWidgets('disclaimer is not shown again once onboarding is done', (
+    tester,
+  ) async {
+    final prefs = await freshPrefs();
+    await pumpApp(tester, prefs: prefs, onboarded: false);
+    await tester.pumpAndSettle();
+    await _toTargetPage(tester);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    // Restart on the same stored answers.
+    await pumpApp(tester, prefs: prefs, onboarded: false);
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text('Before you start'), findsNothing);
+  });
+
+  testWidgets('quitting after "18+" resumes at the disclaimer, not the gate', (
+    tester,
+  ) async {
+    final prefs = await freshPrefs({kAgeGateKey: kAgeGateAdult});
+    await pumpApp(tester, prefs: prefs, onboarded: false);
+    await tester.pumpAndSettle();
+    expect(find.text('Before you start'), findsOneWidget);
+    expect(find.text('Are you 18 or older?'), findsNothing);
+  });
+
+  testWidgets('an older onboarding version asks again', (tester) async {
+    final prefs = await freshPrefs({
+      kAgeGateKey: kAgeGateAdult,
+      kOnboardingVersionKey: kOnboardingVersion - 1,
+    });
+    await pumpApp(tester, prefs: prefs, onboarded: false);
+    await tester.pumpAndSettle();
+    expect(find.byType(OnboardingScreen), findsOneWidget);
+  });
+
+  group('text scale 2.0', () {
+    testWidgets('age, disclaimer and target pages do not overflow', (
+      tester,
+    ) async {
+      await pumpApp(tester, onboarded: false, textScale: 2.0);
+      await tester.pumpAndSettle();
+      expect(find.text('Are you 18 or older?'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text("Yes, I'm 18 or older"));
+      await tester.pumpAndSettle();
+      expect(find.text('Before you start'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.scrollUntilVisible(find.text('I understand'), 100);
+      await tester.tap(find.text('I understand'));
+      await tester.pumpAndSettle();
+      expect(find.text('Daily target (optional)'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.scrollUntilVisible(
+        find.text('Skip'),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('blocked screen does not overflow', (tester) async {
+      final prefs = await freshPrefs({kAgeGateKey: kAgeGateUnder18});
+      await pumpApp(tester, prefs: prefs, onboarded: false, textScale: 2.0);
+      await tester.pumpAndSettle();
+      expect(find.byType(BlockedScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   group('Settings', () {
     testWidgets('Help and support opens the help-resources URL', (
       tester,
@@ -243,6 +333,49 @@ void main() {
       await tester.tap(find.text('Not medical advice'));
       await tester.pumpAndSettle();
       expect(find.textContaining('does not diagnose'), findsOneWidget);
+    });
+
+    testWidgets('cancelling a low edit keeps the existing target', (
+      tester,
+    ) async {
+      final prefs = await freshPrefs({
+        ...onboardedValues,
+        kDailyTargetKey: 2000,
+      });
+      await pumpApp(tester, prefs: prefs);
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('Daily target'), 200);
+      await tester.tap(find.text('Daily target'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), '800');
+      await tester.tap(find.text('Save target'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Change it'));
+      await tester.pumpAndSettle();
+      expect(prefs.getInt(kDailyTargetKey), 2000);
+    });
+
+    testWidgets('a double tap on Save opens one caution and saves once', (
+      tester,
+    ) async {
+      final prefs = await freshPrefs();
+      await pumpApp(tester, prefs: prefs);
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('Daily target'), 200);
+      await tester.tap(find.text('Daily target'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), '900');
+      await tester.tap(find.text('Save target'));
+      await tester.tap(find.text('Save target'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.text('This target is very low'), findsOneWidget);
+
+      await tester.tap(find.text('Use this target'));
+      await tester.pumpAndSettle();
+      expect(find.text('This target is very low'), findsNothing);
+      expect(prefs.getInt(kDailyTargetKey), 900);
     });
 
     testWidgets('set, change confirm flow and remove the target', (

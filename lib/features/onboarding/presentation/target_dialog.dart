@@ -28,6 +28,10 @@ class _TargetEditorState extends State<TargetEditor> {
   );
   String? _error;
 
+  /// True while a save (including its caution dialog) is in flight, so a
+  /// double tap cannot open two dialogs or call [TargetEditor.onChosen] twice.
+  bool _saving = false;
+
   @override
   void dispose() {
     _controller.dispose();
@@ -35,6 +39,16 @@ class _TargetEditorState extends State<TargetEditor> {
   }
 
   Future<void> _save() async {
+    if (_saving) return;
+    _saving = true;
+    try {
+      await _saveOnce();
+    } finally {
+      _saving = false;
+    }
+  }
+
+  Future<void> _saveOnce() async {
     final l = AppLocalizations.of(context);
     final text = _controller.text;
     switch (checkTarget(text)) {

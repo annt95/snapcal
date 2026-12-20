@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:snapcal/features/onboarding/domain/target_rules.dart';
 
 /// Overridden in `main` after `SharedPreferences.getInstance()`.
 final sharedPreferencesProvider = Provider<SharedPreferences>(
@@ -88,10 +89,15 @@ class AppPrefs {
   Future<bool> setOnboardingVersion(int value) =>
       _prefs.setInt(kOnboardingVersionKey, value);
 
-  /// Null when no target is set or the stored value is damaged.
+  /// Null when no target is set, or the stored value is damaged or outside
+  /// the range a user can type (so a bad value never reaches Home).
   int? get dailyTarget {
     try {
-      return _prefs.getInt(kDailyTargetKey);
+      final value = _prefs.getInt(kDailyTargetKey);
+      if (value == null || value < kTargetInputMin || value > kTargetInputMax) {
+        return null;
+      }
+      return value;
     } catch (_) {
       return null;
     }
@@ -239,7 +245,10 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
     );
   }
 
+  /// An under-18 answer is sticky: it can never be changed to adult, in this
+  /// session or after a restart (a damaged stored value also reads as under 18).
   Future<void> answerAge({required bool adult}) async {
+    if (state.ageGate == AgeGate.under18) return;
     final gate = adult ? AgeGate.adult : AgeGate.under18;
     state = OnboardingState(
       ageGate: gate,
