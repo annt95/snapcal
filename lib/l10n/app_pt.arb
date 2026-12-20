@@ -13,6 +13,14 @@
   "homeChooseFromGallery": "Escolher da galeria",
   "mealPreviewTitle": "Sua refeição",
   "mealPhotoSemantics": "Foto da refeição",
+  "capturePreparing": "Preparing photo…",
+  "captureUnreadable": "This photo couldn't be read. Try another one.",
+  "captureCancel": "Cancel",
+  "captureTooLarge": "This photo is too large to scan. Try another one.",
+  "mealPhotoSize": "{size}, {width}×{height}",
+  "@mealPhotoSize": {
+    "placeholders": {"size": {"type": "String"}, "width": {"type": "int"}, "height": {"type": "int"}}
+  },
   "mealComingSoonTitle": "Em breve: estimativa com IA",
   "mealComingSoonBody": "Em breve, o SnapCal vai estimar as calorias desta refeição pela sua foto.",
   "paywallTitle": "SnapCal Pro",

@@ -51,9 +51,10 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
   `backend/`. Còn lại: An tạo project + env `GEMINI_API_KEY` (Sensitive), `GEMINI_MODEL`.
 
 ### B — Lõi (Phase 1)
-- [ ] **SNC-06** [swarm] Chụp / nhập ảnh: camera trong app (chỉ xin `CAMERA` khi mở camera,
+- [x] **SNC-06** [swarm] Chụp / nhập ảnh: camera trong app (chỉ xin `CAMERA` khi mở camera,
   không micro) hoặc Android Photo Picker; thu nhỏ ảnh trong isolate.
   Nghiệm thu: không có `READ_MEDIA_*` / `READ_EXTERNAL_STORAGE`; test kích thước ảnh.
+  Kết quả: PR snc-06-capture
 - [ ] ⚠ **SNC-07** [swarm, cần SNC-05 nếu cloud] Ước tính calo theo cách brief đã chọn
   (proxy backend hoặc model on-device). Key không bao giờ nằm trong app. Chia 3 PR:
   SNC-07a (domain + parser trong app), SNC-07b (`backend/` proxy Vercel), SNC-07c

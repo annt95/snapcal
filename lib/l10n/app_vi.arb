@@ -13,6 +13,14 @@
   "homeChooseFromGallery": "Chọn từ thư viện",
   "mealPreviewTitle": "Bữa ăn của bạn",
   "mealPhotoSemantics": "Ảnh món ăn",
+  "capturePreparing": "Preparing photo…",
+  "captureUnreadable": "This photo couldn't be read. Try another one.",
+  "captureCancel": "Cancel",
+  "captureTooLarge": "This photo is too large to scan. Try another one.",
+  "mealPhotoSize": "{size}, {width}×{height}",
+  "@mealPhotoSize": {
+    "placeholders": {"size": {"type": "String"}, "width": {"type": "int"}, "height": {"type": "int"}}
+  },
   "mealComingSoonTitle": "Sắp ra mắt: AI ước tính",
   "mealComingSoonBody": "SnapCal sắp có thể ước tính lượng calo của bữa ăn này từ ảnh bạn chụp.",
   "paywallTitle": "SnapCal Pro",

@@ -182,6 +182,36 @@ abstract class AppLocalizations {
   /// **'Meal photo'**
   String get mealPhotoSemantics;
 
+  /// No description provided for @capturePreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing photo…'**
+  String get capturePreparing;
+
+  /// No description provided for @captureUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo couldn\'t be read. Try another one.'**
+  String get captureUnreadable;
+
+  /// No description provided for @captureCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get captureCancel;
+
+  /// No description provided for @captureTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo is too large to scan. Try another one.'**
+  String get captureTooLarge;
+
+  /// No description provided for @mealPhotoSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{size}, {width}×{height}'**
+  String mealPhotoSize(String size, int width, int height);
+
   /// No description provided for @mealComingSoonTitle.
   ///
   /// In en, this message translates to:

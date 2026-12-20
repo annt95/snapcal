@@ -15,14 +15,22 @@ void enableAndroidPhotoPicker() {
   if (platform is ImagePickerAndroid) platform.useAndroidPhotoPicker = true;
 }
 
+/// Passing any of maxWidth / maxHeight / imageQuality makes image_picker_android
+/// decode the photo natively (HEIC included, which package:image cannot read)
+/// and write a JPEG of at most this many pixels on a side. The isolate then
+/// shrinks it to the upload size; decoding a 50 MP original in Dart would risk
+/// out-of-memory on low-end phones.
+const int kPickerMaxEdge = 2048;
+const int kPickerQuality = 92;
+
 /// Where a meal photo comes from.
 enum MealPhotoSource { camera, gallery }
 
 class PickerService {
   const PickerService();
 
-  /// One meal photo, original bytes: no maxWidth, maxHeight or imageQuality
-  /// (downscaling for upload happens later, in one place). Returns the file
+  /// One meal photo as a JPEG of at most [kPickerMaxEdge] px (final shrinking
+  /// and metadata stripping happen in the photo-prep isolate). Returns the file
   /// path, or null when the user cancelled or the picker failed.
   Future<String?> pickMealPhoto(MealPhotoSource source) async {
     final imageSource = switch (source) {
@@ -30,7 +38,12 @@ class PickerService {
       MealPhotoSource.gallery => ImageSource.gallery,
     };
     try {
-      final file = await ImagePicker().pickImage(source: imageSource);
+      final file = await ImagePicker().pickImage(
+        source: imageSource,
+        maxWidth: kPickerMaxEdge.toDouble(),
+        maxHeight: kPickerMaxEdge.toDouble(),
+        imageQuality: kPickerQuality,
+      );
       return file?.path;
     } on PlatformException {
       return null;

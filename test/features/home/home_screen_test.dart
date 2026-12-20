@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snapcal/core/killable_isolate.dart';
 import 'package:snapcal/core/platform/picker_service.dart';
 import 'package:snapcal/core/prefs.dart';
+import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/home/presentation/home_screen.dart';
 import 'package:snapcal/features/home/presentation/meal_preview_screen.dart';
 import 'package:snapcal/features/pro/domain/free_limits.dart';
@@ -70,6 +72,10 @@ void main() {
     expect(picker.sources, [MealPhotoSource.gallery]);
     expect(find.byType(MealPreviewScreen), findsOneWidget);
     expect(find.text('Coming soon: AI estimate'), findsOneWidget);
+    final preview = tester.widget<MealPreviewScreen>(
+      find.byType(MealPreviewScreen),
+    );
+    expect(preview.photo.jpeg, kTinyJpeg);
   });
 
   testWidgets('no free scans left opens the paywall instead of the picker', (
@@ -102,5 +108,68 @@ void main() {
     await pumpApp(tester, textScale: 2.0);
     expect(find.text('Snap a meal'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a photo that cannot be read shows a SnackBar and stays home', (
+    tester,
+  ) async {
+    final picker = FakePickerService()..result = '/cache/meal.jpg';
+    final prep = FakePhotoPrepService()..failure = PhotoPrepFailure.unreadable;
+    await pumpApp(tester, picker: picker, photoPrep: prep);
+    await tester.tap(find.text('Snap a meal'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Choose from gallery'));
+    await tester.pumpAndSettle();
+    expect(prep.paths, ['/cache/meal.jpg']);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(MealPreviewScreen), findsNothing);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.textContaining("couldn't be read"), findsOneWidget);
+  });
+
+  testWidgets('a too-large photo shows its own SnackBar', (tester) async {
+    final picker = FakePickerService()..result = '/cache/meal.jpg';
+    final prep = FakePhotoPrepService()..failure = PhotoPrepFailure.tooLarge;
+    await pumpApp(tester, picker: picker, photoPrep: prep);
+    await tester.tap(find.text('Snap a meal'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Take a photo'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('too large'), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('a worker that dies shows the generic SnackBar', (tester) async {
+    final picker = FakePickerService()..result = '/cache/meal.jpg';
+    final prep = FakePhotoPrepService()..error = const WorkerDiedException();
+    await pumpApp(tester, picker: picker, photoPrep: prep);
+    await tester.tap(find.text('Snap a meal'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Take a photo'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining("couldn't be read"), findsOneWidget);
+    expect(find.textContaining('WorkerDied'), findsNothing);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('Cancel in the progress dialog returns home silently', (
+    tester,
+  ) async {
+    final picker = FakePickerService()..result = '/cache/meal.jpg';
+    final prep = FakePhotoPrepService()..hold = true;
+    await pumpApp(tester, picker: picker, photoPrep: prep);
+    await tester.tap(find.text('Snap a meal'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Take a photo'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Preparing photo…'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(prep.lastToken!.isCancelled, isTrue);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(SnackBar), findsNothing);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(MealPreviewScreen), findsNothing);
   });
 }

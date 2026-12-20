@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,7 +9,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:snapcal/app.dart';
 import 'package:snapcal/core/platform/picker_service.dart';
 import 'package:snapcal/core/platform/url_opener.dart';
+import 'package:snapcal/core/killable_isolate.dart';
 import 'package:snapcal/core/prefs.dart';
+import 'package:snapcal/features/capture/data/photo_prep_service.dart';
+import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
 import 'package:snapcal/features/pro/domain/entitlement.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
@@ -24,6 +29,45 @@ class FakePickerService implements PickerService {
   Future<String?> pickMealPhoto(MealPhotoSource source) async {
     sources.add(source);
     return result;
+  }
+}
+
+/// A valid 1x1 JPEG, so `Image.memory` in widget tests has real bytes.
+final Uint8List kTinyJpeg = base64Decode(
+  '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////'
+  '////////////////////////////////////////////////////wgALCAABAAEBAREA/8QA'
+  'FBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=',
+);
+
+/// Returns a fixed tiny photo, or throws [failure], without any isolate.
+class FakePhotoPrepService implements PhotoPrepService {
+  PhotoPrepFailure? failure;
+
+  /// Thrown as-is when set (e.g. a worker that died).
+  Object? error;
+
+  /// Waits until the token is cancelled, then throws [CancelledException].
+  bool hold = false;
+  CancelToken? lastToken;
+
+  /// Paths passed to [prepare], in call order.
+  final paths = <String>[];
+
+  @override
+  Future<PreparedPhoto> prepare(String path, {CancelToken? token}) async {
+    paths.add(path);
+    lastToken = token;
+    if (hold) {
+      final completer = Completer<void>();
+      token!.onCancel(completer.complete);
+      await completer.future;
+      throw const CancelledException();
+    }
+    final e = error;
+    if (e != null) throw e;
+    final f = failure;
+    if (f != null) throw PhotoPrepException(f);
+    return PreparedPhoto(jpeg: kTinyJpeg, width: 1, height: 1);
   }
 }
 
@@ -258,6 +302,7 @@ Future<SharedPreferences> _defaultPrefs({required bool isPro}) {
 Future<void> pumpApp(
   WidgetTester tester, {
   FakePickerService? picker,
+  FakePhotoPrepService? photoPrep,
   FakeRevenueCatService? revenueCat,
   FakeUrlOpener? urlOpener,
   SharedPreferences? prefs,
@@ -278,6 +323,9 @@ Future<void> pumpApp(
     ProviderScope(
       overrides: [
         pickerServiceProvider.overrideWithValue(picker ?? FakePickerService()),
+        photoPrepServiceProvider.overrideWithValue(
+          photoPrep ?? FakePhotoPrepService(),
+        ),
         revenueCatServiceProvider.overrideWithValue(
           revenueCat ?? FakeRevenueCatService(),
         ),
@@ -306,6 +354,7 @@ Future<void> pumpScreen(
   WidgetTester tester,
   Widget screen, {
   FakePickerService? picker,
+  FakePhotoPrepService? photoPrep,
   FakeRevenueCatService? revenueCat,
   FakeUrlOpener? urlOpener,
   SharedPreferences? prefs,
@@ -326,6 +375,9 @@ Future<void> pumpScreen(
     ProviderScope(
       overrides: [
         pickerServiceProvider.overrideWithValue(picker ?? FakePickerService()),
+        photoPrepServiceProvider.overrideWithValue(
+          photoPrep ?? FakePhotoPrepService(),
+        ),
         revenueCatServiceProvider.overrideWithValue(
           revenueCat ?? FakeRevenueCatService(),
         ),
