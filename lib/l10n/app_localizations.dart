@@ -757,6 +757,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save the setting. Try again.'**
   String get settingsSaveFailed;
+
+  /// No description provided for @onboardingAgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you 18 or older?'**
+  String get onboardingAgeTitle;
+
+  /// No description provided for @onboardingAgeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal is made for adults.'**
+  String get onboardingAgeBody;
+
+  /// No description provided for @onboardingYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I\'m 18 or older'**
+  String get onboardingYes;
+
+  /// No description provided for @onboardingNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get onboardingNo;
+
+  /// No description provided for @blockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal is for adults'**
+  String get blockedTitle;
+
+  /// No description provided for @blockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for your interest. SnapCal is only for people aged 18 and over.'**
+  String get blockedBody;
+
+  /// No description provided for @onboardingDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get onboardingDisclaimerTitle;
+
+  /// No description provided for @onboardingUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand'**
+  String get onboardingUnderstand;
+
+  /// No description provided for @onboardingTargetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily target (optional)'**
+  String get onboardingTargetTitle;
+
+  /// No description provided for @onboardingTargetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can set a daily calorie target, or skip this. You can change it any time in Settings.'**
+  String get onboardingTargetBody;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @targetCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own number (kcal)'**
+  String get targetCustomHint;
+
+  /// No description provided for @targetSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save target'**
+  String get targetSave;
+
+  /// No description provided for @targetInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number.'**
+  String get targetInvalid;
+
+  /// No description provided for @targetOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between {min} and {max}.'**
+  String targetOutOfRange(int min, int max);
+
+  /// No description provided for @targetLowCautionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This target is very low'**
+  String get targetLowCautionTitle;
+
+  /// No description provided for @targetLowCautionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Targets under {min} kcal a day are below what is generally recommended for adults. Please talk to a health professional before using a target this low. Do you still want to use it?'**
+  String targetLowCautionBody(int min);
+
+  /// No description provided for @targetUseAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this target'**
+  String get targetUseAnyway;
+
+  /// No description provided for @targetChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it'**
+  String get targetChange;
+
+  /// No description provided for @targetRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove target'**
+  String get targetRemove;
+
+  /// No description provided for @settingsTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily target'**
+  String get settingsTarget;
+
+  /// No description provided for @settingsTargetNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get settingsTargetNone;
+
+  /// No description provided for @settingsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not medical advice'**
+  String get settingsDisclaimer;
+
+  /// No description provided for @settingsHelpResources.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and support resources'**
+  String get settingsHelpResources;
+
+  /// No description provided for @settingsHelpResourcesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If food or eating feels hard, support is available.'**
+  String get settingsHelpResourcesSubtitle;
+
+  /// No description provided for @settingsHelpOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link.'**
+  String get settingsHelpOpenFailed;
+
+  /// No description provided for @closeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeLabel;
 }
 
 class _AppLocalizationsDelegate

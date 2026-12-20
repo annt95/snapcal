@@ -153,6 +153,9 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(_statsSwitch, 200);
+    // The SNC-11 rows above it push the switch to the very edge of the view.
+    await tester.ensureVisible(_statsSwitch);
+    await tester.pumpAndSettle();
     await tester.tap(_statsSwitch);
     await tester.pumpAndSettle();
     expect(prefs.getBool(kPaywallStatsKey), isFalse);

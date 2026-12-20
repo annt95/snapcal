@@ -377,8 +377,17 @@ Future<SharedPreferences> proPrefs([Map<String, Object> values = const {}]) =>
       ).toJsonString(),
     });
 
-Future<SharedPreferences> _defaultPrefs({required bool isPro}) {
-  final values = <String, Object>{};
+/// Onboarding already done (adult, current version, no target).
+const onboardedValues = <String, Object>{
+  kAgeGateKey: kAgeGateAdult,
+  kOnboardingVersionKey: kOnboardingVersion,
+};
+
+Future<SharedPreferences> _defaultPrefs({
+  required bool isPro,
+  required bool onboarded,
+}) {
+  final values = <String, Object>{if (onboarded) ...onboardedValues};
   if (isPro) {
     values[kProStatusKey] = ProStatus(
       isPro: true,
@@ -401,12 +410,25 @@ Future<void> pumpApp(
   FakeMealLogStore? mealLog,
   SharedPreferences? prefs,
   bool isPro = false,
+  bool onboarded = true,
   List<Override> overrides = const [],
   Locale locale = const Locale('en'),
   double textScale = 1.0,
   Brightness brightness = Brightness.light,
 }) async {
-  final preferences = prefs ?? await _defaultPrefs(isPro: isPro);
+  final preferences =
+      prefs ?? await _defaultPrefs(isPro: isPro, onboarded: onboarded);
+  // Prefs the test built itself get the onboarding answers too, unless the
+  // test asked for a fresh install.
+  if (prefs != null &&
+      onboarded &&
+      prefs.getInt(kOnboardingVersionKey) == null) {
+    for (final e in onboardedValues.entries) {
+      final v = e.value;
+      if (v is int) await prefs.setInt(e.key, v);
+      if (v is String) await prefs.setString(e.key, v);
+    }
+  }
   _configureView(
     tester,
     locale: locale,
@@ -464,7 +486,8 @@ Future<void> pumpScreen(
   double textScale = 1.0,
   Brightness brightness = Brightness.light,
 }) async {
-  final preferences = prefs ?? await _defaultPrefs(isPro: isPro);
+  final preferences =
+      prefs ?? await _defaultPrefs(isPro: isPro, onboarded: false);
   _configureView(
     tester,
     locale: locale,

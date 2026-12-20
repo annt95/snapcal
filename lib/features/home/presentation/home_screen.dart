@@ -237,7 +237,10 @@ class _TodayMeals extends ConsumerWidget {
     );
     return Column(
       children: [
-        TodayCard(summary: summarise(list, todayKey)),
+        TodayCard(
+          summary: summarise(list, todayKey),
+          targetKcal: ref.watch(onboardingProvider).target,
+        ),
         for (final entry in list)
           Card(
             child: ListTile(

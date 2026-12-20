@@ -73,9 +73,10 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
 - [x] **SNC-10** [swarm] Tổng kết ngày: tổng khoảng calo + macro, chữ và màu trung tính
   (không cảnh báo đỏ "vượt"), chế độ "ẩn số".
   Kết quả: PR #14.
-- [ ] **SNC-11** [swarm] Onboarding: cổng tuổi 18+, disclaimer, mục tiêu tuỳ chọn không bao
+- [x] **SNC-11** [swarm] Onboarding: cổng tuổi 18+, disclaimer, mục tiêu tuỳ chọn không bao
   giờ gợi ý dưới 1.200 kcal; mục tiêu thấp do người dùng nhập phải có cảnh báo + xác nhận.
   Cài đặt có link tài nguyên hỗ trợ.
   Nghiệm thu: unit test ngưỡng 1.200 kcal và luồng xác nhận.
+  Kết quả: PR snc-11-onboarding.
 - [ ] **SNC-12** [agy] Chuỗi ARB vi / id / es / pt cho các màn SNC-06..11 theo bản en.
 - [ ] **SNC-13** [owner] Chạy thử trên máy thật: chụp 10 bữa ăn khác nhau, ghi kết quả.

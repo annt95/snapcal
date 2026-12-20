@@ -157,4 +157,27 @@ void main() {
     expect(text, isNot(contains('errorContainer')));
     expect(text, isNot(contains('Colors.')));
   });
+
+  test('target and onboarding strings never praise or push a target', () {
+    final arb =
+        jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+            as Map<String, dynamic>;
+    final praise = RegExp(
+      r'\b(great|good|nice|well done|congrat\w*|amazing|proud|lose|burn|goal weight)\b',
+      caseSensitive: false,
+    );
+    final keys = arb.keys.where(
+      (k) =>
+          k.startsWith('target') ||
+          k.startsWith('onboarding') ||
+          k.startsWith('blocked') ||
+          k.startsWith('settingsTarget'),
+    );
+    expect(keys, isNotEmpty);
+    final offenders = [
+      for (final k in keys)
+        if (arb[k] is String && praise.hasMatch(arb[k] as String)) k,
+    ];
+    expect(offenders, isEmpty);
+  });
 }
