@@ -206,23 +206,101 @@ abstract class AppLocalizations {
   /// **'This photo is too large to scan. Try another one.'**
   String get captureTooLarge;
 
-  /// No description provided for @mealPhotoSize.
+  /// No description provided for @estimateLabel.
   ///
   /// In en, this message translates to:
-  /// **'{size}, {width}×{height}'**
-  String mealPhotoSize(String size, int width, int height);
+  /// **'Estimate'**
+  String get estimateLabel;
 
-  /// No description provided for @mealComingSoonTitle.
+  /// No description provided for @kcalRange.
   ///
   /// In en, this message translates to:
-  /// **'Coming soon: AI estimate'**
-  String get mealComingSoonTitle;
+  /// **'{low}–{high} kcal'**
+  String kcalRange(String low, String high);
 
-  /// No description provided for @mealComingSoonBody.
+  /// No description provided for @gramsRange.
   ///
   /// In en, this message translates to:
-  /// **'SnapCal will soon estimate the calories in this meal from your photo.'**
-  String get mealComingSoonBody;
+  /// **'{low}–{high} g'**
+  String gramsRange(String low, String high);
+
+  /// No description provided for @gramsZero.
+  ///
+  /// In en, this message translates to:
+  /// **'0 g'**
+  String get gramsZero;
+
+  /// No description provided for @estimateProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get estimateProtein;
+
+  /// No description provided for @estimateCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbs'**
+  String get estimateCarbs;
+
+  /// No description provided for @estimateFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat'**
+  String get estimateFat;
+
+  /// No description provided for @estimateLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimating your meal…'**
+  String get estimateLoading;
+
+  /// No description provided for @estimateCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get estimateCancel;
+
+  /// No description provided for @estimateErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get estimateErrorNetwork;
+
+  /// No description provided for @estimateErrorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking too long. Try again.'**
+  String get estimateErrorTimeout;
+
+  /// No description provided for @estimateErrorNotFood.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t recognise food in this photo. Try a clearer photo of your meal.'**
+  String get estimateErrorNotFood;
+
+  /// No description provided for @estimateErrorQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used today\'s free scans.'**
+  String get estimateErrorQuota;
+
+  /// No description provided for @estimateErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on our side. Try again in a moment.'**
+  String get estimateErrorServer;
+
+  /// No description provided for @estimateErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates aren\'t available in this build.'**
+  String get estimateErrorUnavailable;
+
+  /// No description provided for @disclaimerShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates only. Not medical advice.'**
+  String get disclaimerShort;
 
   /// No description provided for @paywallTitle.
   ///

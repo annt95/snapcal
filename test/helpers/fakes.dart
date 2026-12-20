@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -13,6 +14,11 @@ import 'package:snapcal/core/killable_isolate.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/capture/data/photo_prep_service.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
+import 'package:snapcal/features/estimate/domain/estimate_failure.dart';
+import 'package:snapcal/features/estimate/domain/estimate_parser.dart';
+import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
+import 'package:snapcal/features/estimate/domain/meal_estimator.dart';
+import 'package:snapcal/features/estimate/presentation/estimate_providers.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
 import 'package:snapcal/features/pro/domain/entitlement.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
@@ -68,6 +74,42 @@ class FakePhotoPrepService implements PhotoPrepService {
     final f = failure;
     if (f != null) throw PhotoPrepException(f);
     return PreparedPhoto(jpeg: kTinyJpeg, width: 1, height: 1);
+  }
+}
+
+/// A [MealEstimator] the test steers: instant success by default, a chosen
+/// failure, or a call that waits until [gate] completes.
+class ScriptedMealEstimator implements MealEstimator {
+  ScriptedMealEstimator({this.failure, this.gate});
+
+  /// Thrown instead of returning, when set.
+  EstimateFailureKind? failure;
+
+  /// When set, each call waits for it first.
+  Completer<void>? gate;
+
+  /// Photos passed to [estimate], in call order.
+  final photos = <PreparedPhoto>[];
+
+  /// The `contract/estimate/ok_pho.json` meal.
+  static MealEstimate meal() =>
+      (parseEstimateResponse(
+                File('contract/estimate/ok_pho.json').readAsStringSync(),
+              )
+              as EstimateSuccess)
+          .estimate;
+
+  @override
+  Future<MealEstimate> estimate(
+    PreparedPhoto photo, {
+    required String locale,
+    CancelToken? cancel,
+  }) async {
+    photos.add(photo);
+    await gate?.future;
+    final f = failure;
+    if (f != null) throw EstimateFailure(f);
+    return meal();
   }
 }
 
@@ -305,6 +347,7 @@ Future<void> pumpApp(
   FakePhotoPrepService? photoPrep,
   FakeRevenueCatService? revenueCat,
   FakeUrlOpener? urlOpener,
+  MealEstimator? estimator,
   SharedPreferences? prefs,
   bool isPro = false,
   List<Override> overrides = const [],
@@ -330,6 +373,9 @@ Future<void> pumpApp(
           revenueCat ?? FakeRevenueCatService(),
         ),
         urlOpenerProvider.overrideWithValue(urlOpener ?? FakeUrlOpener()),
+        mealEstimatorProvider.overrideWithValue(
+          estimator ?? ScriptedMealEstimator(),
+        ),
         sharedPreferencesProvider.overrideWithValue(preferences),
         ...overrides,
       ],
@@ -357,6 +403,7 @@ Future<void> pumpScreen(
   FakePhotoPrepService? photoPrep,
   FakeRevenueCatService? revenueCat,
   FakeUrlOpener? urlOpener,
+  MealEstimator? estimator,
   SharedPreferences? prefs,
   bool isPro = false,
   List<Override> overrides = const [],
@@ -382,6 +429,9 @@ Future<void> pumpScreen(
           revenueCat ?? FakeRevenueCatService(),
         ),
         urlOpenerProvider.overrideWithValue(urlOpener ?? FakeUrlOpener()),
+        mealEstimatorProvider.overrideWithValue(
+          estimator ?? ScriptedMealEstimator(),
+        ),
         sharedPreferencesProvider.overrideWithValue(preferences),
         ...overrides,
       ],

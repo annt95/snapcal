@@ -70,16 +70,60 @@ class AppLocalizationsEs extends AppLocalizations {
       'This photo is too large to scan. Try another one.';
 
   @override
-  String mealPhotoSize(String size, int width, int height) {
-    return '$size, $width×$height';
+  String get estimateLabel => 'Estimate';
+
+  @override
+  String kcalRange(String low, String high) {
+    return '$low–$high kcal';
   }
 
   @override
-  String get mealComingSoonTitle => 'Próximamente: estimación con IA';
+  String gramsRange(String low, String high) {
+    return '$low–$high g';
+  }
 
   @override
-  String get mealComingSoonBody =>
-      'SnapCal pronto estimará las calorías de esta comida a partir de tu foto.';
+  String get gramsZero => '0 g';
+
+  @override
+  String get estimateProtein => 'Protein';
+
+  @override
+  String get estimateCarbs => 'Carbs';
+
+  @override
+  String get estimateFat => 'Fat';
+
+  @override
+  String get estimateLoading => 'Estimating your meal…';
+
+  @override
+  String get estimateCancel => 'Cancel';
+
+  @override
+  String get estimateErrorNetwork =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get estimateErrorTimeout => 'This is taking too long. Try again.';
+
+  @override
+  String get estimateErrorNotFood =>
+      'We couldn\'t recognise food in this photo. Try a clearer photo of your meal.';
+
+  @override
+  String get estimateErrorQuota => 'You\'ve used today\'s free scans.';
+
+  @override
+  String get estimateErrorServer =>
+      'Something went wrong on our side. Try again in a moment.';
+
+  @override
+  String get estimateErrorUnavailable =>
+      'Estimates aren\'t available in this build.';
+
+  @override
+  String get disclaimerShort => 'Estimates only. Not medical advice.';
 
   @override
   String get paywallTitle => 'SnapCal Pro';

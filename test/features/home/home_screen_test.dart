@@ -5,7 +5,7 @@ import 'package:snapcal/core/platform/picker_service.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/home/presentation/home_screen.dart';
-import 'package:snapcal/features/home/presentation/meal_preview_screen.dart';
+import 'package:snapcal/features/estimate/presentation/meal_result_screen.dart';
 import 'package:snapcal/features/pro/domain/free_limits.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/pro_controller.dart';
@@ -59,10 +59,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(picker.sources, [MealPhotoSource.camera]);
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.byType(MealPreviewScreen), findsNothing);
+    expect(find.byType(MealResultScreen), findsNothing);
   });
 
-  testWidgets('a picked photo opens the coming-soon screen', (tester) async {
+  testWidgets('a picked photo opens the estimate screen', (tester) async {
     final picker = FakePickerService()..result = '/cache/meal.jpg';
     await pumpApp(tester, picker: picker);
     await tester.tap(find.text('Snap a meal'));
@@ -70,12 +70,13 @@ void main() {
     await tester.tap(find.text('Choose from gallery'));
     await tester.pumpAndSettle();
     expect(picker.sources, [MealPhotoSource.gallery]);
-    expect(find.byType(MealPreviewScreen), findsOneWidget);
-    expect(find.text('Coming soon: AI estimate'), findsOneWidget);
-    final preview = tester.widget<MealPreviewScreen>(
-      find.byType(MealPreviewScreen),
+    expect(find.byType(MealResultScreen), findsOneWidget);
+    final result = tester.widget<MealResultScreen>(
+      find.byType(MealResultScreen),
     );
-    expect(preview.photo.jpeg, kTinyJpeg);
+    expect(result.photo.jpeg, kTinyJpeg);
+    await tester.pumpAndSettle();
+    expect(find.text('Estimate'), findsOneWidget);
   });
 
   testWidgets('no free scans left opens the paywall instead of the picker', (
@@ -122,7 +123,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(prep.paths, ['/cache/meal.jpg']);
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.byType(MealPreviewScreen), findsNothing);
+    expect(find.byType(MealResultScreen), findsNothing);
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.textContaining("couldn't be read"), findsOneWidget);
   });
@@ -170,6 +171,6 @@ void main() {
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.byType(SnackBar), findsNothing);
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.byType(MealPreviewScreen), findsNothing);
+    expect(find.byType(MealResultScreen), findsNothing);
   });
 }

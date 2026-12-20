@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
+import 'package:snapcal/features/estimate/presentation/meal_result_screen.dart';
 import 'package:snapcal/features/home/presentation/home_screen.dart';
-import 'package:snapcal/features/home/presentation/meal_preview_screen.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/paywall_screen.dart';
 import 'package:snapcal/features/pro/presentation/privacy_screen.dart';
@@ -38,7 +38,7 @@ final routerProvider = Provider<GoRouter>(
             redirect: (context, state) =>
                 state.extra is! PreparedPhoto ? '/' : null,
             builder: (context, state) =>
-                MealPreviewScreen(photo: state.extra! as PreparedPhoto),
+                MealResultScreen(photo: state.extra! as PreparedPhoto),
           ),
         ],
       ),
