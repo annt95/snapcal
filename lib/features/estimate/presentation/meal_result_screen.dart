@@ -100,8 +100,12 @@ class _MealResultScreenState extends ConsumerState<MealResultScreen> {
               actions: (edit) => [
                 _ActionButton(
                   label: l.logSave,
-                  onPressed: (ref) =>
-                      ref.read(mealLogTodayProvider.notifier).save(edit.edited),
+                  onPressed: (ref) async {
+                    await ref
+                        .read(mealLogTodayProvider.notifier)
+                        .save(edit.edited);
+                    return true;
+                  },
                   successText: l.logSaved,
                 ),
               ],
@@ -483,9 +487,8 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
                       icon: Icons.delete_outline,
                       outlined: true,
                       confirm: true,
-                      onPressed: (ref) => ref
-                          .read(mealLogTodayProvider.notifier)
-                          .delete(entry.id),
+                      onPressed: (ref) =>
+                          ref.read(mealLogTodayProvider.notifier).delete(entry),
                     ),
                   ],
                 ),
@@ -496,7 +499,8 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
 }
 
 /// A button that runs a log write, then closes the screen. A failed write
-/// keeps the screen open and says so; the button is off while it runs so a
+/// keeps the screen open and says so; a write that finds its entry gone
+/// (false) says so and closes; the button is off while it runs so a
 /// double tap cannot save twice.
 class _ActionButton extends ConsumerStatefulWidget {
   const _ActionButton({
@@ -510,8 +514,8 @@ class _ActionButton extends ConsumerStatefulWidget {
 
   final String label;
 
-  /// Null disables the button.
-  final Future<void> Function(WidgetRef ref)? onPressed;
+  /// Null disables the button. Returns false when the entry no longer exists.
+  final Future<bool> Function(WidgetRef ref)? onPressed;
   final String? successText;
   final IconData? icon;
   final bool outlined;
@@ -538,14 +542,15 @@ class _ActionButtonState extends ConsumerState<_ActionButton> {
       if (ok != true || !mounted) return;
     }
     setState(() => _busy = true);
+    final bool done;
     try {
-      await widget.onPressed!(ref);
+      done = await widget.onPressed!(ref);
     } on Object {
       if (mounted) setState(() => _busy = false);
       messenger.showSnackBar(SnackBar(content: Text(l.logSaveFailed)));
       return;
     }
-    final text = widget.successText;
+    final text = done ? widget.successText : l.logEntryGone;
     if (text != null) messenger.showSnackBar(SnackBar(content: Text(text)));
     if (mounted) navigator.pop();
   }

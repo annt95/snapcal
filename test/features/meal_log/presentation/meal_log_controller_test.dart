@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snapcal/features/meal_log/data/meal_log_store.dart';
+import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
 import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
 
 import '../../../helpers/fakes.dart';
@@ -47,12 +48,22 @@ void main() {
     expect(back.updatedAt, now.toUtc());
   });
 
-  test('delete removes the entry; an unknown id changes nothing', () async {
+  test('delete removes the entry; a missing entry returns false', () async {
     final saved = await controller().save(ScriptedMealEstimator.meal());
-    await controller().delete('nope');
+    final ghost = MealEntry(
+      id: 'nope',
+      eatenAt: saved.eatenAt,
+      dateKey: saved.dateKey,
+      meal: saved.meal,
+      updatedAt: saved.updatedAt,
+    );
+    expect(await controller().delete(ghost), isFalse);
     expect(await ids(), [saved.id]);
-    await controller().delete(saved.id);
+    expect(await controller().delete(saved), isTrue);
     expect(await ids(), isEmpty);
+    expect(store.entries, isEmpty);
+    expect(await controller().delete(saved), isFalse);
+    expect(await controller().saveChanges(saved), isFalse);
     expect(store.entries, isEmpty);
   });
 
@@ -64,7 +75,7 @@ void main() {
       throwsA(isA<MealLogWriteException>()),
     );
     await expectLater(
-      controller().delete(saved.id),
+      controller().delete(saved),
       throwsA(isA<MealLogWriteException>()),
     );
     expect(await ids(), [saved.id]);
@@ -89,13 +100,27 @@ void main() {
     },
   );
 
-  test('only today\'s entries are listed', () async {
+  test('an entry from yesterday can be edited and deleted', () async {
     final old = await controller().save(ScriptedMealEstimator.meal());
     now = DateTime(2026, 12, 21, 8);
     container.invalidate(mealLogTodayProvider);
     expect(await ids(), isEmpty);
-    // Yesterday's entry is not deletable from today's list.
-    await controller().delete(old.id);
+
+    now = DateTime(2026, 12, 21, 9);
+    expect(await controller().saveChanges(old), isTrue);
+    expect(store.entries.single.dateKey, '2026-12-20');
+    expect(store.entries.single.updatedAt, now.toUtc());
+    expect(await ids(), isEmpty);
+
+    expect(await controller().delete(old), isTrue);
+    expect(store.entries, isEmpty);
+  });
+
+  test('only today\'s entries are listed', () async {
+    await controller().save(ScriptedMealEstimator.meal());
+    now = DateTime(2026, 12, 21, 8);
+    container.invalidate(mealLogTodayProvider);
+    expect(await ids(), isEmpty);
     expect(store.entries, hasLength(1));
   });
 }

@@ -109,5 +109,6 @@
     "placeholders": {"count": {"type": "int"}}
   },
   "logSaveFailed": "Couldn't save. Try again.",
-  "logLoadFailed": "Couldn't load your log."
+  "logLoadFailed": "Couldn't load your log.",
+  "logEntryGone": "That meal is no longer in your log."
 }

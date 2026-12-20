@@ -64,6 +64,55 @@ void main() {
     expect(names(), ['2026-12.json']);
   });
 
+  test(
+    'deleting the last entry of a month leaves a valid empty month',
+    () async {
+      final store = MealLogStore(root);
+      await store.upsert(entry('a'));
+      await store.delete('a', '2026-12');
+      expect(await MealLogStore(root).month('2026-12'), isEmpty);
+      expect(
+        decodeMonth(File('${root.path}/2026-12.json').readAsStringSync()),
+        isA<MealLogOk>(),
+      );
+      expect(names(), ['2026-12.json']);
+    },
+  );
+
+  test(
+    'editing an entry of an earlier month rewrites only that month',
+    () async {
+      final store = MealLogStore(root);
+      await store.upsert(entry('old', dateKey: '2026-11-30'));
+      await store.upsert(entry('new'));
+      final nov = File('${root.path}/2026-11.json');
+      final dec = File('${root.path}/2026-12.json').readAsStringSync();
+      await store.upsert(
+        entry(
+          'old',
+          dateKey: '2026-11-30',
+        ).copyWith(updatedAt: DateTime.utc(2026, 12, 20, 13)),
+      );
+      expect(File('${root.path}/2026-12.json').readAsStringSync(), dec);
+      expect(nov.existsSync(), isTrue);
+      expect(await store.month('2026-11'), hasLength(1));
+    },
+  );
+
+  test('100 entries round-trip, interleaved with deletes', () async {
+    final store = MealLogStore(root);
+    await Future.wait([
+      for (var i = 0; i < 100; i++)
+        store.upsert(entry('e$i', at: DateTime.utc(2026, 12, 20, 0, 0, i))),
+    ]);
+    await Future.wait([
+      for (var i = 0; i < 100; i += 2) store.delete('e$i', '2026-12'),
+    ]);
+    final left = await MealLogStore(root).month('2026-12');
+    expect(left, hasLength(50));
+    expect(left.first.id, 'e1');
+  });
+
   test('deleting an unknown id changes nothing', () async {
     final store = MealLogStore(root);
     await store.upsert(entry('a'));

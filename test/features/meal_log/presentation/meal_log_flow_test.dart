@@ -167,6 +167,18 @@ void main() {
     expect(store.entries, hasLength(1));
   });
 
+  testWidgets('deleting a meal already gone says so', (tester) async {
+    final store = await savedMeal(tester);
+    await openEntry(tester);
+    store.entries.clear();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(dialogDelete());
+    await tester.pumpAndSettle();
+    expect(find.text('That meal is no longer in your log.'), findsOneWidget);
+    expect(find.text('Couldn\'t save. Try again.'), findsNothing);
+  });
+
   MealEntry seeded(String id, DateTime at, MealEstimate meal) => MealEntry(
     id: id,
     eatenAt: at.toUtc(),

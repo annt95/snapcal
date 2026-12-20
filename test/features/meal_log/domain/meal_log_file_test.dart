@@ -22,6 +22,21 @@ MealEntry entry(String id, {String dateKey = '2026-12-20', DateTime? at}) {
 List<MealEntry> ok(MealLogDecode d) => (d as MealLogOk).entries;
 
 void main() {
+  test('an entry holds no photo or image bytes', () {
+    final json = entry('a').toJson();
+    expect(json.keys.toSet(), {
+      'id',
+      'eatenAt',
+      'dateKey',
+      'meal',
+      'updatedAt',
+    });
+    final text = jsonEncode(json).toLowerCase();
+    for (final word in ['photo', 'image', 'bytes', 'base64', 'thumbnail']) {
+      expect(text, isNot(contains(word)));
+    }
+  });
+
   test('encode then decode keeps every entry', () {
     final a = entry('a');
     final b = entry('b', at: DateTime.utc(2026, 12, 20, 18));

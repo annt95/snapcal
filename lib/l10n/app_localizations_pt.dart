@@ -368,4 +368,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get logLoadFailed => 'Couldn\'t load your log.';
+
+  @override
+  String get logEntryGone => 'That meal is no longer in your log.';
 }

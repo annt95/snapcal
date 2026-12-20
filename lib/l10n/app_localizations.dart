@@ -709,6 +709,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load your log.'**
   String get logLoadFailed;
+
+  /// No description provided for @logEntryGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That meal is no longer in your log.'**
+  String get logEntryGone;
 }
 
 class _AppLocalizationsDelegate

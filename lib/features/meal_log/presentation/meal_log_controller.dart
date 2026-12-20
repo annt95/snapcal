@@ -48,26 +48,34 @@ class MealLogController extends AsyncNotifier<List<MealEntry>> {
   }
 
   /// Replaces an entry's meal (same id, same day). Not `update`: that name
-  /// belongs to AsyncNotifier.
-  Future<void> saveChanges(MealEntry entry) async {
+  /// belongs to AsyncNotifier. Acts on the entry's own month, not today's
+  /// list, so a screen left open across midnight still works. Returns false
+  /// when the entry is no longer in the log; nothing is written then.
+  Future<bool> saveChanges(MealEntry entry) async {
+    final store = ref.read(mealLogStoreProvider);
+    if (!await _exists(entry)) return false;
     final now = ref.read(mealLogClockProvider)();
-    await ref
-        .read(mealLogStoreProvider)
-        .upsert(entry.copyWith(updatedAt: now.toUtc()));
+    await store.upsert(entry.copyWith(updatedAt: now.toUtc()));
     state = AsyncData(await _readToday());
+    return true;
   }
 
-  /// Deletes one of today's entries; an unknown id changes nothing.
-  Future<void> delete(String id) async {
-    final entries = await future;
-    for (final e in entries) {
-      if (e.id != id) continue;
-      await ref
-          .read(mealLogStoreProvider)
-          .delete(id, monthOfDateKey(e.dateKey));
-      state = AsyncData(await _readToday());
-      return;
-    }
+  /// Deletes [entry] from its own day's month, whichever day that is. Returns
+  /// false when it is no longer in the log.
+  Future<bool> delete(MealEntry entry) async {
+    if (!await _exists(entry)) return false;
+    await ref
+        .read(mealLogStoreProvider)
+        .delete(entry.id, monthOfDateKey(entry.dateKey));
+    state = AsyncData(await _readToday());
+    return true;
+  }
+
+  Future<bool> _exists(MealEntry entry) async {
+    final month = await ref
+        .read(mealLogStoreProvider)
+        .month(monthOfDateKey(entry.dateKey));
+    return month.any((e) => e.id == entry.id);
   }
 }
 
