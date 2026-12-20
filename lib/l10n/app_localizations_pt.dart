@@ -130,6 +130,44 @@ class AppLocalizationsPt extends AppLocalizations {
   String get disclaimerShort => 'Estimates only. Not medical advice.';
 
   @override
+  String get portionSmall => 'Small';
+
+  @override
+  String get portionRegular => 'Regular';
+
+  @override
+  String get portionLarge => 'Large';
+
+  @override
+  String get portionGrams => 'Set grams';
+
+  @override
+  String get portionGramsHint => 'Grams for this item';
+
+  @override
+  String get itemRename => 'Rename';
+
+  @override
+  String get itemRemove => 'Remove';
+
+  @override
+  String get estimateTotal => 'Total (estimate)';
+
+  @override
+  String get confidenceLow =>
+      'Hard to tell from this photo, so the range is wide.';
+
+  @override
+  String get disclaimerLong =>
+      'SnapCal shows estimates from a photo. They can be wrong. SnapCal is not medical advice and does not diagnose or treat any condition. Talk to a health professional for advice about your diet.';
+
+  @override
+  String get editReset => 'Undo changes';
+
+  @override
+  String get actionDone => 'Done';
+
+  @override
   String get paywallTitle => 'SnapCal Pro';
 
   @override
