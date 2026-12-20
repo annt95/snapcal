@@ -23,6 +23,7 @@ Future<ProviderContainer> makeContainer(
   ScriptedMealEstimator estimator, {
   int used = 0,
   bool isPro = false,
+  List<Override> extraOverrides = const [],
 }) async {
   final prefs = isPro
       ? await proPrefs({
@@ -43,6 +44,7 @@ Future<ProviderContainer> makeContainer(
       revenueCatServiceProvider.overrideWithValue(FakeRevenueCatService()),
       clockProvider.overrideWithValue(() => _now),
       mealEstimatorProvider.overrideWithValue(estimator),
+      ...extraOverrides,
     ],
   );
   addTearDown(container.dispose);
@@ -189,6 +191,51 @@ void main() {
     await run;
     expect(usedScans(c), 0);
   });
+
+  test('disposed right after the estimator completes: still counted', () async {
+    final gate = Completer<void>();
+    final estimator = ScriptedMealEstimator(gate: gate);
+    final c = await makeContainer(estimator);
+    final photo = newPhoto();
+    final provider = estimateControllerProvider(photo);
+    final sub = c.listen(provider, (_, _) {});
+    final run = c.read(provider.notifier).run(locale: 'en');
+    gate.complete();
+    // Let the estimator return and the controller reach the persist wait,
+    // then drop the screen before the state is set.
+    await Future<void>.delayed(Duration.zero);
+    sub.close();
+    await run;
+    expect(usedScans(c), 1);
+  });
+
+  test(
+    'a failing persist still shows the estimate and keeps the count',
+    () async {
+      final c = await makeContainer(
+        ScriptedMealEstimator(),
+        extraOverrides: [
+          scanCounterProvider.overrideWith(_PersistFailsCounter.new),
+        ],
+      );
+      final photo = newPhoto();
+      await controllerFor(c, photo).run(locale: 'en');
+      expect(c.read(estimateControllerProvider(photo)), isA<EstimateReady>());
+      expect(usedScans(c), 1);
+    },
+  );
+
+  test('run is ignored once the estimate is ready', () async {
+    final estimator = ScriptedMealEstimator();
+    final c = await makeContainer(estimator);
+    final photo = newPhoto();
+    final ctrl = controllerFor(c, photo);
+    await ctrl.run(locale: 'en');
+    await ctrl.run(locale: 'en');
+    expect(c.read(estimateControllerProvider(photo)), isA<EstimateReady>());
+    expect(estimator.photos, hasLength(1));
+    expect(usedScans(c), 1);
+  });
 }
 
 class _ThrowingEstimator extends ScriptedMealEstimator {
@@ -198,4 +245,9 @@ class _ThrowingEstimator extends ScriptedMealEstimator {
     required String locale,
     CancelToken? cancel,
   }) async => throw StateError('boom');
+}
+
+class _PersistFailsCounter extends ScanCounterController {
+  @override
+  Future<void> whenPersisted() => Future<void>.error(StateError('disk full'));
 }

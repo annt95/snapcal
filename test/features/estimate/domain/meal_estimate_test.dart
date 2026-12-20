@@ -53,4 +53,67 @@ void main() {
     expect(b.kcal, a.kcal);
     expect(b.portion, 1.0);
   });
+
+  group('fromJson rejects corrupt data with FormatException', () {
+    Map<String, dynamic> good() =>
+        jsonDecode(
+              jsonEncode(
+                MealEstimate(
+                  items: [item('a', 100, 200)],
+                  confidence: EstimateConfidence.low,
+                ).toJson(),
+              ),
+            )
+            as Map<String, dynamic>;
+
+    void expectBad(void Function(Map<String, dynamic> m) mutate) {
+      final m = good();
+      mutate(m);
+      expect(() => MealEstimate.fromJson(m), throwsFormatException);
+    }
+
+    Map<String, dynamic> firstItem(Map<String, dynamic> m) =>
+        (m['items'] as List).first as Map<String, dynamic>;
+
+    test('bad confidence', () => expectBad((m) => m['confidence'] = 'sure'));
+    test(
+      'confidence of the wrong type',
+      () => expectBad((m) => m['confidence'] = 3),
+    );
+    test('items missing', () => expectBad((m) => m.remove('items')));
+    test('items empty', () => expectBad((m) => m['items'] = <Object>[]));
+    test(
+      'too many items',
+      () => expectBad((m) => m['items'] = List.filled(13, firstItem(m))),
+    );
+    test('item not an object', () => expectBad((m) => m['items'] = [1]));
+    test(
+      'name of the wrong type',
+      () => expectBad((m) => firstItem(m)['name'] = 5),
+    );
+    test(
+      'name empty after cleaning',
+      () => expectBad((m) => firstItem(m)['name'] = '\u200B '),
+    );
+    test(
+      'range not a pair',
+      () => expectBad((m) => firstItem(m)['kcal'] = [1]),
+    );
+    test(
+      'range not numeric',
+      () => expectBad((m) => firstItem(m)['kcal'] = ['a', 2]),
+    );
+    test('negative', () => expectBad((m) => firstItem(m)['kcal'] = [-1, 2]));
+    test('reversed', () => expectBad((m) => firstItem(m)['kcal'] = [5, 2]));
+    test(
+      'past the bound',
+      () => expectBad((m) => firstItem(m)['kcal'] = [1, 5001]),
+    );
+    test('portion zero', () => expectBad((m) => firstItem(m)['portion'] = 0));
+    test('portion huge', () => expectBad((m) => firstItem(m)['portion'] = 1e9));
+    test(
+      'portion of the wrong type',
+      () => expectBad((m) => firstItem(m)['portion'] = 'x'),
+    );
+  });
 }

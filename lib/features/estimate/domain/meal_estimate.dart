@@ -1,4 +1,27 @@
+import 'package:snapcal/features/estimate/domain/estimate_bounds.dart';
+import 'package:snapcal/features/estimate/domain/estimate_name.dart';
 import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
+
+/// Largest portion scale a stored item may carry.
+const double kMaxPortion = 10;
+
+/// Reads a stored range. Stored data was already widened and rounded, so this
+/// only checks it: a corrupt log entry must be a [FormatException], never a
+/// crash or an assert.
+NutrientRange _storedRange(Object? pair, double max) {
+  if (pair is! List || pair.length != 2) {
+    throw const FormatException('range must be a pair');
+  }
+  final a = pair[0];
+  final b = pair[1];
+  if (a is! num || b is! num) throw const FormatException('range not numeric');
+  final lo = a.toDouble();
+  final hi = b.toDouble();
+  if (!lo.isFinite || !hi.isFinite || lo < 0 || hi > max || lo > hi) {
+    throw const FormatException('range out of bounds');
+  }
+  return NutrientRange(lo, hi);
+}
 
 enum EstimateConfidence { low, medium, high }
 
@@ -15,23 +38,27 @@ class EstimatedItem {
     this.portion = 1.0,
   });
 
+  /// Throws [FormatException] on anything off-type or out of bounds.
   factory EstimatedItem.fromJson(Map<String, dynamic> json) {
-    NutrientRange range(String key) {
-      final pair = json[key] as List<dynamic>;
-      return NutrientRange(
-        (pair[0] as num).toDouble(),
-        (pair[1] as num).toDouble(),
-      );
+    final name = json['name'];
+    if (name is! String) throw const FormatException('name must be a string');
+    final clean = cleanItemName(name);
+    if (clean.isEmpty) throw const FormatException('name is empty');
+    final portion = json['portion'] ?? 1.0;
+    if (portion is! num ||
+        !portion.isFinite ||
+        portion <= 0 ||
+        portion > kMaxPortion) {
+      throw const FormatException('bad portion');
     }
-
     return EstimatedItem(
-      name: json['name'] as String,
-      grams: range('grams'),
-      kcal: range('kcal'),
-      protein: range('protein'),
-      carbs: range('carbs'),
-      fat: range('fat'),
-      portion: (json['portion'] as num?)?.toDouble() ?? 1.0,
+      name: clean,
+      grams: _storedRange(json['grams'], kMaxGramsPerItem),
+      kcal: _storedRange(json['kcal'], kMaxKcalPerItem),
+      protein: _storedRange(json['protein'], kMaxMacroGramsPerItem),
+      carbs: _storedRange(json['carbs'], kMaxMacroGramsPerItem),
+      fat: _storedRange(json['fat'], kMaxMacroGramsPerItem),
+      portion: portion.toDouble(),
     );
   }
 
@@ -91,13 +118,26 @@ class NutrientTotals {
 class MealEstimate {
   const MealEstimate({required this.items, required this.confidence});
 
-  factory MealEstimate.fromJson(Map<String, dynamic> json) => MealEstimate(
-    items: [
-      for (final item in json['items'] as List<dynamic>)
-        EstimatedItem.fromJson(item as Map<String, dynamic>),
-    ],
-    confidence: EstimateConfidence.values.byName(json['confidence'] as String),
-  );
+  /// Throws [FormatException] on anything off-type or out of bounds.
+  factory MealEstimate.fromJson(Map<String, dynamic> json) {
+    final raw = json['items'];
+    if (raw is! List || raw.isEmpty || raw.length > kMaxItems) {
+      throw const FormatException('items must be 1..$kMaxItems entries');
+    }
+    final confidence = EstimateConfidence.values
+        .asNameMap()[json['confidence']];
+    if (confidence == null) throw const FormatException('bad confidence');
+    return MealEstimate(
+      items: [
+        for (final item in raw)
+          if (item is Map<String, dynamic>)
+            EstimatedItem.fromJson(item)
+          else
+            throw const FormatException('item must be an object'),
+      ],
+      confidence: confidence,
+    );
+  }
 
   final List<EstimatedItem> items;
   final EstimateConfidence confidence;

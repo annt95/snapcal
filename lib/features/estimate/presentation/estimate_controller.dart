@@ -66,7 +66,7 @@ class EstimateController
 
   /// Starts (or retries) the estimate. Ignored while one is already running.
   Future<void> run({required String locale}) async {
-    if (_running || _disposed) return;
+    if (_running || _disposed || state is EstimateReady) return;
     _running = true;
     state = const EstimateLoading();
     // Check and reserve in one synchronous block: Dart cannot interleave a
@@ -83,10 +83,16 @@ class EstimateController
       final estimate = await ref
           .read(mealEstimatorProvider)
           .estimate(arg, locale: locale, cancel: token);
-      if (_disposed) return;
-      // Counted: keep the reservation, and wait until it is on disk.
+      // Counted from here on, even if the screen is already gone: the call
+      // succeeded, so the reservation must not be given back on dispose.
       _reserved = false;
-      await _counter.whenPersisted();
+      if (_disposed) return;
+      try {
+        await _counter.whenPersisted();
+      } catch (_) {
+        // The scan is counted in memory; showing the estimate beats a false
+        // "server" error for a scan that was already used.
+      }
       if (_disposed) return;
       state = EstimateReady(estimate);
     } on EstimateFailure catch (e) {

@@ -261,4 +261,87 @@ void main() {
       );
     });
   });
+
+  group('name cleaning', () {
+    String nameOf(String raw) =>
+        successOf(bodyWith({'name': raw})).items.single.name;
+
+    test('bidi overrides and isolates are stripped', () {
+      expect(nameOf('a\u202Eb\u202Ac\u2066d\u2069e'), 'abcde');
+    });
+
+    test('zero-width characters and control characters are stripped', () {
+      expect(nameOf('\u200Bph\u200C\u200Do\uFEFF\n\t'), 'pho');
+    });
+
+    test('a name of only unsafe characters is dropped (not food)', () {
+      final body = bodyWith({'name': '\u202E\u200B'});
+      expect(parseEstimateResponse(body), isA<EstimateNotFood>());
+    });
+
+    test('the cut counts code points, so emoji are kept whole', () {
+      final name = '\u{1F35C}' * 100;
+      final cut = nameOf(name);
+      expect(cut.runes.length, 80);
+      expect(cut, '\u{1F35C}' * 80);
+    });
+  });
+
+  group('QA edges', () {
+    test('a cut name never ends in half a surrogate pair', () {
+      // 79 ASCII characters then an emoji (2 UTF-16 units) straddling the cut.
+      final name = '${'x' * 79}\u{1F35C}tail';
+      final cut = successOf(bodyWith({'name': name})).items.single.name;
+      for (var i = 0; i < cut.length; i++) {
+        final u = cut.codeUnitAt(i);
+        final isHigh = u >= 0xD800 && u <= 0xDBFF;
+        final isLow = u >= 0xDC00 && u <= 0xDFFF;
+        if (isHigh) {
+          expect(i + 1 < cut.length, isTrue, reason: 'lone high surrogate');
+          final n = cut.codeUnitAt(i + 1);
+          expect(n >= 0xDC00 && n <= 0xDFFF, isTrue);
+          i++;
+        } else {
+          expect(isLow, isFalse, reason: 'lone low surrogate');
+        }
+      }
+    });
+
+    test('any single-point kcal ends up at least +-20% wide, outward only', () {
+      for (var v = 1; v <= 5000; v++) {
+        final r = successOf(
+          bodyWith({
+            'kcal': [v, v],
+          }),
+        ).items.single.kcal;
+        expect(r.low, lessThanOrEqualTo(v * 0.8 + 1e-6), reason: 'v=$v');
+        expect(r.high, greaterThanOrEqualTo(v * 1.2 - 1e-6), reason: 'v=$v');
+        expect(r.low % 10, 0, reason: 'v=$v');
+        expect(r.high % 10, 0, reason: 'v=$v');
+      }
+    });
+
+    test('a reversed pair is repaired before bounds apply', () {
+      final r = successOf(
+        bodyWith({
+          'kcal': [5000, 100],
+        }),
+      ).items.single.kcal;
+      expect(r.low, lessThanOrEqualTo(100));
+      expect(r.high, greaterThanOrEqualTo(5000));
+    });
+
+    test('wrong types are rejected as server', () {
+      for (final bad in ['"350"', 'null', 'true', '{}']) {
+        final body =
+            '{"v":1,"status":"ok","confidence":"low","items":[{"name":"a",'
+            '"grams":[$bad,5],"kcal":[1,2],"protein":[1,2],"carbs":[1,2],'
+            '"fat":[1,2]}]}';
+        expect(failureOf(body), EstimateFailureKind.server, reason: bad);
+      }
+      expect(failureOf(''), EstimateFailureKind.server);
+      expect(failureOf('[]'), EstimateFailureKind.server);
+      expect(failureOf('null'), EstimateFailureKind.server);
+    });
+  });
 }

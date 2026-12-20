@@ -45,7 +45,13 @@ class _MealResultScreenState extends ConsumerState<MealResultScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    // widget.photo is the controller's family key: it must stay the same
+    // object across builds (never rebuilt from the bytes here), or every build
+    // would start a new estimate.
     final provider = estimateControllerProvider(widget.photo);
+    final media = MediaQuery.of(context);
+    // Decode at screen size, not at the photo's ~1024 px, to keep memory low.
+    final cacheWidth = (media.size.width * media.devicePixelRatio).round();
     ref.listen(provider, (previous, next) {
       if (next is EstimateFailed && next.kind == EstimateFailureKind.quota) {
         unawaited(openPaywall(context, PaywallSource.scanLimit));
@@ -61,6 +67,7 @@ class _MealResultScreenState extends ConsumerState<MealResultScreen> {
             borderRadius: BorderRadius.circular(12),
             child: Image.memory(
               widget.photo.jpeg,
+              cacheWidth: cacheWidth,
               fit: BoxFit.cover,
               semanticLabel: l.mealPhotoSemantics,
               errorBuilder: (_, _, _) => const SizedBox(

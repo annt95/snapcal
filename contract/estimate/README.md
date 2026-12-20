@@ -17,10 +17,15 @@ X-SnapCal-Dev-Token: {token}        (Phase 1 only, see below)
 <JPEG bytes, at most 1,048,576>
 ```
 
-`locale` is the app language (`en`, `vi`, `id`, `es`, `pt`); item names come
-back in that language. `X-SnapCal-Dev-Token` is a guard against a leaked URL,
-not a secret (it ships in a debug build); Phase 3 replaces it with the user's
-entitlement and Play Integrity.
+`locale` is the app language, whitelisted to `en`, `vi`, `id`, `es`, `pt`;
+anything else is treated as `en`. Item names come back in that language.
+
+`X-SnapCal-Dev-Token` ships in the debug APK, so anyone who unpacks the app can
+read it: it is only a guard against a leaked URL until Phase 3 replaces it with
+the user's entitlement and Play Integrity. It is not a secret.
+
+The app reads at most 64 KiB of any response body (SNC-07c) and treats a longer
+one as a `server` failure; the proxy never sends more than that.
 
 ## 200 responses
 

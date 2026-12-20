@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:snapcal/features/estimate/domain/estimate_bounds.dart';
 import 'package:snapcal/features/estimate/domain/estimate_failure.dart';
+import 'package:snapcal/features/estimate/domain/estimate_name.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
 
@@ -64,7 +65,7 @@ EstimateOutcome _parseOk(Map<String, dynamic> json) {
     final name = raw['name'];
     if (name is! String) throw _server;
     final item = EstimatedItem(
-      name: _cleanName(name),
+      name: cleanItemName(name),
       grams: _range(raw['grams'], kMaxGramsPerItem, kGramsRoundStep),
       kcal: _range(raw['kcal'], kMaxKcalPerItem, kKcalRoundStep),
       protein: _range(raw['protein'], kMaxMacroGramsPerItem, kMacroRoundStep),
@@ -75,12 +76,6 @@ EstimateOutcome _parseOk(Map<String, dynamic> json) {
   }
   if (items.isEmpty) return const EstimateNotFood();
   return EstimateSuccess(MealEstimate(items: items, confidence: confidence));
-}
-
-String _cleanName(String name) {
-  final trimmed = name.trim();
-  if (trimmed.length <= kMaxNameLength) return trimmed;
-  return trimmed.substring(0, kMaxNameLength).trimRight();
 }
 
 NutrientRange _range(Object? pair, double max, double step) {
