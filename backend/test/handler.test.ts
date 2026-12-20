@@ -109,7 +109,7 @@ test('upstream abort => 504 upstream_timeout', async () => {
       new Promise<Response>((_, reject) => {
         init.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')));
       }),
-    { ...GOOD_ENV, GEMINI_TIMEOUT_MS: '20' },
+    { ...GOOD_ENV, GEMINI_TIMEOUT_MS: '1000' },
   );
   const res = await createEstimateHandler(deps)(post(jpeg()));
   assert.equal(res.status, 504);
@@ -168,7 +168,7 @@ test('request: URL uses GEMINI_MODEL, key only in header, structured output aske
   const parsed = JSON.parse(body);
   assert.equal(parsed.generationConfig.responseMimeType, 'application/json');
   assert.ok(parsed.generationConfig.responseJsonSchema);
-  assert.equal(parsed.generationConfig.thinkingConfig.thinkingLevel, 'low');
+  assert.equal(parsed.generationConfig.thinkingConfig.thinkingLevel, 'LOW');
   assert.equal(parsed.contents[0].parts[1].inlineData.mimeType, 'image/jpeg');
 });
 

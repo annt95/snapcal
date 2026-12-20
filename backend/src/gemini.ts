@@ -52,7 +52,7 @@ export function buildGeminiRequest(image: Uint8Array, locale: Locale): object {
     generationConfig: {
       responseMimeType: 'application/json',
       responseJsonSchema: MODEL_RESPONSE_SCHEMA,
-      thinkingConfig: { thinkingLevel: 'low' },
+      thinkingConfig: { thinkingLevel: 'LOW' },
       maxOutputTokens: MAX_OUTPUT_TOKENS,
     },
   };

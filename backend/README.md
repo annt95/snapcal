@@ -13,7 +13,7 @@ dependencies (dev only: `typescript`, `@types/node`).
 | `GEMINI_MODEL` | Model ID, e.g. `gemini-3.1-pro-preview`. No default in code; check the ID in Google's docs (preview IDs get renamed). |
 | `ESTIMATE_ENABLED` | `1` to switch on. Anything else answers 503 `disabled`, so a fresh deploy costs nothing. |
 | `PROXY_DEV_TOKEN` | Any long random string. Missing = 500 `misconfigured`. |
-| `GEMINI_TIMEOUT_MS` | Optional, default `45000`. `maxDuration` in `vercel.json` is 60 s. |
+| `GEMINI_TIMEOUT_MS` | Optional, default `30000`, clamped to 1000..55000 so it always ends before `maxDuration` (60 s in `vercel.json`). |
 
 ### About `PROXY_DEV_TOKEN`
 
@@ -22,6 +22,16 @@ it only guards against a leaked URL, not against a determined attacker who
 unpacks the APK. Phase 3 replaces it with RevenueCat entitlement, Play
 Integrity and quotas. Until then the endpoint can spend your Gemini money:
 set a Google Cloud billing budget alert and keep the URL out of public builds.
+
+## Checks
+
+`npm run lint` is a TypeScript type check (`tsc --noEmit`); there is no ESLint.
+`npm test` compiles and runs the Node test runner.
+
+## Cost note
+
+Thinking tokens are billed as output tokens. The structured log line carries
+the token counts per scan, so read the real cost per scan from there.
 
 ## Deploy (An)
 

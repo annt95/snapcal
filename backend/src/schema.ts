@@ -13,7 +13,7 @@ export const MODEL_RESPONSE_SCHEMA = {
       items: {
         type: 'object',
         properties: {
-          name: { type: 'string' },
+          name: { type: 'string', maxLength: 80 },
           grams_low: num,
           grams_high: num,
           kcal_low: num,

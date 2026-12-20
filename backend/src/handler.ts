@@ -63,6 +63,8 @@ export function createEstimateHandler(deps: Deps): (request: Request) => Promise
 
       const auth = await deps.authorize(request, cfg);
       if (!auth.ok) return fail(auth.code);
+      // After auth so an unauthenticated caller cannot learn whether the proxy is on.
+      if (!cfg.enabled) return fail('disabled');
 
       const type = (request.headers.get('content-type') ?? '').split(';')[0]?.trim().toLowerCase();
       if (type !== 'image/jpeg') return fail('unsupported_media_type');

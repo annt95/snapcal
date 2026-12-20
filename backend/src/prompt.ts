@@ -20,7 +20,8 @@ export function parseLocale(raw: string | null): Locale {
 export function buildPrompt(locale: Locale): string {
   return [
     'You estimate the nutrition of a meal from one photo.',
-    'List each distinct food or drink item you can see.',
+    'List each distinct food or drink item you can see, at most 12 items.',
+    'Group small garnishes and condiments into one item. Keep item names short.',
     'For every item give low and high estimates of grams, kcal, protein, carbs and fat (grams of each macro).',
     'Include cooking oil, sauces and dressings in the estimate.',
     'When you are unsure, make the range wider rather than guessing a single number.',
