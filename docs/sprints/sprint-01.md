@@ -72,7 +72,7 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
   Kết quả: PR #13.
 - [x] **SNC-10** [swarm] Tổng kết ngày: tổng khoảng calo + macro, chữ và màu trung tính
   (không cảnh báo đỏ "vượt"), chế độ "ẩn số".
-  Kết quả: PR snc-10-day-summary.
+  Kết quả: PR #14.
 - [ ] **SNC-11** [swarm] Onboarding: cổng tuổi 18+, disclaimer, mục tiêu tuỳ chọn không bao
   giờ gợi ý dưới 1.200 kcal; mục tiêu thấp do người dùng nhập phải có cảnh báo + xác nhận.
   Cài đặt có link tài nguyên hỗ trợ.
