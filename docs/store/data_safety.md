@@ -1,15 +1,14 @@
 # SnapCal — Google Play Data Safety Answer Sheet (draft)
 
-> **TODO:** pick Variant A or Variant B once `docs/pipeline/00-brief.md` decides how food
-> is recognised, then delete the other one. Re-check the final wording before Play
-> submission.
+> Food recognition is cloud AI through our proxy (decided in `docs/pipeline/00-brief.md`),
+> so this sheet describes that design. Re-check the final wording before Play submission.
 
 Because SnapCal ships **RevenueCat (`purchases_flutter`)**, the form can **never** say
 "No data collected", in either variant.
 
 ---
 
-## Common to both variants
+## Always
 
 ### Financial info → Purchase history
 - **Collected:** Yes · **Shared:** No (RevenueCat / Google Play Billing act as service providers)
@@ -23,7 +22,7 @@ Because SnapCal ships **RevenueCat (`purchases_flutter`)**, the form can **never
 - **Purposes:** App functionality (entitlement check)
 
 ### Meal log, targets, age gate answer
-- Stored **only on the device**. Not sent anywhere in either variant, so **not declared**.
+- Stored **only on the device**. Not sent anywhere, so **not declared**.
   If a later feature syncs or backs up the log, update this sheet in the same PR.
 
 ### Camera
@@ -36,30 +35,38 @@ Because SnapCal ships **RevenueCat (`purchases_flutter`)**, the form can **never
 
 ---
 
-## Variant A — cloud AI through our backend proxy
+## Meal photo through our backend proxy
 
-Our app sends the meal photo to **our proxy**, which forwards it to the AI provider and
-returns the estimate.
+The app sends the meal photo (a JPEG of at most 1 MiB, no EXIF / GPS) over HTTPS to **our
+proxy** (Vercel Functions, Singapore region), which forwards it to **Google Gemini** to
+produce the estimate and returns the result to the device. The proxy stores nothing and
+never logs the photo or the response body.
 
 ### Photos and videos → Photos
 - **Collected:** Yes (the meal photo the user chooses to scan)
-- **Shared:** No if the AI provider acts as our service provider under its terms (check
-  the provider's data terms; if it may keep or train on photos, answer **Shared: Yes**)
-- **Processed ephemerally:** Yes **only if** the proxy and provider do not store the photo
-  (proxy must not log or keep images — confirm the provider's retention setting)
+- **Shared:** No. Google acts as our service provider on the paid Gemini tier. An re-checks
+  Google's paid-tier data terms (retention, no training on prompts) before submission; if
+  they allow either, answer **Shared: Yes**.
+- **Processed ephemerally:** Yes (proxy stores nothing; the result is returned and kept
+  only on the device)
 - **Required or optional:** Required to use the scan feature (manual entry works without it)
 - **Purposes:** App functionality
 
-### Health and fitness (to decide)
-- TODO: decide with An whether meal / calorie estimates returned by the proxy count as
-  "Health info" or "Fitness info". If the proxy only returns them and stores nothing,
-  likely processed ephemerally; confirm with Play's current definitions.
+### Health and fitness
+- **Not collected:** the calorie and macro estimate is only returned to the device and
+  stored there. TODO (An): confirm against Play's current definition of Health info.
 
-### Extra for the entitlement check
-- The proxy receives the anonymous RevenueCat App User ID to check Pro and the scan limit
-  (already declared under Device or other IDs; add the proxy to the description).
+### Network logs on the platform
+- Vercel's platform logs record the request's IP address, path and query string (the query
+  holds only the app language) and the status for a limited time. They never contain the
+  photo. Mention this in the privacy policy and check it against the form before
+  submission (App activity / Device or other IDs: not collected by us beyond this).
 
-### Permissions (Variant A)
+### Extra for the entitlement check (Phase 3)
+- The proxy will receive the anonymous RevenueCat App User ID to check Pro and the scan
+  limit (already declared under Device or other IDs; add the proxy to the description).
+
+### Permissions
 | Permission | Purpose |
 |---|---|
 | `android.permission.CAMERA` | In-app capture only |
@@ -67,33 +74,11 @@ returns the estimate.
 | `android.permission.ACCESS_NETWORK_STATE` | Connectivity checks |
 | `com.android.vending.BILLING` | Google Play Billing |
 
-Marketing copy must **not** say "photos never leave your phone" in this variant.
+Marketing copy must **not** say "photos never leave your phone".
 
 ---
 
-## Variant B — on-device model
-
-The photo is analysed **on the device**; it is never uploaded.
-
-- **Photos and videos:** UNCHECKED (never transmitted).
-- **Health and fitness:** UNCHECKED (estimates stay on the device).
-- If the model or its runtime (e.g. a Google Play services module) sends diagnostics,
-  declare **App info and performance → Diagnostics** like FitPix did for ML Kit; check
-  that SDK's data disclosure.
-
-### Permissions (Variant B)
-| Permission | Purpose |
-|---|---|
-| `android.permission.CAMERA` | In-app capture only |
-| `android.permission.INTERNET` | RevenueCat (and model download, if any) |
-| `android.permission.ACCESS_NETWORK_STATE` | Connectivity checks |
-| `com.android.vending.BILLING` | Google Play Billing |
-
-Marketing copy may say "photos never leave your phone".
-
----
-
-## Both variants — never requested
+## Never requested
 
 `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, `READ_MEDIA_VISUAL_USER_SELECTED`,
 `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`, `MANAGE_EXTERNAL_STORAGE`,

@@ -246,14 +246,38 @@ void main() {
     expect(found, isEmpty);
   });
 
-  test('FR-TRK-06: lib has no HTTP, socket or WebSocket client', () {
+  test('FR-TRK-06: only http_meal_estimator.dart uses an HTTP, socket or '
+      'WebSocket client', () {
     final network = RegExp(
       r'HttpClient|\bSocket\b|WebSocket|package:http/|package:dio/',
     );
+    final offenders = {
+      for (final e in sources.entries)
+        if (e.value.any(network.hasMatch)) e.key,
+    };
+    expect(offenders, {'lib/features/estimate/data/http_meal_estimator.dart'});
+  });
+
+  test('no lib file calls the test-only HttpMealEstimator.forTest', () {
     final offenders = [
       for (final e in sources.entries)
-        for (final line in e.value)
-          if (network.hasMatch(line)) '${e.key}: ${line.trim()}',
+        if (e.key != 'lib/features/estimate/data/http_meal_estimator.dart' &&
+            e.value.any((l) => l.contains('HttpMealEstimator.forTest')))
+          e.key,
+    ];
+    expect(offenders, isEmpty);
+  });
+
+  test('no proxy URL or token default in lib', () {
+    final offenders = [
+      for (final e in sources.entries)
+        if (RegExp(
+          r"SNAPCAL_PROXY_(URL|TOKEN)'\s*,\s*defaultValue",
+        ).hasMatch(e.value.join('\n')))
+          e.key,
+      for (final e in sources.entries)
+        if (e.value.any((l) => RegExp(r'https://\S*vercel\.app').hasMatch(l)))
+          e.key,
     ];
     expect(offenders, isEmpty);
   });
@@ -357,12 +381,18 @@ void main() {
     },
   );
 
-  test('the Android manifest asks for no network, no media and no '
+  test('the Android manifest asks for the network, no media and no '
       'microphone permission, and the camera is optional', () {
     final manifest = File(
       'android/app/src/main/AndroidManifest.xml',
     ).readAsStringSync();
-    expect(manifest, isNot(contains('permission.INTERNET"')));
+    // Our own HTTP client needs it; not left to a plugin's manifest merge.
+    expect(
+      manifest,
+      contains(
+        '<uses-permission android:name="android.permission.INTERNET" />',
+      ),
+    );
     // Only ever present inside tools:node="remove" lines.
     for (final line in manifest.split(RegExp(r'\r?\n'))) {
       if (line.contains('READ_MEDIA_IMAGES') ||
@@ -440,6 +470,7 @@ void main() {
     };
     const mustHave = {
       'android.permission.CAMERA',
+      'android.permission.INTERNET',
       'com.android.vending.BILLING',
     };
 

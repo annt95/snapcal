@@ -50,6 +50,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeChooseFromGallery => 'Escolher da galeria';
 
   @override
+  String get photoUploadNotice =>
+      'Your photo is sent to our server and Google Gemini to estimate the meal. It isn\'t stored.';
+
+  @override
   String get mealPreviewTitle => 'Sua refeição';
 
   @override

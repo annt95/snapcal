@@ -11,6 +11,7 @@
   "homeScansLeft": "{count, plural, =1{Te queda 1 escaneo con IA gratis hoy} other{Te quedan {count} escaneos con IA gratis hoy}}",
   "homeTakePhoto": "Hacer una foto",
   "homeChooseFromGallery": "Elegir de la galería",
+  "photoUploadNotice": "Your photo is sent to our server and Google Gemini to estimate the meal. It isn't stored.",
   "mealPreviewTitle": "Tu comida",
   "mealPhotoSemantics": "Foto de la comida",
   "capturePreparing": "Preparing photo…",
