@@ -385,6 +385,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String summaryMacrosPartial(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'Macros from $count of $total meals',
+      one: 'Macros from $count of 1 meal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get summaryMacrosPartialHidden => 'Macros from some meals';
+
+  @override
   String summaryTarget(String kcal) {
     return 'Your target: $kcal kcal';
   }
@@ -569,4 +583,58 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get favouritesNewerVersion =>
       'Your favourites were saved with a newer version of SnapCal. Update the app to see them.';
+
+  @override
+  String get manualAdd => 'Add manually';
+
+  @override
+  String get manualTitle => 'Add a meal';
+
+  @override
+  String get manualLabel => 'Your entry';
+
+  @override
+  String get manualName => 'Meal or item name';
+
+  @override
+  String get manualCalories => 'Calories (kcal)';
+
+  @override
+  String get manualProtein => 'Protein (g, optional)';
+
+  @override
+  String get manualCarbs => 'Carbs (g, optional)';
+
+  @override
+  String get manualFat => 'Fat (g, optional)';
+
+  @override
+  String get manualValue => 'Value or low end';
+
+  @override
+  String get manualHigh => 'High end (optional)';
+
+  @override
+  String get manualHint =>
+      'Type one number, or a low and a high one. It is saved as a range.';
+
+  @override
+  String get manualNameRequired => 'Enter a name.';
+
+  @override
+  String get manualCaloriesRequired => 'Enter the calories.';
+
+  @override
+  String get manualNotNumber =>
+      'Use digits, with at most two decimals and no thousands separators.';
+
+  @override
+  String manualOutOfRange(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Enter a number from 0 to $maxString.';
+  }
 }

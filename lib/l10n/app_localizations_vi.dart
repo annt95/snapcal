@@ -384,6 +384,20 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String summaryMacrosPartial(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'Chất đa lượng từ $count/$total bữa',
+      one: 'Chất đa lượng từ $count/1 bữa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get summaryMacrosPartialHidden => 'Chất đa lượng chỉ từ một số bữa';
+
+  @override
   String summaryTarget(String kcal) {
     return 'Mục tiêu của bạn: $kcal kcal';
   }
@@ -569,4 +583,58 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get favouritesNewerVersion =>
       'Danh sách yêu thích của bạn được lưu bằng phiên bản SnapCal mới hơn. Hãy cập nhật ứng dụng để xem.';
+
+  @override
+  String get manualAdd => 'Nhập thủ công';
+
+  @override
+  String get manualTitle => 'Thêm bữa ăn';
+
+  @override
+  String get manualLabel => 'Bạn tự nhập';
+
+  @override
+  String get manualName => 'Tên bữa ăn hoặc món';
+
+  @override
+  String get manualCalories => 'Năng lượng (kcal)';
+
+  @override
+  String get manualProtein => 'Đạm (g, không bắt buộc)';
+
+  @override
+  String get manualCarbs => 'Tinh bột (g, không bắt buộc)';
+
+  @override
+  String get manualFat => 'Chất béo (g, không bắt buộc)';
+
+  @override
+  String get manualValue => 'Giá trị hoặc mức thấp';
+
+  @override
+  String get manualHigh => 'Mức cao (không bắt buộc)';
+
+  @override
+  String get manualHint =>
+      'Bạn nhập một số, hoặc một mức thấp và một mức cao. Kết quả được lưu dưới dạng khoảng.';
+
+  @override
+  String get manualNameRequired => 'Bạn hãy nhập tên.';
+
+  @override
+  String get manualCaloriesRequired => 'Bạn hãy nhập lượng calo.';
+
+  @override
+  String get manualNotNumber =>
+      'Chỉ dùng chữ số, tối đa hai chữ số thập phân, không dùng dấu phân cách hàng nghìn.';
+
+  @override
+  String manualOutOfRange(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Bạn hãy nhập số từ 0 đến $maxString.';
+  }
 }

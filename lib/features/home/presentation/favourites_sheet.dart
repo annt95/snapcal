@@ -6,6 +6,7 @@ import 'package:snapcal/features/estimate/presentation/range_format.dart';
 import 'package:snapcal/features/meal_log/domain/favourite.dart';
 import 'package:snapcal/features/meal_log/presentation/favourites_controller.dart';
 import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
+import 'package:snapcal/features/meal_log/presentation/meal_title.dart';
 import 'package:snapcal/l10n/app_localizations.dart';
 
 /// Quick add: the saved favourites, each one tap away from today's log.
@@ -162,7 +163,7 @@ class _FavouritesSheetState extends ConsumerState<_FavouritesSheet> {
                             case final kcal?) ...[
                           Text(kcal),
                           Text(
-                            l.estimateLabel,
+                            sourceLabel(l, favourite.meal),
                             style: theme.textTheme.bodySmall,
                           ),
                         ],

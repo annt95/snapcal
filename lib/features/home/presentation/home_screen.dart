@@ -161,6 +161,13 @@ class HomeScreen extends ConsumerWidget {
             icon: const Icon(Icons.favorite_border),
             label: Text(l.favouritesTitle),
           ),
+          const SizedBox(height: 8),
+          // Typed values: no photo and no AI call either.
+          OutlinedButton.icon(
+            onPressed: () => context.push('/manual'),
+            icon: const Icon(Icons.edit_note),
+            label: Text(l.manualAdd),
+          ),
           if (!isPro) ...[
             const SizedBox(height: 8),
             Text(

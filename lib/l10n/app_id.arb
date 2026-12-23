@@ -116,6 +116,11 @@
   "@summaryMeals": {
     "placeholders": {"count": {"type": "int"}}
   },
+  "summaryMacrosPartial": "{total, plural, =1{Makro dari {count} dari 1 makanan} other{Makro dari {count} dari {total} makanan}}",
+  "@summaryMacrosPartial": {
+    "placeholders": {"count": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "summaryMacrosPartialHidden": "Makro dari sebagian makanan",
   "summaryTarget": "Target Anda: {kcal} kcal",
   "@summaryTarget": {
     "placeholders": {"kcal": {"type": "String"}}
@@ -175,5 +180,21 @@
   "favouritesLoadFailed": "Favorit Anda tidak dapat dimuat.",
   "favouritesNewerVersion": "Favorit Anda disimpan dengan versi SnapCal yang lebih baru. Perbarui aplikasi untuk melihatnya.",
   "@favouritesFull": {"placeholders": {"max": {"type": "int"}}},
-  "closeLabel": "Tutup"
+  "closeLabel": "Tutup",
+  "manualAdd": "Tambah manual",
+  "manualTitle": "Tambah makanan",
+  "manualLabel": "Isian Anda",
+  "manualName": "Nama makanan atau item",
+  "manualCalories": "Kalori (kkal)",
+  "manualProtein": "Protein (g, opsional)",
+  "manualCarbs": "Karbohidrat (g, opsional)",
+  "manualFat": "Lemak (g, opsional)",
+  "manualValue": "Nilai atau batas bawah",
+  "manualHigh": "Batas atas (opsional)",
+  "manualHint": "Ketik satu angka, atau batas bawah dan batas atas. Hasilnya disimpan sebagai rentang.",
+  "manualNameRequired": "Masukkan nama.",
+  "manualCaloriesRequired": "Masukkan jumlah kalori.",
+  "manualNotNumber": "Gunakan angka, paling banyak dua desimal dan tanpa pemisah ribuan.",
+  "manualOutOfRange": "Masukkan angka dari 0 sampai {max}.",
+  "@manualOutOfRange": {"placeholders": {"max": {"type": "int", "format": "decimalPattern"}}}
 }

@@ -8,6 +8,7 @@ import 'package:snapcal/features/history/presentation/history_day_screen.dart';
 import 'package:snapcal/features/history/presentation/history_screen.dart';
 import 'package:snapcal/features/home/presentation/home_screen.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
+import 'package:snapcal/features/meal_log/presentation/manual_entry_screen.dart';
 import 'package:snapcal/features/onboarding/presentation/blocked_screen.dart';
 import 'package:snapcal/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
@@ -86,6 +87,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 state.extra is! PreparedPhoto ? '/' : null,
             builder: (context, state) =>
                 MealResultScreen(photo: state.extra! as PreparedPhoto),
+          ),
+          GoRoute(
+            path: 'manual',
+            builder: (context, state) => const ManualEntryScreen(),
           ),
           GoRoute(
             path: 'meal/entry/:id',

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snapcal/features/estimate/domain/manual_entry.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
@@ -81,5 +82,33 @@ void main() {
     final k = s.totals.kcal;
     expect(k, const NutrientRange(480, 720));
     expect((k.high - k.low) / 2, greaterThanOrEqualTo(0.2 * k.mid));
+  });
+
+  test('meals carrying macros are counted: photo, typed 0, skipped', () {
+    MealEntry manual(String id, {NutrientRange? fat}) {
+      final meal = manualMeal(
+        name: id,
+        kcal: const NutrientRange(100, 200),
+        fat: fat,
+      );
+      // Through JSON, so the flag is proven to survive the log.
+      return MealEntry.fromJson(
+        MealEntry(
+          id: id,
+          eatenAt: DateTime.utc(2026, 12, 20, 12),
+          dateKey: today,
+          updatedAt: DateTime.utc(2026, 12, 20, 12),
+          meal: meal,
+        ).toJson(),
+      );
+    }
+
+    final s = summarise([
+      entry('photo', today, const NutrientRange(400, 600)),
+      manual('zero', fat: NutrientRange.zero),
+      manual('skipped'),
+    ], today);
+    expect(s.mealCount, 3);
+    expect(s.mealsWithMacros, 2);
   });
 }

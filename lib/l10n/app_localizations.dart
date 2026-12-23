@@ -728,6 +728,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No meals yet} =1{1 meal} other{{count} meals}}'**
   String summaryMeals(int count);
 
+  /// No description provided for @summaryMacrosPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{Macros from {count} of 1 meal} other{Macros from {count} of {total} meals}}'**
+  String summaryMacrosPartial(int count, int total);
+
+  /// No description provided for @summaryMacrosPartialHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Macros from some meals'**
+  String get summaryMacrosPartialHidden;
+
   /// No description provided for @summaryTarget.
   ///
   /// In en, this message translates to:
@@ -1027,6 +1039,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your favourites were saved with a newer version of SnapCal. Update the app to see them.'**
   String get favouritesNewerVersion;
+
+  /// No description provided for @manualAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add manually'**
+  String get manualAdd;
+
+  /// No description provided for @manualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a meal'**
+  String get manualTitle;
+
+  /// No description provided for @manualLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entry'**
+  String get manualLabel;
+
+  /// No description provided for @manualName.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal or item name'**
+  String get manualName;
+
+  /// No description provided for @manualCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories (kcal)'**
+  String get manualCalories;
+
+  /// No description provided for @manualProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein (g, optional)'**
+  String get manualProtein;
+
+  /// No description provided for @manualCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbs (g, optional)'**
+  String get manualCarbs;
+
+  /// No description provided for @manualFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat (g, optional)'**
+  String get manualFat;
+
+  /// No description provided for @manualValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value or low end'**
+  String get manualValue;
+
+  /// No description provided for @manualHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High end (optional)'**
+  String get manualHigh;
+
+  /// No description provided for @manualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type one number, or a low and a high one. It is saved as a range.'**
+  String get manualHint;
+
+  /// No description provided for @manualNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get manualNameRequired;
+
+  /// No description provided for @manualCaloriesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the calories.'**
+  String get manualCaloriesRequired;
+
+  /// No description provided for @manualNotNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Use digits, with at most two decimals and no thousands separators.'**
+  String get manualNotNumber;
+
+  /// No description provided for @manualOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 0 to {max}.'**
+  String manualOutOfRange(int max);
 }
 
 class _AppLocalizationsDelegate

@@ -116,4 +116,32 @@ void main() {
       () => expectBad((m) => firstItem(m)['portion'] = 'x'),
     );
   });
+
+  test('an unknown source reads as photo; a bad hasMacros is refused', () {
+    Map<String, dynamic> json(Object? source, [Object? flag]) => {
+      'confidence': 'low',
+      'source': source,
+      'items': [
+        {
+          'name': 'Tea',
+          'grams': [0, 0],
+          'kcal': [1, 2],
+          'protein': [0, 0],
+          'carbs': [0, 0],
+          'fat': [0, 0],
+          'hasMacros': ?flag,
+        },
+      ],
+    };
+    for (final source in ['barcode', 7]) {
+      final meal = MealEstimate.fromJson(json(source));
+      expect(meal.source, MealSource.photo, reason: '$source');
+      expect(meal.hasMacros, isTrue);
+    }
+    expect(MealEstimate.fromJson(json(null, false)).hasMacros, isFalse);
+    expect(
+      () => MealEstimate.fromJson(json(null, 'no')),
+      throwsFormatException,
+    );
+  });
 }

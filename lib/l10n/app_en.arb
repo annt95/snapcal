@@ -149,6 +149,11 @@
   "@summaryMeals": {
     "placeholders": {"count": {"type": "int"}}
   },
+  "summaryMacrosPartial": "{total, plural, =1{Macros from {count} of 1 meal} other{Macros from {count} of {total} meals}}",
+  "@summaryMacrosPartial": {
+    "placeholders": {"count": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "summaryMacrosPartialHidden": "Macros from some meals",
   "summaryTarget": "Your target: {kcal} kcal",
   "@summaryTarget": {
     "placeholders": {"kcal": {"type": "String"}}
@@ -208,5 +213,21 @@
   "favouritesLoadFailed": "Couldn't load your favourites.",
   "favouritesNewerVersion": "Your favourites were saved with a newer version of SnapCal. Update the app to see them.",
   "@favouritesFull": {"placeholders": {"max": {"type": "int"}}},
-  "closeLabel": "Close"
+  "closeLabel": "Close",
+  "manualAdd": "Add manually",
+  "manualTitle": "Add a meal",
+  "manualLabel": "Your entry",
+  "manualName": "Meal or item name",
+  "manualCalories": "Calories (kcal)",
+  "manualProtein": "Protein (g, optional)",
+  "manualCarbs": "Carbs (g, optional)",
+  "manualFat": "Fat (g, optional)",
+  "manualValue": "Value or low end",
+  "manualHigh": "High end (optional)",
+  "manualHint": "Type one number, or a low and a high one. It is saved as a range.",
+  "manualNameRequired": "Enter a name.",
+  "manualCaloriesRequired": "Enter the calories.",
+  "manualNotNumber": "Use digits, with at most two decimals and no thousands separators.",
+  "manualOutOfRange": "Enter a number from 0 to {max}.",
+  "@manualOutOfRange": {"placeholders": {"max": {"type": "int", "format": "decimalPattern"}}}
 }

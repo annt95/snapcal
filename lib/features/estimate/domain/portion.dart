@@ -94,15 +94,10 @@ MealEstimate renameItem(MealEstimate estimate, int index, String name) {
   if (clean.isEmpty || index < 0 || index >= estimate.items.length) {
     return estimate;
   }
-  return MealEstimate(
-    items: [
-      for (var i = 0; i < estimate.items.length; i++)
-        i == index
-            ? estimate.items[i].copyWith(name: clean)
-            : estimate.items[i],
-    ],
-    confidence: estimate.confidence,
-  );
+  return estimate.withItems([
+    for (var i = 0; i < estimate.items.length; i++)
+      i == index ? estimate.items[i].copyWith(name: clean) : estimate.items[i],
+  ]);
 }
 
 /// Removes item [index]. The last item cannot be removed (a meal has at least
@@ -113,11 +108,8 @@ MealEstimate removeItem(MealEstimate estimate, int index) {
       index >= estimate.items.length) {
     return estimate;
   }
-  return MealEstimate(
-    items: [
-      for (var i = 0; i < estimate.items.length; i++)
-        if (i != index) estimate.items[i],
-    ],
-    confidence: estimate.confidence,
-  );
+  return estimate.withItems([
+    for (var i = 0; i < estimate.items.length; i++)
+      if (i != index) estimate.items[i],
+  ]);
 }

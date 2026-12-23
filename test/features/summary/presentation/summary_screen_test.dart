@@ -206,6 +206,7 @@ void main() {
           body: TodayCard(
             summary: DailySummary(
               mealCount: 0,
+              mealsWithMacros: 0,
               totals: NutrientTotals(
                 kcal: NutrientRange.zero,
                 protein: NutrientRange.zero,
