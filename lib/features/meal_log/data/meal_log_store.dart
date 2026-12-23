@@ -6,6 +6,7 @@ import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
 import 'package:snapcal/features/meal_log/domain/meal_log_file.dart';
 
 final _monthPattern = RegExp(r'^\d{4}-(0[1-9]|1[0-2])$');
+final _monthFilePattern = RegExp(r'^(\d{4}-(?:0[1-9]|1[0-2]))\.json$');
 
 /// A write that could not be made (month written by a newer app, or the disk
 /// refused). The log on disk is unchanged.
@@ -45,6 +46,32 @@ class MealLogStore {
   /// reads as empty and is never touched.
   Future<List<MealEntry>> month(String yyyyMm) =>
       _queue.run(() async => (await _load(yyyyMm)).entries);
+
+  /// Every entry in the log, oldest month first. Throws when a month was
+  /// written by a newer app: leaving it out without a word would pass an
+  /// incomplete list off as the whole log.
+  Future<List<MealEntry>> all() => _queue.run(() async {
+    if (!await root.exists()) return const [];
+    final months = <String>[];
+    await for (final file in root.list()) {
+      final name = file.uri.pathSegments.last;
+      final month = _monthFilePattern.firstMatch(name)?.group(1);
+      if (file is File && month != null) months.add(month);
+    }
+    months.sort();
+    final entries = <MealEntry>[];
+    for (final month in months) {
+      final loaded = await _load(month);
+      if (loaded.readOnly) {
+        throw FileSystemException(
+          'written by a newer version of the app',
+          _file(month).path,
+        );
+      }
+      entries.addAll(loaded.entries);
+    }
+    return entries;
+  });
 
   /// Adds the entry, or replaces the one with the same id. It goes into the
   /// month of its [MealEntry.dateKey].

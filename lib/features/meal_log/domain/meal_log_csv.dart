@@ -1,3 +1,4 @@
+import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
 
@@ -10,6 +11,7 @@ const List<String> kMealLogCsvColumns = [
   'eaten_at_utc',
   'meal_id',
   'confidence',
+  'estimated_from',
   'item',
   'portion',
   'grams_est_low',
@@ -24,6 +26,13 @@ const List<String> kMealLogCsvColumns = [
   'fat_g_est_high',
 ];
 
+/// The columns before the first figure: the whole row when the user hides
+/// calorie numbers.
+final List<String> kMealLogCsvTextColumns = kMealLogCsvColumns.sublist(
+  0,
+  kMealLogCsvColumns.indexOf('portion'),
+);
+
 /// UTF-8 byte order mark: lets Excel open the file as UTF-8, so Vietnamese,
 /// Indonesian, Spanish and Portuguese dish names keep their accents.
 const String kUtf8Bom = '\uFEFF';
@@ -33,24 +42,30 @@ const String kUtf8Bom = '\uFEFF';
 ///
 /// [fromDateKey] and [toDateKey] (`yyyy-MM-dd`, inclusive) limit the export to
 /// those local calendar days; leave them out for everything. [header] replaces
-/// the header row (e.g. with translated column names) and must have exactly
-/// [kMealLogCsvColumns]`.length` cells. [withBom] adds [kUtf8Bom] in front.
+/// the header row (e.g. with translated column names) and must have exactly as
+/// many cells as the columns written. [withAmounts] false writes only
+/// [kMealLogCsvTextColumns], for a user who hides calorie numbers. [withBom]
+/// adds [kUtf8Bom] in front.
 ///
-/// Pure Dart: the caller writes the text to a file and hands it to the share
-/// sheet / system file picker (a later task).
+/// An amount the user never gave is an empty cell, not a zero: a manual meal
+/// has no weight or confidence, and stores a macro left out as zero.
+///
+/// Pure Dart: the caller hands the text to the system "save as" screen.
 String encodeMealLogCsv(
   Iterable<MealEntry> entries, {
   String? fromDateKey,
   String? toDateKey,
   List<String>? header,
+  bool withAmounts = true,
   bool withBom = true,
 }) {
-  final head = header ?? kMealLogCsvColumns;
-  if (head.length != kMealLogCsvColumns.length) {
+  final columns = withAmounts ? kMealLogCsvColumns : kMealLogCsvTextColumns;
+  final head = header ?? columns;
+  if (head.length != columns.length) {
     throw ArgumentError.value(
       header,
       'header',
-      'needs ${kMealLogCsvColumns.length} cells',
+      'needs ${columns.length} cells',
     );
   }
   bool inRange(String day) =>
@@ -63,19 +78,26 @@ String encodeMealLogCsv(
   if (withBom) out.write(kUtf8Bom);
   _writeRow(out, head);
   for (final entry in selected) {
+    final manual = entry.meal.isManual;
+    // As on the meal screen: a manual meal shows no zero weight or macro.
+    List<String> optional(NutrientRange r) =>
+        manual && r.high == 0 ? const ['', ''] : _pair(r);
     for (final item in entry.meal.items) {
       _writeRow(out, [
         entry.dateKey,
         entry.eatenAt.toUtc().toIso8601String(),
         entry.id,
-        entry.meal.confidence.name,
+        manual ? '' : entry.meal.confidence.name,
+        _sourceCode(entry.meal.source),
         item.name,
-        csvNumber(item.portion),
-        ..._pair(item.grams),
-        ..._pair(item.kcal),
-        ..._pair(item.protein),
-        ..._pair(item.carbs),
-        ..._pair(item.fat),
+        if (withAmounts) ...[
+          csvNumber(item.portion),
+          ...optional(item.grams),
+          ..._pair(item.kcal),
+          ...optional(item.protein),
+          ...optional(item.carbs),
+          ...optional(item.fat),
+        ],
       ]);
     }
   }
@@ -86,6 +108,13 @@ int _byTimeThenId(MealEntry a, MealEntry b) {
   final t = a.eatenAt.compareTo(b.eatenAt);
   return t != 0 ? t : a.id.compareTo(b.id);
 }
+
+/// Fixed codes, so renaming an enum value never changes exported files.
+String _sourceCode(MealSource source) => switch (source) {
+  MealSource.photo => 'scan',
+  MealSource.manual => 'typed',
+  MealSource.foodTable => 'food_table',
+};
 
 List<String> _pair(NutrientRange r) => [csvNumber(r.low), csvNumber(r.high)];
 

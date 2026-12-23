@@ -732,4 +732,62 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get foodSourcesNote =>
       'SnapCal đã rút gọn tên món, dịch một số tên và làm tròn số liệu thành khoảng. Các tổ chức này không bảo trợ hay chứng thực ứng dụng.';
+
+  @override
+  String get exportLogTitle => 'Xuất nhật ký (CSV)';
+
+  @override
+  String get exportLogSubtitle =>
+      'Lưu các bữa ăn và khoảng ước tính của chúng thành một tệp. Bạn chọn nơi lưu.';
+
+  @override
+  String get exportLogSubtitleHidden =>
+      'Lưu các bữa ăn thành một tệp, không kèm calo hay chất dinh dưỡng. Bạn chọn nơi lưu.';
+
+  @override
+  String get exportLogEmpty => 'Chưa có bữa ăn nào để xuất.';
+
+  @override
+  String get exportLogDone => 'Đã lưu nhật ký của bạn thành tệp.';
+
+  @override
+  String get exportLogNotSaved =>
+      'Không lưu được tệp, hoặc tệp chưa đầy đủ. Hãy thử lại.';
+
+  @override
+  String get csvDate => 'Ngày';
+
+  @override
+  String get csvTimeUtc => 'Giờ ăn (UTC)';
+
+  @override
+  String get csvMealId => 'Mã bữa ăn';
+
+  @override
+  String get csvConfidence => 'Độ tin cậy';
+
+  @override
+  String get csvEstimatedFrom => 'Nguồn ước tính';
+
+  @override
+  String get csvFood => 'Món ăn';
+
+  @override
+  String get csvPortion => 'Khẩu phần (1 = như ước tính)';
+
+  @override
+  String get csvWeight => 'Khối lượng';
+
+  @override
+  String get csvCalories => 'Calo';
+
+  @override
+  String csvLowEstimate(String name, String unit) {
+    return '$name: ước tính thấp ($unit)';
+  }
+
+  @override
+  String csvHighEstimate(String name, String unit) {
+    return '$name: ước tính cao ($unit)';
+  }
 }

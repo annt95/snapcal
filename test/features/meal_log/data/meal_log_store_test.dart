@@ -182,6 +182,41 @@ void main() {
     });
   });
 
+  group('all', () {
+    test('a log that was never written is empty and stays absent', () async {
+      expect(await MealLogStore(root).all(), isEmpty);
+      expect(root.existsSync(), isFalse);
+    });
+
+    test('every month, oldest first, and no other file', () async {
+      final store = MealLogStore(root);
+      for (final (id, day) in [
+        ('c', '2027-01-02'),
+        ('a', '2026-11-30'),
+        ('b', '2026-12-20'),
+      ]) {
+        await store.upsert(entry(id, dateKey: day));
+      }
+      for (final name in [
+        'favourites.json',
+        '2026-10.corrupt-1.json',
+        '2026-10.json.tmp',
+      ]) {
+        File('${root.path}/$name').writeAsStringSync('not a month');
+      }
+      expect([for (final e in await store.all()) e.id], ['a', 'b', 'c']);
+    });
+
+    test('a month from a newer app is an error, not a silent gap', () async {
+      final store = MealLogStore(root);
+      await store.upsert(entry('a'));
+      const body = '{"v":2,"meals":[]}';
+      final newer = File('${root.path}/2027-01.json')..writeAsStringSync(body);
+      await expectLater(store.all(), throwsA(isA<FileSystemException>()));
+      expect(newer.readAsStringSync(), body);
+    });
+  });
+
   test('20 concurrent upserts are all present', () async {
     final store = MealLogStore(root);
     await Future.wait([

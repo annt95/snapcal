@@ -222,5 +222,22 @@
   "foodUnitPiece": "1 potong",
   "foodUnitSlice": "1 iris",
   "foodSourcesTitle": "Sumber data makanan",
-  "foodSourcesNote": "SnapCal menyingkat nama makanan, menerjemahkan sebagian, dan membulatkan nilai menjadi rentang. Lembaga-lembaga ini tidak mendukung atau mengesahkan aplikasi ini."
+  "foodSourcesNote": "SnapCal menyingkat nama makanan, menerjemahkan sebagian, dan membulatkan nilai menjadi rentang. Lembaga-lembaga ini tidak mendukung atau mengesahkan aplikasi ini.",
+  "exportLogTitle": "Ekspor catatan Anda (CSV)",
+  "exportLogSubtitle": "Simpan makanan Anda beserta rentang estimasinya sebagai file. Anda memilih lokasinya.",
+  "exportLogSubtitleHidden": "Simpan makanan Anda sebagai file, tanpa kalori atau makro. Anda memilih lokasinya.",
+  "exportLogEmpty": "Belum ada makanan untuk diekspor.",
+  "exportLogDone": "Catatan Anda telah disimpan sebagai file.",
+  "exportLogNotSaved": "File tidak dapat disimpan, atau tidak lengkap. Coba lagi.",
+  "csvDate": "Tanggal",
+  "csvTimeUtc": "Waktu makan (UTC)",
+  "csvMealId": "ID catatan makan",
+  "csvConfidence": "Tingkat keyakinan",
+  "csvEstimatedFrom": "Sumber estimasi",
+  "csvFood": "Makanan",
+  "csvPortion": "Porsi (1 = sesuai estimasi)",
+  "csvWeight": "Berat",
+  "csvCalories": "Kalori",
+  "csvLowEstimate": "{name}: estimasi rendah ({unit})",
+  "csvHighEstimate": "{name}: estimasi tinggi ({unit})"
 }

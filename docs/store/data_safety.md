@@ -36,6 +36,12 @@ Because SnapCal ships **RevenueCat (`purchases_flutter`)**, the form can **never
 - Stored **only on the device**. Not sent anywhere, so **not declared**.
   If a later feature syncs or backs up the log, update this sheet in the same PR.
 
+### Meal log export (CSV)
+- Only when the user taps Settings → Export your log (CSV). The app writes one file to the
+  place the user picks in Android's own "save as" screen (`ACTION_CREATE_DOCUMENT`). We never
+  receive it, so it is **not declared**. No permission, and no copy stays in the app.
+- The place can be a cloud folder: then the user's own cloud app uploads the file, not SnapCal.
+
 ### Food search
 - On the device only, not declared. The search text is not sent, stored or logged, and
   the food tables are bundled with the app.

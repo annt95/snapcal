@@ -9,12 +9,13 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private val playIntegrity by lazy { PlayIntegrity(applicationContext) }
+    private val documentSaver by lazy { DocumentSaver(this) }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // Small platform calls without adding plugins: opening HTTPS URLs
-        // (Manage subscription, copied from FitPix and trimmed) and the Play
-        // Integrity token.
+        // (Manage subscription, copied from FitPix and trimmed), the Play
+        // Integrity token and saving a file where the user chooses.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "snapcal/platform").setMethodCallHandler { call, result ->
             when (call.method) {
                 "openUrl" -> {
@@ -37,8 +38,14 @@ class MainActivity : FlutterActivity() {
                     }
                 }
                 "integrityToken" -> playIntegrity.token(call, result)
+                "saveDocument" -> documentSaver.save(call, result)
                 else -> result.notImplemented()
             }
         }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (documentSaver.onActivityResult(requestCode, resultCode, data)) return
+        super.onActivityResult(requestCode, resultCode, data)
     }
 }

@@ -1285,6 +1285,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SnapCal shortened the food names, translated some of them and rounded the values into ranges. These institutions do not endorse the app.'**
   String get foodSourcesNote;
+
+  /// No description provided for @exportLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your log (CSV)'**
+  String get exportLogTitle;
+
+  /// No description provided for @exportLogSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your meals and their estimated ranges as a file. You choose where it goes.'**
+  String get exportLogSubtitle;
+
+  /// No description provided for @exportLogSubtitleHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your meals as a file, without calories or macros. You choose where it goes.'**
+  String get exportLogSubtitleHidden;
+
+  /// No description provided for @exportLogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no meals to export yet.'**
+  String get exportLogEmpty;
+
+  /// No description provided for @exportLogDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your log was saved as a file.'**
+  String get exportLogDone;
+
+  /// No description provided for @exportLogNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The file couldn\'t be saved, or is incomplete. Try again.'**
+  String get exportLogNotSaved;
+
+  /// No description provided for @csvDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get csvDate;
+
+  /// No description provided for @csvTimeUtc.
+  ///
+  /// In en, this message translates to:
+  /// **'Time eaten (UTC)'**
+  String get csvTimeUtc;
+
+  /// No description provided for @csvMealId.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal ID'**
+  String get csvMealId;
+
+  /// No description provided for @csvConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence'**
+  String get csvConfidence;
+
+  /// No description provided for @csvEstimatedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated from'**
+  String get csvEstimatedFrom;
+
+  /// No description provided for @csvFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get csvFood;
+
+  /// No description provided for @csvPortion.
+  ///
+  /// In en, this message translates to:
+  /// **'Portion (1 = as estimated)'**
+  String get csvPortion;
+
+  /// No description provided for @csvWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get csvWeight;
+
+  /// No description provided for @csvCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get csvCalories;
+
+  /// CSV column header, e.g. Protein: low estimate (g).
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: low estimate ({unit})'**
+  String csvLowEstimate(String name, String unit);
+
+  /// CSV column header, e.g. Protein: low estimate (g).
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: high estimate ({unit})'**
+  String csvHighEstimate(String name, String unit);
 }
 
 class _AppLocalizationsDelegate

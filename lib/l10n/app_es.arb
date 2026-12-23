@@ -222,5 +222,22 @@
   "foodUnitPiece": "1 pieza",
   "foodUnitSlice": "1 rebanada",
   "foodSourcesTitle": "Fuentes de datos de alimentos",
-  "foodSourcesNote": "SnapCal acortó los nombres, tradujo algunos y redondeó los valores en rangos. Estas instituciones no respaldan la aplicación."
+  "foodSourcesNote": "SnapCal acortó los nombres, tradujo algunos y redondeó los valores en rangos. Estas instituciones no respaldan la aplicación.",
+  "exportLogTitle": "Exportar tu registro (CSV)",
+  "exportLogSubtitle": "Guarda tus comidas y sus rangos estimados en un archivo. Tú eliges dónde.",
+  "exportLogSubtitleHidden": "Guarda tus comidas en un archivo, sin calorías ni macros. Tú eliges dónde.",
+  "exportLogEmpty": "Aún no hay comidas para exportar.",
+  "exportLogDone": "Tu registro se guardó en un archivo.",
+  "exportLogNotSaved": "No se pudo guardar el archivo o está incompleto. Inténtalo de nuevo.",
+  "csvDate": "Fecha",
+  "csvTimeUtc": "Hora de la comida (UTC)",
+  "csvMealId": "ID de la comida",
+  "csvConfidence": "Confianza",
+  "csvEstimatedFrom": "Origen de la estimación",
+  "csvFood": "Alimento",
+  "csvPortion": "Porción (1 = según la estimación)",
+  "csvWeight": "Peso",
+  "csvCalories": "Calorías",
+  "csvLowEstimate": "{name}: estimación baja ({unit})",
+  "csvHighEstimate": "{name}: estimación alta ({unit})"
 }

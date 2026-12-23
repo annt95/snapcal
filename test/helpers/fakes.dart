@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:snapcal/app.dart';
+import 'package:snapcal/core/platform/document_saver.dart';
 import 'package:snapcal/core/platform/picker_service.dart';
 import 'package:snapcal/core/platform/url_opener.dart';
 import 'package:snapcal/core/killable_isolate.dart';
@@ -127,7 +128,7 @@ class FakeMealLogStore implements MealLogStore {
   /// Thrown by writes when set.
   Object? writeError;
 
-  /// Makes the next [month] call throw, once.
+  /// Makes the next [month] or [all] call throw, once.
   bool failNextRead = false;
 
   @override
@@ -140,6 +141,15 @@ class FakeMealLogStore implements MealLogStore {
       throw const FileSystemException('read failed');
     }
     return _month(yyyyMm);
+  }
+
+  @override
+  Future<List<MealEntry>> all() async {
+    if (failNextRead) {
+      failNextRead = false;
+      throw const FileSystemException('read failed');
+    }
+    return [...entries];
   }
 
   List<MealEntry> _month(String yyyyMm) => [
@@ -219,6 +229,26 @@ class FakeUrlOpener implements UrlOpener {
   @override
   Future<bool> openUrl(String url) async {
     openedUrls.add(url);
+    return result;
+  }
+}
+
+/// Records what would be saved instead of opening the system screen.
+class FakeDocumentSaver implements DocumentSaver {
+  final saved = <({String name, String mimeType, String text})>[];
+  SaveDocumentResult result = SaveDocumentResult.saved;
+
+  /// When set, a save waits for it, like a "save as" screen left open.
+  Completer<void>? gate;
+
+  @override
+  Future<SaveDocumentResult> save({
+    required String name,
+    required String mimeType,
+    required String text,
+  }) async {
+    saved.add((name: name, mimeType: mimeType, text: text));
+    await gate?.future;
     return result;
   }
 }

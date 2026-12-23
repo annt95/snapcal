@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snapcal/features/estimate/domain/manual_entry.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
@@ -65,9 +66,9 @@ void main() {
     final items = [item('Phở bò'), item('Trà đá', portion: 0.75)];
     final csv = encodeMealLogCsv([entry('a', items: items)]);
     expect(rows(csv).skip(1).toList(), [
-      '2026-12-20,2026-12-20T12:00:00.000Z,a,medium,Phở bò,1,'
+      '2026-12-20,2026-12-20T12:00:00.000Z,a,medium,scan,Phở bò,1,'
           '250,350,450,600,20,30,55,70,12.5,18',
-      '2026-12-20,2026-12-20T12:00:00.000Z,a,medium,Trà đá,0.75,'
+      '2026-12-20,2026-12-20T12:00:00.000Z,a,medium,scan,Trà đá,0.75,'
           '250,350,450,600,20,30,55,70,12.5,18',
     ]);
   });
@@ -84,7 +85,7 @@ void main() {
 
   test('no column is a single exact amount: amounts come in est pairs', () {
     // Everything after `item` and `portion` is an amount.
-    final amountColumns = kMealLogCsvColumns.skip(6);
+    final amountColumns = kMealLogCsvColumns.skip(7);
     expect(amountColumns, hasLength(10));
     for (final c in amountColumns) {
       expect(c, matches(RegExp(r'_est_(low|high)$')), reason: c);
@@ -149,6 +150,71 @@ void main() {
     expect(rows(csv), [translated.join(',')]);
     expect(
       () => encodeMealLogCsv(const [], header: const ['date']),
+      throwsArgumentError,
+    );
+  });
+
+  MealEntry entryOf(MealEstimate meal) => entry('a').copyWith(meal: meal);
+
+  test('a manual meal has empty cells, not zeros, for what was not typed', () {
+    final kcalOnly = manualMeal(
+      name: 'Chè',
+      kcal: const NutrientRange(200, 300),
+    );
+    expect(
+      rows(encodeMealLogCsv([entryOf(kcalOnly)])).last,
+      '2026-12-20,2026-12-20T12:00:00.000Z,a,,typed,Chè,1,'
+      ',,200,300,,,,,,',
+    );
+    final withFat = manualMeal(
+      name: 'Chè',
+      kcal: const NutrientRange(200, 300),
+      fat: const NutrientRange(4, 8),
+    );
+    expect(
+      rows(encodeMealLogCsv([entryOf(withFat)])).last,
+      endsWith(',typed,Chè,1,,,200,300,,,,,4,8'),
+    );
+  });
+
+  test('a real zero in a scanned or food-table meal stays a zero', () {
+    for (final (source, code) in [
+      (MealSource.photo, 'scan'),
+      (MealSource.foodTable, 'food_table'),
+    ]) {
+      final water = MealEstimate(
+        items: const [
+          EstimatedItem(
+            name: 'Water',
+            grams: NutrientRange(200, 300),
+            kcal: NutrientRange.zero,
+            protein: NutrientRange.zero,
+            carbs: NutrientRange.zero,
+            fat: NutrientRange.zero,
+          ),
+        ],
+        confidence: EstimateConfidence.high,
+        source: source,
+      );
+      expect(
+        rows(encodeMealLogCsv([entryOf(water)])).last,
+        endsWith(',high,$code,Water,1,200,300,0,0,0,0,0,0,0,0'),
+      );
+    }
+  });
+
+  test('withAmounts: false leaves every figure out', () {
+    final csv = encodeMealLogCsv([entry('a')], withAmounts: false);
+    expect(rows(csv), [
+      'date,eaten_at_utc,meal_id,confidence,estimated_from,item',
+      '2026-12-20,2026-12-20T12:00:00.000Z,a,medium,scan,Cơm tấm sườn',
+    ]);
+    expect(
+      () => encodeMealLogCsv(
+        const [],
+        withAmounts: false,
+        header: kMealLogCsvColumns,
+      ),
       throwsArgumentError,
     );
   });
