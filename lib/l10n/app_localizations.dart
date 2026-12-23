@@ -967,6 +967,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{day}: no meals'**
   String historyBarNone(String day);
+
+  /// No description provided for @favouritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get favouritesTitle;
+
+  /// No description provided for @favouriteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as favourite'**
+  String get favouriteSave;
+
+  /// No description provided for @favouriteSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to favourites'**
+  String get favouriteSaved;
+
+  /// No description provided for @favouriteAddAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Add again'**
+  String get favouriteAddAgain;
+
+  /// No description provided for @favouritesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No favourites yet. Save a meal as a favourite from its screen.'**
+  String get favouritesEmpty;
+
+  /// No description provided for @favouriteRemoveConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this favourite?'**
+  String get favouriteRemoveConfirmTitle;
+
+  /// No description provided for @favouriteRemoveConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Meals already in your log stay there.'**
+  String get favouriteRemoveConfirmBody;
+
+  /// No description provided for @favouritesFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep up to {max} favourites. Remove one to add another.'**
+  String favouritesFull(int max);
+
+  /// No description provided for @favouritesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your favourites.'**
+  String get favouritesLoadFailed;
 }
 
 class _AppLocalizationsDelegate

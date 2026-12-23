@@ -163,5 +163,16 @@
   "historyBarMeals": "{day}: refeições registradas",
   "@historyBarMeals": {"placeholders": {"day": {"type": "String"}}},
   "historyBarNone": "{day}: sem refeições",
-  "@historyBarNone": {"placeholders": {"day": {"type": "String"}}}
+  "@historyBarNone": {"placeholders": {"day": {"type": "String"}}},
+  "favouritesTitle": "Favoritos",
+  "favouriteSave": "Salvar como favorito",
+  "favouriteSaved": "Salvo nos favoritos",
+  "favouriteAddAgain": "Adicionar de novo",
+  "favouritesEmpty": "Você ainda não tem favoritos. Salve uma refeição como favorita na tela dela.",
+  "favouriteRemoveConfirmTitle": "Remover este favorito?",
+  "favouriteRemoveConfirmBody": "As refeições que já estão no seu registro continuam lá.",
+  "favouritesFull": "Você pode ter até {max} favoritos. Remova um para adicionar outro.",
+  "favouritesLoadFailed": "Não foi possível carregar seus favoritos.",
+  "@favouritesFull": {"placeholders": {"max": {"type": "int"}}},
+  "closeLabel": "Fechar"
 }

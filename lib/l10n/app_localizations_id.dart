@@ -538,4 +538,35 @@ class AppLocalizationsId extends AppLocalizations {
   String historyBarNone(String day) {
     return '$day: belum ada makanan';
   }
+
+  @override
+  String get favouritesTitle => 'Favorit';
+
+  @override
+  String get favouriteSave => 'Simpan sebagai favorit';
+
+  @override
+  String get favouriteSaved => 'Tersimpan di favorit';
+
+  @override
+  String get favouriteAddAgain => 'Tambahkan lagi';
+
+  @override
+  String get favouritesEmpty =>
+      'Belum ada favorit. Simpan makanan sebagai favorit dari layarnya.';
+
+  @override
+  String get favouriteRemoveConfirmTitle => 'Hapus favorit ini?';
+
+  @override
+  String get favouriteRemoveConfirmBody =>
+      'Makanan yang sudah ada di catatan Anda tetap tersimpan.';
+
+  @override
+  String favouritesFull(int max) {
+    return 'Anda bisa menyimpan hingga $max favorit. Hapus satu untuk menambahkan yang lain.';
+  }
+
+  @override
+  String get favouritesLoadFailed => 'Favorit Anda tidak dapat dimuat.';
 }

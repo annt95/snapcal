@@ -540,4 +540,36 @@ class AppLocalizationsPt extends AppLocalizations {
   String historyBarNone(String day) {
     return '$day: sem refeições';
   }
+
+  @override
+  String get favouritesTitle => 'Favoritos';
+
+  @override
+  String get favouriteSave => 'Salvar como favorito';
+
+  @override
+  String get favouriteSaved => 'Salvo nos favoritos';
+
+  @override
+  String get favouriteAddAgain => 'Adicionar de novo';
+
+  @override
+  String get favouritesEmpty =>
+      'Você ainda não tem favoritos. Salve uma refeição como favorita na tela dela.';
+
+  @override
+  String get favouriteRemoveConfirmTitle => 'Remover este favorito?';
+
+  @override
+  String get favouriteRemoveConfirmBody =>
+      'As refeições que já estão no seu registro continuam lá.';
+
+  @override
+  String favouritesFull(int max) {
+    return 'Você pode ter até $max favoritos. Remova um para adicionar outro.';
+  }
+
+  @override
+  String get favouritesLoadFailed =>
+      'Não foi possível carregar seus favoritos.';
 }

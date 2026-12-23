@@ -19,8 +19,11 @@ import 'package:snapcal/features/estimate/domain/estimate_parser.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimator.dart';
 import 'package:snapcal/features/estimate/presentation/estimate_providers.dart';
+import 'package:snapcal/features/meal_log/data/favourites_store.dart';
 import 'package:snapcal/features/meal_log/data/meal_log_store.dart';
+import 'package:snapcal/features/meal_log/domain/favourite.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
+import 'package:snapcal/features/meal_log/presentation/favourites_controller.dart';
 import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
 import 'package:snapcal/features/pro/domain/entitlement.dart';
@@ -160,6 +163,45 @@ class FakeMealLogStore implements MealLogStore {
     entries.removeWhere(
       (e) => e.id == id && monthOfDateKey(e.dateKey) == yyyyMm,
     );
+  }
+}
+
+/// A [FavouritesStore] in memory, for the same reason as [FakeMealLogStore].
+class FakeFavouritesStore implements FavouritesStore {
+  final favourites = <Favourite>[];
+
+  /// Thrown by writes when set.
+  Object? writeError;
+
+  @override
+  Directory get root => throw UnimplementedError();
+
+  @override
+  Future<List<Favourite>> list() async => [...favourites];
+
+  @override
+  Future<void> add(Favourite favourite) async {
+    final error = writeError;
+    if (error != null) throw error;
+    if (favourites.length >= kMaxFavourites) {
+      throw const FavouritesFullException();
+    }
+    favourites.add(favourite);
+  }
+
+  @override
+  Future<void> rename(String id, String name) async {
+    final error = writeError;
+    if (error != null) throw error;
+    final i = favourites.indexWhere((f) => f.id == id);
+    if (i >= 0) favourites[i] = favourites[i].renamed(name);
+  }
+
+  @override
+  Future<void> remove(String id) async {
+    final error = writeError;
+    if (error != null) throw error;
+    favourites.removeWhere((f) => f.id == id);
   }
 }
 
@@ -408,6 +450,7 @@ Future<void> pumpApp(
   FakeUrlOpener? urlOpener,
   MealEstimator? estimator,
   FakeMealLogStore? mealLog,
+  FakeFavouritesStore? favourites,
   SharedPreferences? prefs,
   bool isPro = false,
   bool onboarded = true,
@@ -450,6 +493,9 @@ Future<void> pumpApp(
           estimator ?? ScriptedMealEstimator(),
         ),
         mealLogStoreProvider.overrideWithValue(mealLog ?? FakeMealLogStore()),
+        favouritesStoreProvider.overrideWithValue(
+          favourites ?? FakeFavouritesStore(),
+        ),
         sharedPreferencesProvider.overrideWithValue(preferences),
         ...overrides,
       ],
@@ -479,6 +525,7 @@ Future<void> pumpScreen(
   FakeUrlOpener? urlOpener,
   MealEstimator? estimator,
   FakeMealLogStore? mealLog,
+  FakeFavouritesStore? favourites,
   SharedPreferences? prefs,
   bool isPro = false,
   List<Override> overrides = const [],
@@ -509,6 +556,9 @@ Future<void> pumpScreen(
           estimator ?? ScriptedMealEstimator(),
         ),
         mealLogStoreProvider.overrideWithValue(mealLog ?? FakeMealLogStore()),
+        favouritesStoreProvider.overrideWithValue(
+          favourites ?? FakeFavouritesStore(),
+        ),
         sharedPreferencesProvider.overrideWithValue(preferences),
         ...overrides,
       ],
