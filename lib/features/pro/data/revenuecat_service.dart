@@ -138,6 +138,7 @@ class RevenueCatService {
     Future<void> Function(PurchasesConfiguration)? configureSdk,
     @visibleForTesting Duration configureTimeout = kConfigureTimeout,
     @visibleForTesting Future<CustomerInfo> Function()? getCustomerInfo,
+    @visibleForTesting Future<String> Function()? getAppUserId,
     @visibleForTesting Duration fetchStatusTimeout = kFetchStatusTimeout,
     @visibleForTesting Future<Offerings> Function()? getOfferings,
     @visibleForTesting Duration offeringsTimeout = kOfferingsTimeout,
@@ -161,6 +162,7 @@ class RevenueCatService {
        _configureTimeout = configureTimeout,
        _getCustomerInfo = getCustomerInfo ?? Purchases.getCustomerInfo,
        _fetchStatusTimeout = fetchStatusTimeout,
+       _getAppUserId = getAppUserId ?? (() => Purchases.appUserID),
        _getOfferings = getOfferings ?? Purchases.getOfferings,
        _offeringsTimeout = offeringsTimeout,
        _trackImpression =
@@ -183,6 +185,7 @@ class RevenueCatService {
   final Duration _configureTimeout;
   final Future<CustomerInfo> Function() _getCustomerInfo;
   final Duration _fetchStatusTimeout;
+  final Future<String> Function() _getAppUserId;
   final Future<Offerings> Function() _getOfferings;
   final Duration _offeringsTimeout;
   final Future<void> Function(CustomPaywallImpressionParams) _trackImpression;
@@ -329,6 +332,19 @@ class RevenueCatService {
     try {
       final info = await _getCustomerInfo().timeout(_fetchStatusTimeout);
       return _snapshotFrom(info);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// The RevenueCat app user ID the proxy looks the entitlement up by, or
+  /// `null` when unconfigured or unreadable. Never log it.
+  Future<String?> appUserId() async {
+    await ensureConfigured();
+    if (!_configured) return null;
+    try {
+      final id = await _getAppUserId().timeout(_fetchStatusTimeout);
+      return id.isEmpty ? null : id;
     } catch (_) {
       return null;
     }

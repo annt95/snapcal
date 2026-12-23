@@ -289,6 +289,20 @@ void main() {
       },
     );
 
+    test('a file that is not UTF-8 is moved aside, not thrown', () async {
+      const bytes = [0x7B, 0xC3, 0x28, 0x7D];
+      root.createSync(recursive: true);
+      File('${root.path}/2026-12.json').writeAsBytesSync(bytes);
+      final store = MealLogStore(root);
+      expect(await store.month('2026-12'), isEmpty);
+      final aside = names().singleWhere(
+        (n) => n.startsWith('2026-12.corrupt-'),
+      );
+      expect(File('${root.path}/$aside').readAsBytesSync(), bytes);
+      await store.upsert(entry('a'));
+      expect([for (final e in await store.month('2026-12')) e.id], ['a']);
+    });
+
     test('a corrupt file never crashes a delete either', () async {
       write('2026-12.json', 'garbage');
       await MealLogStore(root).delete('a', '2026-12');

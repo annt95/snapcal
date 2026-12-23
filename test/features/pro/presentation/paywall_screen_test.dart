@@ -29,8 +29,7 @@ Future<void> _openPaywall(
     urlOpener: urlOpener,
     textScale: textScale,
   );
-  await tester.tap(find.text('Go Pro'));
-  await tester.pumpAndSettle();
+  await tapHomeAction(tester, find.text('Go Pro'), 'Go Pro');
 }
 
 void main() {
@@ -40,7 +39,7 @@ void main() {
   _paywallTrialLabelTests();
 
   testWidgets(
-    'FR-PAY-01: shows 3 packages with Play prices, yearly preselected with 3-day trial, benefits and auto-renew note',
+    'FR-PAY-01: shows weekly and yearly with Play prices, yearly preselected with 3-day trial, benefits and auto-renew note',
     (tester) async {
       final rc = FakeRevenueCatService(
         configured: true,
@@ -49,7 +48,15 @@ void main() {
       await _openPaywall(tester, rc: rc);
 
       expect(find.byType(PaywallScreen), findsOneWidget);
-      expect(find.text('Unlimited AI meal scans every day'), findsOneWidget);
+      expect(
+        find.text(
+          'More AI meal scans: fair use of up to 8 a day and 150 a month',
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('nlimited'), findsNothing);
+      // The offering still has a lifetime package; it is not sold at launch.
+      expect(find.text('Lifetime'), findsNothing);
       expect(
         find.text('A calorie estimate for every meal you snap'),
         findsOneWidget,
@@ -57,7 +64,7 @@ void main() {
 
       expect(find.text(r'$1.99/week'), findsOneWidget);
       expect(find.text(r'3-day free trial, then $19.99/year'), findsOneWidget);
-      expect(find.text(r'$39.99 one-time'), findsOneWidget);
+      expect(find.text(r'$39.99 one-time'), findsNothing);
 
       // Yearly is preselected: tapping Continue buys 'yearly'.
       final continueBtn = find.widgetWithText(FilledButton, 'Continue');
@@ -67,6 +74,56 @@ void main() {
       expect(rc.purchasedIds, ['yearly']);
     },
   );
+
+  testWidgets('an offering with only a lifetime package sells nothing', (
+    tester,
+  ) async {
+    final rc = FakeRevenueCatService(
+      configured: true,
+      offering: const PaywallOffering([
+        PaywallPackage(
+          id: 'lifetime',
+          kind: PlanKind.lifetime,
+          priceString: r'$39.99',
+        ),
+      ]),
+    );
+    await _openPaywall(tester, rc: rc);
+
+    expect(find.textContaining(r'$39.99'), findsNothing);
+    expect(find.widgetWithText(FilledButton, 'Continue'), findsNothing);
+    expect(rc.impressions, isEmpty);
+    // A lifetime bought earlier can still be restored from here.
+    expect(find.text('Restore purchases'), findsOneWidget);
+  });
+
+  testWidgets('lifetime listed first: weekly is preselected and bought', (
+    tester,
+  ) async {
+    final rc = FakeRevenueCatService(
+      configured: true,
+      offering: const PaywallOffering([
+        PaywallPackage(
+          id: 'lifetime',
+          kind: PlanKind.lifetime,
+          priceString: r'$39.99',
+        ),
+        PaywallPackage(
+          id: 'weekly',
+          kind: PlanKind.weekly,
+          priceString: r'$1.99',
+        ),
+      ]),
+    );
+    await _openPaywall(tester, rc: rc);
+
+    expect(find.textContaining(r'$39.99'), findsNothing);
+    final continueBtn = find.widgetWithText(FilledButton, 'Continue');
+    await tester.ensureVisible(continueBtn);
+    await tester.tap(continueBtn);
+    await tester.pumpAndSettle();
+    expect(rc.purchasedIds, ['weekly']);
+  });
 
   testWidgets('unconfigured build shows unavailable message without crashing', (
     tester,
@@ -600,7 +657,7 @@ void _paywallTrialLabelTests() {
 
       expect(find.text(r'3-day free trial, then $1.99/week'), findsOneWidget);
       expect(find.text(r'7-day free trial, then $19.99/year'), findsOneWidget);
-      expect(find.text(r'$39.99 one-time'), findsOneWidget);
+      expect(find.text(r'$39.99 one-time'), findsNothing);
       expect(find.text(r'3-day free trial, then $19.99/year'), findsNothing);
     });
 
@@ -663,7 +720,7 @@ void _paywallTrialLabelTests() {
 
         expect(find.text(r'$1.99/week'), findsOneWidget);
         expect(find.text(r'$19.99/year'), findsOneWidget);
-        expect(find.text(r'$39.99 one-time'), findsOneWidget);
+        expect(find.text(r'$39.99 one-time'), findsNothing);
         expect(
           find.textContaining(RegExp('trial', caseSensitive: false)),
           findsNothing,

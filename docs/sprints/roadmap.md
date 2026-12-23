@@ -17,6 +17,6 @@ App số 3 trong portfolio. Bắt đầu 3/2027. Ngày dưới đây là dự ki
   (ví dụ 20% → 50% → 100%).
 
 ## Cần An chốt trước khi mở sprint-01
-- applicationId (đề xuất `com.snapcallabs.snapcal`, không đổi được sau lần upload đầu).
+- applicationId: đã chốt 2026-12-23, `com.snapcallabs.snapcal` (không đổi được sau lần upload đầu).
 - Cách nhận diện món ăn: theo `docs/pipeline/00-brief.md` (cloud AI qua proxy hay on-device).
-- Gói lifetime: giữ, bỏ hay giới hạn (chi phí AI mỗi lượt quét) — chốt trước sprint-03.
+- Gói lifetime: đã chốt 2026-12-23, bỏ khi ra mắt (`docs/pipeline/03-monetisation-decisions.md`).

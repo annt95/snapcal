@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
+import 'package:snapcal/features/food_search/domain/food_row.dart';
+import 'package:snapcal/features/food_search/domain/food_search.dart';
+import 'package:snapcal/features/food_search/domain/food_source.dart';
+import 'package:snapcal/features/food_search/presentation/food_search_providers.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
 import 'package:snapcal/features/pro/domain/entitlement.dart';
@@ -119,8 +124,7 @@ void main() {
 
   testWidgets('text scale 2.0 does not overflow settings', (tester) async {
     await pumpApp(tester, textScale: 2.0);
-    await tester.tap(find.byTooltip('Settings'));
-    await tester.pumpAndSettle();
+    await tapHomeAction(tester, find.byTooltip('Settings'), 'Settings');
     expect(tester.takeException(), isNull);
   });
 
@@ -153,6 +157,9 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(_statsSwitch, 200);
+    // The SNC-11 rows above it push the switch to the very edge of the view.
+    await tester.ensureVisible(_statsSwitch);
+    await tester.pumpAndSettle();
     await tester.tap(_statsSwitch);
     await tester.pumpAndSettle();
     expect(prefs.getBool(kPaywallStatsKey), isFalse);
@@ -177,6 +184,44 @@ void main() {
     await tester.scrollUntilVisible(_statsSwitch, 200);
     expect(tester.widget<SwitchListTile>(_statsSwitch).value, isFalse);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('food data sources cites exactly the sources that have rows', (
+    tester,
+  ) async {
+    IndexedFood row(FoodSource source) => IndexedFood(
+      FoodRow(
+        id: '${source.prefix}1',
+        names: const {'en': 'x'},
+        kcal: NutrientRange.zero,
+        protein: NutrientRange.zero,
+        fat: NutrientRange.zero,
+        carbs: NutrientRange.zero,
+      ),
+    );
+    for (final foods in [
+      [for (final source in kFoodSources) row(source)],
+      <IndexedFood>[],
+    ]) {
+      await pumpApp(
+        tester,
+        overrides: [foodTableProvider.overrideWith((ref) async => foods)],
+      );
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('Food data sources'), 200);
+      await tester.tap(find.text('Food data sources'));
+      await tester.pumpAndSettle();
+      for (final source in kFoodSources) {
+        expect(
+          find.text(source.citation),
+          foods.isEmpty ? findsNothing : findsOneWidget,
+        );
+      }
+      expect(find.textContaining('do not endorse'), findsOneWidget);
+      // A fresh app for the next round.
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 }
 

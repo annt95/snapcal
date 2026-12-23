@@ -38,3 +38,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/legal/privacy_policy.md
+    - assets/foods/

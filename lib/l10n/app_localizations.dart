@@ -173,7 +173,7 @@ abstract class AppLocalizations {
   /// Shown under the camera / gallery choice: the photo leaves the phone to be estimated.
   ///
   /// In en, this message translates to:
-  /// **'Your photo is sent to our server and Google Gemini to estimate the meal. It isn\'t stored.'**
+  /// **'Your photo is sent to our server and Google Gemini to estimate the meal. We don\'t store it. Google may keep it for up to 55 days to check for misuse.'**
   String get photoUploadNotice;
 
   /// No description provided for @mealPreviewTitle.
@@ -290,6 +290,24 @@ abstract class AppLocalizations {
   /// **'You\'ve used today\'s free scans.'**
   String get estimateErrorQuota;
 
+  /// No description provided for @estimateErrorQuotaServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Free scans aren\'t available right now. Try again later. Manual entry and favourites still work.'**
+  String get estimateErrorQuotaServer;
+
+  /// No description provided for @estimateProFairUse.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the Pro fair use limit for now (up to {perDay} scans a day and {perMonth} a month). Please scan again later. Manual entry and favourites still work.'**
+  String estimateProFairUse(int perDay, int perMonth);
+
+  /// No description provided for @estimateErrorVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'This install couldn\'t be verified, so photo scans aren\'t available. Installing or updating SnapCal from Google Play may help. Manual entry and favourites still work.'**
+  String get estimateErrorVerify;
+
   /// No description provided for @estimateErrorServer.
   ///
   /// In en, this message translates to:
@@ -365,7 +383,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerLong.
   ///
   /// In en, this message translates to:
-  /// **'SnapCal shows estimates from a photo. They can be wrong. SnapCal is not medical advice and does not diagnose or treat any condition. Talk to a health professional for advice about your diet.'**
+  /// **'SnapCal shows estimates from a photo or a food table. They can be wrong. SnapCal is not medical advice and does not diagnose or treat any condition. Talk to a health professional for advice about your diet.'**
   String get disclaimerLong;
 
   /// No description provided for @editReset.
@@ -389,14 +407,14 @@ abstract class AppLocalizations {
   /// No description provided for @paywallSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Scan every meal with no daily limit.'**
+  /// **'Scan more of your meals each day.'**
   String get paywallSubtitle;
 
-  /// No description provided for @paywallBenefitUnlimited.
+  /// No description provided for @paywallBenefitMoreScans.
   ///
   /// In en, this message translates to:
-  /// **'Unlimited AI meal scans every day'**
-  String get paywallBenefitUnlimited;
+  /// **'More AI meal scans: fair use of up to {perDay} a day and {perMonth} a month'**
+  String paywallBenefitMoreScans(int perDay, int perMonth);
 
   /// No description provided for @paywallBenefitMacros.
   ///
@@ -728,6 +746,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No meals yet} =1{1 meal} other{{count} meals}}'**
   String summaryMeals(int count);
 
+  /// No description provided for @summaryMacrosPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{Macros from {count} of 1 meal} other{Macros from {count} of {total} meals}}'**
+  String summaryMacrosPartial(int count, int total);
+
+  /// No description provided for @summaryMacrosPartialHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Macros from some meals'**
+  String get summaryMacrosPartialHidden;
+
   /// No description provided for @summaryTarget.
   ///
   /// In en, this message translates to:
@@ -757,6 +787,504 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save the setting. Try again.'**
   String get settingsSaveFailed;
+
+  /// No description provided for @onboardingAgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you 18 or older?'**
+  String get onboardingAgeTitle;
+
+  /// No description provided for @onboardingAgeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal is made for adults.'**
+  String get onboardingAgeBody;
+
+  /// No description provided for @onboardingYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I\'m 18 or older'**
+  String get onboardingYes;
+
+  /// No description provided for @onboardingNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get onboardingNo;
+
+  /// No description provided for @blockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal is for adults'**
+  String get blockedTitle;
+
+  /// No description provided for @blockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for your interest. SnapCal is only for people aged 18 and over.'**
+  String get blockedBody;
+
+  /// No description provided for @onboardingDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get onboardingDisclaimerTitle;
+
+  /// No description provided for @onboardingUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand'**
+  String get onboardingUnderstand;
+
+  /// No description provided for @onboardingTargetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily target (optional)'**
+  String get onboardingTargetTitle;
+
+  /// No description provided for @onboardingTargetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can set a daily calorie target, or skip this. You can change it any time in Settings.'**
+  String get onboardingTargetBody;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @targetCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own number (kcal)'**
+  String get targetCustomHint;
+
+  /// No description provided for @targetSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save target'**
+  String get targetSave;
+
+  /// No description provided for @targetInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number.'**
+  String get targetInvalid;
+
+  /// No description provided for @targetOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between {min} and {max}.'**
+  String targetOutOfRange(int min, int max);
+
+  /// No description provided for @targetLowCautionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This target is very low'**
+  String get targetLowCautionTitle;
+
+  /// No description provided for @targetLowCautionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Targets under {min} kcal a day are below what is generally recommended for adults. Please talk to a health professional before using a target this low. Do you still want to use it?'**
+  String targetLowCautionBody(int min);
+
+  /// No description provided for @targetUseAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this target'**
+  String get targetUseAnyway;
+
+  /// No description provided for @targetChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it'**
+  String get targetChange;
+
+  /// No description provided for @targetRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove target'**
+  String get targetRemove;
+
+  /// No description provided for @settingsTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily target'**
+  String get settingsTarget;
+
+  /// No description provided for @settingsTargetNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get settingsTargetNone;
+
+  /// No description provided for @settingsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not medical advice'**
+  String get settingsDisclaimer;
+
+  /// No description provided for @settingsHelpResources.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and support resources'**
+  String get settingsHelpResources;
+
+  /// No description provided for @settingsHelpResourcesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If food or eating feels hard, support is available.'**
+  String get settingsHelpResourcesSubtitle;
+
+  /// No description provided for @settingsHelpOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link.'**
+  String get settingsHelpOpenFailed;
+
+  /// No description provided for @closeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeLabel;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// No description provided for @historyPrevWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier week'**
+  String get historyPrevWeek;
+
+  /// No description provided for @historyNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Later week'**
+  String get historyNextWeek;
+
+  /// No description provided for @historyChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates by day'**
+  String get historyChartTitle;
+
+  /// No description provided for @historyChartNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each bar marks the middle of that day\'s estimated range. The thin line shows the whole range.'**
+  String get historyChartNote;
+
+  /// No description provided for @historyBarShown.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {range}, estimate'**
+  String historyBarShown(String day, String range);
+
+  /// No description provided for @historyBarMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: meals logged'**
+  String historyBarMeals(String day);
+
+  /// No description provided for @historyBarNone.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: no meals'**
+  String historyBarNone(String day);
+
+  /// No description provided for @favouritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get favouritesTitle;
+
+  /// No description provided for @favouriteSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as favourite'**
+  String get favouriteSave;
+
+  /// No description provided for @favouriteSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to favourites'**
+  String get favouriteSaved;
+
+  /// No description provided for @favouriteAddAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Add again'**
+  String get favouriteAddAgain;
+
+  /// No description provided for @favouritesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No favourites yet. Save a meal as a favourite from its screen.'**
+  String get favouritesEmpty;
+
+  /// No description provided for @favouriteRemoveConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this favourite?'**
+  String get favouriteRemoveConfirmTitle;
+
+  /// No description provided for @favouriteRemoveConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Meals already in your log stay there.'**
+  String get favouriteRemoveConfirmBody;
+
+  /// No description provided for @favouritesFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep up to {max} favourites. Remove one to add another.'**
+  String favouritesFull(int max);
+
+  /// No description provided for @favouritesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your favourites.'**
+  String get favouritesLoadFailed;
+
+  /// No description provided for @favouritesNewerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Your favourites were saved with a newer version of SnapCal. Update the app to see them.'**
+  String get favouritesNewerVersion;
+
+  /// No description provided for @manualAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add manually'**
+  String get manualAdd;
+
+  /// No description provided for @manualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a meal'**
+  String get manualTitle;
+
+  /// No description provided for @manualLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entry'**
+  String get manualLabel;
+
+  /// No description provided for @manualName.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal or item name'**
+  String get manualName;
+
+  /// No description provided for @manualCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories (kcal)'**
+  String get manualCalories;
+
+  /// No description provided for @manualProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein (g, optional)'**
+  String get manualProtein;
+
+  /// No description provided for @manualCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbs (g, optional)'**
+  String get manualCarbs;
+
+  /// No description provided for @manualFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat (g, optional)'**
+  String get manualFat;
+
+  /// No description provided for @manualValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value or low end'**
+  String get manualValue;
+
+  /// No description provided for @manualHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High end (optional)'**
+  String get manualHigh;
+
+  /// No description provided for @manualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type one number, or a low and a high one. It is saved as a range.'**
+  String get manualHint;
+
+  /// No description provided for @manualNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get manualNameRequired;
+
+  /// No description provided for @manualCaloriesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the calories.'**
+  String get manualCaloriesRequired;
+
+  /// No description provided for @manualNotNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Use digits, with at most two decimals and no thousands separators.'**
+  String get manualNotNumber;
+
+  /// No description provided for @manualOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 0 to {max}.'**
+  String manualOutOfRange(int max);
+
+  /// No description provided for @foodSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search foods'**
+  String get foodSearchTitle;
+
+  /// No description provided for @foodSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Food name'**
+  String get foodSearchHint;
+
+  /// No description provided for @foodSearchNoResult.
+  ///
+  /// In en, this message translates to:
+  /// **'No food found. Try another name, or add it yourself.'**
+  String get foodSearchNoResult;
+
+  /// No description provided for @foodSearchMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Type more to narrow the list.'**
+  String get foodSearchMore;
+
+  /// No description provided for @foodSearchLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the food list.'**
+  String get foodSearchLoadError;
+
+  /// No description provided for @foodSearchLanguageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Most foods are listed in English. Common foods also have a name in your language.'**
+  String get foodSearchLanguageNote;
+
+  /// No description provided for @foodNameEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get foodNameEnglish;
+
+  /// No description provided for @foodNamePortuguese.
+  ///
+  /// In en, this message translates to:
+  /// **'Portuguese'**
+  String get foodNamePortuguese;
+
+  /// No description provided for @foodAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get foodAmount;
+
+  /// No description provided for @foodGramsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 1 to {max}.'**
+  String foodGramsRange(int max);
+
+  /// No description provided for @foodUnitGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} ({grams} g)'**
+  String foodUnitGrams(String unit, String grams);
+
+  /// No description provided for @foodUnitTypical.
+  ///
+  /// In en, this message translates to:
+  /// **'Typical amount'**
+  String get foodUnitTypical;
+
+  /// No description provided for @foodUnitCup.
+  ///
+  /// In en, this message translates to:
+  /// **'1 cup'**
+  String get foodUnitCup;
+
+  /// No description provided for @foodUnitTbsp.
+  ///
+  /// In en, this message translates to:
+  /// **'1 tablespoon'**
+  String get foodUnitTbsp;
+
+  /// No description provided for @foodUnitTsp.
+  ///
+  /// In en, this message translates to:
+  /// **'1 teaspoon'**
+  String get foodUnitTsp;
+
+  /// No description provided for @foodUnitFloz.
+  ///
+  /// In en, this message translates to:
+  /// **'1 fl oz'**
+  String get foodUnitFloz;
+
+  /// No description provided for @foodUnitSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'1 small'**
+  String get foodUnitSmall;
+
+  /// No description provided for @foodUnitMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'1 medium'**
+  String get foodUnitMedium;
+
+  /// No description provided for @foodUnitLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'1 large'**
+  String get foodUnitLarge;
+
+  /// No description provided for @foodUnitPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'1 piece'**
+  String get foodUnitPiece;
+
+  /// No description provided for @foodUnitSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'1 slice'**
+  String get foodUnitSlice;
+
+  /// No description provided for @foodSourcesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food data sources'**
+  String get foodSourcesTitle;
+
+  /// No description provided for @foodSourcesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal shortened the food names, translated some of them and rounded the values into ranges. These institutions do not endorse the app.'**
+  String get foodSourcesNote;
 }
 
 class _AppLocalizationsDelegate

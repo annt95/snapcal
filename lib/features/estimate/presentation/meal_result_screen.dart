@@ -15,8 +15,11 @@ import 'package:snapcal/features/estimate/presentation/estimate_controller.dart'
 import 'package:snapcal/features/estimate/presentation/estimate_error_text.dart';
 import 'package:snapcal/features/estimate/presentation/meal_edit_controller.dart';
 import 'package:snapcal/features/estimate/presentation/range_format.dart';
+import 'package:snapcal/features/meal_log/domain/favourite.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
+import 'package:snapcal/features/meal_log/presentation/favourites_controller.dart';
 import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
+import 'package:snapcal/features/meal_log/presentation/meal_title.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/open_paywall.dart';
 import 'package:snapcal/l10n/app_localizations.dart';
@@ -63,7 +66,10 @@ class _MealResultScreenState extends ConsumerState<MealResultScreen> {
     // Decode at screen size, not at the photo's ~1024 px, to keep memory low.
     final cacheWidth = (media.size.width * media.devicePixelRatio).round();
     ref.listen(provider, (previous, next) {
-      if (next is EstimateFailed && next.kind == EstimateFailureKind.quota) {
+      // Pro users are never sent to the paywall for reaching fair use.
+      if (next is EstimateFailed &&
+          next.kind == EstimateFailureKind.quota &&
+          next.quota != QuotaReason.proFairUse) {
         unawaited(openPaywall(context, PaywallSource.scanLimit));
       }
     });
@@ -94,7 +100,11 @@ class _MealResultScreenState extends ConsumerState<MealResultScreen> {
                 Navigator.of(context).maybePop();
               },
             ),
-            EstimateFailed(:final kind) => _Failure(kind: kind, onRetry: _run),
+            EstimateFailed(:final kind, :final quota) => _Failure(
+              kind: kind,
+              quota: quota,
+              onRetry: _run,
+            ),
             EstimateReady(:final estimate) => _Result(
               estimate: estimate,
               actions: (edit) => [
@@ -108,6 +118,8 @@ class _MealResultScreenState extends ConsumerState<MealResultScreen> {
                   },
                   successText: l.logSaved,
                 ),
+                const SizedBox(height: 8),
+                _FavouriteButton(meal: edit.edited),
               ],
             ),
           },
@@ -138,9 +150,14 @@ class _Loading extends StatelessWidget {
 }
 
 class _Failure extends StatelessWidget {
-  const _Failure({required this.kind, required this.onRetry});
+  const _Failure({
+    required this.kind,
+    required this.quota,
+    required this.onRetry,
+  });
 
   final EstimateFailureKind kind;
+  final QuotaReason? quota;
   final VoidCallback onRetry;
 
   @override
@@ -149,13 +166,15 @@ class _Failure extends StatelessWidget {
     return Column(
       children: [
         Text(
-          estimateErrorText(l, kind),
+          estimateErrorText(l, kind, quota: quota),
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyLarge,
         ),
         const SizedBox(height: 12),
-        // Nothing to retry in a build without an estimator.
-        if (kind != EstimateFailureKind.unavailable)
+        // Nothing to retry in a build without an estimator, or at the Pro fair
+        // use limit (a retry button would make it look like a fault).
+        if (kind != EstimateFailureKind.unavailable &&
+            quota != QuotaReason.proFairUse)
           FilledButton(onPressed: onRetry, child: Text(l.actionRetry)),
       ],
     );
@@ -191,7 +210,9 @@ class _Result extends ConsumerWidget {
         (l.estimateCarbs, totals.carbs),
         (l.estimateFat, totals.fat),
       ])
-        if (fmt.grams(range) case final text?) '$label $text',
+        // A manual meal stores a macro the user skipped as zero.
+        if (!meal.isManual || range.high > 0)
+          if (fmt.grams(range) case final text?) '$label $text',
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -204,16 +225,12 @@ class _Result extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                Wrap(
+                  spacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Chip(label: Text(l.estimateLabel)),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l.estimateTotal,
-                        style: theme.textTheme.labelLarge,
-                      ),
-                    ),
+                    Chip(label: Text(sourceLabel(l, meal))),
+                    Text(l.estimateTotal, style: theme.textTheme.labelLarge),
                   ],
                 ),
                 if (kcal != null) ...[
@@ -245,6 +262,7 @@ class _Result extends ConsumerWidget {
           _ItemCard(
             item: meal.items[i],
             hidden: fmt.hidden,
+            manual: meal.isManual,
             canRemove: meal.items.length > 1,
             onPortion: (size) => controller.setPortion(i, size),
             onGrams: (grams) => controller.setGrams(i, grams),
@@ -273,6 +291,7 @@ class _ItemCard extends StatelessWidget {
   const _ItemCard({
     required this.item,
     required this.hidden,
+    required this.manual,
     required this.canRemove,
     required this.onPortion,
     required this.onGrams,
@@ -282,6 +301,9 @@ class _ItemCard extends StatelessWidget {
 
   final EstimatedItem item;
   final bool hidden;
+
+  /// Typed in by the user: there is no weight to show or set.
+  final bool manual;
   final bool canRemove;
   final ValueChanged<PortionSize> onPortion;
   final ValueChanged<double> onGrams;
@@ -298,7 +320,7 @@ class _ItemCard extends StatelessWidget {
       hidden: hidden,
     );
     final kcal = fmt.kcal(item.kcal);
-    final grams = fmt.grams(item.grams);
+    final grams = manual ? null : fmt.grams(item.grams);
     // No segment is selected once the user has typed their own grams.
     final selected = PortionSize.values
         .where((s) => s.factor == item.portion)
@@ -335,21 +357,22 @@ class _ItemCard extends StatelessWidget {
             ),
             Wrap(
               children: [
+                if (!manual)
+                  TextButton.icon(
+                    onPressed: () async {
+                      final grams = await _askGrams(
+                        context,
+                        item,
+                        hidden: hidden,
+                      );
+                      if (grams != null) onGrams(grams);
+                    },
+                    icon: const Icon(Icons.scale_outlined),
+                    label: Text(l.portionGrams),
+                  ),
                 TextButton.icon(
                   onPressed: () async {
-                    final grams = await _askGrams(
-                      context,
-                      item,
-                      hidden: hidden,
-                    );
-                    if (grams != null) onGrams(grams);
-                  },
-                  icon: const Icon(Icons.scale_outlined),
-                  label: Text(l.portionGrams),
-                ),
-                TextButton.icon(
-                  onPressed: () async {
-                    final name = await _askName(context, item.name);
+                    final name = await askName(context, item.name);
                     if (name != null) onRename(name);
                   },
                   icon: const Icon(Icons.edit_outlined),
@@ -386,7 +409,8 @@ Future<double?> _askGrams(
   return text == null ? null : double.tryParse(text);
 }
 
-Future<String?> _askName(BuildContext context, String current) =>
+/// The rename dialog, also used for favourites. Null when cancelled.
+Future<String?> askName(BuildContext context, String current) =>
     showDialog<String>(
       context: context,
       builder: (_) => _TextDialog(initial: current, numeric: false),
@@ -452,9 +476,13 @@ class _TextDialogState extends State<_TextDialog> {
 /// A saved meal, opened from Home: the same editable ranges as the result
 /// screen, with "Save changes" and "Delete" in place of "Save to log".
 class MealEntryScreen extends ConsumerStatefulWidget {
-  const MealEntryScreen({super.key, required this.entryId});
+  const MealEntryScreen({super.key, required this.entryId, this.dateKey});
 
   final String entryId;
+
+  /// The entry's day when it is not necessarily today (opened from History).
+  /// Null: look in today's list.
+  final String? dateKey;
 
   @override
   ConsumerState<MealEntryScreen> createState() => _MealEntryScreenState();
@@ -470,22 +498,32 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     if (_entry == null) {
-      final entries = ref.watch(mealLogTodayProvider);
-      final found = entries.valueOrNull
-          ?.where((e) => e.id == widget.entryId)
-          .firstOrNull;
+      final day = widget.dateKey;
+      final AsyncValue<MealEntry?> entries = day == null
+          ? ref
+                .watch(mealLogTodayProvider)
+                .whenData(
+                  (list) =>
+                      list.where((e) => e.id == widget.entryId).firstOrNull,
+                )
+          : ref.watch(mealEntryProvider((id: widget.entryId, dateKey: day)));
+      final found = entries.valueOrNull;
       if (found != null) {
         _entry = found;
         // Portion choices are relative to the meal as saved ("Regular" = as
         // saved): the original, un-scaled amounts are not stored.
-        _base = MealEstimate(
-          items: [for (final i in found.meal.items) i.copyWith(portion: 1.0)],
-          confidence: found.meal.confidence,
-        );
+        _base = found.meal.withItems([
+          for (final i in found.meal.items) i.copyWith(portion: 1.0),
+        ]);
       } else if (!entries.isLoading) {
-        // Deleted, or not from today: nothing to edit.
+        // Deleted, or not from the day it says: nothing to edit.
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) context.go('/');
+          if (!mounted) return;
+          if (day != null && context.canPop()) {
+            context.pop();
+          } else {
+            context.go('/');
+          }
         });
       }
     }
@@ -508,6 +546,8 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
                                 .saveChanges(entry.copyWith(meal: edit.edited))
                           : null,
                     ),
+                    const SizedBox(height: 8),
+                    _FavouriteButton(meal: edit.edited),
                     const SizedBox(height: 8),
                     _ActionButton(
                       label: l.logDelete,
@@ -597,6 +637,53 @@ class _ActionButtonState extends ConsumerState<_ActionButton> {
             );
     }
     return FilledButton(onPressed: onPressed, child: label);
+  }
+}
+
+/// Keeps the meal as shown (with the user's edits) as a favourite. Unlike the
+/// log buttons it leaves the screen open. It is off while this exact meal is
+/// among the favourites: checked by content, because this button's own state is
+/// lost when it scrolls away or the screen is reopened.
+class _FavouriteButton extends ConsumerStatefulWidget {
+  const _FavouriteButton({required this.meal});
+
+  final MealEstimate meal;
+
+  @override
+  ConsumerState<_FavouriteButton> createState() => _FavouriteButtonState();
+}
+
+class _FavouriteButtonState extends ConsumerState<_FavouriteButton> {
+  bool _busy = false;
+
+  Future<void> _press() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final meal = widget.meal;
+    setState(() => _busy = true);
+    String text;
+    try {
+      await ref.read(favouritesProvider.notifier).add(meal);
+      text = l.favouriteSaved;
+    } on FavouritesFullException {
+      text = l.favouritesFull(kMaxFavourites);
+    } on Object {
+      text = l.logSaveFailed;
+    }
+    messenger.showSnackBar(SnackBar(content: Text(text)));
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final favourites = ref.watch(favouritesProvider).valueOrNull;
+    final saved = favourites?.any((f) => f.holds(widget.meal)) ?? false;
+    return OutlinedButton.icon(
+      onPressed: saved || _busy ? null : _press,
+      icon: Icon(saved ? Icons.favorite : Icons.favorite_border),
+      label: Text(saved ? l.favouriteSaved : l.favouriteSave),
+    );
   }
 }
 

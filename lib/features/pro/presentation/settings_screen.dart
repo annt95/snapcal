@@ -3,6 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:snapcal/core/prefs.dart';
+import 'package:snapcal/core/platform/url_opener.dart';
+import 'package:snapcal/core/widgets/medical_disclaimer.dart';
+import 'package:snapcal/features/estimate/presentation/range_format.dart';
+import 'package:snapcal/features/food_search/domain/food_source.dart';
+import 'package:snapcal/features/food_search/presentation/food_search_providers.dart';
+import 'package:snapcal/features/onboarding/domain/help_resources.dart';
+import 'package:snapcal/features/onboarding/presentation/target_dialog.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/open_paywall.dart';
@@ -59,10 +66,64 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  Future<void> _openHelp() async {
+    final opened = await ref.read(urlOpenerProvider).openUrl(kHelpResourcesUrl);
+    if (opened || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context).settingsHelpOpenFailed),
+      ),
+    );
+  }
+
+  void _showDisclaimer() {
+    final l = AppLocalizations.of(context);
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.settingsDisclaimer),
+        content: const SingleChildScrollView(
+          child: MedicalDisclaimer(long: true),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l.closeLabel),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showFoodSources() {
+    final l = AppLocalizations.of(context);
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.foodSourcesTitle),
+        content: const SingleChildScrollView(child: _FoodSources()),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l.closeLabel),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final target = ref.watch(onboardingProvider).target;
+    final targetText = target == null
+        ? l.settingsTargetNone
+        : RangeFormatter(
+            l,
+            Localizations.localeOf(context).toLanguageTag(),
+            hidden: ref.watch(hideNumbersProvider),
+          ).number(target);
     final pro = ref.watch(proProvider);
     final status = pro.status;
 
@@ -146,6 +207,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             value: ref.watch(hideNumbersProvider),
             onChanged: _setHideNumbers,
           ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.flag_outlined),
+            title: Text(l.settingsTarget),
+            subtitle: targetText == null ? null : Text(targetText),
+            onTap: () => showTargetDialog(context),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.info_outline),
+            title: Text(l.settingsDisclaimer),
+            onTap: _showDisclaimer,
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.support_outlined),
+            title: Text(l.settingsHelpResources),
+            subtitle: Text(l.settingsHelpResourcesSubtitle),
+            onTap: _openHelp,
+          ),
           const Divider(height: 24),
           Text(l.settingsAboutSection, style: theme.textTheme.labelLarge),
           const SizedBox(height: 4),
@@ -156,6 +237,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             subtitle: Text(l.settingsPaywallStatsSubtitle),
             value: ref.watch(paywallStatsProvider),
             onChanged: (v) => ref.read(paywallStatsProvider.notifier).set(v),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.menu_book_outlined),
+            title: Text(l.foodSourcesTitle),
+            onTap: _showFoodSources,
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
@@ -171,6 +258,36 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Citations of the sources that have foods in the bundled tables: a source
+/// whose file is still empty is not cited.
+class _FoodSources extends ConsumerWidget {
+  const _FoodSources();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final table = ref.watch(foodTableProvider);
+    final foods = table.valueOrNull;
+    if (foods == null && !table.hasError) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final source in kFoodSources)
+          // Unreadable tables: cite everything rather than nothing.
+          if (foods == null ||
+              foods.any((f) => f.row.id.startsWith(source.prefix))) ...[
+            Text(source.citation),
+            const SizedBox(height: 12),
+          ],
+        Text(l.foodSourcesNote),
+      ],
     );
   }
 }

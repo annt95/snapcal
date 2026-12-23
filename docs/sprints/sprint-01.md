@@ -43,8 +43,8 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
   Nghiệm thu: `flutter analyze` / `flutter test` xanh; app mở được trên máy.
 - [x] **SNC-03** [swarm] CI: `ci.yml` (quyền `contents: read`) chạy format, kiểm l10n,
   analyze, test, manifest allow-list, build release AAB với R8. Kết quả: PR #2.
-- [ ] **SNC-04** [owner] Chốt applicationId (đề xuất `com.snapcallabs.snapcal`; không đổi
-  được sau lần upload đầu).
+- [x] **SNC-04** [owner] Chốt applicationId: `com.snapcallabs.snapcal` (An, 2026-12-23; không
+  đổi được sau lần upload đầu).
 - [ ] **SNC-05** [owner] Nếu brief chọn cloud AI: tạo project backend + API key của nhà
   cung cấp AI, chốt backend nằm ở `backend/` hay repo riêng. Đã chốt 2026-12-20: Gemini
   3.1 Pro, Vercel `snapcal-proxy` (Root Directory `backend`, region `sin1`), code ở
@@ -55,15 +55,14 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
   không micro) hoặc Android Photo Picker; thu nhỏ ảnh trong isolate.
   Nghiệm thu: không có `READ_MEDIA_*` / `READ_EXTERNAL_STORAGE`; test kích thước ảnh.
   Kết quả: PR snc-06-capture
-- [ ] ⚠ **SNC-07** [swarm, cần SNC-05 nếu cloud] Ước tính calo theo cách brief đã chọn
+- [x] ⚠ **SNC-07** [swarm, cần SNC-05 nếu cloud] Ước tính calo theo cách brief đã chọn
   (proxy backend hoặc model on-device). Key không bao giờ nằm trong app. Chia 3 PR:
   SNC-07a (domain + parser trong app), SNC-07b (`backend/` proxy Vercel), SNC-07c
   (client HTTP trong app + Data Safety). Proxy không lưu và không log ảnh, body hay
   header của request.
   Nghiệm thu: trả về danh sách món + khoảng calo + macro; lỗi mạng / không nhận ra món có
   thông báo rõ ràng; unit test phần parse kết quả.
-  SNC-07a PR #9, SNC-07b PR #10 (chờ An duyệt devDependency), SNC-07c PR #11.
-  Tick SNC-07 khi cả ba đã merge.
+  SNC-07a PR #9, SNC-07b PR #10, SNC-07c PR #11.
 - [x] **SNC-08** [swarm] Màn kết quả: khoảng calo (vd. "450–600 kcal") + macro, nhãn
   "ước tính", sửa khẩu phần và món, disclaimer "không phải tư vấn y tế".
   Nghiệm thu: unit test tính khoảng theo khẩu phần; widget test có nhãn ước tính.
@@ -73,9 +72,11 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
 - [x] **SNC-10** [swarm] Tổng kết ngày: tổng khoảng calo + macro, chữ và màu trung tính
   (không cảnh báo đỏ "vượt"), chế độ "ẩn số".
   Kết quả: PR #14.
-- [ ] **SNC-11** [swarm] Onboarding: cổng tuổi 18+, disclaimer, mục tiêu tuỳ chọn không bao
+- [x] **SNC-11** [swarm] Onboarding: cổng tuổi 18+, disclaimer, mục tiêu tuỳ chọn không bao
   giờ gợi ý dưới 1.200 kcal; mục tiêu thấp do người dùng nhập phải có cảnh báo + xác nhận.
   Cài đặt có link tài nguyên hỗ trợ.
   Nghiệm thu: unit test ngưỡng 1.200 kcal và luồng xác nhận.
-- [ ] **SNC-12** [agy] Chuỗi ARB vi / id / es / pt cho các màn SNC-06..11 theo bản en.
+  Kết quả: PR #15 (link hỗ trợ D7 tạm dùng findahelpline.com, An xem lại sau).
+- [x] **SNC-12** [agy → lead + swarm review (agy unavailable)] Chuỗi ARB vi / id / es / pt cho các màn SNC-06..11 theo bản en.
+  Kết quả: PR #16.
 - [ ] **SNC-13** [owner] Chạy thử trên máy thật: chụp 10 bữa ăn khác nhau, ghi kết quả.

@@ -139,3 +139,15 @@ final mealLogTodayProvider =
     AsyncNotifierProvider<MealLogController, List<MealEntry>>(
       MealLogController.new,
     );
+
+/// One saved entry of any day, read from its own month file. Today's list
+/// only holds today; History opens older meals through this.
+final mealEntryProvider = FutureProvider.autoDispose
+    .family<MealEntry?, ({String id, String dateKey})>((ref, key) async {
+      final month = await ref
+          .read(mealLogStoreProvider)
+          .month(monthOfDateKey(key.dateKey));
+      return month
+          .where((e) => e.id == key.id && e.dateKey == key.dateKey)
+          .firstOrNull;
+    });

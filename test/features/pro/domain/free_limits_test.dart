@@ -17,8 +17,21 @@ void main() {
       }
     });
 
-    test('the free tier is 3 AI scans a day', () {
-      expect(kFreeScansPerDay, 3);
+    test('the free tier is 2 AI scans a day, Pro fair use 8 and 150', () {
+      expect(kFreeScansPerDay, 2);
+      expect(kProScansPerDay, 8);
+      expect(kProScansPerMonth, 150);
+    });
+
+    test('a count of 3 saved under the old limit stays spent', () {
+      final now = DateTime(2026, 12, 23, 9);
+      const stored = ScanCounter(date: '2026-12-23', count: 3);
+      for (final at in [now, now.subtract(const Duration(days: 1))]) {
+        expect(stored.remaining(at), 0, reason: '$at');
+        expect(stored.canScan(at, isPro: false), isFalse, reason: '$at');
+      }
+      expect(stored.canScan(now, isPro: false, alreadyCounted: true), isTrue);
+      expect(stored.remaining(now.add(const Duration(days: 1))), 2);
     });
   });
 

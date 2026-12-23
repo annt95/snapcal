@@ -68,7 +68,7 @@ on the free tier, prompts and responses can be used to improve Google's products
 
 ## Cost model & limits
 
-> **Superseded on 2026-12-20:** these figures assume Flash-Lite. For Gemini 3.1 Pro see "Cost warning" below; the caps here are open questions, not decisions.
+> **Superseded on 2026-12-20:** these figures assume Flash-Lite. For Gemini 3.1 Pro see "Cost warning" below; the caps here were replaced on 2026-12-23 by `03-monetisation-decisions.md`.
 
 Per-scan cost assumed **$0.0015** (Gemini 3.1 Flash-Lite upper estimate) and **$0.0085**
 (Flash, stress case). Play service fee on subscriptions assumed 15% *unverified here*.
@@ -203,21 +203,16 @@ used in the cost model above.
 
 At this price the yearly and lifetime plans lose money unless Pro limits are much lower
 than the brief's 20/day, the free tier is very small, or the proxy keeps thinking low
-(`thinking_level: low`) and the output short. The PR that adds the limits restates this
-for An to settle.
+(`thinking_level: low`) and the output short. An set the starting limits on
+2026-12-23 (`03-monetisation-decisions.md`); the PR that adds them restates this cost.
 
 ## Open questions for An
 
 Still open after 2026-12-20; agents ask in the PR that needs the answer and do not pick.
 
-1. **applicationId?** (SNC-04) Recommended: `com.snapcallabs.snapcal` (can never change).
-2. **Lifetime plan?** Keep, drop or cap. With Gemini 3.1 Pro, option D (drop at launch)
-   or a low cap is the safe choice.
-3. **Free limit?** Number of free scans per day (scaffold has `kFreeScansPerDay = 3`).
-4. **Pro fair use?** Scans per day and per month.
-5. **Daily spend cap?** Maximum AI spend per day before the proxy's kill switch trips.
-6. **Where the counters live on Vercel?** e.g. Upstash Redis through the Vercel
-   Marketplace (a new service and dependency; needs An's approval).
+1. applicationId (SNC-04): decided on 2026-12-23, `com.snapcallabs.snapcal`.
+2. to 6. Decided on 2026-12-23: see `03-monetisation-decisions.md` (lifetime, free and Pro
+   limits, daily spend cap, counter store).
 7. **Vercel plan?** Hobby is non-commercial only; a paid app likely needs Vercel Pro
    (about 20 USD/month, *unverified*). Confirm before the first production deploy.
 8. **Eval photos?** Recommended: An collects 50 home meals (VN first) with rough weights.

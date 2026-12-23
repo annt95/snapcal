@@ -25,6 +25,9 @@ NutrientRange _storedRange(Object? pair, double max) {
 
 enum EstimateConfidence { low, medium, high }
 
+/// Where the numbers came from, so the screen can label them honestly.
+enum MealSource { photo, manual, foodTable }
+
 /// One dish in a photo. Every amount is a range; [portion] is the user's
 /// scale on top of the model's guess (1.0 = as estimated).
 class EstimatedItem {
@@ -36,6 +39,7 @@ class EstimatedItem {
     required this.carbs,
     required this.fat,
     this.portion = 1.0,
+    this.hasMacros = true,
   });
 
   /// Throws [FormatException] on anything off-type or out of bounds.
@@ -51,6 +55,9 @@ class EstimatedItem {
         portion > kMaxPortion) {
       throw const FormatException('bad portion');
     }
+    // Absent (photo items, older saves) means the macros are real figures.
+    final hasMacros = json['hasMacros'] ?? true;
+    if (hasMacros is! bool) throw const FormatException('bad hasMacros');
     return EstimatedItem(
       name: clean,
       grams: _storedRange(json['grams'], kMaxGramsPerItem),
@@ -59,6 +66,7 @@ class EstimatedItem {
       carbs: _storedRange(json['carbs'], kMaxMacroGramsPerItem),
       fat: _storedRange(json['fat'], kMaxMacroGramsPerItem),
       portion: portion.toDouble(),
+      hasMacros: hasMacros,
     );
   }
 
@@ -69,6 +77,10 @@ class EstimatedItem {
   final NutrientRange carbs;
   final NutrientRange fat;
   final double portion;
+
+  /// False when the user typed no macro at all: the zeros stored then are
+  /// placeholders, which a typed 0 could not be told apart from.
+  final bool hasMacros;
 
   EstimatedItem copyWith({
     String? name,
@@ -86,6 +98,7 @@ class EstimatedItem {
     carbs: carbs ?? this.carbs,
     fat: fat ?? this.fat,
     portion: portion ?? this.portion,
+    hasMacros: hasMacros,
   );
 
   Map<String, dynamic> toJson() => {
@@ -96,6 +109,7 @@ class EstimatedItem {
     'carbs': carbs.toJson(),
     'fat': fat.toJson(),
     'portion': portion,
+    if (!hasMacros) 'hasMacros': false,
   };
 }
 
@@ -116,7 +130,11 @@ class NutrientTotals {
 }
 
 class MealEstimate {
-  const MealEstimate({required this.items, required this.confidence});
+  const MealEstimate({
+    required this.items,
+    required this.confidence,
+    this.source = MealSource.photo,
+  });
 
   /// Throws [FormatException] on anything off-type or out of bounds.
   factory MealEstimate.fromJson(Map<String, dynamic> json) {
@@ -127,6 +145,10 @@ class MealEstimate {
     final confidence = EstimateConfidence.values
         .asNameMap()[json['confidence']];
     if (confidence == null) throw const FormatException('bad confidence');
+    // Absent in everything saved before manual entry existed. A value this
+    // version does not know must not cost the user the entry.
+    final source =
+        MealSource.values.asNameMap()[json['source']] ?? MealSource.photo;
     return MealEstimate(
       items: [
         for (final item in raw)
@@ -136,11 +158,21 @@ class MealEstimate {
             throw const FormatException('item must be an object'),
       ],
       confidence: confidence,
+      source: source,
     );
   }
 
   final List<EstimatedItem> items;
   final EstimateConfidence confidence;
+  final MealSource source;
+
+  bool get isManual => source == MealSource.manual;
+
+  bool get hasMacros => items.every((item) => item.hasMacros);
+
+  /// The same meal with other items: edits must not lose [source].
+  MealEstimate withItems(List<EstimatedItem> items) =>
+      MealEstimate(items: items, confidence: confidence, source: source);
 
   NutrientTotals get totals {
     var kcal = NutrientRange.zero;
@@ -158,6 +190,7 @@ class MealEstimate {
 
   Map<String, dynamic> toJson() => {
     'confidence': confidence.name,
+    if (source != MealSource.photo) 'source': source.name,
     'items': [for (final item in items) item.toJson()],
   };
 }

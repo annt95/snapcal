@@ -1,0 +1,334 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
+import 'package:snapcal/features/food_search/domain/food_row.dart';
+import 'package:snapcal/features/food_search/domain/food_search.dart';
+
+IndexedFood food(String id, String en, {String? vi, String? pt}) => IndexedFood(
+  FoodRow(
+    id: id,
+    names: {'en': en, 'vi': ?vi, 'pt': ?pt},
+    kcal: NutrientRange.zero,
+    protein: NutrientRange.zero,
+    fat: NutrientRange.zero,
+    carbs: NutrientRange.zero,
+  ),
+);
+
+List<String> ids(
+  List<IndexedFood> foods,
+  String query, [
+  String language = 'en',
+]) => [for (final f in searchFoods(foods, query, language).foods) f.id];
+
+void main() {
+  // Each rank test lists the winner second, with the higher id, so id order
+  // alone would fail it.
+  test('a name in the UI language ranks first', () {
+    final foods = [
+      food('u1', 'Com'),
+      food('u2', 'Rice plate special', vi: 'Cơm tấm đặc biệt'),
+    ];
+    expect(ids(foods, 'com', 'vi'), ['u2', 'u1']);
+    expect(ids(foods, 'com', 'en'), ['u1', 'u2']);
+  });
+
+  test('a query with diacritics prefers names that have them', () {
+    final foods = [food('u1', 'x', vi: 'Bò'), food('u2', 'y', vi: 'Bơ')];
+    expect(ids(foods, 'bơ', 'vi'), ['u2', 'u1']);
+    expect(ids(foods, 'bo', 'vi'), ['u1', 'u2']);
+  });
+
+  test('a name starting with the first word ranks first', () {
+    final foods = [food('u1', 'Fried rice'), food('u2', 'Rice, fried')];
+    expect(ids(foods, 'rice'), ['u2', 'u1']);
+  });
+
+  test('whole words rank before prefixes', () {
+    final foods = [food('u1', 'Hamburger'), food('u2', 'Ham, sliced, smoked')];
+    expect(ids(foods, 'ham'), ['u2', 'u1']);
+  });
+
+  test('then the shorter name, then the id', () {
+    final foods = [
+      food('u1', 'Apple juice'),
+      food('u3', 'Apple pie'),
+      food('u2', 'Apple pie'),
+    ];
+    expect(ids(foods, 'apple'), ['u2', 'u3', 'u1']);
+  });
+
+  test('every word must match one and the same name', () {
+    final foods = [food('u1', 'Chicken soup', vi: 'Canh gà')];
+    expect(ids(foods, 'soup chick'), ['u1']);
+    expect(ids(foods, 'chicken rice'), isEmpty);
+    expect(ids(foods, 'chicken canh'), isEmpty);
+    // A prefix, not a substring.
+    expect(ids(foods, 'icken'), isEmpty);
+    // English works in every UI language.
+    expect(ids(foods, 'soup', 'vi'), ['u1']);
+  });
+
+  test('one character finds nothing', () {
+    final foods = [food('u1', 'Apple')];
+    expect(ids(foods, 'a'), isEmpty);
+    expect(ids(foods, ' a, '), isEmpty);
+    expect(ids(foods, 'ap'), ['u1']);
+  });
+
+  test('odd queries: punctuation, emoji and very long input find nothing '
+      'without failing; decomposed and digit queries still match', () {
+    final foods = [
+      food('u1', 'Milk, reduced fat (2%)', vi: 'S\u1eefa b\u00e9o'),
+    ];
+    for (final query in ['', '   ', '!!', '%()', '\u{1F35A}\u{1F35A}', '2%']) {
+      expect(ids(foods, query), isEmpty, reason: query);
+    }
+    expect(ids(foods, 'rice ' * 2000), isEmpty);
+    expect(ids(foods, 'milk ' * 2000), ['u1']);
+    expect(ids(foods, 'milk 2%'), ['u1']);
+    expect(ids(foods, 'milk \u{1F95B}'), ['u1']);
+    // "sua beo" as a decomposed keyboard sends it.
+    expect(ids(foods, 'su\u031b\u0303a be\u0301o', 'vi'), ['u1']);
+  });
+
+  test('a plural finds the singular, as the same whole word', () {
+    final foods = [
+      food('u1', 'Chef salad with eggs'),
+      food('u2', 'Eggplant'),
+      food('u3', 'Egg, whole, boiled'),
+    ];
+    expect(ids(foods, 'eggs'), ['u3', 'u1', 'u2']);
+    expect(ids([food('u1', 'Banana, raw')], 'bananas'), ['u1']);
+    expect(ids([food('u1', "Reese's Pieces")], 'reeses'), ['u1']);
+    // Three letters are left alone.
+    expect(ids([food('u1', 'Ga')], 'gas'), isEmpty);
+  });
+
+  test('the singular never pushes a food holding the word itself down', () {
+    final foods = [food('u1', 'Peach'), food('u2', 'Chicken and peas')];
+    expect(ids(foods, 'peas'), ['u2', 'u1']);
+    for (final word in ['hummus', 'molasses', 'swiss', 'asparagus']) {
+      final named = [food('u1', 'Soup with $word'), food('u2', word)];
+      expect(ids(named, word), ['u2', 'u1'], reason: word);
+    }
+  });
+
+  test('decomposed diacritics rank like composed ones', () {
+    final foods = [
+      food('u1', 'x', vi: 'Bò'),
+      food('u2', 'y', vi: 'Bơ'),
+      food('u3', 'z', vi: 'Pho mát'),
+      food('u4', 'w', vi: 'Phở'),
+    ];
+    // "bơ" and "phở" with combining marks, the second in both mark orders.
+    expect(ids(foods, 'bo\u031b', 'vi'), ids(foods, 'bơ', 'vi'));
+    expect(ids(foods, 'bo\u031b', 'vi').first, 'u2');
+    for (final query in ['pho\u031b\u0309', 'pho\u0309\u031b']) {
+      expect(ids(foods, query, 'vi'), ids(foods, 'phở', 'vi'));
+      expect(ids(foods, query, 'vi').first, 'u4');
+    }
+  });
+
+  test('one singular form is shared by both numbers', () {
+    const pairs = {
+      'peach': 'peaches',
+      'mango': 'mangoes',
+      'strawberry': 'strawberries',
+      'cherry': 'cherries',
+      'potato': 'potatoes',
+      'sandwich': 'sandwiches',
+      'cookie': 'cookies',
+      'brownie': 'brownies',
+      'smoothie': 'smoothies',
+      'glass': 'glasses',
+      'egg': 'eggs',
+      'pea': 'peas',
+    };
+    for (final e in pairs.entries) {
+      expect(singular(e.value), singular(e.key), reason: e.value);
+    }
+    for (final word in [
+      'hummus',
+      'swiss',
+      'asparagus',
+      'couscous',
+      'gas',
+      'pie',
+      'anis',
+    ]) {
+      expect(singular(word), word);
+    }
+  });
+
+  test('the noun of an English name ranks before a longer phrase', () {
+    final foods = [food('u1', 'Pea salad'), food('u2', 'Green peas, raw')];
+    expect(ids(foods, 'peas'), ['u2', 'u1']);
+    expect(ids(foods, 'pea'), ['u2', 'u1']);
+  });
+
+  group('the bundled table puts the plain food in the first five', () {
+    late final List<IndexedFood> table;
+    setUpAll(() {
+      table = [
+        for (final row in parseFoodTable(
+          File('assets/foods/usda.tsv').readAsStringSync(),
+        ).rows)
+          IndexedFood(row),
+      ];
+    });
+
+    List<String> top(String query) => [
+      for (final f in searchFoods(table, query, 'en').foods.take(5))
+        f.names['en']!,
+    ];
+
+    // FNDDS has no food called just "Egg" or "Peas": the closest are listed.
+    const plain = {
+      'peach peaches': 'Peach, raw',
+      'mango mangoes': 'Mango, raw',
+      'strawberr strawberri strawberrie strawberry strawberries':
+          'Strawberries, raw',
+      'cherr cherry cherries': 'Cherries, raw',
+      'potato potatoes': 'Potato',
+      'sandwich sandwiches': 'Sandwich',
+      'egg eggs': 'Egg, whole, raw',
+      'banana bananas': 'Banana, raw',
+      'tomato tomatoes': 'Tomatoes, raw',
+      'cookie cookies': 'Cookie',
+      'pea peas': 'Green peas, raw',
+      'bean beans': 'Beans',
+      'brownie brownies': 'Cookie, brownie',
+      'smoothie smoothies': 'Fruit smoothie',
+      'hummus': 'Hummus, plain',
+      'molasses': 'Molasses',
+      'swiss': 'Cheese, Swiss',
+      'asparagus': 'Asparagus, raw',
+      'couscous': 'Couscous, plain, cooked',
+    };
+    for (final e in plain.entries) {
+      for (final query in e.key.split(' ')) {
+        test('"$query" finds ${e.value}', () {
+          expect(top(query), contains(e.value));
+        });
+      }
+    }
+  });
+
+  group('the bundled tables find the plain food first in each language', () {
+    late final List<IndexedFood> table;
+    setUpAll(() {
+      table = [
+        for (final file in ['usda', 'taco'])
+          for (final row in parseFoodTable(
+            File('assets/foods/$file.tsv').readAsStringSync(),
+          ).rows)
+            IndexedFood(row),
+      ];
+    });
+
+    test('a translated food shows the UI language; a TACO food stays '
+        'Portuguese and says so', () {
+      FoodRow row(String id) => table.firstWhere((f) => f.row.id == id).row;
+      const rice = {
+        'en': 'Rice, white, cooked',
+        'vi': 'Cơm trắng',
+        'id': 'Nasi putih',
+        'es': 'Arroz blanco',
+        'pt': 'Arroz branco',
+      };
+      for (final language in kFoodLanguages) {
+        expect(foodName(row('u56205001'), language), (
+          name: rice[language],
+          language: language,
+        ));
+        expect(foodName(row('t540'), language), (
+          name: 'Feijoada',
+          language: 'pt',
+        ));
+      }
+    });
+
+    const first = {
+      'vi': {
+        'cơm trắng': 'Cơm trắng',
+        'com trang': 'Cơm trắng',
+        'trứng': 'Trứng luộc',
+        'chuối': 'Chuối',
+        'gà': 'Gà viên chiên',
+        'thịt gà': 'Thịt gà xay',
+        'nước cốt dừa': 'Nước cốt dừa',
+        'phở': 'Phở',
+        'pho': 'Phở',
+        'bơ': 'Bơ',
+        'bò': 'Thịt bò',
+        'tao': 'Táo',
+      },
+      'id': {
+        'nasi putih': 'Nasi putih',
+        'telur': 'Telur rebus',
+        'pisang': 'Pisang',
+        'ayam': 'Kari ayam',
+        'daging ayam': 'Daging ayam giling',
+        'santan': 'Santan',
+        'mie': 'Mie rebus matang',
+      },
+      'es': {
+        'arroz': 'Arroz blanco',
+        'huevo': 'Huevo frito',
+        'plátano': 'Plátano (banana)',
+        'platano': 'Plátano (banana)',
+        'banana': 'Plátano (banana)',
+        'pollo': 'Pollo molido',
+        'manzana': 'Manzana',
+      },
+      'pt': {
+        'arroz': 'Arroz branco',
+        'ovo': 'Ovo frito',
+        'feijoada': 'Feijoada',
+        'frango': 'Frango moído',
+        'maçã': 'Maçã',
+        'maca': 'Maçã',
+        'feijao': 'Feijão',
+      },
+    };
+    for (final language in first.entries) {
+      for (final e in language.value.entries) {
+        test('${language.key} "${e.key}" finds ${e.value}', () {
+          final food = searchFoods(table, e.key, language.key).foods.first;
+          expect(foodName(food, language.key), (
+            name: e.value,
+            language: language.key,
+          ));
+        });
+      }
+    }
+  });
+
+  test('the best 50 are returned, and it says when there are more', () {
+    final foods = [for (var i = 100; i < 151; i++) food('u$i', 'Rice $i')];
+    final capped = searchFoods(foods, 'rice', 'en');
+    expect(capped.foods, hasLength(kMaxResults));
+    expect(capped.more, isTrue);
+    expect(searchFoods(foods.sublist(1), 'rice', 'en').more, isFalse);
+  });
+
+  test(
+    'the shown name is the UI language, else English, else the only one',
+    () {
+      final both = food('u1', 'Rice', vi: 'Cơm').row;
+      expect(foodName(both, 'vi'), (name: 'Cơm', language: 'vi'));
+      expect(foodName(both, 'id'), (name: 'Rice', language: 'en'));
+      const only = FoodRow(
+        id: 't1',
+        names: {'pt': 'Arroz'},
+        kcal: NutrientRange.zero,
+        protein: NutrientRange.zero,
+        fat: NutrientRange.zero,
+        carbs: NutrientRange.zero,
+      );
+      expect(foodName(only, 'vi'), (name: 'Arroz', language: 'pt'));
+    },
+  );
+}

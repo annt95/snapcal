@@ -86,5 +86,10 @@ NutrientRange _range(Object? pair, double max, double step) {
   for (final n in [a, b]) {
     if (!n.isFinite || n < 0 || n > max) throw _server;
   }
-  return NutrientRange.ordered(a, b).widened().roundedOutward(step);
+  // Capped after widening so the stored range never exceeds what
+  // MealEstimate.fromJson accepts on reload (max is a multiple of step).
+  return NutrientRange.ordered(
+    a,
+    b,
+  ).widened().cappedAt(max).roundedOutward(step);
 }

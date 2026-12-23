@@ -6,19 +6,21 @@ As of 2026-12-20. Input: `AGENTS.md`, `TASKS.md`, `docs/sprints/sprint-01.md`, `
 
 **Fixed by An (2026-12-20):** cloud AI through our own proxy; Gemini 3.1 Pro, paid tier; model ID only in proxy env `GEMINI_MODEL` (Google's model list shows only the preview ID `gemini-3.1-pro-preview` today); Vercel Functions in TypeScript in `backend/` (project `snapcal-proxy`, Root Directory `backend`, region `sin1`); key in env `GEMINI_API_KEY` (Sensitive), set by An; proxy URL reaches the app by `--dart-define`.
 
-**Still open. Ask An, never choose.** The plan works under the defaults shown. Any PR that needs one of these lists it under "Decisions An needs to make" and is not merged.
+**Decided by An on 2026-12-23 (chat):** D2 to D7. See the notes in the table and `03-monetisation-decisions.md`. Where the text below says "PR stops for An" because of D2 to D6, that decision is now made; PRs with signing or secrets still stop for An. D1 was decided the same day.
 
-| # | Open decision | Default the plan uses until An decides | First PR blocked by it |
+**Decision list as planned. Ask An about open items, never choose.** The plan works under the defaults shown. Any PR that needs one of these lists it under "Decisions An needs to make" and is not merged.
+
+| # | Decision | Default used while it was open | First PR blocked by it |
 |---|---|---|---|
-| D1 | applicationId (SNC-04) | `com.snapcallabs.snapcal` stays in Gradle as it is | Phase 4 signing / first upload |
-| D2 | Lifetime plan (keep / drop / cap) | Paywall unchanged | Phase 3 paywall |
-| D3 | Free and Pro scan limits | App `kFreeScansPerDay = 3` (scaffold value), no Pro cap | Phase 3 limits |
-| D4 | Daily spend cap (USD) | Kill switch env only, no automatic cap | Phase 3 kill switch |
-| D5 | Where quota counters live on Vercel (e.g. Upstash Redis: new service and dependency) | None: Phase 1 has no server counters | Phase 3 quotas |
-| D6 | Dev dependencies for `backend/` (`typescript`, `@types/node`) | Proposed in SNC-07b | SNC-07b merge |
-| D7 | Help-resources URL | `https://findahelpline.com` (international helpline directory) | SNC-11 merge (non-blocking: An confirms in the PR) |
+| D1 | applicationId (SNC-04): **decided 2026-12-23** | `com.snapcallabs.snapcal` stays in Gradle as it is | Phase 4 signing / first upload |
+| D2 | Lifetime plan: **decided, dropped at launch** | Paywall unchanged | Phase 3 paywall |
+| D3 | Scan limits: **decided, free 2 / day; Pro 8 / day, 150 / month** | App `kFreeScansPerDay = 3` (scaffold value), no Pro cap | Phase 3 limits |
+| D4 | Daily spend cap: **decided, 10 USD** | Kill switch env only, no automatic cap | Phase 3 kill switch |
+| D5 | Quota counter store: **decided, Upstash Redis via Vercel Marketplace, over REST** | None: Phase 1 has no server counters | Phase 3 quotas |
+| D6 | Dev dependencies for `backend/` (`typescript`, `@types/node`): **approved** | Proposed in SNC-07b | SNC-07b merge |
+| D7 | Help-resources URL: **the default for now, An revisits later** | `https://findahelpline.com` (international helpline directory) | SNC-11 merge (non-blocking: An confirms in the PR) |
 
-**Cost warning (repeat in every Phase 3 PR):** about 0.01–0.03 USD per scan with Gemini 3.1 Pro (not verified), 7–20 times the Flash-Lite figure in the brief. At 0.02 USD and 5 scans a day a Pro user costs about 3.00 USD a month, while a yearly subscriber nets about 0.71 USD a month. **The yearly plan loses money at normal use** unless the caps (D3) are tight or the model changes. The proxy logs token counts per call (SNC-07b) so An can replace this estimate with measured cost before deciding D2–D4.
+**Cost warning (repeat in every Phase 3 PR):** about 0.01–0.03 USD per scan with Gemini 3.1 Pro (not verified), 7–20 times the Flash-Lite figure in the brief. At 0.02 USD and 5 scans a day a Pro user costs about 3.00 USD a month, while a yearly subscriber nets about 0.71 USD a month. **The yearly plan loses money at normal use** unless the caps (D3) are tight or the model changes. The proxy logs token counts per call (SNC-07b) so An can replace this estimate with measured cost and revisit D2–D4.
 
 **SNC-07 is split** into SNC-07a (app domain), SNC-07b (backend), SNC-07c (app HTTP). The split is already recorded in `docs/sprints/sprint-01.md` and `TASKS.md` (PR #5). The Phase 1 `TASKS.md` line "AI estimate…" is ticked in SNC-07c.
 
@@ -461,7 +463,7 @@ All non-en values that still equal the en value are translated for vi / id / es 
 
 These override the phase text above where they differ.
 
-1. **SNC-07b + SNC-07c: dev access token until Phase 3.** `backend/src/config.ts` also reads `PROXY_DEV_TOKEN` (required; missing ⇒ 500 `misconfigured`, fail closed). The Phase 1 `authorize` compares header `X-SnapCal-Dev-Token` with it in constant time (hash both with SHA-256 and `crypto.timingSafeEqual` the digests, so a length mismatch never throws); missing or wrong ⇒ 401 `unauthorized` (add the code to the contract table). Handler tests: no header, wrong header, right header. The app sends the token from `String.fromEnvironment('SNAPCAL_PROXY_TOKEN')` (An's local `--dart-define`, never committed). It is not a real secret (it ships inside An's debug APK), only a guard against a leaked URL; Phase 3 replaces it with entitlement + Play Integrity. Also cap the body before reading (already) and set `maxDuration` so one call cannot run long.
+1. **SNC-07b + SNC-07c: dev access token until Phase 3.** `backend/src/config.ts` also reads `PROXY_DEV_TOKEN` (required; missing ⇒ 500 `misconfigured`, fail closed). The Phase 1 `authorize` compares header `X-SnapCal-Dev-Token` with it in constant time (hash both with SHA-256 and `crypto.timingSafeEqual` the digests, so a length mismatch never throws); missing or wrong ⇒ 401 `unauthorized` (add the code to the contract table). Handler tests: no header, wrong header, right header. The app sends the token from `String.fromEnvironment('SNAPCAL_PROXY_TOKEN')` (An's local `--dart-define`, never committed). It is not a real secret (it ships inside An's debug APK), only a guard against a leaked URL; Phase 3 replaces it with entitlement + Play Integrity. Also cap the body before reading (already) and set `maxDuration` so one call cannot run long. *Superseded by the Play Integrity phase:* `PROXY_DEV_TOKEN` is needed, and accepted, only with `ALLOW_DEV_TOKEN=1` (see `backend/README.md`).
 2. **SNC-07a: reserve, then release.** Use the existing `ScanCounterController` pattern. `tryConsume` does **not** check the limit (it only skips Pro and duplicate ids), so `EstimateController.run` calls `canScan(scanId)` and then `tryConsume(scanId)` in the same synchronous block, with no `await` between them (Dart is single-threaded, so two parallel scans cannot both pass at 1 left); `canScan` false ⇒ paywall, estimator not called. Then the estimate call; on any failure or cancel call `release(scanId)`. Net effect: only successful scans are counted. If the app process dies mid-call the reservation stays (accepted edge). Tests: success ⇒ 1; each failure ⇒ 0; two concurrent scans at 1 left ⇒ the second gets the paywall; Pro ⇒ 0.
 3. **SNC-07a parser: rejected vs repaired.** Repaired: swapped pairs (`ordered`). Rejected (⇒ `server`): negative numbers, non-finite numbers, grams > 3000, kcal > 5000, a macro > 500 per item, more than 12 items, missing fields, wrong `v`. So `bad_negative.json` ⇒ `server`, and the app mirrors the proxy's bounds (`lib/features/estimate/domain/estimate_bounds.dart`, one file; backend `validate.ts` is the other copy, both tested against the same fixtures).
 4. **SNC-07b tests/CI.** `node --test ".test-dist/test/*.test.js"` (glob, not a directory). Tests find fixtures from `process.cwd()` (`backend/`) as `../contract/estimate/`. Runtime code under `api/` and `src/` never imports `contract/` (it is outside the Vercel Root Directory).

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:snapcal/features/onboarding/domain/target_rules.dart';
 
 /// Overridden in `main` after `SharedPreferences.getInstance()`.
 final sharedPreferencesProvider = Provider<SharedPreferences>(
@@ -10,6 +11,17 @@ const kProStatusKey = 'pro_status';
 const kScanCounterKey = 'scan_counter';
 const kPaywallStatsKey = 'paywall_stats';
 const kHideNumbersKey = 'hide_numbers';
+const kOnboardingVersionKey = 'onboarding_version';
+const kAgeGateKey = 'age_gate';
+const kDailyTargetKey = 'daily_target';
+
+/// Bumped when the onboarding steps change enough to ask everyone again.
+const kOnboardingVersion = 1;
+
+/// Stored values of [kAgeGateKey]. For someone who says no this is the only
+/// thing kept about them.
+const kAgeGateAdult = 'adult';
+const kAgeGateUnder18 = 'under18';
 
 /// The one place that knows SharedPreferences keys (enforced by
 /// `architecture_test.dart`). Feature controllers read/write through this
@@ -45,6 +57,55 @@ class AppPrefs {
 
   Future<bool> setHideNumbers(bool value) =>
       _prefs.setBool(kHideNumbersKey, value);
+
+  /// Fails closed: a damaged value counts as under 18, never as adult.
+  AgeGate get ageGate {
+    try {
+      return switch (_prefs.getString(kAgeGateKey)) {
+        null => AgeGate.unanswered,
+        kAgeGateAdult => AgeGate.adult,
+        _ => AgeGate.under18,
+      };
+    } catch (_) {
+      return AgeGate.under18;
+    }
+  }
+
+  Future<bool> setAgeGate(AgeGate value) => switch (value) {
+    AgeGate.unanswered => _prefs.remove(kAgeGateKey),
+    AgeGate.adult => _prefs.setString(kAgeGateKey, kAgeGateAdult),
+    AgeGate.under18 => _prefs.setString(kAgeGateKey, kAgeGateUnder18),
+  };
+
+  /// 0 when never finished or damaged (onboarding is simply shown again).
+  int get onboardingVersion {
+    try {
+      return _prefs.getInt(kOnboardingVersionKey) ?? 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  Future<bool> setOnboardingVersion(int value) =>
+      _prefs.setInt(kOnboardingVersionKey, value);
+
+  /// Null when no target is set, or the stored value is damaged or outside
+  /// the range a user can type (so a bad value never reaches Home).
+  int? get dailyTarget {
+    try {
+      final value = _prefs.getInt(kDailyTargetKey);
+      if (value == null || value < kTargetInputMin || value > kTargetInputMax) {
+        return null;
+      }
+      return value;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<bool> setDailyTarget(int? value) => value == null
+      ? _prefs.remove(kDailyTargetKey)
+      : _prefs.setInt(kDailyTargetKey, value);
 
   String? get proStatusJson => _prefs.getString(kProStatusKey);
   Future<void> setProStatusJson(String value) =>
@@ -146,3 +207,87 @@ class HideNumbersNotifier extends Notifier<bool> {
 final hideNumbersProvider = NotifierProvider<HideNumbersNotifier, bool>(
   HideNumbersNotifier.new,
 );
+
+enum AgeGate { unanswered, adult, under18 }
+
+class OnboardingState {
+  const OnboardingState({
+    this.ageGate = AgeGate.unanswered,
+    this.completedVersion = 0,
+    this.target,
+  });
+
+  final AgeGate ageGate;
+
+  /// 0 until onboarding is finished; then [kOnboardingVersion].
+  final int completedVersion;
+
+  /// Daily calorie target; null = none.
+  final int? target;
+
+  bool get blocked => ageGate == AgeGate.under18;
+  bool get done =>
+      ageGate == AgeGate.adult && completedVersion >= kOnboardingVersion;
+}
+
+/// Age answer, onboarding progress and the optional daily target. State
+/// changes at once (the router reacts to it); the write follows. A failed
+/// write is not retried: the answer holds for this run and onboarding simply
+/// shows again next time.
+class OnboardingNotifier extends Notifier<OnboardingState> {
+  @override
+  OnboardingState build() {
+    final prefs = ref.watch(appPrefsProvider);
+    return OnboardingState(
+      ageGate: prefs.ageGate,
+      completedVersion: prefs.onboardingVersion,
+      target: prefs.dailyTarget,
+    );
+  }
+
+  /// An under-18 answer is sticky: it can never be changed to adult, in this
+  /// session or after a restart (a damaged stored value also reads as under 18).
+  Future<void> answerAge({required bool adult}) async {
+    if (state.ageGate == AgeGate.under18) return;
+    final gate = adult ? AgeGate.adult : AgeGate.under18;
+    state = OnboardingState(
+      ageGate: gate,
+      completedVersion: state.completedVersion,
+      target: state.target,
+    );
+    await _write(() => ref.read(appPrefsProvider).setAgeGate(gate));
+  }
+
+  /// Marks onboarding finished, with [target] (null = skipped).
+  Future<void> complete({int? target}) async {
+    state = OnboardingState(
+      ageGate: state.ageGate,
+      completedVersion: kOnboardingVersion,
+      target: target,
+    );
+    final prefs = ref.read(appPrefsProvider);
+    await _write(() => prefs.setDailyTarget(target));
+    await _write(() => prefs.setOnboardingVersion(kOnboardingVersion));
+  }
+
+  /// Sets or (null) removes the target after onboarding.
+  Future<void> setTarget(int? target) async {
+    state = OnboardingState(
+      ageGate: state.ageGate,
+      completedVersion: state.completedVersion,
+      target: target,
+    );
+    await _write(() => ref.read(appPrefsProvider).setDailyTarget(target));
+  }
+
+  Future<void> _write(Future<bool> Function() write) async {
+    try {
+      await write();
+    } catch (_) {}
+  }
+}
+
+final onboardingProvider =
+    NotifierProvider<OnboardingNotifier, OnboardingState>(
+      OnboardingNotifier.new,
+    );

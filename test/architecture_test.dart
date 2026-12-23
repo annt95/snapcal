@@ -106,6 +106,8 @@ void main() {
     };
     expect(used, {
       'addCustomerInfoUpdateListener',
+      // The proxy looks the entitlement up by this ID (X-SnapCal-User).
+      'appUserID',
       'configure',
       'getCustomerInfo',
       'getOfferings',
@@ -246,7 +248,7 @@ void main() {
     expect(found, isEmpty);
   });
 
-  test('FR-TRK-06: only http_meal_estimator.dart uses an HTTP, socket or '
+  test('FR-TRK-06: only the two proxy clients use an HTTP, socket or '
       'WebSocket client', () {
     final network = RegExp(
       r'HttpClient|\bSocket\b|WebSocket|package:http/|package:dio/',
@@ -255,17 +257,47 @@ void main() {
       for (final e in sources.entries)
         if (e.value.any(network.hasMatch)) e.key,
     };
-    expect(offenders, {'lib/features/estimate/data/http_meal_estimator.dart'});
+    expect(offenders, {
+      'lib/features/estimate/data/http_meal_estimator.dart',
+      'lib/features/estimate/data/session_client.dart',
+    });
   });
 
-  test('no lib file calls the test-only HttpMealEstimator.forTest', () {
+  test('no lib file calls the test-only HttpMealEstimator.forTest or '
+      'SessionClient.forTest', () {
     final offenders = [
       for (final e in sources.entries)
         if (e.key != 'lib/features/estimate/data/http_meal_estimator.dart' &&
-            e.value.any((l) => l.contains('HttpMealEstimator.forTest')))
+            e.key != 'lib/features/estimate/data/session_client.dart' &&
+            e.value.any(
+              (l) =>
+                  l.contains('HttpMealEstimator.forTest') ||
+                  l.contains('SessionClient.forTest'),
+            ))
           e.key,
     ];
     expect(offenders, isEmpty);
+  });
+
+  test('the dev token define is read by debug builds only', () {
+    final reads = [
+      for (final e in sources.entries)
+        if (e.value.any((l) => l.contains("'SNAPCAL_PROXY_TOKEN'"))) e.key,
+    ];
+    expect(reads, [
+      'lib/features/estimate/presentation/estimate_providers.dart',
+    ]);
+    final code = sources[reads.single]!.join('\n');
+    expect("'SNAPCAL_PROXY_TOKEN'".allMatches(code), hasLength(1));
+    expect(
+      code,
+      matches(
+        RegExp(
+          r"const kProxyToken = kDebugMode\s*\?\s*"
+          r"String\.fromEnvironment\('SNAPCAL_PROXY_TOKEN'\)\s*:\s*'';",
+        ),
+      ),
+    );
   });
 
   test('no proxy URL or token default in lib', () {
@@ -809,5 +841,67 @@ void main() {
         if (e.value.any((l) => l.contains('kPaywallSourceAttributeKey'))) e.key,
     ]..sort();
     expect(users, [service, 'lib/features/pro/domain/paywall_source.dart']);
+  });
+
+  group('food search boundaries', () {
+    const loader = 'lib/features/food_search/data/food_table_loader.dart';
+
+    test('only the loader reads the food assets, and parses them inside '
+        'runKillable', () {
+      expect(
+        filesWhere((p) => sources[p]!.any((l) => l.contains('assets/foods'))),
+        [loader],
+      );
+      final parsers = filesWhere(
+        (p) => sources[p]!.any(
+          (l) => l.contains('parseFoodTable(') || l.contains('parseFoodRow('),
+        ),
+      ).toList()..sort();
+      expect(parsers, [
+        loader,
+        'lib/features/food_search/domain/food_row.dart',
+      ]);
+      final code = sources[loader]!.join('\n');
+      expect(code, contains('runKillable(() => _index(files))'));
+      expect('_index('.allMatches(code), hasLength(2));
+      expect('parseFoodTable('.allMatches(code), hasLength(1));
+    });
+
+    test('food search uses no estimator, scan counter or network', () {
+      final banned = RegExp(
+        r'meal_estimator|estimate/data/|estimate_providers|free_limits|'
+        r'scanCounter|MealEstimator|HttpClient|package:http/|package:dio/',
+      );
+      final files = filesWhere((p) => p.contains('/food_search/'));
+      expect(files, isNotEmpty);
+      for (final path in files) {
+        expect(sources[path]!.where(banned.hasMatch), isEmpty, reason: path);
+      }
+    });
+
+    test('only the router and Settings import food search', () {
+      final importers = filesWhere(
+        (p) =>
+            !p.contains('/food_search/') &&
+            sources[p]!.any((l) => l.contains('features/food_search/')),
+      ).toList()..sort();
+      expect(importers, [
+        'lib/core/router.dart',
+        'lib/features/pro/presentation/settings_screen.dart',
+      ]);
+    });
+
+    test('only router.dart and Home spell /foods', () {
+      final spelled = RegExp(r'''['"/]foods['"?]''');
+      final offenders = filesWhere(
+        (p) => sources[p]!.any(
+          (l) => !l.contains('assets/foods') && spelled.hasMatch(l),
+        ),
+      ).toList()..sort();
+      expect(offenders, [
+        'lib/core/router.dart',
+        'lib/features/home/presentation/home_screen.dart',
+      ]);
+    });
   });
 }

@@ -83,13 +83,10 @@ class MealEditController
         .copyWith(name: state.edited.items[index].name);
     state = MealEditState(
       original: state.original,
-      edited: MealEstimate(
-        items: [
-          for (var i = 0; i < state.edited.items.length; i++)
-            i == index ? scaled : state.edited.items[i],
-        ],
-        confidence: state.edited.confidence,
-      ),
+      edited: state.edited.withItems([
+        for (var i = 0; i < state.edited.items.length; i++)
+          i == index ? scaled : state.edited.items[i],
+      ]),
       origins: state.origins,
     );
   }

@@ -19,8 +19,11 @@ import 'package:snapcal/features/estimate/domain/estimate_parser.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimator.dart';
 import 'package:snapcal/features/estimate/presentation/estimate_providers.dart';
+import 'package:snapcal/features/meal_log/data/favourites_store.dart';
 import 'package:snapcal/features/meal_log/data/meal_log_store.dart';
+import 'package:snapcal/features/meal_log/domain/favourite.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
+import 'package:snapcal/features/meal_log/presentation/favourites_controller.dart';
 import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
 import 'package:snapcal/features/pro/domain/entitlement.dart';
@@ -163,6 +166,52 @@ class FakeMealLogStore implements MealLogStore {
   }
 }
 
+/// A [FavouritesStore] in memory, for the same reason as [FakeMealLogStore].
+class FakeFavouritesStore implements FavouritesStore {
+  final favourites = <Favourite>[];
+
+  /// Thrown by writes when set.
+  Object? writeError;
+
+  @override
+  Directory get root => throw UnimplementedError();
+
+  /// Thrown by [list] when set.
+  Object? listError;
+
+  @override
+  Future<List<Favourite>> list() async {
+    final error = listError;
+    if (error != null) throw error;
+    return [...favourites];
+  }
+
+  @override
+  Future<void> add(Favourite favourite) async {
+    final error = writeError;
+    if (error != null) throw error;
+    if (favourites.length >= kMaxFavourites) {
+      throw const FavouritesFullException();
+    }
+    favourites.add(favourite);
+  }
+
+  @override
+  Future<void> rename(String id, String name) async {
+    final error = writeError;
+    if (error != null) throw error;
+    final i = favourites.indexWhere((f) => f.id == id);
+    if (i >= 0) favourites[i] = favourites[i].renamed(name);
+  }
+
+  @override
+  Future<void> remove(String id) async {
+    final error = writeError;
+    if (error != null) throw error;
+    favourites.removeWhere((f) => f.id == id);
+  }
+}
+
 class FakeUrlOpener implements UrlOpener {
   final openedUrls = <String>[];
   bool result = true;
@@ -204,6 +253,12 @@ class FakeRevenueCatService implements RevenueCatService {
   RestoreResponse restoreResponse = const RestoreResponse(
     outcome: RestoreOutcome.nothingFound,
   );
+
+  /// What [appUserId] answers when configured.
+  String? userId;
+
+  @override
+  Future<String?> appUserId() async => configured ? userId : null;
 
   int ensureConfiguredCalls = 0;
   int fetchCalls = 0;
@@ -377,8 +432,17 @@ Future<SharedPreferences> proPrefs([Map<String, Object> values = const {}]) =>
       ).toJsonString(),
     });
 
-Future<SharedPreferences> _defaultPrefs({required bool isPro}) {
-  final values = <String, Object>{};
+/// Onboarding already done (adult, current version, no target).
+const onboardedValues = <String, Object>{
+  kAgeGateKey: kAgeGateAdult,
+  kOnboardingVersionKey: kOnboardingVersion,
+};
+
+Future<SharedPreferences> _defaultPrefs({
+  required bool isPro,
+  required bool onboarded,
+}) {
+  final values = <String, Object>{if (onboarded) ...onboardedValues};
   if (isPro) {
     values[kProStatusKey] = ProStatus(
       isPro: true,
@@ -399,14 +463,28 @@ Future<void> pumpApp(
   FakeUrlOpener? urlOpener,
   MealEstimator? estimator,
   FakeMealLogStore? mealLog,
+  FakeFavouritesStore? favourites,
   SharedPreferences? prefs,
   bool isPro = false,
+  bool onboarded = true,
   List<Override> overrides = const [],
   Locale locale = const Locale('en'),
   double textScale = 1.0,
   Brightness brightness = Brightness.light,
 }) async {
-  final preferences = prefs ?? await _defaultPrefs(isPro: isPro);
+  final preferences =
+      prefs ?? await _defaultPrefs(isPro: isPro, onboarded: onboarded);
+  // Prefs the test built itself get the onboarding answers too, unless the
+  // test asked for a fresh install.
+  if (prefs != null &&
+      onboarded &&
+      prefs.getInt(kOnboardingVersionKey) == null) {
+    for (final e in onboardedValues.entries) {
+      final v = e.value;
+      if (v is int) await prefs.setInt(e.key, v);
+      if (v is String) await prefs.setString(e.key, v);
+    }
+  }
   _configureView(
     tester,
     locale: locale,
@@ -428,6 +506,9 @@ Future<void> pumpApp(
           estimator ?? ScriptedMealEstimator(),
         ),
         mealLogStoreProvider.overrideWithValue(mealLog ?? FakeMealLogStore()),
+        favouritesStoreProvider.overrideWithValue(
+          favourites ?? FakeFavouritesStore(),
+        ),
         sharedPreferencesProvider.overrideWithValue(preferences),
         ...overrides,
       ],
@@ -457,6 +538,7 @@ Future<void> pumpScreen(
   FakeUrlOpener? urlOpener,
   MealEstimator? estimator,
   FakeMealLogStore? mealLog,
+  FakeFavouritesStore? favourites,
   SharedPreferences? prefs,
   bool isPro = false,
   List<Override> overrides = const [],
@@ -464,7 +546,8 @@ Future<void> pumpScreen(
   double textScale = 1.0,
   Brightness brightness = Brightness.light,
 }) async {
-  final preferences = prefs ?? await _defaultPrefs(isPro: isPro);
+  final preferences =
+      prefs ?? await _defaultPrefs(isPro: isPro, onboarded: false);
   _configureView(
     tester,
     locale: locale,
@@ -486,6 +569,9 @@ Future<void> pumpScreen(
           estimator ?? ScriptedMealEstimator(),
         ),
         mealLogStoreProvider.overrideWithValue(mealLog ?? FakeMealLogStore()),
+        favouritesStoreProvider.overrideWithValue(
+          favourites ?? FakeFavouritesStore(),
+        ),
         sharedPreferencesProvider.overrideWithValue(preferences),
         ...overrides,
       ],
@@ -501,6 +587,24 @@ Future<void> pumpScreen(
 }
 
 /// A phone-sized view, so overflow shows up the way it would on a device.
+/// Taps a Home app bar action: [direct] when it is on the bar, else the item
+/// called [label] in the menu the bar collapses into at large text.
+Future<void> tapHomeAction(
+  WidgetTester tester,
+  Finder direct,
+  String label,
+) async {
+  final menu = find.byType(PopupMenuButton<VoidCallback>);
+  if (menu.evaluate().isEmpty) {
+    await tester.tap(direct);
+  } else {
+    await tester.tap(menu);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(label));
+  }
+  await tester.pumpAndSettle();
+}
+
 void _configureView(
   WidgetTester tester, {
   required Locale locale,

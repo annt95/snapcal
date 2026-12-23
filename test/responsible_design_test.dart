@@ -62,7 +62,14 @@ void main() {
 
   test('food screens use no error or red colours', () {
     final files = [
-      for (final feature in ['estimate', 'meal_log', 'summary', 'onboarding'])
+      for (final feature in [
+        'estimate',
+        'meal_log',
+        'summary',
+        'onboarding',
+        'history',
+        'food_search',
+      ])
         ...() {
           final dir = Directory('lib/features/$feature/presentation');
           return dir.existsSync()
@@ -156,5 +163,123 @@ void main() {
     expect(text, isNot(contains('ProgressIndicator')));
     expect(text, isNot(contains('errorContainer')));
     expect(text, isNot(contains('Colors.')));
+  });
+
+  test('target and onboarding strings never praise or push a target', () {
+    final arb =
+        jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+            as Map<String, dynamic>;
+    final praise = RegExp(
+      r'\b(great|good|nice|well done|congrat\w*|amazing|proud|lose|burn|goal weight)\b',
+      caseSensitive: false,
+    );
+    final keys = arb.keys.where(
+      (k) =>
+          k.startsWith('target') ||
+          k.startsWith('onboarding') ||
+          k.startsWith('blocked') ||
+          k.startsWith('settingsTarget'),
+    );
+    expect(keys, isNotEmpty);
+    final offenders = [
+      for (final k in keys)
+        if (arb[k] is String && praise.hasMatch(arb[k] as String)) k,
+    ];
+    expect(offenders, isEmpty);
+  });
+
+  test('history: no alarm colour, no target line, no streak or verdict', () {
+    final files = dartFiles('lib/features/history');
+    expect(files, isNotEmpty);
+    final alarm = RegExp(
+      r'Colors\.|colorScheme\.error|errorContainer|streak|target',
+      caseSensitive: false,
+    );
+    final offenders = [
+      for (final f in files)
+        if (alarm.hasMatch(
+          f
+              .readAsLinesSync()
+              .where((l) => !l.trimLeft().startsWith('//'))
+              .join('\n'),
+        ))
+          f.path,
+    ];
+    expect(offenders, isEmpty);
+  });
+
+  test('history shows numbers only as ranges with the estimate label', () {
+    final screen = File(
+      'lib/features/history/presentation/history_screen.dart',
+    ).readAsStringSync();
+    final day = File(
+      'lib/features/history/presentation/history_day_screen.dart',
+    ).readAsStringSync();
+    for (final text in [screen, day]) {
+      expect(text, contains('RangeFormatter('));
+      expect(text, contains('hideNumbersProvider'));
+      expect(text, contains('estimateLabel'));
+    }
+  });
+
+  test('manual entry: no alarm colour, and no red error decoration', () {
+    final text = File(
+      'lib/features/meal_log/presentation/manual_entry_screen.dart',
+    ).readAsStringSync();
+    // `errorText` paints the field and message in the theme's error red.
+    expect(
+      RegExp(
+        r'Colors\.|colorScheme\.error|errorContainer|errorText:',
+      ).hasMatch(text),
+      isFalse,
+    );
+  });
+
+  test('history strings use no praise, shame or streak words', () {
+    final arb =
+        jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+            as Map<String, dynamic>;
+    final words = RegExp(
+      r'\b(good|bad|great|best|worst|goal|on track|streak)\b',
+      caseSensitive: false,
+    );
+    final keys = arb.keys.where((k) => k.startsWith('history'));
+    expect(keys, isNotEmpty);
+    expect([
+      for (final k in keys)
+        if (arb[k] is String && words.hasMatch(arb[k] as String)) k,
+    ], isEmpty);
+  });
+
+  test('no language promises unlimited scans', () {
+    final claim = RegExp(
+      r'unlimited|no daily limit|không giới hạn|tanpa batas|ilimitad|'
+      r'sin límite|sem limite',
+      caseSensitive: false,
+    );
+    expect(claim.hasMatch('Unlimited scans'), isTrue);
+    for (final locale in ['en', 'vi', 'id', 'es', 'pt']) {
+      final arb =
+          jsonDecode(File('lib/l10n/app_$locale.arb').readAsStringSync())
+              as Map<String, dynamic>;
+      final offenders = [
+        for (final e in arb.entries)
+          if (!e.key.startsWith('@') &&
+              e.value is String &&
+              claim.hasMatch(e.value as String))
+            '${e.key}: ${e.value}',
+      ];
+      expect(offenders, isEmpty, reason: locale);
+    }
+    // Store listings and in-app legal text too.
+    final docs = [
+      for (final dir in ['docs/store/listing', 'assets/legal'])
+        ...Directory(dir).listSync().whereType<File>(),
+    ];
+    expect(docs, isNotEmpty);
+    expect([
+      for (final f in docs)
+        if (claim.hasMatch(f.readAsStringSync())) f.path,
+    ], isEmpty);
   });
 }

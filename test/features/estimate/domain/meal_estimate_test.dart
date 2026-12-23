@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
+import 'package:snapcal/features/meal_log/domain/favourite.dart';
 
 EstimatedItem item(String name, double kcalLow, double kcalHigh) =>
     EstimatedItem(
@@ -115,5 +116,75 @@ void main() {
       'portion of the wrong type',
       () => expectBad((m) => firstItem(m)['portion'] = 'x'),
     );
+  });
+
+  test('an unknown source reads as photo; a bad hasMacros is refused', () {
+    Map<String, dynamic> json(Object? source, [Object? flag]) => {
+      'confidence': 'low',
+      'source': source,
+      'items': [
+        {
+          'name': 'Tea',
+          'grams': [0, 0],
+          'kcal': [1, 2],
+          'protein': [0, 0],
+          'carbs': [0, 0],
+          'fat': [0, 0],
+          'hasMacros': ?flag,
+        },
+      ],
+    };
+    for (final source in ['barcode', 7]) {
+      final meal = MealEstimate.fromJson(json(source));
+      expect(meal.source, MealSource.photo, reason: '$source');
+      expect(meal.hasMacros, isTrue);
+    }
+    expect(MealEstimate.fromJson(json(null, false)).hasMacros, isFalse);
+    expect(
+      () => MealEstimate.fromJson(json(null, 'no')),
+      throwsFormatException,
+    );
+  });
+
+  test(
+    'foodTable survives save, edit and favourite; photo writes no source',
+    () {
+      Map<String, dynamic> stored(Map<String, dynamic> json) =>
+          jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
+      final meal = MealEstimate(
+        items: [item('Rice', 100, 200)],
+        confidence: EstimateConfidence.medium,
+        source: MealSource.foodTable,
+      );
+      final saved = MealEstimate.fromJson(stored(meal.toJson()));
+      expect(saved.source, MealSource.foodTable);
+      expect(saved.isManual, isFalse);
+      final edited = saved.withItems([saved.items.single.copyWith(portion: 2)]);
+      expect(
+        MealEstimate.fromJson(stored(edited.toJson())).source,
+        MealSource.foodTable,
+      );
+      final favourite = Favourite.fromJson(
+        stored(Favourite(id: 'f1', name: 'Rice', meal: saved).toJson()),
+      );
+      expect(favourite.meal.source, MealSource.foodTable);
+      final photo = MealEstimate(
+        items: [item('Rice', 100, 200)],
+        confidence: EstimateConfidence.medium,
+      );
+      expect(photo.toJson(), isNot(contains('source')));
+    },
+  );
+
+  test('a source this version does not know reads as photo', () {
+    final json = MealEstimate(
+      items: [item('Rice', 100, 200)],
+      confidence: EstimateConfidence.medium,
+    ).toJson();
+    final read = MealEstimate.fromJson(
+      jsonDecode(jsonEncode({...json, 'source': 'barcode'}))
+          as Map<String, dynamic>,
+    );
+    expect(read.source, MealSource.photo);
   });
 }
