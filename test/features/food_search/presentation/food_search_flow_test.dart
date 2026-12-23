@@ -223,12 +223,38 @@ void main() {
     expect(find.text('Type more to narrow the list.'), findsOneWidget);
   });
 
+  testWidgets('English is not told anything about name languages', (
+    tester,
+  ) async {
+    await pumpApp(tester, overrides: [_loads()]);
+    await _openSearch(tester);
+    expect(find.textContaining('listed in English'), findsNothing);
+  });
+
+  testWidgets('a TACO food is tagged Portuguese, cites TACO and starts at '
+      '100 g', (tester) async {
+    final foods = [
+      IndexedFood(
+        parseFoodRow('t540\t\t\t\t\tFeijoada\t117.0\t8.7\t6.5\t11.6\t'),
+      ),
+    ];
+    await pumpApp(tester, overrides: [_loads(foods)]);
+    await _openSearch(tester);
+    await _search(tester, 'feij');
+    expect(find.text('Portuguese'), findsOneWidget);
+    await _tap(tester, find.text('Feijoada'));
+    expect(_grams(tester), '100');
+    expect(find.byType(ChoiceChip), findsNothing);
+    expect(find.text('TACO, 4th ed. (NEPA/UNICAMP)'), findsOneWidget);
+  });
+
   testWidgets('another UI language is told that most names are English', (
     tester,
   ) async {
     await pumpApp(tester, locale: const Locale('vi'), overrides: [_loads()]);
     await _openSearch(tester, 'Tìm món ăn');
     expect(find.textContaining('ghi bằng tiếng Anh'), findsOneWidget);
+    expect(find.textContaining('Các món phổ biến'), findsOneWidget);
     await _search(tester, 'white');
     expect(find.text('Tiếng Anh'), findsOneWidget);
   });

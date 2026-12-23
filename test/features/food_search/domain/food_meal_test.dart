@@ -45,7 +45,11 @@ void main() {
         rows++;
         final max = maxGramsFor(row);
         for (final grams in {1, if (100 <= max) 100, max}) {
-          final meal = foodMeal(row, grams.toDouble(), name: row.names['en']!);
+          final meal = foodMeal(
+            row,
+            grams.toDouble(),
+            name: row.names.values.first,
+          );
           final item = meal.items.single;
           for (final r in [
             item.grams,
@@ -69,6 +73,6 @@ void main() {
         }
       }
     }
-    expect(rows, 5212);
+    expect(rows, 5212 + 593);
   });
 }

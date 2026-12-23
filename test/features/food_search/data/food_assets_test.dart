@@ -8,6 +8,7 @@ import 'package:snapcal/features/food_search/domain/food_meal.dart';
 import 'package:snapcal/features/food_search/domain/food_row.dart';
 import 'package:snapcal/features/food_search/domain/food_source.dart';
 
+import '../../../../tool/foods/names.dart';
 import '../../../../tool/foods/usda_source.dart';
 
 void main() {
@@ -29,7 +30,7 @@ void main() {
         expect(ids.add(row.id), isTrue, reason: row.id);
       }
     }
-    expect(ids, hasLength(5212));
+    expect(ids, hasLength(5212 + 593));
   });
 
   test('the tables stay inside the size budget', () {
@@ -76,22 +77,96 @@ void main() {
     }
   });
 
+  // The machine checks cannot see a name on the wrong numbers. These rows were
+  // compared with the PDF's text page by page, in a second extraction mode.
+  test('golden TACO rows', () {
+    final table = parseFoodTable(text(kTacoSource));
+    expect(table.rows, hasLength(593));
+    final lines = const LineSplitter().convert(text(kTacoSource)).toSet();
+    for (final line in _goldenTaco) {
+      expect(lines, contains(line));
+    }
+    for (final dropped in ['t450', 't457', 't458', 't591']) {
+      expect(table.rows.map((r) => r.id), isNot(contains(dropped)));
+    }
+  });
+
+  test('all 144 foods of the name list have their four names', () {
+    final rows = {
+      for (final row in parseFoodTable(text(kUsdaSource)).rows) row.id: row,
+    };
+    final listed = [
+      for (final line in File('tool/foods/names.tsv').readAsLinesSync())
+        if (line.isNotEmpty && !line.startsWith('#')) line.split('\t'),
+    ];
+    expect(listed, hasLength(kNamedFoods));
+    for (final c in listed) {
+      expect(rows[c[0]]?.names, {
+        'en': c[1],
+        'vi': c[2],
+        'id': c[3],
+        'es': c[4],
+        'pt': c[5],
+      }, reason: c[0]);
+    }
+    expect(
+      rows.values.where((r) => r.names.length > 1),
+      hasLength(kNamedFoods),
+    );
+  });
+
   test('the bundled asset loads through the loader', () async {
     final foods = await loadFoodTable(rootBundle);
-    expect(foods, hasLength(5212));
+    expect(foods, hasLength(5212 + 593));
   });
 }
 
 // Compared by eye with the FNDDS files when first built.
 const _golden = [
-  'u11111000\tMilk, whole\t\t\t\t\t61.0\t3.3\t3.2\t4.6\ttyp:244|cup:244|floz:30.5',
-  'u56205001\tRice, white, cooked\t\t\t\t\t129.0\t2.7\t0.3\t28.0\ttyp:122',
-  'u31105005\tEgg, whole, fried\t\t\t\t\t185.0\t11.6\t15.0\t0.9\ttyp:55|cup:135',
-  'u82101000\tVegetable oil\t\t\t\t\t900.0\t0.0\t100.0\t0.0\ttyp:14|cup:224|tbsp:14',
-  'u94000010\tWater\t\t\t\t\t0.0\t0.0\t0.0\t0.0\ttyp:360|cup:240|floz:30',
-  'u63107010\tBanana, raw\t\t\t\t\t97.0\t0.7\t0.3\t22.7\ttyp:126|cup:150|slice:6',
-  'u93101000\tBeer\t\t\t\t\t43.0\t0.5\t0.0\t3.5\ttyp:360|floz:30',
-  'u28310330\tSoup, pho, with meat\t\t\t\t\t77.0\t5.8\t3.3\t5.6\ttyp:245|cup:245',
-  'u27150210\tFish sauce\t\t\t\t\t35.0\t5.1\t0.0\t3.6\ttyp:5|tbsp:16',
-  'u24120120\tChicken breast, skin not eaten\t\t\t\t\t144.0\t28.0\t3.6\t0.0\ttyp:120',
+  'u11111000\tMilk, whole\tSữa tươi nguyên kem\tSusu penuh lemak (full cream)\tLeche entera\tLeite integral\t61.0\t3.3\t3.2\t4.6\ttyp:244|cup:244|floz:30.5',
+  'u56205001\tRice, white, cooked\tCơm trắng\tNasi putih\tArroz blanco\tArroz branco\t129.0\t2.7\t0.3\t28.0\ttyp:122',
+  'u31105005\tEgg, whole, fried\tTrứng chiên\tTelur ceplok\tHuevo frito\tOvo frito\t185.0\t11.6\t15.0\t0.9\ttyp:55|cup:135',
+  'u82101000\tVegetable oil\tDầu ăn thực vật\tMinyak sayur\tAceite vegetal\tÓleo vegetal\t900.0\t0.0\t100.0\t0.0\ttyp:14|cup:224|tbsp:14',
+  'u94000010\tWater\tNước lọc\tAir putih\tAgua\tÁgua\t0.0\t0.0\t0.0\t0.0\ttyp:360|cup:240|floz:30',
+  'u63107010\tBanana, raw\tChuối\tPisang\tPlátano (banana)\tBanana\t97.0\t0.7\t0.3\t22.7\ttyp:126|cup:150|slice:6',
+  'u93101000\tBeer\tBia\tBir\tCerveza\tCerveja\t43.0\t0.5\t0.0\t3.5\ttyp:360|floz:30',
+  'u28310330\tSoup, pho, with meat\tPhở\tSup pho dengan daging\tSopa pho con carne\tSopa pho com carne\t77.0\t5.8\t3.3\t5.6\ttyp:245|cup:245',
+  'u27150210\tFish sauce\tNước mắm\tKecap ikan\tSalsa de pescado\tMolho de peixe\t35.0\t5.1\t0.0\t3.6\ttyp:5|tbsp:16',
+  'u24120120\tChicken breast, skin not eaten\tỨc gà bỏ da\tDada ayam tanpa kulit\tPechuga de pollo sin piel\tPeito de frango sem pele\t144.0\t28.0\t3.6\t0.0\ttyp:120',
+];
+
+const _goldenTaco = [
+  't1\t\t\t\t\tArroz, integral, cozido\t124.0\t2.6\t1.0\t25.8\t',
+  't2\t\t\t\t\tArroz, integral, cru\t360.0\t7.3\t1.9\t77.5\t',
+  't3\t\t\t\t\tArroz, tipo 1, cozido\t128.0\t2.5\t0.2\t28.1\t',
+  't33\t\t\t\t\tFarinha, de milho, amarela\t351.0\t7.2\t1.5\t79.1\t',
+  't114\t\t\t\t\tCoentro, folhas desidratadas\t309.0\t20.9\t10.4\t48.0\t',
+  't221\t\t\t\t\tMaçã, Argentina, com casca, crua\t63.0\t0.2\t0.2\t16.6\t',
+  't259\t\t\t\t\tAzeite, de dendê\t884.0\t0.0\t100.0\t0.0\t',
+  't442\t\t\t\t\tQuibe, frito\t254.0\t14.9\t15.8\t12.3\t',
+  't472\t\t\t\t\tCana, aguardente\t216.0\t0.0\t0.0\t0.0\t',
+  't513\t\t\t\t\tFermento em pó, químico\t90.0\t0.5\t0.1\t43.9\t',
+  't520\t\t\t\t\tAzeitona, preta, conserva\t194.0\t1.2\t20.3\t5.5\t',
+  't521\t\t\t\t\tAzeitona, verde, conserva\t137.0\t0.9\t14.2\t4.1\t',
+  't522\t\t\t\t\tChantilly, spray, com gordura vegetal\t315.0\t0.5\t27.3\t16.9\t',
+  't523\t\t\t\t\tLeite, de coco\t166.0\t1.0\t18.4\t2.2\t',
+  't524\t\t\t\t\tMaionese, tradicional com ovos\t302.0\t0.6\t30.5\t7.9\t',
+  't526\t\t\t\t\tArroz carreteiro\t154.0\t10.8\t7.1\t11.6\t',
+  't534\t\t\t\t\tCuscuz, paulista\t142.0\t2.6\t4.6\t22.5\t',
+  't540\t\t\t\t\tFeijoada\t117.0\t8.7\t6.5\t11.6\t',
+  't549\t\t\t\t\tTabule\t57.0\t2.0\t1.2\t10.6\t',
+  't552\t\t\t\t\tTucupi, com pimenta-de-cheiro\t27.0\t2.1\t0.3\t4.7\t',
+  't556\t\t\t\t\tYakisoba\t113.0\t7.5\t2.6\t18.3\t',
+  't557\t\t\t\t\tAmendoim, grão, cru\t544.0\t27.2\t43.9\t20.3\t',
+  't577\t\t\t\t\tLentilha, cozida\t93.0\t6.3\t0.5\t16.3\t',
+  't578\t\t\t\t\tLentilha, crua\t339.0\t23.2\t0.8\t62.0\t',
+  't579\t\t\t\t\tPaçoca, amendoim\t487.0\t16.0\t26.1\t52.4\t',
+  't580\t\t\t\t\tPé-de-moleque, amendoim\t503.0\t13.2\t28.0\t54.7\t',
+  't581\t\t\t\t\tSoja, farinha\t404.0\t36.0\t14.6\t38.4\t',
+  't582\t\t\t\t\tSoja, extrato solúvel, natural, fluido\t39.0\t2.4\t1.6\t4.3\t',
+  't583\t\t\t\t\tSoja, extrato solúvel, pó\t459.0\t35.7\t26.2\t28.5\t',
+  't584\t\t\t\t\tSoja, queijo (tofu)\t64.0\t6.6\t4.0\t2.1\t',
+  't585\t\t\t\t\tTremoço, cru\t381.0\t33.6\t10.3\t43.8\t',
+  't586\t\t\t\t\tTremoço, em conserva\t121.0\t11.1\t3.8\t12.4\t',
+  't597\t\t\t\t\tNoz, crua\t620.0\t14.0\t59.4\t18.4\t',
 ];

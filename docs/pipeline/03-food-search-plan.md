@@ -61,7 +61,7 @@ Rejected: *SQLite* (new dependency, no gain at 6,000 rows); *JSON* (bigger, slow
 
 `dart run tool/foods/build.dart --usda <dir> --taco <taco_table.txt> [--sr <dir>]`; `--dishes-only` needs no raw files. No new package; own small RFC-4180 CSV reader. Output is sorted by source then numeric id, contains no timestamps, and is identical on every run.
 
-The build **fails** (non-zero exit, nothing written) on: a missing column; a duplicate or badly formed id; a kept row count other than the constants in the tool (USDA 5,212; TACO 593 of exactly 597 read, numbers 1-597 in order); a negative value; kcal over 902 or a macro over 100 per 100 g; TACO kcal x 4.184 differing from kJ by more than 5; energy far from 4P + 9F + 4C (more than the larger of 25 kcal and 25%) for a TACO row other than 472 and 474. For USDA the same Atwater gap is only counted and printed (100 rows today: alcohol, fibre, sweeteners); fail above 120. Unknown TACO tokens fail; `Tr` and `NA` are 0; `*` in kcal or a macro drops the row.
+The build **fails** (non-zero exit, nothing written) on: a missing column; a duplicate or badly formed id; a kept row count other than the constants in the tool (USDA 5,212; TACO 593 of exactly 597 read, numbers 1-597 in order); a negative value; kcal over 902 or a macro over 100 per 100 g; TACO kcal x 4.184 differing from kJ by more than 5; energy far from 4P + 9F + 4C (more than the larger of 25 kcal and 25%) for a TACO row other than 472 and 474, and 513 (baking powder, printed as 90 kcal with 43.9 g carbohydrate; found while building PR 2). For USDA the same Atwater gap is only counted and printed (100 rows today: alcohol, fibre, sweeteners); fail above 120. Unknown TACO tokens fail; `Tr` and `NA` are 0; `*` in kcal or a macro drops the row.
 
 The numeric checks prove that a row's numbers belong together, **not that the name is right**. So the PR 2 author also compares 30 TACO rows with the PDF by eye (1-3, 33, 114, 221, 259, 442, 472, 520-524, 526, 534, 540, 549, 552, 556, 557, 577-586, 597), and those values go in the golden test. Known trap: vitamin-table lines can look like food rows (33 repeats); the first match wins, inside Table 1 only.
 
@@ -77,7 +77,7 @@ CI has no raw files, so it cannot rebuild USDA or TACO; it checks format, counts
 - The query is matched against **all** names of a food, so typing English works in every UI language.
 - Shown name: UI language, else English, else the only one (Portuguese). When it is not in the UI language, a small tag says "English" or "Portuguese".
 - When the UI is not English, a line above the results says so plainly: "Most foods are listed in English. Common foods also have a name in your language." The table is never presented as complete. PR 1 has no translated names, so its line says only that food names are listed in English; **PR 2 restores the second sentence** ("Common foods also have a name in your language.").
-- PR 2 adds names for a **fixed list of 144 foods** (Appendix A) in `tool/foods/names.tsv` (`id vi id es pt`), merged by the build. All are machine-drafted; the file header says "not reviewed by native speakers" and `TASKS.md` gets a `[manual]` review item.
+- PR 2 adds names for a **fixed list of 144 foods** (Appendix A) in `tool/foods/names.tsv` (`id en vi id es pt`; the build fails when `en` is not the table's name for the id), merged by the build. All are machine-drafted; the file header says "not reviewed by native speakers" and `TASKS.md` gets a `[manual]` review item.
 
 Rejected: *machine-translating all 5,212 names* (nobody could review 20,000 strings; a wrong name gives a wrong meal); *hiding untranslated foods* (a Vietnamese user would lose 97% of the table).
 
@@ -199,7 +199,7 @@ New code lives in `lib/features/food_search/`. It may import `estimate/domain`, 
 
 | # | Decision | Recommended default | Blocks |
 |---|---|---|---|
-| D1 | TACO allows full or partial reproduction if cited, but does **not** mention commercial use or changed formats. Ship it in a paid app? | Yes, with the citation; An also emails NEPA (taco@unicamp.br) for a written OK. If they refuse, delete one file and one list entry | **Merge of PR 2** |
+| D1 | TACO allows full or partial reproduction if cited, but does **not** mention commercial use or changed formats. Ship it in a paid app? | Yes, with the citation; An also emails NEPA (taco@unicamp.br) for a written OK. If they refuse, delete one file and one list entry. **Decided by An on 2026-12-23 (chat): ship with the citation while NEPA is asked for a written confirmation** | Nothing (decided) |
 | D2 | Who checks the 50 dishes | Someone who knows nutrition and cooks these dishes; An alone if nobody is found | **PR 4** |
 | D3 | Dish list in section 4 | As listed; An may swap dishes until PR 3 opens | no |
 | D4 | Free for everyone, or Pro only? | Free: it costs nothing per use and helps users whose scans ran out | no |
