@@ -3,7 +3,9 @@
 How An builds, checks and uploads a signed release bundle (`.aab`) for Google Play
 (`com.snapcallabs.snapcal`). Nothing in this guide puts a secret in the repo.
 
-## 0. Do not release publicly before
+## 0. Before you start
+
+Do not release **publicly** before:
 
 - **Play Integrity is live on the proxy** (`TASKS.md`, Phase 3). Until then the app needs
   `SNAPCAL_PROXY_TOKEN`, and anyone can unpack the APK and read it. Internal testing is fine.
@@ -89,7 +91,8 @@ check was skipped). No `READ_MEDIA_*`, storage or microphone permission may appe
 
 ## 5. Smoke test on a real phone
 
-Set up first: Play products (weekly, yearly with trial), licence testers, the RevenueCat
+Upload to internal testing first (section 6): Play needs an uploaded build before you can
+create the products. Then set up: Play products (weekly, yearly with trial), licence testers, the RevenueCat
 project with its `REVENUECAT_*` values on Vercel, and `ESTIMATE_ENABLED=1`.
 
 CI proves that the release build compiles with R8, not that it runs. Install the build from
