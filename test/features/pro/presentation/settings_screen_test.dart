@@ -214,7 +214,7 @@ void main() {
       await tester.pumpAndSettle();
       for (final source in kFoodSources) {
         expect(
-          find.text(source.citation),
+          find.text(source.citation ?? 'Calculated from a typical recipe'),
           foods.isEmpty ? findsNothing : findsOneWidget,
         );
       }

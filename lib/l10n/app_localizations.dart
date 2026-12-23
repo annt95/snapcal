@@ -1274,6 +1274,12 @@ abstract class AppLocalizations {
   /// **'1 slice'**
   String get foodUnitSlice;
 
+  /// No description provided for @foodSourceCalculated.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated from a typical recipe'**
+  String get foodSourceCalculated;
+
   /// No description provided for @foodSourcesTitle.
   ///
   /// In en, this message translates to:

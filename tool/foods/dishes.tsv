@@ -1,0 +1,54 @@
+# The calculated dishes of docs/pipeline/03-food-search-plan.md section 4.
+# Only an approved dish reaches the app. approval: pending, or "<reviewer> <yyyy-mm-dd> <hash>".
+# The hash is on docs/foods/dish-review.md. The vi / id / es / pt names are machine-drafted.
+# id	en	vi	id	es	pt	approval
+c001	Banh mi with pork	Bánh mì thịt	Banh mi daging babi	Banh mi de cerdo	Banh mi de porco	pending
+c002	Banh mi with egg	Bánh mì trứng	Banh mi telur	Banh mi de huevo	Banh mi com ovo	pending
+c003	Bun cha, grilled pork with rice vermicelli	Bún chả	Bun cha (babi panggang dan bihun)	Bun cha (cerdo asado con fideos)	Bun cha (porco grelhado com macarrão de arroz)	pending
+c004	Bun bo Hue, spicy beef noodle soup	Bún bò Huế	Bun bo Hue (sup mi sapi pedas)	Bun bo Hue (sopa picante de res y fideos)	Bun bo Hue (sopa picante de carne com macarrão)	pending
+c005	Bun rieu, crab noodle soup	Bún riêu	Bun rieu (sup mi kepiting)	Bun rieu (sopa de cangrejo y fideos)	Bun rieu (sopa de caranguejo com macarrão)	pending
+c006	Bun thit nuong, grilled pork noodle bowl	Bún thịt nướng	Bun thit nuong (mangkuk bihun babi panggang)	Bun thit nuong (fideos con cerdo a la brasa)	Bun thit nuong (macarrão com porco grelhado)	pending
+c007	Bun dau mam tom, noodles with fried tofu	Bún đậu mắm tôm	Bun dau mam tom (bihun dan tahu goreng)	Bun dau mam tom (fideos con tofu frito)	Bun dau mam tom (macarrão com tofu frito)	pending
+c008	Mi Quang noodles	Mì Quảng	Mi Quang (mi kuning khas Quang)	Fideos Mi Quang	Macarrão Mi Quang	pending
+c009	Hu tieu noodle soup	Hủ tiếu	Hu tieu (sup mi beras)	Sopa de fideos Hu tieu	Sopa de macarrão Hu tieu	pending
+c010	Banh canh cua, thick noodle crab soup	Bánh canh cua	Banh canh cua (sup mi tebal kepiting)	Banh canh cua (sopa espesa de cangrejo)	Banh canh cua (sopa grossa de caranguejo)	pending
+c011	Broken rice with pork chop	Cơm tấm sườn bì chả	Com tam (nasi pecah dengan iga babi)	Com tam (arroz partido con chuleta)	Com tam (arroz quebrado com bisteca)	pending
+c012	Chicken rice	Cơm gà	Com ga (nasi ayam)	Com ga (arroz con pollo)	Com ga (arroz com frango)	pending
+c013	Xoi xeo, sticky rice with mung bean	Xôi xéo	Xoi xeo (ketan dengan kacang hijau)	Xoi xeo (arroz glutinoso con soja verde)	Xoi xeo (arroz glutinoso com feijão-mungo)	pending
+c014	Fresh spring rolls	Gỏi cuốn	Goi cuon (lumpia segar)	Goi cuon (rollos frescos)	Goi cuon (rolinhos frescos)	pending
+c015	Fried spring rolls	Chả giò / nem rán	Cha gio (lumpia goreng)	Cha gio (rollos fritos)	Cha gio (rolinhos fritos)	pending
+c016	Banh xeo, savory crepe	Bánh xèo	Banh xeo (dadar tepung beras)	Banh xeo (crepe salada)	Banh xeo (crepe salgado)	pending
+c017	Banh cuon, steamed rice rolls	Bánh cuốn	Banh cuon (gulungan beras kukus)	Banh cuon (rollitos de arroz al vapor)	Banh cuon (rolinhos de arroz no vapor)	pending
+c018	Banh chung, square sticky rice cake	Bánh chưng	Banh chung (lontong ketan persegi)	Banh chung (pastel de arroz glutinoso)	Banh chung (bolo de arroz glutinoso)	pending
+c019	Sour fish soup	Canh chua cá	Canh chua (sup ikan asam)	Canh chua (sopa agria de pescado)	Canh chua (sopa azeda de peixe)	pending
+c020	Caramelized fish in clay pot	Cá kho tộ	Ca kho to (ikan bumbu karamel)	Ca kho to (pescado caramelizado)	Ca kho to (peixe caramelizado)	pending
+c021	Braised pork belly with eggs	Thịt kho trứng	Thit kho trung (babi kecap telur)	Thit kho trung (cerdo estofado con huevo)	Thit kho trung (porco cozido com ovos)	pending
+c022	Stir-fried water spinach with garlic	Rau muống xào tỏi	Kangkung tumis bawang putih (ala Vietnam)	Espinaca de agua salteada con ajo	Espinafre-d’água refogado com alho	pending
+c023	Tofu in tomato sauce	Đậu hũ sốt cà chua	Tahu saus tomat	Tofu en salsa de tomate	Tofu ao molho de tomate	pending
+c024	Vietnamese beef stew	Bò kho	Bo kho (semur sapi Vietnam)	Bo kho (estofado de res vietnamita)	Bo kho (ensopado de carne vietnamita)	pending
+c025	Shaking beef	Bò lúc lắc	Bo luc lac (daging sapi dadu tumis)	Bo luc lac (lomo salteado vietnamita)	Bo luc lac (carne em cubos salteada)	pending
+c026	Mung bean sweet soup	Chè đậu xanh	Che dau xanh (bubur kacang hijau manis)	Che dau xanh (sopa dulce de soja verde)	Che dau xanh (sopa doce de feijão-mungo)	pending
+c027	Vietnamese iced milk coffee	Cà phê sữa đá	Es kopi susu Vietnam	Café vietnamita con leche condensada	Café vietnamita gelado com leite condensado	pending
+c028	Indonesian fried rice	Cơm chiên Indonesia	Nasi goreng	Nasi goreng (arroz frito indonesio)	Nasi goreng (arroz frito indonésio)	pending
+c029	Indonesian fried noodles	Mì xào Indonesia	Mie goreng	Mie goreng (fideos fritos indonesios)	Mie goreng (macarrão frito indonésio)	pending
+c030	Coconut rice with side dishes	Cơm nước cốt dừa Indonesia	Nasi uduk	Nasi uduk (arroz con coco)	Nasi uduk (arroz de coco)	pending
+c031	Indonesian chicken porridge	Cháo gà Indonesia	Bubur ayam	Bubur ayam (gachas de arroz con pollo)	Bubur ayam (mingau de arroz com frango)	pending
+c032	Beef rendang	Bò rendang	Rendang sapi	Rendang de res	Rendang de carne	pending
+c033	Chicken satay with peanut sauce	Sa tế gà sốt đậu phộng	Sate ayam	Sate ayam (brochetas de pollo)	Sate ayam (espetinhos de frango)	pending
+c034	Gado-gado, vegetable salad with peanut sauce	Gỏi rau sốt đậu phộng Indonesia	Gado-gado	Gado-gado (ensalada con salsa de maní)	Gado-gado (salada com molho de amendoim)	pending
+c035	Pecel, vegetables with peanut sauce	Rau trộn sốt đậu phộng pecel	Pecel	Pecel (verduras con salsa de maní)	Pecel (legumes com molho de amendoim)	pending
+c036	Ketoprak, rice cake and tofu with peanut sauce	Bánh gạo đậu hũ sốt đậu phộng	Ketoprak	Ketoprak (arroz prensado y tofu)	Ketoprak (bolinho de arroz e tofu)	pending
+c037	Bakso, meatball soup	Bò viên nước Indonesia	Bakso	Bakso (sopa de albóndigas)	Bakso (sopa de almôndegas)	pending
+c038	Chicken turmeric soup	Súp gà nghệ Indonesia	Soto ayam	Soto ayam (sopa de pollo con cúrcuma)	Soto ayam (sopa de frango com cúrcuma)	pending
+c039	Rawon, black beef soup	Súp bò đen Indonesia	Rawon	Rawon (sopa negra de res)	Rawon (sopa preta de carne)	pending
+c040	Gudeg, young jackfruit stew	Mít non hầm Yogyakarta	Gudeg	Gudeg (estofado de jaca)	Gudeg (ensopado de jaca)	pending
+c041	Chicken in coconut milk	Gà nấu nước cốt dừa Indonesia	Opor ayam	Opor ayam (pollo en leche de coco)	Opor ayam (frango no leite de coco)	pending
+c042	Indonesian fried chicken	Gà chiên Indonesia	Ayam goreng	Ayam goreng (pollo frito)	Ayam goreng (frango frito)	pending
+c043	Smashed fried chicken with chili	Gà chiên đập dập sốt ớt	Ayam geprek	Ayam geprek (pollo frito aplastado)	Ayam geprek (frango frito amassado)	pending
+c044	Vegetables in coconut milk	Canh rau nước cốt dừa	Sayur lodeh	Sayur lodeh (verduras en leche de coco)	Sayur lodeh (legumes no leite de coco)	pending
+c045	Fried tempeh	Tempeh chiên	Tempe goreng	Tempe goreng (tempeh frito)	Tempe goreng (tempeh frito)	pending
+c046	Fried tofu	Đậu hũ chiên Indonesia	Tahu goreng	Tahu goreng (tofu frito)	Tahu goreng (tofu frito)	pending
+c047	Potato fritters	Bánh khoai tây chiên Indonesia	Perkedel kentang	Perkedel (croquetas de papa)	Perkedel (bolinhos de batata)	pending
+c048	Vegetable fritters	Bánh rau chiên Indonesia	Bakwan sayur	Bakwan (buñuelos de verduras)	Bakwan (bolinhos de legumes)	pending
+c049	Martabak with egg and meat	Bánh martabak trứng thịt	Martabak telur	Martabak (tortilla rellena de huevo)	Martabak (massa recheada com ovo)	pending
+c050	Siomay, steamed fish dumplings with peanut sauce	Há cảo cá sốt đậu phộng	Siomay	Siomay (dumplings de pescado)	Siomay (dumplings de peixe)	pending

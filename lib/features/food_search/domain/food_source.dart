@@ -16,8 +16,11 @@ class FoodSource {
 
   /// File name in the food assets folder; only the loader knows the folder.
   final String file;
-  final String shortCitation;
-  final String citation;
+
+  /// Null for our own calculated dishes: there the text is not a proper name
+  /// but a translated sentence (`foodSourceCalculated`).
+  final String? shortCitation;
+  final String? citation;
 }
 
 const kUsdaSource = FoodSource(
@@ -39,9 +42,18 @@ const kTacoSource = FoodSource(
       'Campinas: NEPA - UNICAMP, 2011.',
 );
 
+/// Dishes calculated from our own recipes (`tool/foods/dish_compiler.dart`);
+/// the file holds only the reviewed ones.
+const kDishSource = FoodSource(
+  prefix: 'c',
+  file: 'dishes.tsv',
+  shortCitation: null,
+  citation: null,
+);
+
 /// NEPA will be asked to confirm commercial use of TACO. Taking TACO out is
 /// its entry in this list and its asset file.
-const List<FoodSource> kFoodSources = [kUsdaSource, kTacoSource];
+const List<FoodSource> kFoodSources = [kUsdaSource, kTacoSource, kDishSource];
 
 /// The source of a row, by its id prefix.
 FoodSource sourceOfFood(String id) =>

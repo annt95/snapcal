@@ -30,7 +30,9 @@ void main() {
         expect(ids.add(row.id), isTrue, reason: row.id);
       }
     }
-    expect(ids, hasLength(5212 + 592));
+    // Dishes appear as they are approved.
+    final dishes = parseFoodTable(text(kDishSource)).rows.length;
+    expect(ids, hasLength(5212 + 592 + dishes));
   });
 
   test('the tables stay inside the size budget', () {
