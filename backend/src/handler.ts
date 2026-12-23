@@ -49,7 +49,7 @@ export function defaultDeps(): Deps {
   };
 }
 
-type Outcome = { usage: Usage } & ({ wire: Wire } | { code: ErrorCode });
+type Outcome = { usage: Usage; billed?: false } & ({ wire: Wire } | { code: ErrorCode });
 
 /** Never throws, so the caller always reaches its refund / settle step. */
 async function estimate(
@@ -62,7 +62,7 @@ async function estimate(
   try {
     const result = await callGemini({ fetch: deps.fetch }, cfg, image, locale);
     usage = result.usage;
-    if (!result.ok) return { usage, code: result.code };
+    if (!result.ok) return { usage, billed: result.billed, code: result.code };
     const wire = validateModelOutput(result.json);
     return 'code' in wire ? { usage, code: wire.code } : { usage, wire };
   } catch {
@@ -121,7 +121,7 @@ export function createEstimateHandler(deps: Deps): (request: Request) => Promise
       const out = await estimate(deps, cfg, image, locale);
       usage = out.usage;
       const delivered = 'wire' in out && out.wire.status === 'ok';
-      const settled = await finish(store, q, slot.reservation, delivered, usage);
+      const settled = await finish(store, q, slot.reservation, delivered, usage, out.billed);
       const extra: Partial<LogEvent> = settled ? {} : { settleFailed: true };
       if ('code' in out) return fail(out.code, extra);
 

@@ -101,7 +101,26 @@ export interface Identity {
 export function readIdentity(headers: Headers): Identity | undefined {
   const userId = headers.get('x-snapcal-user') ?? '';
   const ip = (headers.get('x-vercel-forwarded-for') ?? '').split(',')[0]!.trim();
-  return USER_ID.test(userId) && isIP(ip) ? { userId, ip } : undefined;
+  return USER_ID.test(userId) && isIP(ip) ? { userId, ip: ipBucket(ip) } : undefined;
+}
+
+/**
+ * What the IP limit counts. One IPv6 subscriber usually holds a whole /64, so
+ * counting full addresses would hand out unlimited identities.
+ */
+function ipBucket(ip: string): string {
+  if (isIP(ip) === 4) return ip;
+  // The URL parser yields one spelling per address: lower case, hex groups,
+  // at most one `::`. It does not accept a zone suffix.
+  const host = new URL(`http://[${ip.split('%')[0]}]`).hostname.slice(1, -1);
+  const [head = [], tail = []] = host.split('::').map((part) => part.split(':').filter(Boolean));
+  const zeros = Array<string>(8 - head.length - tail.length).fill('0');
+  const groups = [...head, ...zeros, ...tail].map((g) => parseInt(g, 16));
+  // IPv4-mapped (::ffff:a.b.c.d) is an IPv4 client, not one shared /64.
+  if (groups.slice(0, 5).every((g) => g === 0) && groups[5] === 0xffff) {
+    return groups.slice(6).flatMap((g) => [g >> 8, g & 0xff]).join('.');
+  }
+  return `${groups.slice(0, 4).map((g) => g.toString(16)).join(':')}::/64`;
 }
 
 export function reserveCostMicroUsd(q: QuotaConfig): number {
@@ -213,8 +232,9 @@ export async function reserve(
 
 /**
  * Call exactly once per reservation. Gives the user's scan back when they got
- * no estimate, and replaces the reserved cost with the real one when Google
- * reported it (otherwise it may still bill, so the reservation stays).
+ * no estimate, and replaces the reserved cost with the real one: zero when
+ * Google does not bill the call, else from the usage it reported. Without
+ * either it may still bill, so the reservation stays.
  * Best effort and never throws: returns false if the store could not be told.
  */
 export async function finish(
@@ -223,9 +243,10 @@ export async function finish(
   r: Reservation,
   delivered: boolean,
   usage: Usage,
+  billed?: false,
 ): Promise<boolean> {
   const refund = delivered ? 0 : r.plan === 'pro' ? 2 : 1;
-  const actual = actualCostMicroUsd(q, usage);
+  const actual = billed === false ? 0 : actualCostMicroUsd(q, usage);
   const delta = actual === undefined ? 0 : actual - r.microUsd;
   if (refund === 0 && delta === 0) return true;
   try {

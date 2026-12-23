@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { readConfig } from '../src/config.js';
+import { STATUS } from '../src/errors.js';
 import { createEstimateHandler, devTokenAuthorize, type Deps } from '../src/handler.js';
 import {
   DAY_TTL_S, FINISH_SCRIPT, MONTH_TTL_S, RESERVE_SCRIPT, readQuotaConfig,
@@ -144,8 +147,11 @@ test('refund and settle per outcome', async () => {
     ['unrecognised with usage', () => okResponse(OUT, 'SAFETY'), 0, ACTUAL],
     ['bad output, no usage', () => new Response(JSON.stringify(noUsage)), 0, RESERVED],
     ['timeout', abort, 0, RESERVED],
-    ['upstream 429', () => new Response('x', { status: 429 }), 0, RESERVED],
-    ['upstream 500', () => new Response('x', { status: 500 }), 0, RESERVED],
+    ['upstream 429', () => new Response('x', { status: 429 }), 0, 0],
+    ['upstream 500', () => new Response('x', { status: 500 }), 0, 0],
+    ['network error', () => {
+      throw new TypeError('fetch failed');
+    }, 0, RESERVED],
     ['non-JSON 200', () => new Response('<html>'), 0, RESERVED],
   ];
   for (const [name, upstream, userCount, spend] of cases) {
@@ -162,7 +168,7 @@ test('pro refund gives back both the day and the month', async () => {
   const s = setup({}, () => new Response('x', { status: 500 }), 'pro');
   await s.scan();
   assert.equal(s.store.get('q:user', ':2026-01-31'), 0);
-  assert.deepEqual(s.store.calls[1]!.args, [2, 0]);
+  assert.deepEqual(s.store.calls[1]!.args, [2, -RESERVED]);
 });
 
 test('every key has a TTL: 48 h for days, 35 days for the pro month', async () => {
@@ -347,4 +353,131 @@ test('without an injected store the handler reserves and settles over fetch', as
   const res = await createEstimateHandler(deps)(post(jpeg()));
   assert.equal(res.status, 200);
   assert.deepEqual(commands, ['EVAL', 'EVAL']);
+});
+
+test('boundaries: the 60th attempt from an IP passes, the 61st is refused', async () => {
+  const s = setup({ DAILY_SPEND_CAP_USD: '1000' });
+  for (let i = 0; i < 60; i++) assert.deepEqual(await s.scan({ user: otherUser(i) }), OK);
+  assert.deepEqual(await s.scan({ user: otherUser(60) }), QUOTA);
+  assert.equal(s.logs.at(-1)!.limit, 'ip');
+});
+
+test('boundaries: after a settle, the next reservation may fill the cap to the micro-USD', async () => {
+  for (const [cap, second] of [
+    [ACTUAL + RESERVED, OK],
+    [ACTUAL + RESERVED - 1, DISABLED],
+  ] as const) {
+    const s = setup({ DAILY_SPEND_CAP_USD: String(cap / 1e6) });
+    assert.deepEqual(await s.scan(), OK);
+    assert.deepEqual(await s.scan(), second, String(cap));
+  }
+});
+
+test('a limit of 0 refuses every scan', async () => {
+  for (const [env, plan, expected] of [
+    [{ FREE_SCANS_PER_DAY: '0' }, 'free', QUOTA],
+    [{ PRO_SCANS_PER_DAY: '0' }, 'pro', QUOTA],
+    [{ PRO_SCANS_PER_MONTH: '0' }, 'pro', QUOTA],
+    [{ IP_ATTEMPTS_PER_DAY: '0' }, 'free', QUOTA],
+    [{ DAILY_SPEND_CAP_USD: '0' }, 'free', DISABLED],
+  ] as const) {
+    const s = setup(env, ok, plan);
+    assert.deepEqual(await s.scan(), expected, JSON.stringify(env));
+    assert.equal(s.calls.length, 0);
+  }
+});
+
+test('reserve before midnight, settle after: only the reserving day and month change', async () => {
+  for (const [name, upstream, counted, spend] of [
+    ['estimate', ok, 1, ACTUAL],
+    ['upstream 500', () => new Response('x', { status: 500 }), 0, 0],
+  ] as const) {
+    let clock: { now: number } | undefined;
+    const s = setup(
+      {},
+      () => {
+        clock!.now = DAY + 1000; // 2026-02-01: new day and new month
+        return upstream();
+      },
+      'pro',
+    );
+    clock = s.clock;
+    await s.scan();
+    assert.equal(s.store.get('q:user', ':2026-01-31'), counted, name);
+    assert.equal(s.store.get('q:spend:2026-01-31'), spend, name);
+    assert.ok(![...s.store.values.keys()].some((k) => k.includes('2026-02')), name);
+    const month = [...s.store.values].find(([k]) => /:2026-01$/.test(k));
+    assert.equal(month?.[1], counted, name);
+  }
+});
+
+test('partial token usage keeps the whole reservation', async () => {
+  const s = setup({}, () =>
+    new Response(
+      JSON.stringify({ promptFeedback: { blockReason: 'SAFETY' }, usageMetadata: { promptTokenCount: 1200 } }),
+    ),
+  );
+  assert.deepEqual(await s.scan(), [422, 'unrecognised']);
+  assert.equal(s.store.get('q:spend'), RESERVED);
+  assert.equal(s.store.get('q:user'), 0);
+});
+
+test('the contract error table matches the proxy status codes', () => {
+  const readme = readFileSync(join(process.cwd(), '..', 'contract', 'estimate', 'README.md'), 'utf8');
+  const rows = [...readme.matchAll(/^\| `([a-z_]+)` \| (\d{3}) \|/gm)].map((m) => [m[1], Number(m[2])]);
+  assert.deepEqual(Object.fromEntries(rows), STATUS);
+});
+
+test('every Gemini 4xx / 5xx releases the money and the scan, not the IP attempt', async () => {
+  for (const status of [400, 401, 403, 404, 429, 500, 503]) {
+    const s = setup({}, () => new Response('x', { status }));
+    await s.scan();
+    assert.equal(s.store.get('q:spend'), 0, String(status));
+    assert.equal(s.store.get('q:user'), 0, String(status));
+    assert.equal(s.store.get('q:ip'), 1, String(status));
+    assert.equal(s.logs[0]!.promptTokens, undefined, 'no invented token counts');
+  }
+});
+
+test('200 unbilled failures from many IPs do not trip the cap', async () => {
+  let status = 400;
+  const s = setup({ DAILY_SPEND_CAP_USD: String(RESERVED / 1e6) }, () =>
+    status === 200 ? ok() : new Response('x', { status }),
+  );
+  for (let i = 0; i < 200; i++) {
+    status = i % 2 ? 429 : 400;
+    const [got] = await s.scan({ user: otherUser(i), ip: `198.51.100.${i}` });
+    assert.notEqual(got, 429);
+    assert.equal(s.logs.at(-1)!.limit, undefined);
+  }
+  status = 200;
+  assert.deepEqual(await s.scan(), OK);
+});
+
+test('IPv6 counts by /64 however it is written; IPv4-mapped counts as IPv4', async () => {
+  const s = setup({ IP_ATTEMPTS_PER_DAY: '1000', DAILY_SPEND_CAP_USD: '1000' });
+  const key = async (ip: string): Promise<string> => {
+    await s.scan({ ip, user: otherUser(s.store.calls.length) });
+    return s.store.calls.filter((c) => c.script === RESERVE_SCRIPT).at(-1)!.keys[2]!;
+  };
+  const same = async (ips: string[]): Promise<string> => {
+    const keys = new Set<string>();
+    for (const ip of ips) keys.add(await key(ip));
+    assert.equal(keys.size, 1, ips.join(' '));
+    return [...keys][0]!;
+  };
+  const net = await same([
+    '2001:db8:1:2::1',
+    '2001:DB8:1:2::1',
+    '2001:0db8:0001:0002:0000:0000:0000:0001',
+    '2001:db8:1:2:ffff:ffff:ffff:ffff',
+    '2001:db8:1:2::192.0.2.1',
+    '2001:db8:1:2::',
+  ]);
+  assert.notEqual(await key('2001:db8:1:3::1'), net);
+  await same(['2001:db8::1', '2001:db8:0:0:9::']);
+  await same(['::1', '::']);
+  await same(['fe80::1%eth0', 'fe80::2']);
+  const v4 = await same(['203.0.113.7', '::ffff:203.0.113.7', '::FFFF:cb00:7107']);
+  assert.notEqual(await key('::ffff:203.0.113.8'), v4);
 });

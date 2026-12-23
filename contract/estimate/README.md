@@ -31,7 +31,7 @@ counts scans against it and stores only a keyed hash.
 
 Free users get 2 estimates per UTC day (Pro, once the proxy can verify it: 8 a
 day and 150 a month). Only a returned estimate counts; `not_food` and errors do
-not. There is also a daily attempt limit per IP address that counts every try.
+not. There is also a daily attempt limit per IP address (IPv6: per /64 network) that counts every try.
 
 The app reads at most 64 KiB of any response body (SNC-07c) and treats a longer
 one as a `server` failure; the proxy never sends more than that.

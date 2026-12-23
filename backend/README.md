@@ -46,7 +46,7 @@ requests cannot all take the last slot. Days and months are **UTC**.
 |---|---|---|---|
 | user, per day | free 2, Pro 8 | 429 `quota_exceeded` | 48 h after the last scan |
 | user, per month (Pro only) | 150 | 429 `quota_exceeded` | 35 days after the last scan |
-| IP, per day | 60 attempts | 429 `quota_exceeded` | 48 h |
+| IP (IPv6: its /64), per day | 60 attempts | 429 `quota_exceeded` | 48 h |
 | whole proxy, spend per day | 10 USD | 503 `disabled` | 48 h |
 
 The IP limit is loose on purpose: mobile carriers and offices put many people
@@ -60,7 +60,8 @@ not count. A refused limit writes nothing.
 |---|---|---|---|
 | Estimate returned | counted | counted | actual cost |
 | `not_food`, unrecognised, bad output, with token usage | given back | counted | actual cost |
-| Timeout, Gemini error, no token usage | given back | counted | reservation kept (Google may bill it) |
+| Gemini answered 4xx or 5xx | given back | counted | 0 ([not billed](https://ai.google.dev/gemini-api/docs/billing)) |
+| Timeout, network error, 200 without token usage | given back | counted | reservation kept (Google may bill it) |
 
 ### Cost arithmetic
 
@@ -96,8 +97,8 @@ month) who scans more than about once a day costs more than they pay.
   time; only the IP limit and the spend cap stop them.
 - Everyone is on the free plan: the server has no way to verify Pro yet and
   never trusts a client that claims it.
-- An IPv6 client with a whole prefix can rotate addresses and get past the IP
-  limit. The spend cap still holds.
+- An IPv6 client holding more than one /64 (a /56 or /48) can rotate them and
+  get past the IP limit. The spend cap still holds.
 - One person can use up the daily cap for everyone if they rotate both.
 
 ## Checks
@@ -123,6 +124,9 @@ Cost arithmetic above).
    default prefix, and leave eviction off so counters are not dropped early.
    Check the plan's command limit: a scan uses one script call to reserve and
    usually one to settle, each running several commands.
+   Upstash bills each command inside a script (about 13 per free scan, 16 per
+   Pro), so the free 500K commands a month are about 38K scans. Running out
+   fails closed (503 `disabled`): switch to pay-as-you-go before launch.
 3. Add `QUOTA_HASH_SECRET` and the other env vars above (Production). Redeploy
    after changing them.
 4. Try it (placeholders only):

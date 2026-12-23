@@ -7,7 +7,7 @@ Last updated: 2026-12-23
 ## Your meal photos
 
 - To estimate a meal, SnapCal sends the photo you scan over HTTPS to our server (hosted on Vercel, Singapore region), which passes it to Google Gemini to produce the estimate. We do not store the photo and we do not log it; the estimate is returned to your phone. Your meal log stays on your phone.
-- To limit the number of scans and prevent abuse, each scan also sends an anonymous app-user identifier. Our server keeps a scrambled (keyed hash) form of that identifier and of your IP address with a scan count, in a database run by Upstash on our behalf. Daily counts are deleted 48 hours after your last scan and monthly counts 35 days after it. The identifier and IP address are not stored there in readable form.
+- To limit the number of scans and prevent abuse, each scan also sends an anonymous app-user identifier. Our server keeps a scrambled (keyed hash) form of that identifier and of your IP address (for IPv6, only its network prefix) with a scan count, in a database run by Upstash on our behalf. Daily counts are deleted 48 hours after your last scan and monthly counts 35 days after it. The identifier and IP address are not stored there in readable form.
 - Our hosting platform keeps ordinary request logs (IP address, time, request path and the app language) for a limited time. They never contain your photo.
 - SnapCal does not require an account.
 - Photos you choose from your gallery are picked with the Android Photo Picker, so SnapCal never gets access to the rest of your photos.

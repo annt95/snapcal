@@ -66,7 +66,7 @@ never logs the photo or the response body.
 
 ### Scan-limit counters
 - The proxy stores, in Upstash Redis (our service provider), **HMAC-SHA256 hashes** of the
-  RevenueCat App User ID and of the IP address with a scan count. Never the raw values and
+  RevenueCat App User ID and of the IP address (IPv6: its /64 prefix) with a scan count. Never the raw values and
   never the photo.
 - Kept: daily counters 48 hours after the last scan; the monthly Pro counter 35 days after
   the last scan.
