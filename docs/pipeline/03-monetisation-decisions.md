@@ -1,8 +1,21 @@
 # Phase 3: monetisation decisions for An
 
-Status: **open**. Agents do not pick these (AGENTS.md "Decisions An needs to make").
+Status: **decided by An on 2026-12-23 (chat)**, taking the recommended option of each item:
+
+| Item | Decision |
+|---|---|
+| D-A economics | Measure real cost first in closed testing; limits are env values on the proxy. Model stays Gemini 3.1 Pro, prices unchanged |
+| D2 lifetime | Dropped at launch (left out of the RevenueCat offering) |
+| D3 limits | Free 2 / day; Pro (weekly, yearly, trial) 8 / day and 150 / month |
+| D4 spend cap | 10 USD / day, whole proxy |
+| D5 counter store | Upstash Redis through the Vercel Marketplace, called over REST with `fetch` (no new dependency) |
+
+Known risk, accepted for the test phase: at the estimated 0.02 USD per scan, a yearly
+user who scans more than about once a day costs more than they pay. Revisit with the
+measured numbers before the production release. The analysis below is kept as written.
+
 Phase 3 code (free daily limit, Pro fair use, server counters, spend kill switch,
-RevenueCat entitlement on the proxy) waits for the answers below. The paywall itself is
+RevenueCat entitlement on the proxy) waited for the answers above. The paywall itself is
 already in the app (from the FitPix scaffold); it shows whatever products the
 RevenueCat offering contains, so dropping lifetime needs no code change.
 

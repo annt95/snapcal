@@ -211,13 +211,8 @@ for An to settle.
 Still open after 2026-12-20; agents ask in the PR that needs the answer and do not pick.
 
 1. **applicationId?** (SNC-04) Recommended: `com.snapcallabs.snapcal` (can never change).
-2. **Lifetime plan?** Keep, drop or cap. With Gemini 3.1 Pro, option D (drop at launch)
-   or a low cap is the safe choice.
-3. **Free limit?** Number of free scans per day (scaffold has `kFreeScansPerDay = 3`).
-4. **Pro fair use?** Scans per day and per month.
-5. **Daily spend cap?** Maximum AI spend per day before the proxy's kill switch trips.
-6. **Where the counters live on Vercel?** e.g. Upstash Redis through the Vercel
-   Marketplace (a new service and dependency; needs An's approval).
+2. to 6. Decided on 2026-12-23: see `03-monetisation-decisions.md` (lifetime, free and Pro
+   limits, daily spend cap, counter store).
 7. **Vercel plan?** Hobby is non-commercial only; a paid app likely needs Vercel Pro
    (about 20 USD/month, *unverified*). Confirm before the first production deploy.
 8. **Eval photos?** Recommended: An collects 50 home meals (VN first) with rough weights.
