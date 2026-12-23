@@ -259,5 +259,5 @@
   "foodUnitPiece": "1 piece",
   "foodUnitSlice": "1 slice",
   "foodSourcesTitle": "Food data sources",
-  "foodSourcesNote": "SnapCal shortened the food names and rounded the values into ranges. These institutions do not endorse the app."
+  "foodSourcesNote": "SnapCal shortened the food names, translated some of them and rounded the values into ranges. These institutions do not endorse the app."
 }

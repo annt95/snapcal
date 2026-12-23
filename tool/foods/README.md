@@ -53,7 +53,7 @@ fails.
 
 Tabela Brasileira de Composição de Alimentos (TACO), 4th edition, 2011, NEPA -
 UNICAMP. Reproduction is allowed when the source is cited; commercial use is not
-mentioned, and NEPA has been asked to confirm it.
+mentioned, and NEPA will be asked to confirm it.
 
 - Publisher: <https://nepa.unicamp.br/categoria/taco/>
 - File used (copy hosted by the Brazilian Federal Council of Nutritionists):
@@ -70,7 +70,9 @@ pdftotext -table -enc UTF-8 taco_4_edicao_ampliada_e_revisada.pdf taco_table.txt
 Of the 597 foods in Table 1, numbers 450, 457, 458 and 591 have no energy or
 macros and are left out. `Tr` and `NA` are 0. The build fails on a lost number,
 an unknown token, kJ that does not match kcal, or energy far from the macros
-(472 and 474 are alcohol, 513 is baking powder).
+(472 and 474 are alcohol, 513 is baking powder). Number 23, an infant porridge
+cereal, is left out too: the app is for adults. A comma glued to the next word
+gets its space back.
 
 The checks show that the numbers of a row belong together, not that they belong
 to the name. After any change to the extraction, compare rows with the PDF; the

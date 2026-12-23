@@ -735,5 +735,5 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get foodSourcesNote =>
-      'SnapCal menyingkat nama makanan dan membulatkan nilai menjadi rentang. Lembaga-lembaga ini tidak mendukung atau mengesahkan aplikasi ini.';
+      'SnapCal menyingkat nama makanan, menerjemahkan sebagian, dan membulatkan nilai menjadi rentang. Lembaga-lembaga ini tidak mendukung atau mengesahkan aplikasi ini.';
 }

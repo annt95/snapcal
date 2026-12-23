@@ -39,7 +39,7 @@ const kTacoSource = FoodSource(
       'Campinas: NEPA - UNICAMP, 2011.',
 );
 
-/// TACO is here while NEPA is asked to confirm commercial use: taking it out is
+/// NEPA will be asked to confirm commercial use of TACO. Taking TACO out is
 /// its entry in this list and its asset file.
 const List<FoodSource> kFoodSources = [kUsdaSource, kTacoSource];
 

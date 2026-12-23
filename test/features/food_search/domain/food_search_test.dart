@@ -228,13 +228,37 @@ void main() {
       ];
     });
 
+    test('a translated food shows the UI language; a TACO food stays '
+        'Portuguese and says so', () {
+      FoodRow row(String id) => table.firstWhere((f) => f.row.id == id).row;
+      const rice = {
+        'en': 'Rice, white, cooked',
+        'vi': 'Cơm trắng',
+        'id': 'Nasi putih',
+        'es': 'Arroz blanco',
+        'pt': 'Arroz branco',
+      };
+      for (final language in kFoodLanguages) {
+        expect(foodName(row('u56205001'), language), (
+          name: rice[language],
+          language: language,
+        ));
+        expect(foodName(row('t540'), language), (
+          name: 'Feijoada',
+          language: 'pt',
+        ));
+      }
+    });
+
     const first = {
       'vi': {
         'cơm trắng': 'Cơm trắng',
         'com trang': 'Cơm trắng',
         'trứng': 'Trứng luộc',
         'chuối': 'Chuối',
-        'gà': 'Gà xay',
+        'gà': 'Gà viên chiên',
+        'thịt gà': 'Thịt gà xay',
+        'nước cốt dừa': 'Nước cốt dừa',
         'phở': 'Phở',
         'pho': 'Phở',
         'bơ': 'Bơ',
@@ -245,7 +269,10 @@ void main() {
         'nasi putih': 'Nasi putih',
         'telur': 'Telur rebus',
         'pisang': 'Pisang',
-        'ayam': 'Ayam giling',
+        'ayam': 'Kari ayam',
+        'daging ayam': 'Daging ayam giling',
+        'santan': 'Santan',
+        'mie': 'Mie rebus matang',
       },
       'es': {
         'arroz': 'Arroz blanco',

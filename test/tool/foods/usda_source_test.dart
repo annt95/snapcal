@@ -177,6 +177,17 @@ void main() {
     );
   });
 
+  test('a name with an invisible character stops the build', () {
+    // Control, format, line separator, paragraph separator.
+    for (final code in [0x07, 0x200B, 0x202E, 0x2028, 0x2029]) {
+      expect(
+        () => checkFoodName('Ri${String.fromCharCode(code)}ce'),
+        _fails('unclean food name'),
+        reason: code.toRadixString(16),
+      );
+    }
+  });
+
   test('-0.0 is written as 0.0', () {
     final out = _build([
       _Food(

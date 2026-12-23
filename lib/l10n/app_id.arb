@@ -222,5 +222,5 @@
   "foodUnitPiece": "1 potong",
   "foodUnitSlice": "1 iris",
   "foodSourcesTitle": "Sumber data makanan",
-  "foodSourcesNote": "SnapCal menyingkat nama makanan dan membulatkan nilai menjadi rentang. Lembaga-lembaga ini tidak mendukung atau mengesahkan aplikasi ini."
+  "foodSourcesNote": "SnapCal menyingkat nama makanan, menerjemahkan sebagian, dan membulatkan nilai menjadi rentang. Lembaga-lembaga ini tidak mendukung atau mengesahkan aplikasi ini."
 }

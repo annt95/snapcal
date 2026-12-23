@@ -9,9 +9,13 @@ import 'package:snapcal/features/food_search/domain/food_source.dart';
 import 'usda_source.dart';
 
 /// Foods in Table 1 of the 4th edition, numbered from 1, and those left after
-/// dropping the ones without energy or a macro.
+/// dropping [kTacoLeftOut] and the ones without energy or a macro.
 const int kTacoRead = 597;
-const int kTacoRows = 593;
+const int kTacoRows = 592;
+
+/// Foods left out by number: 23 is an infant porridge cereal, and the app is for
+/// adults (baby food is left out of the USDA table too).
+const Set<int> kTacoLeftOut = {23};
 
 /// Sugar cane spirit and beer. Their energy comes from alcohol, which no macro
 /// column holds, and their names carry a footnote number.
@@ -33,6 +37,8 @@ final _gap = RegExp(r'\s{2,}');
 final _space = RegExp(r'\s+');
 final _spaceBeforeComma = RegExp(r' ,');
 final _footnote = RegExp(r' \d$');
+// "congelado,cozido" in print. A letter only: "5,5" is a decimal.
+final _gluedComma = RegExp(r',(?=\p{L})', unicode: true);
 
 bool _isValues(String part) => part.split(_space).every(_value.hasMatch);
 
@@ -49,6 +55,7 @@ FoodRow? _food(int number, String rest, Set<int> alcohol) {
       .join(' ')
       .replaceAll(_space, ' ')
       .replaceAll(_spaceBeforeComma, ',')
+      .replaceAll(_gluedComma, ', ')
       .trim();
   if (alcohol.contains(number)) name = name.replaceAll(_footnote, '');
   final values = [for (final p in parts.skip(at)) ...p.split(_space)];
@@ -112,6 +119,7 @@ FoodRow? _food(int number, String rest, Set<int> alcohol) {
   int expectedRead = kTacoRead,
   int expectedRows = kTacoRows,
   Set<int> alcohol = kTacoAlcohol,
+  Set<int> leftOut = kTacoLeftOut,
 }) {
   var composition = false;
   var read = 0;
@@ -130,6 +138,7 @@ FoodRow? _food(int number, String rest, Set<int> alcohol) {
       throw BuildException('TACO $number follows $read: a row was lost');
     }
     read = number;
+    if (leftOut.contains(number)) continue;
     final row = _food(number, match[2]!, alcohol);
     if (row != null) lines.add(formatFoodRow(row));
   }

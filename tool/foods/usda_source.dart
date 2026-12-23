@@ -89,10 +89,13 @@ String cleanFoodName(String description) => description
     .replaceAll(_trailingComma, '')
     .trim();
 
+// Invisible in a name, or able to break or reorder a line.
+final _invisible = RegExp(r'[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]', unicode: true);
+
 /// Throws when [name] holds something the cleaning should have removed: a new
 /// release may word it in a way the rules above do not catch.
 void checkFoodName(String name) {
-  if (name.isEmpty || _unclean.hasMatch(name)) {
+  if (name.isEmpty || _unclean.hasMatch(name) || _invisible.hasMatch(name)) {
     throw BuildException('unclean food name "$name"');
   }
 }

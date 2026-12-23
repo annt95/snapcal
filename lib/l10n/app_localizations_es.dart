@@ -735,5 +735,5 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get foodSourcesNote =>
-      'SnapCal acortó los nombres y redondeó los valores en rangos. Estas instituciones no respaldan la aplicación.';
+      'SnapCal acortó los nombres, tradujo algunos y redondeó los valores en rangos. Estas instituciones no respaldan la aplicación.';
 }

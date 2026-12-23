@@ -30,7 +30,7 @@ void main() {
         expect(ids.add(row.id), isTrue, reason: row.id);
       }
     }
-    expect(ids, hasLength(5212 + 593));
+    expect(ids, hasLength(5212 + 592));
   });
 
   test('the tables stay inside the size budget', () {
@@ -81,12 +81,12 @@ void main() {
   // compared with the PDF's text page by page, in a second extraction mode.
   test('golden TACO rows', () {
     final table = parseFoodTable(text(kTacoSource));
-    expect(table.rows, hasLength(593));
+    expect(table.rows, hasLength(592));
     final lines = const LineSplitter().convert(text(kTacoSource)).toSet();
     for (final line in _goldenTaco) {
       expect(lines, contains(line));
     }
-    for (final dropped in ['t450', 't457', 't458', 't591']) {
+    for (final dropped in ['t23', 't450', 't457', 't458', 't591']) {
       expect(table.rows.map((r) => r.id), isNot(contains(dropped)));
     }
   });
@@ -115,9 +115,63 @@ void main() {
     );
   });
 
+  // A translated name must sit on the food it means: FNDDS has look-alike rows
+  // (a coconut drink, a sausage without bun, "cooked" with fat already in it).
+  test('translated names sit on the matching food', () {
+    final rows = {
+      for (final row in parseFoodTable(text(kUsdaSource)).rows)
+        row.names['en']!: row,
+    };
+    final coconut = rows['Coconut milk, used in cooking']!;
+    expect(coconut.names['id'], 'Santan');
+    expect(coconut.kcal.low, closeTo(230, 5));
+    final hotDog = rows['Hot dog sandwich, on white bun']!;
+    expect(hotDog.names['id'], 'Hot dog');
+    expect(hotDog.carbs.low, greaterThan(15));
+
+    // Plain boiled or cooked, unless the name says there is fat in it.
+    const saysFat = ['dầu mỡ', 'minyak', 'con grasa', 'gordura'];
+    final plain = [
+      'Potato, boiled',
+      'Sweet potato',
+      'Cassava',
+      'Taro',
+      'Corn',
+      'Beans',
+      'Black beans',
+      'Mung beans',
+      'Lentils',
+      'Chickpeas',
+      'Spinach',
+      'Broccoli',
+      'Carrots',
+      'Pumpkin',
+      'Green beans',
+    ];
+    for (final food in plain) {
+      final named = rows.values.where(
+        (r) =>
+            r.names.length > 1 &&
+            r.names['en']!.startsWith('$food,') &&
+            !r.names['en']!.endsWith(', raw'),
+      );
+      expect(named, isNotEmpty, reason: food);
+      for (final row in named) {
+        if (row.fat.low <= 3) continue;
+        for (final (i, language) in ['vi', 'id', 'es', 'pt'].indexed) {
+          expect(
+            row.names[language],
+            contains(saysFat[i]),
+            reason: '${row.names['en']} ${row.fat.low} g fat',
+          );
+        }
+      }
+    }
+  });
+
   test('the bundled asset loads through the loader', () async {
     final foods = await loadFoodTable(rootBundle);
-    expect(foods, hasLength(5212 + 593));
+    expect(foods, hasLength(5212 + 592));
   });
 }
 
@@ -132,7 +186,7 @@ const _golden = [
   'u93101000\tBeer\tBia\tBir\tCerveza\tCerveja\t43.0\t0.5\t0.0\t3.5\ttyp:360|floz:30',
   'u28310330\tSoup, pho, with meat\tPhở\tSup pho dengan daging\tSopa pho con carne\tSopa pho com carne\t77.0\t5.8\t3.3\t5.6\ttyp:245|cup:245',
   'u27150210\tFish sauce\tNước mắm\tKecap ikan\tSalsa de pescado\tMolho de peixe\t35.0\t5.1\t0.0\t3.6\ttyp:5|tbsp:16',
-  'u24120120\tChicken breast, skin not eaten\tỨc gà bỏ da\tDada ayam tanpa kulit\tPechuga de pollo sin piel\tPeito de frango sem pele\t144.0\t28.0\t3.6\t0.0\ttyp:120',
+  'u24120120\tChicken breast, skin not eaten\tThịt ức gà bỏ da\tDaging dada ayam tanpa kulit\tPechuga de pollo sin piel\tPeito de frango sem pele\t144.0\t28.0\t3.6\t0.0\ttyp:120',
 ];
 
 const _goldenTaco = [

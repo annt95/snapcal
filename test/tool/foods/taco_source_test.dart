@@ -108,6 +108,24 @@ void main() {
     expect([row.kcal.low, row.fat.low, row.carbs.low], [124, 1.0, 25.8]);
   });
 
+  test('a food left out by number is still counted as read', () {
+    final out = buildTaco(
+      _text([_line(1, 'Arroz'), _line(2, 'Mingau, infantil')]),
+      expectedRead: 2,
+      expectedRows: 1,
+      leftOut: {2},
+    );
+    expect(_rows(out.tsv).single.id, 't1');
+    expect(kTacoLeftOut, {23});
+  });
+
+  test('a glued comma gets its space back; decimals stay', () {
+    final row = _rows(
+      _build([_line(1, 'Peixe, congelado,cozido, 2,5% gordura')]).tsv,
+    ).single;
+    expect(row.names['pt'], 'Peixe, congelado, cozido, 2,5% gordura');
+  });
+
   group('bad input stops the build', () {
     final rice = _line(1, 'Arroz');
 
@@ -146,7 +164,7 @@ void main() {
     });
 
     test('the default counts are the released ones', () {
-      expect((kTacoRead, kTacoRows), (597, 593));
+      expect((kTacoRead, kTacoRows), (597, 592));
     });
   });
 

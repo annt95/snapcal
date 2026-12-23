@@ -4,7 +4,7 @@
 u56205001	Rice, white, cooked	Cơm trắng	Nasi putih	Arroz blanco	Arroz branco
 u56205011	Rice, brown, cooked	Cơm gạo lứt	Nasi merah	Arroz integral cocido	Arroz integral cozido
 u56205190	Rice, white, cooked, glutinous	Xôi trắng (cơm nếp)	Nasi ketan putih	Arroz glutinoso cocido	Arroz glutinoso cozido
-u56205101	Congee	Cháo trắng	Bubur nasi	Sopa de arroz (congee)	Canja de arroz (congee)
+u56205101	Congee	Cháo trắng	Bubur nasi	Sopa de arroz (congee)	Mingau de arroz (congee)
 u56117090	Rice noodles, cooked	Bún, bánh phở (đã nấu chín)	Bihun atau kwetiau matang	Fideos de arroz cocidos	Macarrão de arroz cozido
 u51101000	Bread, white	Bánh mì trắng	Roti tawar putih	Pan blanco	Pão branco
 u51300110	Bread, whole wheat	Bánh mì nguyên cám	Roti gandum utuh	Pan integral	Pão integral
@@ -13,28 +13,28 @@ u51000200	Roll	Bánh mì tròn nhỏ	Roti bulat	Panecillo	Pãozinho
 u51166000	Croissant	Bánh sừng bò	Croissant (roti bulan sabit)	Croissant (cuernito)	Croissant
 u52215100	Tortilla, corn	Bánh tortilla bắp	Tortilla jagung	Tortilla de maíz	Tortilha de milho
 u52215200	Tortilla, flour	Bánh tortilla bột mì	Tortilla terigu	Tortilla de harina	Tortilha de trigo
-u56202960	Oatmeal	Cháo yến mạch	Bubur oat	Avena cocida	Mingau de aveia
+u56203056	Oatmeal, regular or quick, made with water, no added fat	Cháo yến mạch	Bubur oat	Avena cocida	Mingau de aveia
 u56130000	Pasta, cooked	Mì Ý (đã luộc)	Pasta matang	Pasta cocida	Massa cozida
-u56112000	Noodles, cooked	Mì sợi (đã luộc)	Mi rebus matang	Fideos cocidos	Macarrão cozido
-u71102980	Potato, boiled	Khoai tây luộc	Kentang rebus	Papa cocida	Batata cozida
+u56112000	Noodles, cooked	Mì sợi (đã luộc)	Mie rebus matang	Fideos cocidos	Macarrão cozido
+u71103010	Potato, boiled, from fresh, peel not eaten, no added fat	Khoai tây luộc	Kentang rebus	Papa cocida	Batata cozida
 u71100100	Potato, baked	Khoai tây nướng	Kentang panggang	Papa al horno	Batata assada
 u71501000	Potato, mashed	Khoai tây nghiền	Kentang tumbuk	Puré de papa	Purê de batata
 u71400990	Potato, french fries	Khoai tây chiên	Kentang goreng	Papas fritas	Batata frita
 u71200010	Potato chips	Snack khoai tây lát	Keripik kentang	Papas fritas de bolsa (chips)	Batata chips de pacote
-u73401000	Sweet potato	Khoai lang	Ubi jalar	Camote (batata dulce)	Batata-doce
-u71930120	Cassava, cooked	Khoai mì (sắn) luộc	Singkong rebus	Yuca cocida	Mandioca cozida
-u71962040	Taro, cooked	Khoai môn luộc	Talas rebus	Taro cocido (malanga)	Taro cozido
-u75216120	Corn, cooked	Bắp (ngô) luộc	Jagung rebus	Maíz cocido (elote)	Milho cozido
+u73405010	Sweet potato, boiled, no added fat	Khoai lang luộc	Ubi jalar rebus	Camote cocido (batata dulce)	Batata-doce cozida
+u71930120	Cassava, cooked	Khoai mì (sắn) nấu có dầu mỡ	Singkong rebus dengan minyak	Yuca cocida con grasa	Mandioca cozida com gordura
+u71962040	Taro, cooked	Khoai môn nấu có dầu mỡ	Talas rebus dengan minyak	Taro cocido con grasa (malanga)	Taro cozido com gordura
+u75216111	Corn, fresh, cooked, no added fat	Bắp (ngô) luộc	Jagung rebus	Maíz cocido (elote)	Milho cozido
 u54403001	Popcorn	Bắp rang (bỏng ngô)	Berondong jagung (popcorn)	Palomitas de maíz	Pipoca
 u31103010	Egg, whole, boiled or poached	Trứng luộc	Telur rebus	Huevo cocido	Ovo cozido
 u31105005	Egg, whole, fried	Trứng chiên	Telur ceplok	Huevo frito	Ovo frito
 u32129990	Egg omelet or scrambled egg	Trứng tráng, trứng bác	Telur dadar atau orak-arik	Huevos revueltos o tortilla	Omelete ou ovo mexido
-u31201000	Duck egg, cooked	Trứng vịt chín	Telur bebek matang	Huevo de pato cocido	Ovo de pata cozido
-u24120120	Chicken breast, skin not eaten	Ức gà bỏ da	Dada ayam tanpa kulit	Pechuga de pollo sin piel	Peito de frango sem pele
-u24150210	Chicken thigh, skin eaten	Đùi gà còn da	Paha ayam dengan kulit	Muslo de pollo con piel	Coxa de frango com pele
+u31201000	Duck egg, cooked	Trứng vịt chín có dầu mỡ	Telur bebek matang dengan minyak	Huevo de pato cocinado con grasa	Ovo de pata preparado com gordura
+u24120120	Chicken breast, skin not eaten	Thịt ức gà bỏ da	Daging dada ayam tanpa kulit	Pechuga de pollo sin piel	Peito de frango sem pele
+u24150210	Chicken thigh, skin eaten	Thịt đùi gà còn da	Daging paha ayam dengan kulit	Muslo de pollo con piel	Coxa de frango com pele
 u24160110	Chicken wing	Cánh gà	Sayap ayam	Alita de pollo	Asa de frango
-u24198720	Chicken, ground	Gà xay	Ayam giling	Pollo molido	Frango moído
-u24198729	Chicken nuggets	Gà viên chiên (nugget)	Nugget ayam	Nuggets de pollo	Nuggets de frango
+u24198720	Chicken, ground	Thịt gà xay	Daging ayam giling	Pollo molido	Frango moído
+u24198729	Chicken nuggets	Gà viên chiên	Nugget ayam	Nuggets de pollo	Nuggets de frango
 u24300110	Duck, cooked, skin eaten	Thịt vịt còn da	Daging bebek dengan kulit	Pato cocido con piel	Pato cozido com pele
 u21000100	Beef	Thịt bò	Daging sapi	Carne de res	Carne bovina
 u21500100	Beef, ground	Thịt bò xay	Daging sapi giling	Carne de res molida	Carne moída
@@ -43,29 +43,29 @@ u22000100	Pork	Thịt heo (lợn)	Daging babi	Carne de cerdo	Carne de porco
 u22002000	Pork, ground	Thịt heo (lợn) xay	Daging babi giling	Carne de cerdo molida	Carne de porco moída
 u22101000	Pork, chop	Sườn cốt lết heo	Potongan daging babi (pork chop)	Chuleta de cerdo	Bisteca de porco
 u22708020	Pork, belly	Thịt ba chỉ (ba rọi)	Perut babi (samcan)	Panceta de cerdo	Barriga de porco
-u22700000	Ribs	Sườn	Iga	Costillas	Costela
+u22700000	Ribs	Sườn nướng sốt BBQ	Iga saus barbekyu	Costillas con salsa BBQ	Costela ao molho barbecue
 u22311000	Ham	Giăm bông	Ham (daging asap)	Jamón	Presunto
 u22600100	Bacon, cooked	Thịt xông khói chín	Bacon matang	Tocino cocido	Bacon frito ou assado
 u25221400	Sausage	Xúc xích	Sosis	Salchicha	Linguiça ou salsicha
-u25210110	Hot dog	Bánh mì kẹp xúc xích (hot dog)	Hot dog	Hot dog (perro caliente)	Cachorro-quente
+u27564000	Hot dog sandwich, on white bun	Bánh mì kẹp xúc xích (hot dog)	Hot dog	Hot dog (perro caliente)	Cachorro-quente
 u25110140	Liver, beef	Gan bò chín	Hati sapi	Hígado de res	Fígado bovino
-u25110450	Liver, chicken	Gan gà chín	Hati ayam	Hígado de pollo	Fígado de frango
-u26100110	Fish	Cá	Ikan	Pescado	Peixe
+u25110450	Liver, chicken	Gan gà chiên bột	Hati ayam goreng tepung	Hígado de pollo enharinado y frito	Fígado de frango empanado frito
+u26100120	Fish, baked or broiled	Cá nướng	Ikan panggang	Pescado al horno o a la plancha	Peixe assado ou grelhado
 u26100140	Fish, fried	Cá chiên	Ikan goreng	Pescado frito	Peixe frito
 u26137120	Fish, salmon, baked or broiled	Cá hồi nướng	Ikan salmon panggang	Salmón al horno o a la plancha	Salmão assado ou grelhado
 u26158010	Fish, tilapia, baked or broiled	Cá rô phi nướng	Ikan nila panggang	Tilapia al horno o a la plancha	Tilápia assada ou grelhada
-u26107110	Fish, catfish	Cá trê, cá da trơn	Ikan lele	Bagre	Bagre (peixe-gato)
+u26107120	Fish, catfish, baked or broiled	Cá da trơn nướng (cá trê)	Ikan lele panggang	Bagre al horno o a la plancha	Bagre assado ou grelhado
 u26121110	Fish, mackerel	Cá thu	Ikan kembung atau tenggiri	Caballa	Cavala
-u26319110	Shrimp	Tôm	Udang	Camarón	Camarão
+u26319130	Shrimp, steamed or boiled	Tôm luộc hoặc hấp	Udang rebus atau kukus	Camarón cocido o al vapor	Camarão cozido ou no vapor
 u26319140	Shrimp, fried	Tôm chiên	Udang goreng	Camarón frito	Camarão frito
 u26305160	Crab	Cua	Kepiting	Cangrejo	Caranguejo
-u41420010	Soybean curd	Đậu hũ (đậu phụ)	Tahu	Tofu (queso de soya)	Tofu (queijo de soja)
+u41420010	Soybean curd	Đậu hũ non (đậu phụ non)	Tahu sutra	Tofu suave (queso de soya)	Tofu macio (queijo de soja)
 u41421010	Soybean curd, deep fried	Đậu hũ chiên	Tahu goreng	Tofu frito	Tofu frito
-u41100990	Beans	Đậu hạt đã nấu	Kacang-kacangan matang	Frijoles	Feijão
-u41101990	Black beans	Đậu đen	Kacang hitam	Frijoles negros	Feijão preto
-u41108010	Mung beans, cooked	Đậu xanh nấu chín	Kacang hijau matang	Frijol mungo cocido	Feijão-mungo cozido
-u41304970	Lentils	Đậu lăng	Kacang lentil	Lentejas	Lentilha
-u41301990	Chickpeas	Đậu gà	Kacang arab	Garbanzos	Grão-de-bico
+u41101020	Beans, from dried, no added fat	Đậu hạt đã nấu	Kacang-kacangan matang	Frijoles	Feijão
+u41102020	Black beans, from dried, no added fat	Đậu đen	Kacang hitam	Frijoles negros	Feijão preto
+u41108010	Mung beans, cooked	Đậu xanh nấu có dầu mỡ	Kacang hijau matang dengan minyak	Frijol mungo cocido con grasa	Feijão-mungo cozido com gordura
+u41305000	Lentils, from dried, no added fat	Đậu lăng	Kacang lentil	Lentejas	Lentilha
+u41302020	Chickpeas, from dried, no added fat	Đậu gà	Kacang arab	Garbanzos	Grão-de-bico
 u42111000	Peanuts	Đậu phộng (lạc)	Kacang tanah	Cacahuates (maní)	Amendoim
 u42104000	Cashews	Hạt điều	Kacang mete	Nueces de la India (anacardos)	Castanha-de-caju
 u42100100	Almonds	Hạnh nhân	Kacang almond	Almendras	Amêndoas
@@ -96,15 +96,15 @@ u63135010	Peach, raw	Đào	Persik	Durazno (melocotón)	Pêssego
 u74101000	Tomatoes, raw	Cà chua sống	Tomat mentah	Tomate crudo	Tomate cru
 u75111000	Cucumber, raw	Dưa leo (dưa chuột)	Mentimun	Pepino	Pepino
 u73101010	Carrots, raw	Cà rốt sống	Wortel mentah	Zanahoria cruda	Cenoura crua
-u73102220	Carrots, cooked	Cà rốt nấu chín	Wortel matang	Zanahoria cocida	Cenoura cozida
-u72201220	Broccoli, cooked	Bông cải xanh nấu chín	Brokoli matang	Brócoli cocido	Brócolis cozido
-u72125220	Spinach, cooked	Cải bó xôi nấu chín	Bayam matang	Espinaca cocida	Espinafre cozido
+u73102211	Carrots, fresh, cooked, no added fat	Cà rốt nấu chín	Wortel matang	Zanahoria cocida	Cenoura cozida
+u72201211	Broccoli, fresh, cooked, no added fat	Bông cải xanh nấu chín	Brokoli matang	Brócoli cocido	Brócolis cozido
+u72125211	Spinach, fresh, cooked, no added fat	Cải bó xôi nấu chín	Bayam matang	Espinaca cocida	Espinafre cozido
 u75113000	Lettuce, raw	Xà lách	Selada	Lechuga	Alface
 u75117020	Onions, raw	Hành tây sống	Bawang bombai mentah	Cebolla cruda	Cebola crua
-u75205030	Green beans, cooked	Đậu que nấu chín	Buncis matang	Ejotes cocidos (judías verdes)	Vagem cozida
-u75207021	Bean sprouts, cooked	Giá đỗ nấu chín	Taoge matang	Brotes de frijol cocidos	Broto de feijão cozido
+u75205021	Green beans, fresh, cooked, no added fat	Đậu que nấu chín	Buncis matang	Ejotes cocidos (judías verdes)	Vagem cozida
+u75101000	Bean sprouts, raw	Giá đỗ sống	Taoge mentah	Brotes de frijol crudos	Broto de feijão cru
 u75115000	Mushrooms, raw	Nấm sống	Jamur mentah	Champiñones crudos (hongos)	Cogumelos crus
-u73201020	Pumpkin, cooked	Bí đỏ (bí ngô) nấu chín	Labu kuning matang	Calabaza cocida	Abóbora cozida
+u73201020	Pumpkin, cooked	Bí đỏ (bí ngô) nấu có dầu mỡ	Labu kuning matang dengan minyak	Calabaza cocida con grasa	Abóbora cozida com gordura
 u58400000	Soup	Canh, súp	Sup	Sopa	Sopa
 u28310330	Soup, pho, with meat	Phở	Sup pho dengan daging	Sopa pho con carne	Sopa pho com carne
 u75649110	Soup, vegetable	Canh rau củ	Sup sayur	Sopa de verduras	Sopa de legumes
@@ -114,7 +114,7 @@ u58137210	Pad Thai	Pad Thái (hủ tiếu xào Thái)	Pad Thai (kwetiau goreng T
 u58150310	Rice, fried	Cơm chiên (cơm rang)	Nasi goreng	Arroz frito estilo oriental	Arroz frito oriental
 u58150320	Rice, fried, with chicken	Cơm chiên gà	Nasi goreng ayam	Arroz frito con pollo	Arroz frito com frango
 u27146150	Chicken curry	Cà ri gà	Kari ayam	Curry de pollo	Curry de frango
-u58123110	Bao bun	Bánh bao	Bakpao	Pan bao al vapor	Pão chinês no vapor (bao)
+u58123110	Bao bun	Bánh bao nhân thịt heo	Bakpao isi daging babi	Pan bao relleno de cerdo	Pão bao recheado com carne de porco
 u58151100	Sushi	Sushi	Sushi	Sushi	Sushi
 u58108050	Pizza rolls	Bánh pizza cuộn	Pizza roll	Rollitos de pizza	Enroladinho de pizza
 u27510521	Hamburger	Bánh hamburger	Burger (hamburger)	Hamburguesa	Hambúrguer no pão
@@ -124,11 +124,11 @@ u58102000	Taco	Bánh taco	Taco	Taco	Taco mexicano
 u58102300	Burrito	Bánh burrito	Burrito	Burrito	Burrito
 u58103100	Tamale	Bánh tamale	Tamale	Tamal	Tamale (pamonha mexicana)
 u27151030	Ceviche	Gỏi hải sản ceviche	Ceviche	Ceviche	Ceviche
-u92100000	Coffee	Cà phê	Kopi	Café	Café
+u92100000	Coffee	Cà phê đen không đường	Kopi hitam tanpa gula	Café negro sin azúcar	Café preto sem açúcar
 u92306910	Tea, bubble	Trà sữa trân châu	Teh boba (bubble tea)	Té de burbujas (bubble tea)	Chá de bolhas (bubble tea)
 u61210000	Orange juice, 100%	Nước cam nguyên chất	Jus jeruk murni	Jugo de naranja natural	Suco de laranja integral
 u42403010	Coconut water, unsweetened	Nước dừa không đường	Air kelapa tanpa gula	Agua de coco sin azúcar	Água de coco sem açúcar
-u11370000	Coconut milk	Nước cốt dừa	Santan	Leche de coco	Leite de coco
+u42401010	Coconut milk, used in cooking	Nước cốt dừa	Santan	Leche de coco	Leite de coco
 u92410310	Soft drink, cola	Nước ngọt cola	Minuman soda cola	Refresco de cola	Refrigerante de cola
 u93101000	Beer	Bia	Bir	Cerveza	Cerveja
 u93401010	Wine, red	Rượu vang đỏ	Anggur merah (wine)	Vino tinto	Vinho tinto

@@ -73,6 +73,6 @@ void main() {
         }
       }
     }
-    expect(rows, 5212 + 593);
+    expect(rows, 5212 + 592);
   });
 }

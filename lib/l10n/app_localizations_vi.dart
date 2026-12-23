@@ -731,5 +731,5 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get foodSourcesNote =>
-      'SnapCal đã rút gọn tên món và làm tròn số liệu thành khoảng. Các tổ chức này không bảo trợ hay chứng thực ứng dụng.';
+      'SnapCal đã rút gọn tên món, dịch một số tên và làm tròn số liệu thành khoảng. Các tổ chức này không bảo trợ hay chứng thực ứng dụng.';
 }

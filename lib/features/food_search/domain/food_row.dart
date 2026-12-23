@@ -62,7 +62,10 @@ final _separator = RegExp(r'[\t\r\n]');
 
 double _parseNumber(String text) {
   if (!_number.hasMatch(text)) throw FormatException('bad number: $text');
-  return double.parse(text);
+  final value = double.parse(text);
+  // Enough digits parse to infinity.
+  if (!value.isFinite) throw FormatException('bad number: $text');
+  return value;
 }
 
 NutrientRange _parseAmount(String text) {
