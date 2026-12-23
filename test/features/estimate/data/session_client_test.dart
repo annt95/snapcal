@@ -198,6 +198,43 @@ void main() {
     expect(proxy.scans, isEmpty);
   });
 
+  test('two scans in a row share one session token', () async {
+    final estimator = proxy.estimator(proxy.sessions());
+    await estimator.estimate(_photo, locale: 'en');
+    await estimator.estimate(_photo, locale: 'en');
+    expect(proxy.integrityTokens, hasLength(1));
+    expect(proxy.scans, ['s1', 's1']);
+  });
+
+  test('concurrent token fetches both succeed and leave one cached', () async {
+    final sessions = proxy.sessions();
+    final both = await Future.wait([
+      sessions.token(_user),
+      sessions.token(_user),
+    ]);
+    expect(both.toSet().difference({'s1', 's2'}), isEmpty);
+    expect(both, contains(await sessions.token(_user)));
+  });
+
+  test(
+    "the client's own deadline is a timeout, and nothing is cached",
+    () async {
+      var stuck = true;
+      final sessions = SessionClient.forTest(
+        proxy.uri,
+        timeout: const Duration(milliseconds: 200),
+        integrityToken: (_) =>
+            stuck ? Completer<String>().future : Future.value('integrity'),
+      );
+      await expectLater(
+        sessions.token(_user),
+        _fails(EstimateFailureKind.timeout),
+      );
+      stuck = false;
+      expect(await sessions.token(_user), 's1');
+    },
+  );
+
   test('requestIntegrityToken maps the channel', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final messenger =

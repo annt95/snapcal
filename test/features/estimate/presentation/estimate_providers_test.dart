@@ -96,6 +96,31 @@ void main() {
     );
   });
 
+  test('a release build with a bad project number says unavailable', () async {
+    final photo = PreparedPhoto(jpeg: kTinyJpeg, width: 1, height: 1);
+    for (final number in ['', 'abc', '0', '-5']) {
+      final estimator = buildMealEstimator(
+        appUserId: _id,
+        hasApiKey: true,
+        url: 'https://proxy.invalid',
+        token: 'tok',
+        cloudProjectNumber: number,
+        debug: false,
+      );
+      await expectLater(
+        estimator.estimate(photo, locale: 'en'),
+        throwsA(
+          isA<EstimateFailure>().having(
+            (e) => e.kind,
+            'kind',
+            EstimateFailureKind.unavailable,
+          ),
+        ),
+        reason: number,
+      );
+    }
+  });
+
   test('no ID in release: a failure, never a made-up ID', () async {
     for (final (hasApiKey, kind) in [
       (true, EstimateFailureKind.server),

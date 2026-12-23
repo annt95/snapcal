@@ -158,6 +158,31 @@ test('each failed check of the policy is refused and named in the log', async ()
   }
 });
 
+test('judge: age limits are inclusive, extra labels pass, empty payloads are refused', () => {
+  const at = (ms: number) =>
+    verdict((p) => (p['requestDetails']!['timestampMillis'] = String(ms)));
+  assert.equal(judge(at(NOW - 5 * 60_000), USER, NOW), undefined);
+  assert.equal(judge(at(NOW + 60_000), USER, NOW), undefined);
+  assert.equal(judge(at(NOW + 60_001), USER, NOW), 'stale');
+  const strong = verdict(
+    (p) =>
+      (p['deviceIntegrity']!['deviceRecognitionVerdict'] = [
+        'MEETS_BASIC_INTEGRITY',
+        'MEETS_DEVICE_INTEGRITY',
+        'MEETS_STRONG_INTEGRITY',
+      ]),
+  );
+  assert.equal(judge(strong, USER, NOW), undefined);
+  // A string that merely contains the label is not a list of labels.
+  const text = verdict(
+    (p) => (p['deviceIntegrity']!['deviceRecognitionVerdict'] = 'MEETS_DEVICE_INTEGRITY'),
+  );
+  assert.equal(judge(text, USER, NOW), 'device');
+  for (const empty of [undefined, null, {}, [], 'x']) {
+    assert.equal(judge(empty, USER, NOW), 'package');
+  }
+});
+
 test('a replayed token (verdicts cleared by Google) is refused', async () => {
   const cleared = verdict((p) => {
     p['appIntegrity'] = { appRecognitionVerdict: 'UNEVALUATED' };
