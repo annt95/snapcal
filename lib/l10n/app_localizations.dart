@@ -290,6 +290,18 @@ abstract class AppLocalizations {
   /// **'You\'ve used today\'s free scans.'**
   String get estimateErrorQuota;
 
+  /// No description provided for @estimateErrorQuotaServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Free scans aren\'t available right now. Try again later. Manual entry and favourites still work.'**
+  String get estimateErrorQuotaServer;
+
+  /// No description provided for @estimateProFairUse.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached the Pro fair use limit for now (up to {perDay} scans a day and {perMonth} a month). Please scan again later. Manual entry and favourites still work.'**
+  String estimateProFairUse(int perDay, int perMonth);
+
   /// No description provided for @estimateErrorServer.
   ///
   /// In en, this message translates to:
@@ -389,14 +401,14 @@ abstract class AppLocalizations {
   /// No description provided for @paywallSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Scan every meal with no daily limit.'**
+  /// **'Scan more of your meals each day.'**
   String get paywallSubtitle;
 
-  /// No description provided for @paywallBenefitUnlimited.
+  /// No description provided for @paywallBenefitMoreScans.
   ///
   /// In en, this message translates to:
-  /// **'Unlimited AI meal scans every day'**
-  String get paywallBenefitUnlimited;
+  /// **'More AI meal scans: fair use of up to {perDay} a day and {perMonth} a month'**
+  String paywallBenefitMoreScans(int perDay, int perMonth);
 
   /// No description provided for @paywallBenefitMacros.
   ///

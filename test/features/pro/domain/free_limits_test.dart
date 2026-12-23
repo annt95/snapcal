@@ -17,8 +17,10 @@ void main() {
       }
     });
 
-    test('the free tier is 3 AI scans a day', () {
-      expect(kFreeScansPerDay, 3);
+    test('the free tier is 2 AI scans a day, Pro fair use 8 and 150', () {
+      expect(kFreeScansPerDay, 2);
+      expect(kProScansPerDay, 8);
+      expect(kProScansPerMonth, 150);
     });
   });
 

@@ -249,4 +249,26 @@ void main() {
         if (arb[k] is String && words.hasMatch(arb[k] as String)) k,
     ], isEmpty);
   });
+
+  test('no language promises unlimited scans', () {
+    final claim = RegExp(
+      r'unlimited|no daily limit|không giới hạn|tanpa batas|ilimitad|'
+      r'sin límite|sem limite',
+      caseSensitive: false,
+    );
+    expect(claim.hasMatch('Unlimited scans'), isTrue);
+    for (final locale in ['en', 'vi', 'id', 'es', 'pt']) {
+      final arb =
+          jsonDecode(File('lib/l10n/app_$locale.arb').readAsStringSync())
+              as Map<String, dynamic>;
+      final offenders = [
+        for (final e in arb.entries)
+          if (!e.key.startsWith('@') &&
+              e.value is String &&
+              claim.hasMatch(e.value as String))
+            '${e.key}: ${e.value}',
+      ];
+      expect(offenders, isEmpty, reason: locale);
+    }
+  });
 }

@@ -123,6 +123,24 @@ void main() {
     expect(usedScans(c), 0);
   });
 
+  for (final (isPro, reason) in [
+    (false, QuotaReason.freeRefused),
+    (true, QuotaReason.proFairUse),
+  ]) {
+    test('server quota, isPro $isPro: $reason, no scan consumed', () async {
+      final estimator = ScriptedMealEstimator(
+        failure: EstimateFailureKind.quota,
+      );
+      // One of two free scans already used: the server refuses the last one.
+      final c = await makeContainer(estimator, used: 1, isPro: isPro);
+      final photo = newPhoto();
+      await controllerFor(c, photo).run(locale: 'en');
+      final state = c.read(estimateControllerProvider(photo)) as EstimateFailed;
+      expect(state.quota, reason);
+      expect(usedScans(c), 1);
+    });
+  }
+
   test('no scans left: quota, estimator not called', () async {
     final estimator = ScriptedMealEstimator();
     final c = await makeContainer(estimator, used: kFreeScansPerDay);
@@ -130,6 +148,7 @@ void main() {
     await controllerFor(c, photo).run(locale: 'en');
     final state = c.read(estimateControllerProvider(photo));
     expect((state as EstimateFailed).kind, EstimateFailureKind.quota);
+    expect(state.quota, QuotaReason.freeDayUsed);
     expect(estimator.photos, isEmpty);
     expect(usedScans(c), kFreeScansPerDay);
   });

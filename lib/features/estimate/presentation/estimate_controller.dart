@@ -21,9 +21,26 @@ class EstimateReady extends EstimateState {
   final MealEstimate estimate;
 }
 
+/// Why a scan was refused. Fixed at the moment of refusal, so buying Pro from
+/// the paywall afterwards does not relabel a free refusal as Pro fair use.
+enum QuotaReason {
+  /// The app's own counter has no free scan left today.
+  freeDayUsed,
+
+  /// The server refused a free scan the app counter still allowed: its day is
+  /// UTC, so the two can disagree.
+  freeRefused,
+
+  /// The server refused a Pro user (fair use).
+  proFairUse,
+}
+
 class EstimateFailed extends EstimateState {
-  const EstimateFailed(this.kind);
+  const EstimateFailed(this.kind, {this.quota});
   final EstimateFailureKind kind;
+
+  /// Set only when [kind] is [EstimateFailureKind.quota].
+  final QuotaReason? quota;
 }
 
 String _newScanId() {
@@ -73,7 +90,10 @@ class EstimateController
     // second scan between them, so two scans at 1 left cannot both pass.
     if (!_counter.canScan(_scanId)) {
       _running = false;
-      state = const EstimateFailed(EstimateFailureKind.quota);
+      state = const EstimateFailed(
+        EstimateFailureKind.quota,
+        quota: QuotaReason.freeDayUsed,
+      );
       return;
     }
     _counter.tryConsume(_scanId);
@@ -96,8 +116,15 @@ class EstimateController
       if (_disposed) return;
       state = EstimateReady(estimate);
     } on EstimateFailure catch (e) {
+      // Released first, so a server refusal costs no local scan and the
+      // reason below sees the count the user sees.
       _releaseReservation();
-      if (!_disposed) state = EstimateFailed(e.kind);
+      if (!_disposed) {
+        state = EstimateFailed(
+          e.kind,
+          quota: e.kind == EstimateFailureKind.quota ? _refusal() : null,
+        );
+      }
     } on CancelledException {
       _releaseReservation();
     } catch (_) {
@@ -106,6 +133,13 @@ class EstimateController
     } finally {
       _running = false;
     }
+  }
+
+  QuotaReason _refusal() {
+    if (ref.read(proProvider).isPro) return QuotaReason.proFairUse;
+    return _counter.remainingToday() > 0
+        ? QuotaReason.freeRefused
+        : QuotaReason.freeDayUsed;
   }
 
   /// Stops the call in flight; the screen leaves right after.

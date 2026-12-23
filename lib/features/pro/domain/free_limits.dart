@@ -1,14 +1,19 @@
 import 'dart:convert';
 
 /// Features gated behind SnapCal Pro (FR-LIM-01).
-enum ProFeature { unlimitedScans }
+enum ProFeature { moreScans }
 
 /// THE single gating authority for Pro features. Every gate in the app calls
 /// this so future free-tier adjustments land in one place.
 bool isAllowed(ProFeature feature, {required bool isPro}) => isPro;
 
 /// Maximum AI meal scans per local day on the free tier (FR-LIM-01..04).
-const kFreeScansPerDay = 3;
+const kFreeScansPerDay = 2;
+
+/// Pro fair use, shown in copy only. The proxy enforces it (its days are UTC);
+/// the app never counts Pro scans.
+const kProScansPerDay = 8;
+const kProScansPerMonth = 150;
 
 /// Maximum calendar days a clock rollback (or westward travel) keeps the
 /// high-water counter instead of resetting an implausible future date
@@ -102,7 +107,7 @@ class ScanCounter {
     bool alreadyCounted = false,
     int limit = kFreeScansPerDay,
   }) {
-    if (isAllowed(ProFeature.unlimitedScans, isPro: isPro) || alreadyCounted) {
+    if (isAllowed(ProFeature.moreScans, isPro: isPro) || alreadyCounted) {
       return true;
     }
     return normalised(localNow).count < limit;

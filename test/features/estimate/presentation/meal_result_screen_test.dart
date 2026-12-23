@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
@@ -10,9 +11,12 @@ import 'package:snapcal/core/killable_isolate.dart';
 import 'package:snapcal/features/estimate/domain/estimate_failure.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/presentation/meal_result_screen.dart';
+import 'package:snapcal/features/home/presentation/home_screen.dart';
 import 'package:snapcal/features/pro/domain/free_limits.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
+import 'package:snapcal/features/pro/presentation/paywall_screen.dart';
 import 'package:snapcal/features/pro/presentation/pro_controller.dart';
+import 'package:snapcal/l10n/app_localizations.dart';
 
 import '../../../helpers/fakes.dart';
 
@@ -290,6 +294,78 @@ void main() {
     expectPaywallFrom(tester, PaywallSource.scanLimit);
     expect(estimator.photos, isEmpty);
   });
+
+  testWidgets('a server 429 for a free user: no contradiction, paywall', (
+    tester,
+  ) async {
+    final estimator = ScriptedMealEstimator(failure: EstimateFailureKind.quota);
+    await pumpApp(tester, estimator: estimator);
+    unawaited(
+      GoRouter.of(
+        tester.element(find.byType(HomeScreen)),
+      ).push('/meal', extra: newPhoto()),
+    );
+    await tester.pumpAndSettle();
+    expectPaywallFrom(tester, PaywallSource.scanLimit);
+
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        "Free scans aren't available right now. Try again later. "
+        'Manual entry and favourites still work.',
+      ),
+      findsOneWidget,
+    );
+    // Scans are still left on this phone, so it must not say they are used up.
+    expect(find.text("You've used today's free scans."), findsNothing);
+    expect(find.text('Retry'), findsOneWidget);
+  });
+
+  testWidgets('a server 429 for Pro: fair use, no paywall, no retry', (
+    tester,
+  ) async {
+    await pumpScreen(
+      tester,
+      MealResultScreen(photo: newPhoto()),
+      estimator: ScriptedMealEstimator(failure: EstimateFailureKind.quota),
+      isPro: true,
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        "You've reached the Pro fair use limit for now (up to 8 scans a day "
+        'and 150 a month). Please scan again later. Manual entry and '
+        'favourites still work.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Retry'), findsNothing);
+    expect(find.byType(PaywallScreen), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final width in [320.0, 360.0]) {
+    for (final locale in AppLocalizations.supportedLocales) {
+      testWidgets('fair use text fits $width px at 2.0, $locale', (
+        tester,
+      ) async {
+        await pumpScreen(
+          tester,
+          MealResultScreen(photo: newPhoto()),
+          estimator: ScriptedMealEstimator(failure: EstimateFailureKind.quota),
+          isPro: true,
+          locale: locale,
+          textScale: 2.0,
+        );
+        tester.view.physicalSize = Size(width, 800);
+        tester.view.devicePixelRatio = 1.0;
+        await tester.pumpAndSettle();
+        expect(find.textContaining('150'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
 
   testWidgets('Vietnamese uses the Vietnamese number format and unit', (
     tester,

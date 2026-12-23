@@ -66,7 +66,10 @@ class _MealResultScreenState extends ConsumerState<MealResultScreen> {
     // Decode at screen size, not at the photo's ~1024 px, to keep memory low.
     final cacheWidth = (media.size.width * media.devicePixelRatio).round();
     ref.listen(provider, (previous, next) {
-      if (next is EstimateFailed && next.kind == EstimateFailureKind.quota) {
+      // Pro users are never sent to the paywall for reaching fair use.
+      if (next is EstimateFailed &&
+          next.kind == EstimateFailureKind.quota &&
+          next.quota != QuotaReason.proFairUse) {
         unawaited(openPaywall(context, PaywallSource.scanLimit));
       }
     });
@@ -97,7 +100,11 @@ class _MealResultScreenState extends ConsumerState<MealResultScreen> {
                 Navigator.of(context).maybePop();
               },
             ),
-            EstimateFailed(:final kind) => _Failure(kind: kind, onRetry: _run),
+            EstimateFailed(:final kind, :final quota) => _Failure(
+              kind: kind,
+              quota: quota,
+              onRetry: _run,
+            ),
             EstimateReady(:final estimate) => _Result(
               estimate: estimate,
               actions: (edit) => [
@@ -143,9 +150,14 @@ class _Loading extends StatelessWidget {
 }
 
 class _Failure extends StatelessWidget {
-  const _Failure({required this.kind, required this.onRetry});
+  const _Failure({
+    required this.kind,
+    required this.quota,
+    required this.onRetry,
+  });
 
   final EstimateFailureKind kind;
+  final QuotaReason? quota;
   final VoidCallback onRetry;
 
   @override
@@ -154,13 +166,15 @@ class _Failure extends StatelessWidget {
     return Column(
       children: [
         Text(
-          estimateErrorText(l, kind),
+          estimateErrorText(l, kind, quota: quota),
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyLarge,
         ),
         const SizedBox(height: 12),
-        // Nothing to retry in a build without an estimator.
-        if (kind != EstimateFailureKind.unavailable)
+        // Nothing to retry in a build without an estimator, or at the Pro fair
+        // use limit (a retry button would make it look like a fault).
+        if (kind != EstimateFailureKind.unavailable &&
+            quota != QuotaReason.proFairUse)
           FilledButton(onPressed: onRetry, child: Text(l.actionRetry)),
       ],
     );

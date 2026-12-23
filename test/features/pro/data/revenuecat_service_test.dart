@@ -1329,4 +1329,30 @@ void main() {
       },
     );
   });
+
+  group('RevenueCatService.appUserId', () {
+    RevenueCatService service(
+      Future<String> Function() read, {
+      bool configured = true,
+    }) => RevenueCatService(
+      apiKey: '',
+      configuredForTest: configured,
+      getAppUserId: read,
+    );
+
+    test('returns the SDK ID, or null when there is none to trust', () async {
+      expect(await service(() async => 'abc').appUserId(), 'abc');
+      expect(await service(() async => '').appUserId(), isNull);
+      expect(
+        await service(
+          () async => throw PlatformException(code: 'x'),
+        ).appUserId(),
+        isNull,
+      );
+      expect(
+        await service(() async => 'abc', configured: false).appUserId(),
+        isNull,
+      );
+    });
+  });
 }
