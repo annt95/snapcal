@@ -73,8 +73,11 @@ never logs the photo or the response body.
 - The App User ID is declared under Device or other IDs. TODO (An): confirm whether Play
   treats the hashed IP address as data to declare, and pick the Upstash region.
 
-### Extra for the entitlement check (not built yet)
-- The proxy will ask RevenueCat whether the App User ID is Pro.
+### Entitlement check on the proxy
+- The proxy sends the App User ID to RevenueCat to ask whether it is Pro.
+- It keeps the answer (pro or free) in Upstash under the keyed hash of the ID: 10 minutes for
+  Pro, 1 minute for free. A Pro answer is also kept for up to 24 hours (never past the
+  subscription's expiry) for when the proxy cannot get a fresh answer. It also counts these lookups per hashed IP address for 48 hours.
 
 ### Permissions
 | Permission | Purpose |

@@ -123,7 +123,7 @@ test('config: invalid or non-positive GEMINI_TIMEOUT_MS falls back to the defaul
   if (ok.ok) assert.equal(ok.config.timeoutMs, 1500);
 });
 
-test('config: timeout defaults to 30 s and is clamped to 1000..50000', () => {
+test('config: timeout defaults to 30 s and is clamped to 1000..45000', () => {
   assert.equal(DEFAULT_TIMEOUT_MS, 30_000);
   const t = (v: string) => {
     const r = readConfig({ ...GOOD_ENV, GEMINI_TIMEOUT_MS: v });
@@ -131,7 +131,7 @@ test('config: timeout defaults to 30 s and is clamped to 1000..50000', () => {
     return r.ok ? r.config.timeoutMs : -1;
   };
   assert.equal(t('5'), 1000);
-  assert.equal(t('999999'), 50_000);
+  assert.equal(t('999999'), 45_000);
   assert.equal(t('20000'), 20_000);
 });
 

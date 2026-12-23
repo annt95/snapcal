@@ -1,8 +1,9 @@
+import { LOOKUP_SCRIPT, REMEMBER_SCRIPT, STALE_SCRIPT } from '../src/entitlement.js';
 import { FINISH_SCRIPT, RESERVE_SCRIPT } from '../src/quota.js';
 import type { Store } from '../src/store.js';
 
 /**
- * In-memory stand-in for Redis. It does NOT run the Lua: it mirrors the two
+ * In-memory stand-in for Redis. It does NOT run the Lua: it mirrors the
  * scripts in TypeScript, so these tests cover the handler and the arguments,
  * not the scripts themselves. Each call is atomic, like a Redis script.
  */
@@ -10,6 +11,11 @@ export class FakeStore implements Store {
   values = new Map<string, number>();
   ttls = new Map<string, number>();
   calls: Array<{ script: string; keys: string[]; args: number[] }> = [];
+  /** Cached plan answers, which unlike the counters here do expire. */
+  plans = new Map<string, { plan: 'pro' | 'free'; until: number }>();
+  now: () => number = () => 0;
+  /** Last-known-Pro keys and when they expire. */
+  stale = new Map<string, number>();
   /** Which calls throw, as an unreachable store would. */
   failing: (script: string) => boolean = () => false;
 
@@ -28,6 +34,23 @@ export class FakeStore implements Store {
     const add = (i: number, n: number): void => {
       this.values.set(keys[i]!, count(i) + n);
     };
+    if (script === LOOKUP_SCRIPT) {
+      const hit = this.plans.get(keys[0]!);
+      if (hit && hit.until > this.now()) return hit.plan;
+      const [limit, ttl] = args as [number, number];
+      if (count(1) >= limit) return (this.stale.get(keys[2]!) ?? 0) > this.now() ? 'ip_stale' : 'ip';
+      add(1, 1);
+      this.ttls.set(keys[1]!, ttl);
+      return 'miss';
+    }
+    if (script === REMEMBER_SCRIPT) {
+      const [pro, ms, staleMs] = args as [number, number, number];
+      if (pro === 1) this.stale.set(keys[1]!, this.now() + staleMs);
+      else this.stale.delete(keys[1]!);
+      this.plans.set(keys[0]!, { plan: pro === 1 ? 'pro' : 'free', until: this.now() + ms });
+      return 'ok';
+    }
+    if (script === STALE_SCRIPT) return (this.stale.get(keys[0]!) ?? 0) > this.now() ? 1 : 0;
     if (script === RESERVE_SCRIPT) {
       const [day, month, ip, cap, cost, dayTtl, monthTtl] = args as [
         number, number, number, number, number, number, number,

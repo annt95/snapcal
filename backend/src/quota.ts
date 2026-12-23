@@ -94,7 +94,8 @@ export interface Identity {
 }
 
 /**
- * The user ID is whatever the client says until entitlement lands. The IP comes
+ * The user ID is whatever the client says: it only says whom to ask RevenueCat
+ * about (entitlement.ts). The IP comes
  * from `x-vercel-forwarded-for`, which Vercel sets itself and a client cannot
  * override (https://vercel.com/docs/headers/request-headers).
  */
@@ -121,6 +122,11 @@ function ipBucket(ip: string): string {
     return groups.slice(6).flatMap((g) => [g >> 8, g & 0xff]).join('.');
   }
   return `${groups.slice(0, 4).map((g) => g.toString(16)).join(':')}::/64`;
+}
+
+/** Keys every stored ID and IP, so the store never holds a raw one. */
+export function keyedHash(q: QuotaConfig, kind: 'user' | 'ip', value: string): string {
+  return createHmac('sha256', q.hashSecret).update(`${kind}:${value}`).digest('hex');
 }
 
 export function reserveCostMicroUsd(q: QuotaConfig): number {
@@ -196,10 +202,8 @@ export async function reserve(
   plan: Plan,
   nowMs: number,
 ): Promise<ReserveResult> {
-  const hash = (kind: string, value: string): string =>
-    createHmac('sha256', q.hashSecret).update(`${kind}:${value}`).digest('hex');
   const day = new Date(nowMs).toISOString().slice(0, 10); // UTC
-  const user = `q:user:${hash('user', who.userId)}`;
+  const user = `q:user:${keyedHash(q, 'user', who.userId)}`;
   const userDayKey = `${user}:${day}`;
   const userMonthKey = `${user}:${day.slice(0, 7)}`;
   const spendKey = `q:spend:${day}`;
@@ -207,7 +211,7 @@ export async function reserve(
   try {
     const reply = await store.eval(
       RESERVE_SCRIPT,
-      [userDayKey, userMonthKey, `q:ip:${hash('ip', who.ip)}:${day}`, spendKey],
+      [userDayKey, userMonthKey, `q:ip:${keyedHash(q, 'ip', who.ip)}:${day}`, spendKey],
       [
         plan === 'pro' ? q.proPerDay : q.freePerDay,
         plan === 'pro' ? q.proPerMonth : -1,
