@@ -47,7 +47,7 @@ Untagged items are open to the nightly task.
 - [ ] [swarm] Signing config + R8 rules
 - [ ] [swarm] Privacy policy
 - [ ] [swarm] Data Safety sheet final (`docs/store/data_safety.md`, pick the variant)
-- [x] [swarm] Store listing + screenshot captions in en / vi / id / es / pt (with disclaimer) (PR phase-4-store-listing)
+- [x] [swarm] Store listing + screenshot captions in en / vi / id / es / pt (with disclaimer) (PR #23)
 - [ ] [manual] Create upload keystore and `key.properties` (never committed)
 - [ ] [manual] Play Console health apps declaration
 - [ ] [manual] Native-speaker review of vi / id / es / pt strings
