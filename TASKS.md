@@ -48,7 +48,11 @@ Untagged items are open to the nightly task.
 ## Phase 4 — Play Store readiness
 
 - [x] [swarm] Icon, adaptive icon, splash (PR #27)
+<<<<<<< HEAD
 - [x] [swarm] Signing config + R8 rules (placeholders only; guide in `docs/release.md`) (PR #29)
+=======
+- [ ] [swarm] Signing config + R8 rules
+>>>>>>> 5794839 (Privacy: link PR #30)
 - [x] [swarm] Privacy policy (PR #30)
 - [ ] [manual] Review the privacy policy, remove its DRAFT line, host it at a public URL, set the support email in Play Console
 - [x] [swarm] Data Safety sheet final (`docs/store/data_safety.md`) (PR #30)
