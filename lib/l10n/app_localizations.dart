@@ -919,6 +919,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get closeLabel;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// No description provided for @historyPrevWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier week'**
+  String get historyPrevWeek;
+
+  /// No description provided for @historyNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Later week'**
+  String get historyNextWeek;
+
+  /// No description provided for @historyChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates by day'**
+  String get historyChartTitle;
+
+  /// No description provided for @historyChartNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each bar marks the middle of that day\'s estimated range. The thin line shows the whole range.'**
+  String get historyChartNote;
+
+  /// No description provided for @historyBarShown.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {range}, estimate'**
+  String historyBarShown(String day, String range);
+
+  /// No description provided for @historyBarMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: meals logged'**
+  String historyBarMeals(String day);
+
+  /// No description provided for @historyBarNone.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: no meals'**
+  String historyBarNone(String day);
 }
 
 class _AppLocalizationsDelegate

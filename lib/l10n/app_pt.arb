@@ -152,5 +152,16 @@
   "settingsHelpResources": "Ajuda e recursos de apoio",
   "settingsHelpResourcesSubtitle": "Se comer ou a comida parecer difícil, há apoio disponível.",
   "settingsHelpOpenFailed": "Não foi possível abrir o link.",
-  "closeLabel": "Fechar"
+  "closeLabel": "Fechar",
+  "historyTitle": "Histórico",
+  "historyPrevWeek": "Semana anterior",
+  "historyNextWeek": "Próxima semana",
+  "historyChartTitle": "Estimativas por dia",
+  "historyChartNote": "Cada barra marca o ponto médio da faixa estimada daquele dia. A linha fina mostra a faixa completa.",
+  "historyBarShown": "{day}: {range}, estimativa",
+  "@historyBarShown": {"placeholders": {"day": {"type": "String"}, "range": {"type": "String"}}},
+  "historyBarMeals": "{day}: refeições registradas",
+  "@historyBarMeals": {"placeholders": {"day": {"type": "String"}}},
+  "historyBarNone": "{day}: sem refeições",
+  "@historyBarNone": {"placeholders": {"day": {"type": "String"}}}
 }

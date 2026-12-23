@@ -11,6 +11,7 @@ import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/estimate/presentation/range_format.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
 import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
+import 'package:snapcal/features/meal_log/presentation/meal_title.dart';
 import 'package:snapcal/features/pro/domain/free_limits.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/open_paywall.dart';
@@ -106,6 +107,11 @@ class HomeScreen extends ConsumerWidget {
               onPressed: () => openPaywall(context, PaywallSource.home),
               child: Text(l.homeGoPro),
             ),
+          IconButton(
+            tooltip: l.historyTitle,
+            icon: const Icon(Icons.bar_chart_outlined),
+            onPressed: () => context.push('/history'),
+          ),
           IconButton(
             tooltip: l.actionSettings,
             icon: const Icon(Icons.settings_outlined),
@@ -244,7 +250,7 @@ class _TodayMeals extends ConsumerWidget {
         for (final entry in list)
           Card(
             child: ListTile(
-              title: Text(_title(l, entry), maxLines: 2),
+              title: Text(mealTitle(l, entry), maxLines: 2),
               subtitle: _kcalLine(fmt.kcal(entry.meal.totals.kcal)),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/meal/entry/${entry.id}'),
@@ -255,13 +261,4 @@ class _TodayMeals extends ConsumerWidget {
   }
 
   Widget? _kcalLine(String? kcal) => kcal == null ? null : Text(kcal);
-
-  /// Names of the first two items, then "+N more".
-  String _title(AppLocalizations l, MealEntry entry) {
-    final items = entry.meal.items;
-    final names = items.take(2).map((i) => i.name).join(', ');
-    return items.length > 2
-        ? '$names ${l.logMoreItems(items.length - 2)}'
-        : names;
-  }
 }

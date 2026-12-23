@@ -507,4 +507,35 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get closeLabel => 'Tutup';
+
+  @override
+  String get historyTitle => 'Riwayat';
+
+  @override
+  String get historyPrevWeek => 'Minggu sebelumnya';
+
+  @override
+  String get historyNextWeek => 'Minggu berikutnya';
+
+  @override
+  String get historyChartTitle => 'Perkiraan per hari';
+
+  @override
+  String get historyChartNote =>
+      'Setiap batang menandai titik tengah rentang perkiraan hari itu. Garis tipis menunjukkan seluruh rentang.';
+
+  @override
+  String historyBarShown(String day, String range) {
+    return '$day: $range, perkiraan';
+  }
+
+  @override
+  String historyBarMeals(String day) {
+    return '$day: makanan tercatat';
+  }
+
+  @override
+  String historyBarNone(String day) {
+    return '$day: belum ada makanan';
+  }
 }

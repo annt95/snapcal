@@ -152,5 +152,16 @@
   "settingsHelpResources": "Bantuan dan sumber dukungan",
   "settingsHelpResourcesSubtitle": "Jika soal makanan atau makan terasa sulit, dukungan tersedia untuk Anda.",
   "settingsHelpOpenFailed": "Tidak dapat membuka tautan.",
-  "closeLabel": "Tutup"
+  "closeLabel": "Tutup",
+  "historyTitle": "Riwayat",
+  "historyPrevWeek": "Minggu sebelumnya",
+  "historyNextWeek": "Minggu berikutnya",
+  "historyChartTitle": "Perkiraan per hari",
+  "historyChartNote": "Setiap batang menandai titik tengah rentang perkiraan hari itu. Garis tipis menunjukkan seluruh rentang.",
+  "historyBarShown": "{day}: {range}, perkiraan",
+  "@historyBarShown": {"placeholders": {"day": {"type": "String"}, "range": {"type": "String"}}},
+  "historyBarMeals": "{day}: makanan tercatat",
+  "@historyBarMeals": {"placeholders": {"day": {"type": "String"}}},
+  "historyBarNone": "{day}: belum ada makanan",
+  "@historyBarNone": {"placeholders": {"day": {"type": "String"}}}
 }
