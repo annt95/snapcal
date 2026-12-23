@@ -6,19 +6,21 @@ As of 2026-12-20. Input: `AGENTS.md`, `TASKS.md`, `docs/sprints/sprint-01.md`, `
 
 **Fixed by An (2026-12-20):** cloud AI through our own proxy; Gemini 3.1 Pro, paid tier; model ID only in proxy env `GEMINI_MODEL` (Google's model list shows only the preview ID `gemini-3.1-pro-preview` today); Vercel Functions in TypeScript in `backend/` (project `snapcal-proxy`, Root Directory `backend`, region `sin1`); key in env `GEMINI_API_KEY` (Sensitive), set by An; proxy URL reaches the app by `--dart-define`.
 
-**Still open. Ask An, never choose.** The plan works under the defaults shown. Any PR that needs one of these lists it under "Decisions An needs to make" and is not merged.
+**Decided by An on 2026-12-23 (chat):** D2 to D7. See the notes in the table and `03-monetisation-decisions.md`. Where the text below says "PR stops for An" because of D2 to D6, that decision is now made; PRs with signing or secrets still stop for An. Only **D1** is open.
 
-| # | Open decision | Default the plan uses until An decides | First PR blocked by it |
+**Decision list as planned. Ask An about open items, never choose.** The plan works under the defaults shown. Any PR that needs one of these lists it under "Decisions An needs to make" and is not merged.
+
+| # | Decision | Default used while it was open | First PR blocked by it |
 |---|---|---|---|
 | D1 | applicationId (SNC-04) | `com.snapcallabs.snapcal` stays in Gradle as it is | Phase 4 signing / first upload |
-| D2 | Lifetime plan (keep / drop / cap) | Paywall unchanged | Phase 3 paywall |
-| D3 | Free and Pro scan limits | App `kFreeScansPerDay = 3` (scaffold value), no Pro cap | Phase 3 limits |
-| D4 | Daily spend cap (USD) | Kill switch env only, no automatic cap | Phase 3 kill switch |
-| D5 | Where quota counters live on Vercel (e.g. Upstash Redis: new service and dependency) | None: Phase 1 has no server counters | Phase 3 quotas |
-| D6 | Dev dependencies for `backend/` (`typescript`, `@types/node`) | Proposed in SNC-07b | SNC-07b merge |
-| D7 | Help-resources URL | `https://findahelpline.com` (international helpline directory) | SNC-11 merge (non-blocking: An confirms in the PR) |
+| D2 | Lifetime plan: **decided, dropped at launch** | Paywall unchanged | Phase 3 paywall |
+| D3 | Scan limits: **decided, free 2 / day; Pro 8 / day, 150 / month** | App `kFreeScansPerDay = 3` (scaffold value), no Pro cap | Phase 3 limits |
+| D4 | Daily spend cap: **decided, 10 USD** | Kill switch env only, no automatic cap | Phase 3 kill switch |
+| D5 | Quota counter store: **decided, Upstash Redis via Vercel Marketplace, over REST** | None: Phase 1 has no server counters | Phase 3 quotas |
+| D6 | Dev dependencies for `backend/` (`typescript`, `@types/node`): **approved** | Proposed in SNC-07b | SNC-07b merge |
+| D7 | Help-resources URL: **the default for now, An revisits later** | `https://findahelpline.com` (international helpline directory) | SNC-11 merge (non-blocking: An confirms in the PR) |
 
-**Cost warning (repeat in every Phase 3 PR):** about 0.01–0.03 USD per scan with Gemini 3.1 Pro (not verified), 7–20 times the Flash-Lite figure in the brief. At 0.02 USD and 5 scans a day a Pro user costs about 3.00 USD a month, while a yearly subscriber nets about 0.71 USD a month. **The yearly plan loses money at normal use** unless the caps (D3) are tight or the model changes. The proxy logs token counts per call (SNC-07b) so An can replace this estimate with measured cost before deciding D2–D4.
+**Cost warning (repeat in every Phase 3 PR):** about 0.01–0.03 USD per scan with Gemini 3.1 Pro (not verified), 7–20 times the Flash-Lite figure in the brief. At 0.02 USD and 5 scans a day a Pro user costs about 3.00 USD a month, while a yearly subscriber nets about 0.71 USD a month. **The yearly plan loses money at normal use** unless the caps (D3) are tight or the model changes. The proxy logs token counts per call (SNC-07b) so An can replace this estimate with measured cost and revisit D2–D4.
 
 **SNC-07 is split** into SNC-07a (app domain), SNC-07b (backend), SNC-07c (app HTTP). The split is already recorded in `docs/sprints/sprint-01.md` and `TASKS.md` (PR #5). The Phase 1 `TASKS.md` line "AI estimate…" is ticked in SNC-07c.
 

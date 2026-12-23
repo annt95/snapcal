@@ -43,12 +43,15 @@ Still open (agents never pick these; they ask An in the PR that needs the answer
 
 - **applicationId** (SNC-04). Proposed `com.snapcallabs.snapcal`. It can never change
   after the first Play upload.
-- **Lifetime plan.** Keep, drop or cap it: every scan costs money on the AI side.
-- **Free and Pro scan limits** (free per day, Pro fair use per day / month).
-- **Maximum AI spend per day** (kill switch on the proxy).
-- **Where the scan-limit counters live on Vercel** (e.g. Upstash Redis through the
-  Vercel Marketplace: a new service and a new dependency, so An approves it first).
-- **Cost warning (to settle with the limits).** Gemini 3.1 Pro costs about
+
+Decided by An on 2026-12-23 (chat), details in `docs/pipeline/03-monetisation-decisions.md`:
+
+- **Lifetime plan:** dropped at launch.
+- **Scan limits (starting values, env on the proxy):** free 2 / day; Pro 8 / day and
+  150 / month.
+- **AI spend cap:** 10 USD / day for the whole proxy.
+- **Counter store:** Upstash Redis through the Vercel Marketplace, over REST (`fetch`).
+- **Cost warning (re-check with measured numbers before production).** Gemini 3.1 Pro costs about
   **0.01–0.03 USD per scan** (estimate, not measured: 2 USD in / 12 USD out per 1M
   tokens, thinking tokens billed as output), 7–20 times the Flash-Lite figure in the
   brief. At that cost the yearly plan (about 0.71 USD net a month) can lose money for a
@@ -164,7 +167,7 @@ Still open (agents never pick these; they ask An in the PR that needs the answer
 - Flutter stable, Dart null safety, Material 3, light + dark theme
 - State: Riverpod. Routing: go_router
 - Payments: RevenueCat (`purchases_flutter`); products: weekly 0.99 USD, yearly 9.99 USD
-  (3-day trial), lifetime 19.99 USD (open decision, see above)
+  (3-day trial), no lifetime plan at launch (see above)
 - Food recognition: Gemini 3.1 Pro (paid tier) called **only through our backend
   proxy** (the API key never ships in the app); model ID from the proxy's
   `GEMINI_MODEL` env var. No ML Kit segmentation, no on-device model in v1.

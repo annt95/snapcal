@@ -34,12 +34,15 @@ Untagged items are open to the nightly task.
 
 ## Phase 3 — monetisation
 
-- [ ] [swarm] Paywall (reused from FitPix), weekly / yearly 3-day trial / lifetime
+- [ ] [swarm] Paywall (reused from FitPix), weekly / yearly 3-day trial (no lifetime at launch)
 - [ ] [swarm] Free scan limit per day
 - [ ] [swarm] Pro fair-use cap on scans
+- [ ] [swarm] Server scan counters + daily spend kill switch on the proxy (Upstash Redis over REST)
 - [ ] [swarm] Backend entitlement check before calling the AI (cloud option only)
-- [ ] [manual] Decide the lifetime plan (keep, drop or cap — per-scan AI cost)
-- [ ] [manual] Create RevenueCat project, Play products (weekly, yearly 3-day trial, lifetime), API key
+- [ ] [swarm] Play Integrity check on the proxy
+- [ ] [manual] Add Upstash Redis to the Vercel project (Marketplace) so its env values exist
+- [x] [manual] Decide the lifetime plan: dropped at launch (An, 2026-12-23)
+- [ ] [manual] Create RevenueCat project, Play products (weekly, yearly 3-day trial), API key
 
 ## Phase 4 — Play Store readiness
 
