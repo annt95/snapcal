@@ -669,7 +669,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get foodSearchLoadError => 'Không tải được danh sách món ăn.';
 
   @override
-  String get foodSearchLanguageNote => 'Tên món ăn được ghi bằng tiếng Anh.';
+  String get foodSearchLanguageNote =>
+      'Phần lớn món ăn được ghi bằng tiếng Anh. Các món phổ biến còn có tên bằng ngôn ngữ của bạn.';
 
   @override
   String get foodNameEnglish => 'Tiếng Anh';
@@ -730,5 +731,5 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get foodSourcesNote =>
-      'SnapCal đã rút gọn tên món và làm tròn số liệu thành khoảng. Các tổ chức này không bảo trợ hay chứng thực ứng dụng.';
+      'SnapCal đã rút gọn tên món, dịch một số tên và làm tròn số liệu thành khoảng. Các tổ chức này không bảo trợ hay chứng thực ứng dụng.';
 }

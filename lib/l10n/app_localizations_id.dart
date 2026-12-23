@@ -674,7 +674,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get foodSearchLanguageNote =>
-      'Nama makanan tercantum dalam bahasa Inggris.';
+      'Sebagian besar makanan tercantum dalam bahasa Inggris. Makanan umum juga punya nama dalam bahasa Anda.';
 
   @override
   String get foodNameEnglish => 'Bahasa Inggris';
@@ -735,5 +735,5 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get foodSourcesNote =>
-      'SnapCal menyingkat nama makanan dan membulatkan nilai menjadi rentang. Lembaga-lembaga ini tidak mendukung atau mengesahkan aplikasi ini.';
+      'SnapCal menyingkat nama makanan, menerjemahkan sebagian, dan membulatkan nilai menjadi rentang. Lembaga-lembaga ini tidak mendukung atau mengesahkan aplikasi ini.';
 }

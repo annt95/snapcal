@@ -216,6 +216,96 @@ void main() {
     }
   });
 
+  group('the bundled tables find the plain food first in each language', () {
+    late final List<IndexedFood> table;
+    setUpAll(() {
+      table = [
+        for (final file in ['usda', 'taco'])
+          for (final row in parseFoodTable(
+            File('assets/foods/$file.tsv').readAsStringSync(),
+          ).rows)
+            IndexedFood(row),
+      ];
+    });
+
+    test('a translated food shows the UI language; a TACO food stays '
+        'Portuguese and says so', () {
+      FoodRow row(String id) => table.firstWhere((f) => f.row.id == id).row;
+      const rice = {
+        'en': 'Rice, white, cooked',
+        'vi': 'Cơm trắng',
+        'id': 'Nasi putih',
+        'es': 'Arroz blanco',
+        'pt': 'Arroz branco',
+      };
+      for (final language in kFoodLanguages) {
+        expect(foodName(row('u56205001'), language), (
+          name: rice[language],
+          language: language,
+        ));
+        expect(foodName(row('t540'), language), (
+          name: 'Feijoada',
+          language: 'pt',
+        ));
+      }
+    });
+
+    const first = {
+      'vi': {
+        'cơm trắng': 'Cơm trắng',
+        'com trang': 'Cơm trắng',
+        'trứng': 'Trứng luộc',
+        'chuối': 'Chuối',
+        'gà': 'Gà viên chiên',
+        'thịt gà': 'Thịt gà xay',
+        'nước cốt dừa': 'Nước cốt dừa',
+        'phở': 'Phở',
+        'pho': 'Phở',
+        'bơ': 'Bơ',
+        'bò': 'Thịt bò',
+        'tao': 'Táo',
+      },
+      'id': {
+        'nasi putih': 'Nasi putih',
+        'telur': 'Telur rebus',
+        'pisang': 'Pisang',
+        'ayam': 'Kari ayam',
+        'daging ayam': 'Daging ayam giling',
+        'santan': 'Santan',
+        'mie': 'Mie rebus matang',
+      },
+      'es': {
+        'arroz': 'Arroz blanco',
+        'huevo': 'Huevo frito',
+        'plátano': 'Plátano (banana)',
+        'platano': 'Plátano (banana)',
+        'banana': 'Plátano (banana)',
+        'pollo': 'Pollo molido',
+        'manzana': 'Manzana',
+      },
+      'pt': {
+        'arroz': 'Arroz branco',
+        'ovo': 'Ovo frito',
+        'feijoada': 'Feijoada',
+        'frango': 'Frango moído',
+        'maçã': 'Maçã',
+        'maca': 'Maçã',
+        'feijao': 'Feijão',
+      },
+    };
+    for (final language in first.entries) {
+      for (final e in language.value.entries) {
+        test('${language.key} "${e.key}" finds ${e.value}', () {
+          final food = searchFoods(table, e.key, language.key).foods.first;
+          expect(foodName(food, language.key), (
+            name: e.value,
+            language: language.key,
+          ));
+        });
+      }
+    }
+  });
+
   test('the best 50 are returned, and it says when there are more', () {
     final foods = [for (var i = 100; i < 151; i++) food('u$i', 'Rice $i')];
     final capped = searchFoods(foods, 'rice', 'en');

@@ -30,7 +30,18 @@ const kUsdaSource = FoodSource(
       '2021-2023, released 2024-10-31. fdc.nal.usda.gov. CC0 1.0.',
 );
 
-const List<FoodSource> kFoodSources = [kUsdaSource];
+const kTacoSource = FoodSource(
+  prefix: 't',
+  file: 'taco.tsv',
+  shortCitation: 'TACO, 4th ed. (NEPA/UNICAMP)',
+  citation:
+      'Tabela Brasileira de Composição de Alimentos (TACO). 4a ed. '
+      'Campinas: NEPA - UNICAMP, 2011.',
+);
+
+/// NEPA will be asked to confirm commercial use of TACO. Taking TACO out is
+/// its entry in this list and its asset file.
+const List<FoodSource> kFoodSources = [kUsdaSource, kTacoSource];
 
 /// The source of a row, by its id prefix.
 FoodSource sourceOfFood(String id) =>

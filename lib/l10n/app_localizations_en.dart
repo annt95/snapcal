@@ -670,7 +670,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodSearchLoadError => 'Couldn\'t load the food list.';
 
   @override
-  String get foodSearchLanguageNote => 'Food names are listed in English.';
+  String get foodSearchLanguageNote =>
+      'Most foods are listed in English. Common foods also have a name in your language.';
 
   @override
   String get foodNameEnglish => 'English';
@@ -731,5 +732,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foodSourcesNote =>
-      'SnapCal shortened the food names and rounded the values into ranges. These institutions do not endorse the app.';
+      'SnapCal shortened the food names, translated some of them and rounded the values into ranges. These institutions do not endorse the app.';
 }

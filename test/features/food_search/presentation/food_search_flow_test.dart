@@ -223,12 +223,88 @@ void main() {
     expect(find.text('Type more to narrow the list.'), findsOneWidget);
   });
 
+  testWidgets('English is not told anything about name languages', (
+    tester,
+  ) async {
+    await pumpApp(tester, overrides: [_loads()]);
+    await _openSearch(tester);
+    expect(find.textContaining('listed in English'), findsNothing);
+  });
+
+  testWidgets('a TACO food is tagged Portuguese, cites TACO and starts at '
+      '100 g', (tester) async {
+    final foods = [
+      IndexedFood(
+        parseFoodRow('t540\t\t\t\t\tFeijoada\t117.0\t8.7\t6.5\t11.6\t'),
+      ),
+    ];
+    await pumpApp(tester, overrides: [_loads(foods)]);
+    await _openSearch(tester);
+    await _search(tester, 'feij');
+    expect(find.text('Portuguese'), findsOneWidget);
+    await _tap(tester, find.text('Feijoada'));
+    expect(_grams(tester), '100');
+    expect(find.byType(ChoiceChip), findsNothing);
+    expect(find.text('TACO, 4th ed. (NEPA/UNICAMP)'), findsOneWidget);
+  });
+
+  for (final (locale, open, save, line, query, shown) in [
+    (
+      const Locale('en'),
+      'Search foods',
+      'Save to log',
+      't540\t\t\t\t\tFeijoada\t117.0\t8.7\t6.5\t11.6\t',
+      'feij',
+      'Feijoada',
+    ),
+    (
+      const Locale('vi'),
+      'Tìm món ăn',
+      null,
+      'u28310330\tSoup, pho, with meat\tPhở\t\t\t\t77.0\t5.8\t3.3\t5.6\t',
+      'pho',
+      'Phở',
+    ),
+  ]) {
+    testWidgets('${locale.languageCode} saves $shown under the shown name, '
+        'numbers hidden', (tester) async {
+      final store = FakeMealLogStore();
+      await pumpApp(
+        tester,
+        locale: locale,
+        prefs: await freshPrefs({kHideNumbersKey: true}),
+        mealLog: store,
+        overrides: [
+          _loads([IndexedFood(parseFoodRow(line))]),
+        ],
+      );
+      await _openSearch(tester, open);
+      await _search(tester, query);
+      await _tap(tester, find.text(shown));
+      final number = RegExp(r'\d+\s?(g|kcal)\b|\d+–\d+');
+      expect(find.textContaining(number), findsNothing);
+      expect(find.byType(Chip), findsOneWidget); // The estimate label.
+      await tester.enterText(find.byType(TextField).last, '200');
+      await tester.pump();
+      expect(find.textContaining(number), findsNothing);
+      await _tap(
+        tester,
+        save == null ? find.byType(FilledButton).last : find.text(save),
+      );
+      final meal = store.entries.single.meal;
+      expect(meal.items.single.name, shown);
+      expect(meal.source, MealSource.foodTable);
+      expect(meal.items.single.kcal.low, lessThan(meal.items.single.kcal.high));
+    });
+  }
+
   testWidgets('another UI language is told that most names are English', (
     tester,
   ) async {
     await pumpApp(tester, locale: const Locale('vi'), overrides: [_loads()]);
     await _openSearch(tester, 'Tìm món ăn');
     expect(find.textContaining('ghi bằng tiếng Anh'), findsOneWidget);
+    expect(find.textContaining('Các món phổ biến'), findsOneWidget);
     await _search(tester, 'white');
     expect(find.text('Tiếng Anh'), findsOneWidget);
   });

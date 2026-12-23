@@ -240,7 +240,7 @@
   "foodSearchNoResult": "No food found. Try another name, or add it yourself.",
   "foodSearchMore": "Type more to narrow the list.",
   "foodSearchLoadError": "Couldn't load the food list.",
-  "foodSearchLanguageNote": "Food names are listed in English.",
+  "foodSearchLanguageNote": "Most foods are listed in English. Common foods also have a name in your language.",
   "foodNameEnglish": "English",
   "foodNamePortuguese": "Portuguese",
   "foodAmount": "Amount",
@@ -259,5 +259,5 @@
   "foodUnitPiece": "1 piece",
   "foodUnitSlice": "1 slice",
   "foodSourcesTitle": "Food data sources",
-  "foodSourcesNote": "SnapCal shortened the food names and rounded the values into ranges. These institutions do not endorse the app."
+  "foodSourcesNote": "SnapCal shortened the food names, translated some of them and rounded the values into ranges. These institutions do not endorse the app."
 }

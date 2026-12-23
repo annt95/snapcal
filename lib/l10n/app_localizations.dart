@@ -1181,7 +1181,7 @@ abstract class AppLocalizations {
   /// No description provided for @foodSearchLanguageNote.
   ///
   /// In en, this message translates to:
-  /// **'Food names are listed in English.'**
+  /// **'Most foods are listed in English. Common foods also have a name in your language.'**
   String get foodSearchLanguageNote;
 
   /// No description provided for @foodNameEnglish.
@@ -1283,7 +1283,7 @@ abstract class AppLocalizations {
   /// No description provided for @foodSourcesNote.
   ///
   /// In en, this message translates to:
-  /// **'SnapCal shortened the food names and rounded the values into ranges. These institutions do not endorse the app.'**
+  /// **'SnapCal shortened the food names, translated some of them and rounded the values into ranges. These institutions do not endorse the app.'**
   String get foodSourcesNote;
 }
 

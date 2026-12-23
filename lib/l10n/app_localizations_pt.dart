@@ -678,7 +678,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get foodSearchLanguageNote =>
-      'Os nomes dos alimentos estão em inglês.';
+      'A maioria dos alimentos está em inglês. Alimentos comuns também têm nome no seu idioma.';
 
   @override
   String get foodNameEnglish => 'Inglês';
@@ -739,5 +739,5 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get foodSourcesNote =>
-      'O SnapCal encurtou os nomes e arredondou os valores em faixas. Essas instituições não endossam o aplicativo.';
+      'O SnapCal encurtou os nomes, traduziu alguns e arredondou os valores em faixas. Essas instituições não endossam o aplicativo.';
 }

@@ -205,7 +205,7 @@
   "foodSearchNoResult": "Không tìm thấy món nào. Hãy thử tên khác hoặc tự nhập.",
   "foodSearchMore": "Gõ thêm để thu hẹp danh sách.",
   "foodSearchLoadError": "Không tải được danh sách món ăn.",
-  "foodSearchLanguageNote": "Tên món ăn được ghi bằng tiếng Anh.",
+  "foodSearchLanguageNote": "Phần lớn món ăn được ghi bằng tiếng Anh. Các món phổ biến còn có tên bằng ngôn ngữ của bạn.",
   "foodNameEnglish": "Tiếng Anh",
   "foodNamePortuguese": "Tiếng Bồ Đào Nha",
   "foodAmount": "Lượng ăn",
@@ -222,5 +222,5 @@
   "foodUnitPiece": "1 miếng",
   "foodUnitSlice": "1 lát",
   "foodSourcesTitle": "Nguồn dữ liệu thực phẩm",
-  "foodSourcesNote": "SnapCal đã rút gọn tên món và làm tròn số liệu thành khoảng. Các tổ chức này không bảo trợ hay chứng thực ứng dụng."
+  "foodSourcesNote": "SnapCal đã rút gọn tên món, dịch một số tên và làm tròn số liệu thành khoảng. Các tổ chức này không bảo trợ hay chứng thực ứng dụng."
 }

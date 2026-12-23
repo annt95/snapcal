@@ -3,8 +3,8 @@
 #license CC0-1.0
 #url https://fdc.nal.usda.gov/download-datasets
 #rows 5212
-u11100000	Milk					52.0	3.3	2.1	4.8	typ:244|cup:244|floz:30.5
-u11111000	Milk, whole					61.0	3.3	3.2	4.6	typ:244|cup:244|floz:30.5
+u11100000	Milk	Sữa	Susu	Leche	Leite	52.0	3.3	2.1	4.8	typ:244|cup:244|floz:30.5
+u11111000	Milk, whole	Sữa tươi nguyên kem	Susu penuh lemak (full cream)	Leche entera	Leite integral	61.0	3.3	3.2	4.6	typ:244|cup:244|floz:30.5
 u11112110	Milk, reduced fat (2%)					50.0	3.4	1.9	4.9	typ:244|cup:244|floz:30.5
 u11112210	Milk, low fat (1%)					43.0	3.4	0.9	5.2	typ:244|cup:244|floz:30.5
 u11113000	Milk, fat free (skim)					34.0	3.4	0.1	4.9	typ:244|cup:244|floz:30.5
@@ -21,9 +21,9 @@ u11210050	Milk, evaporated					134.0	6.8	7.6	10.0	typ:16|cup:252|floz:31.5
 u11211050	Milk, evaporated, whole					134.0	6.8	7.6	10.0	typ:16|cup:252|floz:31.5
 u11211400	Milk, evaporated, reduced fat (2%)					92.0	7.4	2.0	11.2	typ:16|cup:252|floz:31.5
 u11212050	Milk, evaporated, fat free (skim)					78.0	7.5	0.2	11.3	typ:16|cup:252|floz:31.5
-u11220000	Milk, condensed, sweetened					321.0	7.9	8.7	54.4	typ:19|cup:304|floz:38
+u11220000	Milk, condensed, sweetened	Sữa đặc có đường	Susu kental manis	Leche condensada azucarada	Leite condensado	321.0	7.9	8.7	54.4	typ:19|cup:304|floz:38
 u11300100	Non-dairy milk					31.0	1.1	1.6	3.0	typ:244|cup:244|floz:30.5
-u11320000	Soy milk, sweetened					53.0	3.4	2.0	5.2	typ:244|cup:244|floz:30.5
+u11320000	Soy milk, sweetened	Sữa đậu nành có đường	Susu kedelai manis	Leche de soya endulzada	Leite de soja adoçado	53.0	3.4	2.0	5.2	typ:244|cup:244|floz:30.5
 u11320100	Soy milk, unsweetened					38.0	3.5	2.1	1.3	typ:244|cup:244|floz:30.5
 u11321000	Soy milk, chocolate					64.0	3.4	2.0	8.3	typ:244|cup:244|floz:30.5
 u11350000	Almond milk, sweetened					30.0	0.5	1.2	4.3	typ:244|cup:244|floz:30.5
@@ -33,7 +33,7 @@ u11350040	Almond milk					20.0	0.5	1.2	1.5	typ:244|cup:244|floz:30.5
 u11360000	Rice milk					47.0	0.3	1.0	9.2	typ:244|cup:244|floz:30.5
 u11360200	Oat milk					45.0	0.7	2.3	5.4	typ:244|cup:244|floz:30.5
 u11370000	Coconut milk					31.0	0.2	2.1	2.9	typ:244|cup:244|floz:30.5
-u11400000	Yogurt					94.0	6.7	2.9	10.2	typ:170|cup:245
+u11400000	Yogurt	Sữa chua	Yoghurt	Yogur	Iogurte	94.0	6.7	2.9	10.2	typ:170|cup:245
 u11400010	Yogurt, Greek					91.0	9.1	1.3	10.8	typ:150|cup:245
 u11411010	Yogurt, plain					63.0	5.3	1.6	7.0	typ:170|cup:245
 u11411100	Yogurt, whole milk, plain					78.0	3.8	4.5	5.6	typ:170|cup:245
@@ -177,7 +177,7 @@ u12350240	Spinach dip, regular					345.0	2.4	35.8	3.4	typ:60|tbsp:15
 u12350245	Spinach dip, light					165.0	2.2	12.4	11.4	typ:60|tbsp:15
 u12350250	Vegetable dip, regular					429.0	2.2	45.1	3.6	typ:60|tbsp:15
 u12350255	Vegetable dip, light					198.0	2.0	15.2	13.6	typ:60|tbsp:15
-u13110000	Ice cream					221.0	3.6	11.3	26.4	typ:135|cup:135|slice:66
+u13110000	Ice cream	Kem lạnh	Es krim	Helado	Sorvete	221.0	3.6	11.3	26.4	typ:135|cup:135|slice:66
 u13110100	Ice cream, vanilla					207.0	3.5	11.0	23.6	typ:135|cup:135
 u13110102	Ice cream, vanilla, with additional ingredients					242.0	3.7	11.8	30.5	typ:140|cup:140
 u13110110	Ice cream, chocolate					216.0	3.8	11.0	28.2	typ:135|cup:135
@@ -231,7 +231,7 @@ u13200110	Pudding, chocolate					142.0	2.1	4.6	23.0	typ:130|cup:260
 u13210110	Pudding, bread					156.0	5.6	4.9	23.5	typ:100|cup:200
 u13210280	Pudding, flavors other than chocolate					130.0	1.4	3.8	22.6	typ:130|cup:260
 u13210300	Custard					97.0	5.1	3.6	11.0	typ:130|cup:260
-u13210350	Flan					178.0	5.2	4.9	28.2	typ:130|cup:260
+u13210350	Flan	Bánh flan	Puding karamel (flan)	Flan	Pudim de leite (flan)	178.0	5.2	4.9	28.2	typ:130|cup:260
 u13210370	Creme brulee					113.0	4.1	2.8	17.9	typ:130|cup:260
 u13210410	Pudding, rice					108.0	3.2	2.1	18.4	typ:130|cup:260
 u13210450	Firni, Indian pudding					144.0	3.6	3.1	25.1	typ:130|cup:260
@@ -252,7 +252,7 @@ u13252500	Barfi or Burfi, Indian dessert					284.0	5.4	11.4	40.4	typ:45|piece:45
 u13252590	Trifle					169.0	3.5	7.2	23.2	typ:73|cup:145
 u13252600	Tiramisu					353.0	5.7	23.9	29.4	typ:175|cup:145|piece:175
 u13411000	White sauce or gravy					144.0	3.8	10.2	9.2	typ:60|cup:240
-u14010000	Cheese					381.0	20.7	31.3	4.3	typ:21|cup:113|slice:21
+u14010000	Cheese	Phô mai	Keju	Queso	Queijo	381.0	20.7	31.3	4.3	typ:21|cup:113|slice:21
 u14101010	Cheese, Blue or Roquefort					353.0	21.4	28.7	2.3	typ:21|slice:21
 u14102010	Cheese, Brick					371.0	23.2	29.7	2.8	typ:21|slice:21
 u14103010	Cheese, Camembert					300.0	19.8	24.3	0.5	typ:21|cup:246
@@ -369,9 +369,9 @@ u14660200	Mozzarella sticks, breaded, baked, or fried					325.0	14.8	18.3	25.1	t
 u14670000	Mozzarella cheese, tomato, and basil, with oil and vinegar dressing					139.0	7.2	10.9	3.9	typ:80|cup:160
 u20000000	Meat					215.0	27.1	11.3	0.0	typ:60|cup:135
 u20000200	Meat, ground					262.0	25.6	17.0	0.0	typ:85|cup:125
-u21000100	Beef					231.0	27.1	13.0	0.0	typ:60|cup:135
+u21000100	Beef	Thịt bò	Daging sapi	Carne de res	Carne bovina	231.0	27.1	13.0	0.0	typ:60|cup:135
 u21001000	Steak					230.0	26.9	13.0	0.0	typ:160|cup:135
-u21101000	Beef, steak					229.0	27.0	12.9	0.0	typ:160|cup:135
+u21101000	Beef, steak	Thịt bò bít tết	Bistik sapi	Bistec de res	Bife bovino	229.0	27.0	12.9	0.0	typ:160|cup:135
 u21101140	Beef, steak, chuck					225.0	26.0	13.4	0.2	typ:160|cup:135
 u21101150	Beef, steak, cube					187.0	28.8	7.1	0.0	typ:160|cup:135
 u21101160	Beef, steak, flank					243.0	29.1	14.1	0.0	typ:160|cup:135
@@ -401,18 +401,18 @@ u21416000	Beef, corned					251.0	18.2	19.0	0.5	typ:60|cup:135
 u21417100	Beef, brisket					231.0	29.4	12.0	0.0	typ:60|cup:135
 u21420100	Beef, sandwich steak					326.0	18.3	27.6	0.0	typ:60|cup:110|slice:30
 u21500000	Beef, ground, raw					213.0	18.4	14.9	0.0	typ:85|cup:225
-u21500100	Beef, ground					261.0	25.6	16.8	0.0	typ:85|cup:125
+u21500100	Beef, ground	Thịt bò xay	Daging sapi giling	Carne de res molida	Carne moída	261.0	25.6	16.8	0.0	typ:85|cup:125
 u21500310	Beef, ground, patty					272.0	25.4	18.2	0.0	typ:85|cup:125
 u21601000	Beef, bacon, cooked					449.0	31.3	34.4	1.4	typ:13
 u21601010	Beef, bacon, reduced sodium, cooked					541.0	37.0	41.8	1.4	typ:13
 u21602000	Beef, dried, chipped, uncooked					153.0	31.1	1.9	2.8	typ:40|cup:121|slice:9
 u21602010	Beef, dried, chipped, cooked in fat					225.0	28.1	11.3	2.5	typ:43
 u21602100	Beef jerky					410.0	33.2	25.6	11.0	typ:30
-u22000100	Pork					192.0	27.1	8.7	0.0	typ:60|cup:135
-u22002000	Pork, ground					299.0	26.9	21.2	0.0	typ:85|cup:125
+u22000100	Pork	Thịt heo (lợn)	Daging babi	Carne de cerdo	Carne de porco	192.0	27.1	8.7	0.0	typ:60|cup:135
+u22002000	Pork, ground	Thịt heo (lợn) xay	Daging babi giling	Carne de cerdo molida	Carne de porco moída	299.0	26.9	21.2	0.0	typ:85|cup:125
 u22002050	Pork, carnitas					271.0	24.6	18.3	0.0	typ:135|cup:135
 u22002800	Pork jerky					412.0	35.0	24.7	9.7	typ:42
-u22101000	Pork, chop					183.0	27.5	7.5	0.0	typ:120|cup:135
+u22101000	Pork, chop	Sườn cốt lết heo	Potongan daging babi (pork chop)	Chuleta de cerdo	Bisteca de porco	183.0	27.5	7.5	0.0	typ:120|cup:135
 u22101010	Pork, chop, lean and fat eaten					195.0	27.0	9.2	0.0	typ:120|cup:135
 u22101020	Pork, chop, lean only eaten					171.0	28.0	5.9	0.0	typ:120|cup:135
 u22101300	Pork, chop, coated					219.0	25.5	9.2	7.2	typ:120|cup:135
@@ -424,20 +424,20 @@ u22201110	Pork, steak, lean and fat eaten					264.0	25.1	17.4	0.0	typ:120|cup:13
 u22201120	Pork, steak, lean only eaten					230.0	26.7	12.8	0.0	typ:120|cup:135
 u22201400	Pork, steak, coated					275.0	24.2	15.8	7.2	typ:120|cup:135
 u22210300	Pork, tenderloin					134.0	24.6	3.4	0.1	typ:60|cup:135
-u22311000	Ham					117.0	19.0	3.9	1.6	typ:60|cup:135
+u22311000	Ham	Giăm bông	Ham (daging asap)	Jamón	Presunto	117.0	19.0	3.9	1.6	typ:60|cup:135
 u22311450	Ham, prosciutto					195.0	27.8	8.3	0.3	typ:57|cup:56
 u22311500	Ham, canned					167.0	20.9	8.4	0.5	typ:60|cup:135
 u22321110	Ham, ground					167.0	20.9	8.4	0.5	typ:85|cup:125
 u22400100	Pork, roast					181.0	26.6	7.5	0.0	typ:60|cup:135
 u22431000	Pork, roll					329.0	13.1	28.4	4.5	typ:60
 u22501010	Canadian bacon, cooked					146.0	28.3	2.8	1.8	typ:46|slice:23
-u22600100	Bacon, cooked					484.0	37.4	35.8	1.9	typ:16
+u22600100	Bacon, cooked	Thịt xông khói chín	Bacon matang	Tocino cocido	Bacon frito ou assado	484.0	37.4	35.8	1.9	typ:16
 u22600110	Bacon, reduced sodium, cooked					253.0	13.3	20.0	4.8	typ:16
 u22600200	Pork bacon, smoked or cured, cooked					484.0	37.4	35.8	1.9	typ:16
 u22600210	Pork bacon, smoked or cured, reduced sodium, cooked					541.0	37.0	41.8	1.4	typ:16
 u22601040	Bacon or side pork, fresh, cooked					468.0	33.9	35.1	1.7	typ:16
 u22621100	Fat back, cooked					750.0	2.7	81.9	0.0	typ:16
-u22700000	Ribs					254.0	16.5	15.0	12.1	typ:105|cup:135
+u22700000	Ribs	Sườn nướng sốt BBQ	Iga saus barbekyu	Costillas con salsa BBQ	Costela ao molho barbecue	254.0	16.5	15.0	12.1	typ:105|cup:135
 u22701000	Pork, ribs					254.0	16.2	15.1	12.1	typ:105|cup:135
 u22704010	Pork, cracklings					569.0	45.0	41.7	0.0	typ:90|cup:90
 u22705010	Pork, ears					236.0	26.1	13.8	0.0	typ:85
@@ -445,7 +445,7 @@ u22706010	Pork, bones					236.0	26.1	13.8	0.0	typ:45|cup:55
 u22707010	Pork, pig's feet					236.0	21.8	15.9	0.0	typ:85|cup:80
 u22707020	Pork, pig's feet, pickled					140.0	11.6	10.0	0.0	typ:85
 u22708010	Pork, ham hocks					268.0	14.6	22.8	1.1	typ:85|cup:140
-u22708020	Pork, belly					404.0	26.6	32.2	0.0	typ:60|cup:135
+u22708020	Pork, belly	Thịt ba chỉ (ba rọi)	Perut babi (samcan)	Panceta de cerdo	Barriga de porco	404.0	26.6	32.2	0.0	typ:60|cup:135
 u22709010	Pork skin rinds					544.0	61.3	31.3	0.0	typ:30|cup:30
 u23000100	Lamb					292.0	24.3	20.8	0.0	typ:60|cup:135
 u23101000	Lamb, chop					264.0	27.4	16.3	0.0	typ:90|cup:135
@@ -496,7 +496,7 @@ u24107071	Chicken, fried, coated, skin / coating not eaten					164.0	26.2	6.6	0.
 u24107080	Chicken, baked, coated, skin / coating eaten					251.0	21.8	15.0	7.1	typ:85|piece:85|slice:60
 u24107081	Chicken, baked, coated, skin / coating not eaten					164.0	26.2	6.6	0.1	typ:85|piece:50|slice:60
 u24120110	Chicken breast, skin eaten					175.0	26.4	7.7	0.1	typ:130
-u24120120	Chicken breast, skin not eaten					144.0	28.0	3.6	0.0	typ:120
+u24120120	Chicken breast, skin not eaten	Thịt ức gà bỏ da	Daging dada ayam tanpa kulit	Pechuga de pollo sin piel	Peito de frango sem pele	144.0	28.0	3.6	0.0	typ:120
 u24122130	Chicken breast, baked, broiled, or roasted, skin eaten, from raw					192.0	26.3	8.8	0.0	typ:130
 u24122131	Chicken breast, baked, broiled, or roasted, skin not eaten, from raw					161.0	30.2	3.5	0.0	typ:120
 u24122140	Chicken breast, baked or broiled, skin eaten, from pre-cooked					175.0	26.4	7.7	0.1	typ:130
@@ -569,7 +569,7 @@ u24147320	Chicken drumstick, fried, coated, skin / coating eaten, from fast food
 u24147321	Chicken drumstick, fried, coated, skin / coating not eaten, from fast food / restaurant					213.0	21.8	11.2	6.1	typ:50
 u24147400	Chicken drumstick, baked, coated, skin / coating eaten					205.0	21.0	11.0	4.0	typ:85
 u24147401	Chicken drumstick, baked, coated, skin / coating not eaten					169.0	23.6	7.5	0.0	typ:50
-u24150210	Chicken thigh, skin eaten					226.0	22.5	15.1	0.1	typ:80
+u24150210	Chicken thigh, skin eaten	Thịt đùi gà còn da	Daging paha ayam dengan kulit	Muslo de pollo con piel	Coxa de frango com pele	226.0	22.5	15.1	0.1	typ:80
 u24150220	Chicken thigh, skin not eaten					193.0	24.1	10.7	0.0	typ:70
 u24152230	Chicken thigh, baked, broiled, or roasted, skin eaten, from raw					231.0	23.1	14.6	0.0	typ:80
 u24152231	Chicken thigh, baked, broiled, or roasted, skin not eaten, from raw					178.0	24.6	8.1	0.0	typ:70
@@ -598,7 +598,7 @@ u24157330	Chicken thigh, fried, coated, skin / coating eaten, from restaurant			
 u24157331	Chicken thigh, fried, coated, skin / coating not eaten, from restaurant					218.0	19.4	12.8	6.3	typ:70
 u24157400	Chicken thigh, baked, coated, skin / coating eaten					240.0	21.0	15.0	4.0	typ:110
 u24157401	Chicken thigh, baked, coated, skin / coating not eaten					192.0	24.1	9.9	0.0	typ:70
-u24160110	Chicken wing					257.0	23.4	18.0	0.6	typ:70
+u24160110	Chicken wing	Cánh gà	Sayap ayam	Alita de pollo	Asa de frango	257.0	23.4	18.0	0.6	typ:70
 u24162130	Chicken wing, baked, broiled, or roasted, from raw					252.0	23.6	16.7	0.0	typ:70
 u24162140	Chicken wing, baked or broiled, from pre-cooked					257.0	23.4	18.0	0.6	typ:70
 u24162150	Chicken wing, baked or broiled, from fast food / restaurant					264.0	23.1	18.4	0.0	typ:70
@@ -633,8 +633,8 @@ u24198670	Chicken, chicken roll, roasted					164.0	26.7	6.3	0.0	typ:85|slice:28
 u24198671	Chicken patty, breaded					287.0	14.8	19.6	12.8	typ:75
 u24198677	Chicken fillet, breaded					240.0	14.6	13.6	14.9	typ:120
 u24198683	Chicken fillet, grilled					151.0	22.3	5.8	2.4	typ:100
-u24198720	Chicken, ground					201.0	27.1	10.3	0.0	typ:85
-u24198729	Chicken nuggets					307.0	15.9	20.4	14.9	typ:80|cup:140
+u24198720	Chicken, ground	Thịt gà xay	Daging ayam giling	Pollo molido	Frango moído	201.0	27.1	10.3	0.0	typ:85
+u24198729	Chicken nuggets	Gà viên chiên	Nugget ayam	Nuggets de pollo	Nuggets de frango	307.0	15.9	20.4	14.9	typ:80|cup:140
 u24198731	Chicken nuggets, from fast food					307.0	15.9	20.4	14.9	typ:80|cup:140
 u24198732	Chicken nuggets, from restaurant					307.0	15.9	20.4	14.9	typ:80|cup:140
 u24198735	Chicken nuggets, from school lunch					270.0	15.7	12.9	22.9	typ:80|cup:140
@@ -679,7 +679,7 @@ u24207000	Turkey, ground					211.0	26.9	11.5	0.0	typ:85
 u24208000	Turkey, nuggets					236.0	22.2	8.7	17.1	typ:85|cup:140
 u24208500	Turkey bacon, cooked					368.0	29.5	25.9	4.2	typ:22
 u24208510	Turkey bacon, reduced sodium, cooked					253.0	13.3	20.0	4.8	typ:22
-u24300110	Duck, cooked, skin eaten					336.0	18.9	28.2	0.0	typ:85
+u24300110	Duck, cooked, skin eaten	Thịt vịt còn da	Daging bebek dengan kulit	Pato cocido con piel	Pato cozido com pele	336.0	18.9	28.2	0.0	typ:85
 u24300120	Duck, cooked, skin not eaten					200.0	23.4	11.2	0.0	typ:85
 u24301010	Duck, roasted, skin eaten					336.0	18.9	28.2	0.0	typ:85
 u24301020	Duck, roasted, skin not eaten					200.0	23.4	11.2	0.0	typ:85
@@ -693,8 +693,8 @@ u24402100	Dove, cooked					212.0	23.8	12.9	0.0	typ:85
 u24402110	Dove, fried					223.0	23.1	13.8	1.5	typ:85
 u24403100	Quail, cooked					226.0	25.0	14.0	0.0	typ:85
 u24404100	Pheasant, cooked					238.0	32.3	12.1	0.0	typ:85
-u25110140	Liver, beef					174.0	26.3	4.6	5.1	typ:85|cup:125
-u25110450	Liver, chicken					189.0	20.0	8.7	6.5	typ:85|cup:140
+u25110140	Liver, beef	Gan bò chín	Hati sapi	Hígado de res	Fígado bovino	174.0	26.3	4.6	5.1	typ:85|cup:125
+u25110450	Liver, chicken	Gan gà chiên bột	Hati ayam goreng tepung	Hígado de pollo enharinado y frito	Fígado de frango empanado frito	189.0	20.0	8.7	6.5	typ:85|cup:140
 u25112200	Liver, paste or pate					201.0	13.4	13.1	6.5	typ:85|cup:210
 u25120000	Heart					164.0	28.3	4.7	0.1	typ:85|cup:145
 u25130000	Kidney					157.0	27.1	4.6	0.0	typ:85|cup:140
@@ -730,7 +730,7 @@ u25221255	Pepperoni, reduced fat					378.0	21.1	31.6	0.7	typ:56|slice:2
 u25221260	Pepperoni, reduced sodium					504.0	19.3	46.3	1.2	typ:56|slice:2
 u25221310	Polish sausage					337.0	12.4	29.7	5.0	typ:60|piece:75|slice:15
 u25221350	Italian sausage					317.0	18.2	26.2	2.1	typ:60|piece:75|slice:15
-u25221400	Sausage					325.0	18.5	27.3	1.4	typ:60|piece:35|slice:15
+u25221400	Sausage	Xúc xích	Sosis	Salchicha	Linguiça ou salsicha	325.0	18.5	27.3	1.4	typ:60|piece:35|slice:15
 u25221405	Pork sausage					325.0	18.5	27.3	1.4	typ:60|piece:75|slice:15
 u25221406	Pork sausage, reduced fat					267.0	20.9	20.3	0.1	typ:60|piece:75|slice:15
 u25221408	Pork sausage, reduced sodium					233.0	19.9	11.1	13.3	typ:60|piece:75|slice:15
@@ -765,9 +765,9 @@ u25240110	Chicken salad spread					200.0	11.6	13.5	7.4	typ:42|cup:208
 u25240220	Ham salad spread					216.0	8.7	15.5	10.6	typ:42|cup:253
 u26100100	Fish, raw					94.0	17.2	2.3	0.0	typ:85|cup:135
 u26100110	Fish					238.0	19.3	14.5	6.6	typ:90|cup:135
-u26100120	Fish, baked or broiled					208.0	23.0	12.4	0.0	typ:90|cup:135
+u26100120	Fish, baked or broiled	Cá nướng	Ikan panggang	Pescado al horno o a la plancha	Peixe assado ou grelhado	208.0	23.0	12.4	0.0	typ:90|cup:135
 u26100130	Fish, baked or broiled, coated					223.0	20.7	11.7	7.8	typ:90|cup:135
-u26100140	Fish, fried					269.0	16.1	17.2	11.7	typ:90|cup:135
+u26100140	Fish, fried	Cá chiên	Ikan goreng	Pescado frito	Peixe frito	269.0	16.1	17.2	11.7	typ:90|cup:135
 u26100160	Fish, steamed					171.0	23.4	8.1	0.0	typ:90|cup:135
 u26100180	Fish, canned					156.0	23.2	6.3	0.0	typ:85|cup:135
 u26100190	Fish, smoked					116.0	25.2	1.0	0.0	typ:85|cup:135
@@ -775,7 +775,7 @@ u26100270	Fish, stick					277.0	11.0	16.2	21.7	typ:85
 u26101110	Fish, anchovy					210.0	28.9	9.7	0.0	typ:85
 u26105110	Fish, carp					213.0	20.0	10.7	7.8	typ:90|cup:135
 u26107110	Fish, catfish					255.0	13.5	16.7	11.7	typ:90|cup:135
-u26107120	Fish, catfish, baked or broiled					189.0	18.9	11.9	0.0	typ:90|cup:135
+u26107120	Fish, catfish, baked or broiled	Cá da trơn nướng (cá trê)	Ikan lele panggang	Bagre al horno o a la plancha	Bagre assado ou grelhado	189.0	18.9	11.9	0.0	typ:90|cup:135
 u26107123	Fish, catfish, grilled					171.0	19.3	9.8	0.0	typ:90|cup:135
 u26107130	Fish, catfish, baked or broiled, coated					205.0	17.2	11.1	7.8	typ:90|cup:135
 u26107140	Fish, catfish, fried					255.0	13.5	16.7	11.7	typ:90|cup:135
@@ -803,7 +803,7 @@ u26117160	Fish, haddock, steamed					87.0	20.6	0.6	0.0	typ:140|cup:135
 u26118010	Fish, halibut					175.0	20.7	6.2	7.8	typ:140|cup:135
 u26119110	Fish, herring					245.0	20.1	14.3	7.8	typ:85|cup:135
 u26119180	Fish, pickled					262.0	14.2	18.0	9.6	typ:85|cup:135
-u26121110	Fish, mackerel					237.0	24.9	14.3	0.0	typ:140|cup:135
+u26121110	Fish, mackerel	Cá thu	Ikan kembung atau tenggiri	Caballa	Cavala	237.0	24.9	14.3	0.0	typ:140|cup:135
 u26121120	Fish, mackerel, baked or broiled					237.0	24.9	14.3	0.0	typ:140|cup:135
 u26121121	Fish, mackerel, grilled					221.0	25.4	12.3	0.0	typ:140|cup:135
 u26121131	Fish, mackerel, baked or broiled, coated					245.0	22.3	13.1	7.8	typ:140|cup:135
@@ -826,7 +826,7 @@ u26131160	Fish, pompano, steamed					207.0	23.4	12.0	0.0	typ:90|cup:135
 u26133110	Fish, snapper					185.0	22.8	6.3	7.8	typ:90|cup:135
 u26137100	Fish, salmon, raw					188.0	20.4	11.2	0.0	typ:85|cup:135
 u26137110	Fish, salmon					274.0	25.4	18.4	0.0	typ:140|cup:135
-u26137120	Fish, salmon, baked or broiled					274.0	25.4	18.4	0.0	typ:140|cup:135
+u26137120	Fish, salmon, baked or broiled	Cá hồi nướng	Ikan salmon panggang	Salmón al horno o a la plancha	Salmão assado ou grelhado	274.0	25.4	18.4	0.0	typ:140|cup:135
 u26137123	Fish, salmon, grilled					259.0	25.9	16.5	0.0	typ:140|cup:135
 u26137130	Fish, salmon, baked or broiled, coated					277.0	22.7	16.6	7.8	typ:140|cup:135
 u26137140	Fish, salmon, fried					307.0	17.4	20.7	11.7	typ:140|cup:135
@@ -859,7 +859,7 @@ u26157130	Fish, whiting, baked or broiled, coated					174.0	20.5	6.2	7.8	typ:90|
 u26157140	Fish, whiting, fried					233.0	15.8	13.2	11.7	typ:90|cup:135
 u26157160	Fish, whiting, steamed					114.0	23.1	1.7	0.0	typ:90|cup:135
 u26158000	Fish, tilapia					160.0	24.9	6.7	0.0	typ:90|cup:135
-u26158010	Fish, tilapia, baked or broiled					160.0	24.9	6.7	0.0	typ:90|cup:135
+u26158010	Fish, tilapia, baked or broiled	Cá rô phi nướng	Ikan nila panggang	Tilapia al horno o a la plancha	Tilápia assada ou grelhada	160.0	24.9	6.7	0.0	typ:90|cup:135
 u26158013	Fish, tilapia, grilled					142.0	25.5	4.4	0.0	typ:90|cup:135
 u26158020	Fish, tilapia, baked or broiled, coated					180.0	22.3	6.6	7.8	typ:90|cup:135
 u26158030	Fish, tilapia, fried					237.0	17.2	13.5	11.7	typ:90|cup:135
@@ -884,7 +884,7 @@ u26303120	Clams, baked or broiled					148.0	18.2	5.7	4.4	typ:85|cup:135
 u26303140	Clams, fried					230.0	13.1	12.9	14.4	typ:85|cup:135
 u26303160	Clams, steamed or boiled					109.0	18.6	1.2	4.5	typ:85|cup:135
 u26303180	Clams, canned					108.0	18.3	1.2	4.5	typ:85|cup:225
-u26305160	Crab					83.0	17.9	0.7	0.0	typ:85|cup:135
+u26305160	Crab	Cua	Kepiting	Cangrejo	Caranguejo	83.0	17.9	0.7	0.0	typ:85|cup:135
 u26305180	Crab, canned					83.0	17.9	0.7	0.0	typ:85|cup:135
 u26307140	Crab, soft shell					227.0	15.5	12.7	11.7	typ:65
 u26309140	Crayfish, fried					223.0	14.1	12.9	11.7	typ:85|cup:135
@@ -903,8 +903,8 @@ u26317140	Scallops, fried					217.0	11.1	12.5	14.1	typ:85|cup:135
 u26319110	Shrimp					146.0	15.5	6.7	4.9	typ:85|cup:135
 u26319120	Shrimp, baked or broiled					129.0	16.9	5.8	1.1	typ:85|cup:135
 u26319123	Shrimp, grilled					110.0	17.3	3.5	1.2	typ:85|cup:135
-u26319130	Shrimp, steamed or boiled					90.0	17.2	1.3	1.1	typ:85|cup:135
-u26319140	Shrimp, fried					218.0	12.3	12.9	12.4	typ:85|cup:135
+u26319130	Shrimp, steamed or boiled	Tôm luộc hoặc hấp	Udang rebus atau kukus	Camarón cocido o al vapor	Camarão cozido ou no vapor	90.0	17.2	1.3	1.1	typ:85|cup:135
+u26319140	Shrimp, fried	Tôm chiên	Udang goreng	Camarón frito	Camarão frito	218.0	12.3	12.9	12.4	typ:85|cup:135
 u26319160	Shrimp, baked or broiled, coated					154.0	15.6	5.9	8.7	typ:85|cup:135
 u26319170	Shrimp, dried					250.0	51.0	3.4	0.0	typ:85|cup:135
 u26319180	Shrimp, canned					100.0	20.4	1.4	0.0	typ:85|cup:135
@@ -977,7 +977,7 @@ u27145000	Chicken or turkey with teriyaki					163.0	25.7	6.0	1.6	typ:183|cup:244
 u27146011	Barbecue chicken					167.0	19.0	4.6	12.2	typ:180|cup:240
 u27146100	Sweet and sour chicken or turkey					250.0	10.1	12.7	23.9	typ:189|cup:252
 u27146110	Sweet and sour chicken or turkey, without vegetables					250.0	10.1	12.7	23.9	typ:189|cup:252
-u27146150	Chicken curry					107.0	6.5	6.5	6.5	typ:240|cup:240
+u27146150	Chicken curry	Cà ri gà	Kari ayam	Curry de pollo	Curry de frango	107.0	6.5	6.5	6.5	typ:240|cup:240
 u27146155	Chicken curry with rice					116.0	5.0	4.0	15.1	typ:200|cup:200
 u27146160	Chicken with mole sauce					137.0	19.0	5.6	3.2	typ:244|cup:244
 u27146200	Chicken or turkey with cheese sauce					173.0	21.8	8.9	1.6	typ:241|cup:241
@@ -997,13 +997,13 @@ u27150151	Spaghetti sauce with seafood					64.0	5.3	1.5	7.1	typ:65|cup:260
 u27150155	Spaghetti sauce with seafood and added vegetables					60.0	5.4	1.3	6.6	typ:65|cup:260
 u27150160	Shrimp with lobster sauce					151.0	16.8	7.8	2.2	typ:92|cup:185
 u27150170	Sweet and sour shrimp					172.0	5.9	9.2	16.2	typ:132|cup:176
-u27150210	Fish sauce					35.0	5.1	0.0	3.6	typ:5|tbsp:16
+u27150210	Fish sauce	Nước mắm	Kecap ikan	Salsa de pescado	Molho de peixe	35.0	5.1	0.0	3.6	typ:5|tbsp:16
 u27150230	Shrimp scampi					192.0	15.4	13.0	2.3	typ:125|cup:250
 u27150310	Fish with tomato-based sauce					80.0	16.3	0.7	1.6	typ:111|cup:222
 u27150320	Fish curry					93.0	4.9	5.4	6.7	typ:240|cup:240
 u27150325	Fish curry with rice					107.0	4.0	3.4	15.2	typ:200|cup:200
 u27150410	Shrimp teriyaki					120.0	21.6	1.6	3.3	typ:113|cup:201
-u27151030	Ceviche					63.0	10.5	0.8	3.6	typ:125|cup:250
+u27151030	Ceviche	Gỏi hải sản ceviche	Ceviche	Ceviche	Ceviche	63.0	10.5	0.8	3.6	typ:125|cup:250
 u27151040	Crabs in tomato-based sauce, Puerto Rican style					144.0	12.5	8.9	2.9	typ:85|cup:170
 u27151050	Shrimp in garlic sauce, Puerto Rican style					281.0	11.6	25.0	2.5	typ:106|cup:212
 u27151070	Stew, fish					46.0	7.6	0.4	2.8	typ:255|cup:255
@@ -1420,7 +1420,7 @@ u27460750	Liver, beef or calves, and onions					129.0	16.7	3.6	7.0	typ:151|cup:2
 u27462000	Stewed chitterlings, Puerto Rican style					214.0	8.4	18.5	3.8	typ:180|cup:240
 u27463000	Stewed gizzards, Puerto Rican style					179.0	20.3	8.7	4.4	typ:260|cup:260
 u27464000	Gumbo, no rice					83.0	8.5	3.7	4.0	typ:122|cup:244
-u27500050	Sandwich					287.0	12.8	12.0	33.8	typ:115|large:175
+u27500050	Sandwich	Bánh mì sandwich kẹp	Roti lapis (sandwich)	Sándwich	Sanduíche	287.0	12.8	12.0	33.8	typ:115|large:175
 u27500300	Sandwich wrap					232.0	12.8	9.4	23.3	typ:140
 u27500400	Barbecue sandwich					238.0	15.3	8.1	24.9	typ:180
 u27510100	Sloppy joe sandwich, on white bun					185.0	11.3	6.4	19.9	typ:185
@@ -1428,7 +1428,7 @@ u27510105	Sloppy joe sandwich, on wheat bun					180.0	11.8	6.4	18.4	typ:185
 u27510130	Barbecue beef sandwich, on white bun					245.0	16.5	8.5	24.9	typ:180
 u27510135	Barbecue beef sandwich, on wheat bun					240.0	17.0	8.5	23.3	typ:180
 u27510140	Cheeseburger slider, from fast food					298.0	16.1	14.3	25.0	typ:60
-u27510155	Cheeseburger					296.0	17.9	16.1	18.7	typ:165
+u27510155	Cheeseburger	Hamburger phô mai	Burger keju	Hamburguesa con queso	Cheeseburger (hambúrguer com queijo)	296.0	17.9	16.1	18.7	typ:165
 u27510160	Cheeseburger, from fast food, 1 small patty					299.0	16.4	14.8	24.0	typ:115
 u27510170	Cheeseburger (Burger King)					265.0	14.0	12.3	23.7	typ:110
 u27510171	Whopper Jr with cheese (Burger King)					235.0	12.0	12.1	19.0	typ:155
@@ -1460,7 +1460,7 @@ u27510389	Big Mac (McDonalds)					261.0	11.9	14.1	21.5	typ:205
 u27510401	Double cheeseburger, from fast food, 2 medium patties					300.0	19.6	18.8	11.8	typ:270
 u27510405	Double cheeseburger, from fast food, 2 large patties					299.0	20.2	19.4	9.7	typ:330
 u27510501	Hamburger slider, from fast food					285.0	15.3	11.3	29.2	typ:50
-u27510521	Hamburger					288.0	17.5	14.4	20.7	typ:145
+u27510521	Hamburger	Bánh hamburger	Burger (hamburger)	Hamburguesa	Hambúrguer no pão	288.0	17.5	14.4	20.7	typ:145
 u27510531	Hamburger, from fast food, 1 small patty					285.0	15.5	11.7	28.3	typ:90
 u27510551	Hamburger (Burger King)					254.0	13.6	10.2	26.0	typ:100
 u27510552	Whopper Jr (Burger King)					216.0	10.7	9.6	21.1	typ:135
@@ -1596,7 +1596,7 @@ u27560630	Italian sandwich or sub, restaurant					313.0	16.2	20.1	16.4	typ:195|l
 u27560710	Italian sausage sandwich on white					300.0	14.4	16.3	23.5	typ:135
 u27560715	Italian sausage sandwich on wheat					293.0	15.2	16.3	21.4	typ:135
 u27560920	Spam sandwich					266.0	10.0	12.8	27.6	typ:135
-u27564000	Hot dog sandwich, on white bun					296.0	10.8	17.4	23.7	typ:102
+u27564000	Hot dog sandwich, on white bun	Bánh mì kẹp xúc xích (hot dog)	Hot dog	Hot dog (perro caliente)	Cachorro-quente	296.0	10.8	17.4	23.7	typ:102
 u27564001	Hot dog sandwich, on wheat bun					290.0	11.6	17.4	21.6	typ:102
 u27564010	Hot dog sandwich, on white bread					295.0	10.9	19.6	18.9	typ:87
 u27564020	Hot dog sandwich, on wheat bread					294.0	11.6	19.7	17.6	typ:87
@@ -1664,7 +1664,7 @@ u28154010	Shrimp and vegetables in sauce with noodles, diet frozen meal					91.0
 u28160300	Meat loaf dinner, frozen meal					134.0	6.7	7.4	10.1	typ:312
 u28160310	Meat loaf with potatoes, vegetable, frozen meal					134.0	6.7	7.4	10.1	typ:312
 u28310230	Soup, meatball					52.0	2.6	2.2	5.5	typ:245|cup:245
-u28310330	Soup, pho, with meat					77.0	5.8	3.3	5.6	typ:245|cup:245
+u28310330	Soup, pho, with meat	Phở	Sup pho dengan daging	Sopa pho con carne	Sopa pho com carne	77.0	5.8	3.3	5.6	typ:245|cup:245
 u28310335	Soup, pho, no meat					37.0	1.4	0.9	5.9	typ:245|cup:245
 u28311010	Soup, pepperpot					91.0	3.1	5.8	6.8	typ:245|cup:245
 u28315050	Soup, beef, canned					37.0	1.9	1.2	4.9	typ:245|cup:245
@@ -1694,8 +1694,8 @@ u28520100	Oyster sauce					51.0	1.4	0.3	10.9	typ:16|tbsp:16
 u28522000	Mole sauce					75.0	1.0	3.8	10.8	typ:32|tbsp:16
 u31101010	Egg, whole, raw					143.0	12.4	10.0	1.0	typ:50|cup:245
 u31102000	Egg, whole, cooked					176.0	11.8	13.9	0.9	typ:50|cup:135
-u31103010	Egg, whole, boiled or poached					143.0	12.4	10.0	1.0	typ:50|cup:135|slice:5
-u31105005	Egg, whole, fried					185.0	11.6	15.0	0.9	typ:55|cup:135
+u31103010	Egg, whole, boiled or poached	Trứng luộc	Telur rebus	Huevo cocido	Ovo cozido	143.0	12.4	10.0	1.0	typ:50|cup:135|slice:5
+u31105005	Egg, whole, fried	Trứng chiên	Telur ceplok	Huevo frito	Ovo frito	185.0	11.6	15.0	0.9	typ:55|cup:135
 u31105010	Egg, whole, fried no added fat					143.0	12.4	9.9	1.0	typ:50|cup:135
 u31105020	Egg, whole, fried with margarine					171.0	11.6	13.5	0.9	typ:55|cup:135
 u31105030	Egg, whole, fried with oil					192.0	11.6	15.8	0.9	typ:55|cup:135
@@ -1715,7 +1715,7 @@ u31110010	Egg, yolk only, raw					328.0	16.2	28.8	1.0	typ:17|cup:245
 u31111000	Egg, yolk only, cooked					357.0	15.1	32.6	1.0	typ:20|cup:135
 u31111010	Egg, yolk only, cooked, no added fat					327.0	16.1	28.7	1.0	typ:17|cup:135
 u31111020	Egg, yolk only, cooked, fat added					357.0	15.1	32.6	1.0	typ:20|cup:135
-u31201000	Duck egg, cooked					224.0	12.0	18.6	1.4	typ:70|cup:135
+u31201000	Duck egg, cooked	Trứng vịt chín có dầu mỡ	Telur bebek matang dengan minyak	Huevo de pato cocinado con grasa	Ovo de pata preparado com gordura	224.0	12.0	18.6	1.4	typ:70|cup:135
 u31202000	Goose egg, cooked					224.0	12.9	18.1	1.3	typ:144
 u31203000	Quail egg, canned					158.0	13.0	11.1	0.4	typ:18
 u32101000	Egg, creamed					148.0	7.8	10.3	5.5	typ:145|cup:135
@@ -1737,7 +1737,7 @@ u32105210	Chicken egg foo yung					137.0	12.8	7.4	4.8	typ:131|cup:175
 u32105220	Pork egg foo yung					149.0	13.3	8.3	4.8	typ:131|cup:175
 u32105230	Shrimp egg foo yung					125.0	11.7	6.2	5.2	typ:131|cup:175
 u32105240	Beef egg foo yung					147.0	13.8	8.1	4.8	typ:131|cup:175
-u32129990	Egg omelet or scrambled egg					185.0	11.6	15.0	0.9	typ:110|cup:135
+u32129990	Egg omelet or scrambled egg	Trứng tráng, trứng bác	Telur dadar atau orak-arik	Huevos revueltos o tortilla	Omelete ou ovo mexido	185.0	11.6	15.0	0.9	typ:110|cup:135
 u32130000	Egg omelet or scrambled egg, made with margarine					171.0	11.6	13.5	0.9	typ:110|cup:135
 u32130010	Egg omelet or scrambled egg, made with oil					192.0	11.6	15.8	0.9	typ:110|cup:135
 u32130020	Egg omelet or scrambled egg, made with butter					182.0	11.6	14.6	0.9	typ:110|cup:135
@@ -1884,7 +1884,7 @@ u34003130	Egg burrito, with bacon					260.0	12.1	14.8	19.1	typ:190
 u34003140	Egg burrito, with ham					242.0	11.3	13.2	19.1	typ:190
 u41100990	Beans					189.0	8.3	7.1	23.8	typ:92|cup:185
 u41101010	Beans, from dried, fat added					189.0	8.3	7.1	23.8	typ:92|cup:185
-u41101020	Beans, from dried, no added fat					139.0	8.9	0.6	25.4	typ:90|cup:180
+u41101020	Beans, from dried, no added fat	Đậu hạt đã nấu	Kacang-kacangan matang	Frijoles	Feijão	139.0	8.9	0.6	25.4	typ:90|cup:180
 u41101060	Beans, from canned, fat added					185.0	7.7	6.8	24.1	typ:92|cup:185
 u41101070	Beans, from canned, no added fat					136.0	8.0	0.8	25.0	typ:90|cup:180
 u41101080	Beans, from fast food / restaurant					206.0	8.8	9.3	22.6	typ:130|cup:260
@@ -1896,7 +1896,7 @@ u41101180	White beans, from canned, no added fat					168.0	10.8	0.6	30.9	typ:90|
 u41101210	White beans, from canned, reduced sodium					211.0	10.4	6.1	29.8	typ:92|cup:185
 u41101990	Black beans					181.0	8.2	7.0	22.0	typ:92|cup:185
 u41102010	Black beans, from dried, fat added					181.0	8.2	7.0	22.0	typ:92|cup:185
-u41102020	Black beans, from dried, no added fat					131.0	8.8	0.5	23.6	typ:90|cup:180
+u41102020	Black beans, from dried, no added fat	Đậu đen	Kacang hitam	Frijoles negros	Feijão preto	131.0	8.8	0.5	23.6	typ:90|cup:180
 u41102040	Black beans, from canned, fat added					178.0	8.5	5.9	23.4	typ:92|cup:185
 u41102080	Black beans, from canned, no added fat					134.0	8.9	0.4	24.3	typ:90|cup:180
 u41102110	Black beans, from canned, reduced sodium					178.0	8.5	5.9	23.4	typ:92|cup:185
@@ -1924,7 +1924,7 @@ u41106150	Kidney beans, from fast food / restaurant					195.0	7.8	9.5	20.5	typ:1
 u41106170	Kidney beans with meat					173.0	10.5	6.8	18.3	typ:130|cup:260
 u41106510	Peruvian beans, from dried					192.0	8.5	7.5	23.5	typ:92|cup:185
 u41107010	Soybeans, cooked					218.0	16.9	14.8	7.8	typ:92|cup:185
-u41108010	Mung beans, cooked					156.0	6.5	6.9	17.8	typ:92|cup:185
+u41108010	Mung beans, cooked	Đậu xanh nấu có dầu mỡ	Kacang hijau matang dengan minyak	Frijol mungo cocido con grasa	Feijão-mungo cozido com gordura	156.0	6.5	6.9	17.8	typ:92|cup:185
 u41201010	Baked beans					105.0	4.5	0.9	21.6	typ:130|cup:260
 u41201020	Baked beans, vegetarian					94.0	4.8	0.4	21.1	typ:130|cup:260
 u41201050	Baked beans from fast food / restaurant					116.0	4.4	1.4	23.3	typ:130|cup:260
@@ -1951,7 +1951,7 @@ u41300990	Blackeyed peas					166.0	7.2	7.0	19.3	typ:92|cup:185
 u41301010	Blackeyed peas, from dried					166.0	7.2	7.0	19.3	typ:92|cup:185
 u41301990	Chickpeas					211.0	8.2	8.9	25.5	typ:92|cup:185
 u41302010	Chickpeas, from dried, fat added					211.0	8.2	8.9	25.5	typ:92|cup:185
-u41302020	Chickpeas, from dried, no added fat					163.0	8.8	2.6	27.3	typ:90|cup:180
+u41302020	Chickpeas, from dried, no added fat	Đậu gà	Kacang arab	Garbanzos	Grão-de-bico	163.0	8.8	2.6	27.3	typ:90|cup:180
 u41302040	Chickpeas, from canned, fat added					197.0	7.9	9.3	21.6	typ:92|cup:185
 u41302080	Chickpeas, from canned, no added fat					146.0	8.2	3.2	22.4	typ:90|cup:180
 u41302110	Chickpeas, from canned, reduced sodium					197.0	7.9	9.4	21.6	typ:92|cup:185
@@ -1960,7 +1960,7 @@ u41303010	Split peas, from dried, fat added					168.0	7.8	6.9	19.6	typ:92|cup:18
 u41304000	Wasabi peas					432.0	14.1	14.1	62.2	typ:30|cup:120
 u41304970	Lentils					166.0	8.4	6.9	18.7	typ:92|cup:185
 u41304990	Lentils, from dried, fat added					166.0	8.4	6.9	18.7	typ:92|cup:185
-u41305000	Lentils, from dried, no added fat					115.0	9.0	0.4	20.0	typ:90|cup:180
+u41305000	Lentils, from dried, no added fat	Đậu lăng	Kacang lentil	Lentejas	Lentilha	115.0	9.0	0.4	20.0	typ:90|cup:180
 u41305020	Lentils, from canned					166.0	8.4	6.8	18.7	typ:92|cup:185
 u41305050	Dal					145.0	8.6	4.3	19.2	typ:240|cup:240
 u41310900	Bean chips					448.0	14.6	21.6	53.1	typ:30|cup:30
@@ -1970,20 +1970,20 @@ u41311030	Lentil curry					111.0	3.7	5.7	12.3	typ:240|cup:240
 u41311040	Lentil curry with rice					118.0	3.3	3.5	18.6	typ:200|cup:200
 u41410010	Soy nuts					469.0	38.5	25.4	30.2	typ:28|cup:95
 u41410015	Soy chips					385.0	26.5	7.3	53.1	typ:28|cup:30
-u41420010	Soybean curd					61.0	7.2	3.7	1.2	typ:62
+u41420010	Soybean curd	Đậu hũ non (đậu phụ non)	Tahu sutra	Tofu suave (queso de soya)	Tofu macio (queijo de soja)	61.0	7.2	3.7	1.2	typ:62
 u41420020	Edamame, cooked					140.0	11.5	7.6	8.6	typ:80|cup:160
 u41420050	Soybean curd cheese					151.0	12.5	8.1	6.9	typ:56|cup:225|slice:18
 u41420100	Miso sauce					429.0	3.4	41.0	14.0	typ:16|tbsp:16
 u41420110	Miso					198.0	12.8	6.0	25.4	typ:12|cup:275
 u41420200	Natto					211.0	19.4	11.0	12.7	typ:7|cup:176
 u41420250	Hoisin sauce					220.0	3.3	3.4	44.1	typ:16|tbsp:16
-u41420300	Soy sauce					53.0	8.1	0.6	4.9	typ:16|tbsp:16
+u41420300	Soy sauce	Nước tương (xì dầu)	Kecap asin	Salsa de soya	Molho de soja (shoyu)	53.0	8.1	0.6	4.9	typ:16|tbsp:16
 u41420350	Soy sauce, reduced sodium					57.0	9.1	0.3	5.6	typ:16|tbsp:16
 u41420380	Yogurt, soy					90.0	4.8	2.6	12.3	typ:170|cup:245
 u41420400	Teriyaki sauce					89.0	5.9	0.0	15.6	typ:16|tbsp:16
 u41420410	Teriyaki sauce, reduced sodium					89.0	5.9	0.0	15.6	typ:16|tbsp:16
 u41420450	Worcestershire sauce					77.0	0.0	0.0	19.2	typ:5|tbsp:16
-u41421010	Soybean curd, deep fried					270.0	18.8	20.2	8.9	typ:39
+u41421010	Soybean curd, deep fried	Đậu hũ chiên	Tahu goreng	Tofu frito	Tofu frito	270.0	18.8	20.2	8.9	typ:39
 u41421020	Soybean curd, breaded, fried					150.0	8.4	9.6	8.7	typ:39
 u41425010	Vermicelli, made from soybeans					126.0	0.0	0.0	31.4	typ:140|cup:140
 u41440000	Textured vegetable protein, dry					366.0	51.1	3.3	32.9	typ:17
@@ -2020,7 +2020,7 @@ u41901010	Veggie burger, on bun					224.0	13.0	5.2	30.8	typ:160
 u41901020	Veggie burger, on bun, with cheese					243.0	14.0	8.4	27.2	typ:181
 u41901030	Falafel sandwich					265.0	6.2	14.8	27.0	typ:215
 u42100050	Nuts					610.0	19.6	53.8	20.9	typ:28|cup:142
-u42100100	Almonds					598.0	21.0	52.5	21.0	typ:28|cup:141
+u42100100	Almonds	Hạnh nhân	Kacang almond	Almendras	Amêndoas	598.0	21.0	52.5	21.0	typ:28|cup:141
 u42101000	Almonds, unroasted					626.0	21.4	51.1	20.0	typ:28|cup:141
 u42101110	Almonds, salted					601.0	20.1	53.4	20.2	typ:28|cup:141
 u42101120	Almonds, lightly salted					604.0	20.2	53.7	20.3	typ:28|cup:141
@@ -2028,14 +2028,14 @@ u42101130	Almonds, unsalted					607.0	20.3	54.0	20.4	typ:28|cup:141
 u42101300	Almonds, flavored					599.0	20.1	53.3	20.1	typ:28|cup:141
 u42101350	Almonds, honey roasted					579.0	14.1	45.3	35.8	typ:28|cup:141
 u42102000	Brazil nuts					659.0	14.3	67.1	11.7	typ:28|cup:133
-u42104000	Cashews					574.0	15.3	46.4	32.7	typ:28|cup:130
+u42104000	Cashews	Hạt điều	Kacang mete	Nueces de la India (anacardos)	Castanha-de-caju	574.0	15.3	46.4	32.7	typ:28|cup:130
 u42104050	Cashews, unroasted					574.0	15.3	46.4	32.7	typ:28|cup:130
 u42104100	Cashews, salted					578.0	14.7	47.5	31.4	typ:28|cup:130
 u42104105	Cashews, lightly salted					581.0	14.8	47.7	31.6	typ:28|cup:130
 u42104110	Cashews, unsalted					584.0	14.8	48.0	31.7	typ:28|cup:130
 u42104500	Cashews, honey roasted					563.0	10.3	41.2	43.7	typ:28|cup:130
 u42105000	Chestnuts					245.0	3.2	2.2	53.0	typ:28|cup:143
-u42106000	Coconut, fresh					354.0	3.3	33.5	15.2	typ:28|cup:85
+u42106000	Coconut, fresh	Cơm dừa tươi	Daging kelapa segar	Coco fresco	Coco fresco	354.0	3.3	33.5	15.2	typ:28|cup:85
 u42106020	Coconut, packaged					456.0	3.1	28.0	51.9	typ:28|cup:85
 u42107000	Hazelnuts					628.0	14.9	60.8	16.7	typ:28|cup:135
 u42109100	Macadamia nuts					716.0	7.8	76.1	12.8	typ:28|cup:132
@@ -2047,7 +2047,7 @@ u42110120	Mixed nuts, with peanuts, unsalted					615.0	19.8	54.3	21.1	typ:28|cup
 u42110150	Mixed nuts, without peanuts, salted					620.0	16.3	55.5	22.0	typ:28|cup:142
 u42110160	Mixed nuts, without peanuts, unsalted					625.0	16.4	56.0	22.2	typ:28|cup:142
 u42110300	Mixed nuts, honey roasted					586.0	15.3	46.7	33.1	typ:28|cup:142
-u42111000	Peanuts					587.0	24.4	49.7	21.3	typ:28
+u42111000	Peanuts	Đậu phộng (lạc)	Kacang tanah	Cacahuates (maní)	Amendoim	587.0	24.4	49.7	21.3	typ:28
 u42111030	Peanuts, boiled					318.0	13.5	22.0	21.3	typ:28|cup:146
 u42111040	Peanuts, unroasted					567.0	25.8	49.2	16.1	typ:28
 u42111100	Peanuts, roasted, salted					599.0	28.0	52.5	15.3	typ:28
@@ -2072,7 +2072,7 @@ u42200500	Almond butter					641.0	20.7	52.7	21.1	typ:32|tbsp:16
 u42200510	Almond butter, lower sodium					645.0	20.8	53.0	21.2	typ:32|tbsp:16
 u42200600	Almond paste					458.0	9.0	27.7	47.8	typ:14
 u42201000	Cashew butter					609.0	12.1	53.0	30.3	typ:32|tbsp:16
-u42202000	Peanut butter					598.0	22.2	51.4	22.3	typ:32|tbsp:16
+u42202000	Peanut butter	Bơ đậu phộng	Selai kacang	Crema de cacahuate (maní)	Pasta de amendoim	598.0	22.2	51.4	22.3	typ:32|tbsp:16
 u42202010	Peanut butter, lower sodium					598.0	22.2	51.4	22.3	typ:32|tbsp:16
 u42202100	Peanut butter, lower sodium and lower sugar					624.0	23.5	53.1	18.3	typ:32|tbsp:16
 u42202130	Peanut butter, lower sugar					650.0	24.8	54.9	14.2	typ:32|tbsp:16
@@ -2103,11 +2103,11 @@ u42304030	Almond butter and jelly sandwich, on white bread					374.0	11.0	17.0	4
 u42304040	Almond butter and jelly sandwich, on wheat bread					372.0	12.0	17.2	42.9	typ:112
 u42305010	Nutella sandwich on white bread					362.0	8.0	12.7	53.8	typ:90
 u42305020	Nutella sandwich on wheat bread					359.0	9.3	12.9	51.3	typ:90
-u42401010	Coconut milk, used in cooking					230.0	2.3	23.8	5.5	typ:30|floz:30
+u42401010	Coconut milk, used in cooking	Nước cốt dừa	Santan	Leche de coco	Leite de coco	230.0	2.3	23.8	5.5	typ:30|floz:30
 u42401100	Yogurt, coconut milk					108.0	2.4	5.6	12.9	typ:150|cup:226
 u42401200	Yogurt, almond milk					128.0	3.0	7.0	13.0	typ:150|cup:226
 u42402010	Coconut cream, canned, sweetened					357.0	1.2	16.3	53.2	typ:37
-u42403010	Coconut water, unsweetened					18.0	0.2	0.0	4.2	typ:240
+u42403010	Coconut water, unsweetened	Nước dừa không đường	Air kelapa tanpa gula	Agua de coco sin azúcar	Água de coco sem açúcar	18.0	0.2	0.0	4.2	typ:240
 u42404010	Coconut water, sweetened					37.0	0.2	0.0	9.1	typ:360
 u42500000	Trail mix					454.0	10.9	26.8	51.1	typ:28|cup:140
 u42500100	Trail mix with nuts					604.0	20.1	53.0	21.1	typ:28|cup:140
@@ -2130,10 +2130,10 @@ u51000100	Bread					267.0	9.4	3.6	49.2	typ:28
 u51000110	Bread, toasted					293.0	10.4	3.9	54.1	typ:25
 u51000180	Bread, made from home recipe or purchased at a bakery					272.0	10.1	3.4	50.3	typ:44
 u51000190	Bread, made from home recipe or purchased at a bakery, toasted					299.0	11.1	3.8	55.2	typ:40
-u51000200	Roll					279.0	9.8	3.9	50.1	typ:43
+u51000200	Roll	Bánh mì tròn nhỏ	Roti bulat	Panecillo	Pãozinho	279.0	9.8	3.9	50.1	typ:43
 u51000300	Roll, hard					293.0	9.9	4.3	52.7	typ:56
 u51000400	Roll, bran					263.0	9.6	6.0	44.6	typ:36
-u51101000	Bread, white					267.0	9.4	3.6	49.2	typ:28|cup:40
+u51101000	Bread, white	Bánh mì trắng	Roti tawar putih	Pan blanco	Pão branco	267.0	9.4	3.6	49.2	typ:28|cup:40
 u51101010	Bread, white, toasted					293.0	10.4	3.9	54.1	typ:25|cup:40
 u51101050	Bread, white, made from home recipe or purchased at a bakery					272.0	10.1	3.4	50.3	typ:44
 u51101060	Bread, white, made from home recipe or purchased at a bakery, toasted					299.0	11.1	3.8	55.2	typ:40
@@ -2145,7 +2145,7 @@ u51106010	Bread, native, water, Puerto Rican style					279.0	10.4	3.3	52.2	typ:2
 u51106020	Bread, native, water, toasted, Puerto Rican style					306.0	11.4	3.6	57.3	typ:23|slice:23
 u51106200	Bread, lard, Puerto Rican style					282.0	7.3	3.3	56.1	typ:25|slice:25
 u51106210	Bread, lard, toasted, Puerto Rican style					314.0	8.1	3.6	62.3	typ:23|slice:23
-u51107010	Bread, French or Vienna					272.0	10.8	2.4	51.9	typ:64
+u51107010	Bread, French or Vienna	Bánh mì Pháp	Roti Prancis (baguette)	Pan francés (baguette)	Pão francês ou baguete	272.0	10.8	2.4	51.9	typ:64
 u51107040	Bread, French or Vienna, toasted					299.0	11.8	2.7	57.0	typ:59
 u51108010	Focaccia, Italian, plain					249.0	8.8	7.9	35.8	typ:57|slice:57
 u51108100	Bread, naan					311.0	11.1	7.3	50.2	typ:44
@@ -2213,7 +2213,7 @@ u51161250	Pan Dulce, no topping					367.0	9.4	11.6	56.4	typ:76|small:56|medium:7
 u51161270	Pan Dulce, with sugar topping					374.0	8.7	12.8	56.4	typ:93|small:70|medium:93|large:116
 u51161280	Pan Dulce, with raisins and icing					368.0	8.3	11.4	58.6	typ:93
 u51165000	Coffee cake, yeast type					372.0	6.2	16.4	50.9	typ:57|piece:57|slice:47
-u51166000	Croissant					406.0	8.2	21.0	45.8	typ:70
+u51166000	Croissant	Bánh sừng bò	Croissant (roti bulan sabit)	Croissant (cuernito)	Croissant	406.0	8.2	21.0	45.8	typ:70
 u51166100	Croissant, cheese					414.0	9.2	20.9	47.0	typ:70
 u51166200	Croissant, chocolate					421.0	7.4	22.8	49.4	typ:70
 u51166500	Croissant, fruit					396.0	7.8	19.7	47.0	typ:70
@@ -2244,7 +2244,7 @@ u51188500	Zwieback toast					426.0	10.1	9.7	74.2	typ:18|piece:5
 u51300050	Bread, whole grain white					238.0	10.7	2.1	43.9	typ:36
 u51300060	Bread, whole grain white, toasted					262.0	11.7	2.4	48.3	typ:33
 u51300100	Bagel, whole grain white					250.0	10.2	1.5	48.9	typ:105|small:69|large:131
-u51300110	Bread, whole wheat					254.0	12.3	3.5	43.1	typ:36
+u51300110	Bread, whole wheat	Bánh mì nguyên cám	Roti gandum utuh	Pan integral	Pão integral	254.0	12.3	3.5	43.1	typ:36
 u51300120	Bread, whole wheat, toasted					279.0	13.5	3.9	47.4	typ:33
 u51300140	Bread, whole wheat, made from home recipe or purchased at bakery					267.0	10.4	4.3	47.0	typ:44
 u51300150	Bread, whole wheat, made from home recipe or purchased at bakery, toasted					293.0	11.4	4.7	51.6	typ:40
@@ -2358,8 +2358,8 @@ u52209010	Hush puppy					296.0	6.2	13.3	40.2	typ:66|cup:152
 u52211010	Johnnycake					277.0	8.0	7.5	43.8	typ:49|piece:49
 u52213010	Spoonbread					166.0	6.7	7.1	18.6	typ:94|cup:187
 u52215000	Tortilla					262.0	7.0	5.4	47.0	typ:77|small:18|medium:28|large:44
-u52215100	Tortilla, corn					218.0	5.7	2.9	44.6	typ:77|small:18|medium:28|large:44
-u52215200	Tortilla, flour					306.0	8.2	8.0	49.4	typ:56|small:33|medium:45|large:71
+u52215100	Tortilla, corn	Bánh tortilla bắp	Tortilla jagung	Tortilla de maíz	Tortilha de milho	218.0	5.7	2.9	44.6	typ:77|small:18|medium:28|large:44
+u52215200	Tortilla, flour	Bánh tortilla bột mì	Tortilla terigu	Tortilla de harina	Tortilha de trigo	306.0	8.2	8.0	49.4	typ:56|small:33|medium:45|large:71
 u52215260	Tortilla, whole wheat					310.0	9.8	9.8	45.9	typ:56|small:33|medium:45|large:71
 u52215300	Taco shell, corn					476.0	6.4	21.8	63.5	typ:54|small:18|medium:28
 u52215350	Taco shell, flour					511.0	8.8	29.1	53.2	typ:45|small:33|medium:45|large:71
@@ -2388,7 +2388,7 @@ u52404060	Bread, pumpkin					305.0	5.0	12.9	43.2	typ:60|slice:60
 u52405010	Bread, fruit					374.0	6.0	18.1	47.3	typ:41|slice:41
 u52407000	Bread, zucchini					306.0	5.0	13.1	42.6	typ:40|slice:40
 u52408000	Bread, Irish soda					301.0	6.5	9.0	51.1	typ:74|slice:74
-u53100100	Cake or cupcake					352.0	2.8	14.8	53.6	typ:175|cup:100
+u53100100	Cake or cupcake	Bánh ngọt, bánh cupcake	Kue bolu atau cupcake	Pastel o cupcake (torta)	Bolo ou cupcake	352.0	2.8	14.8	53.6	typ:175|cup:100
 u53101100	Cake, angel food					257.0	6.1	0.3	58.7	typ:60|cup:50
 u53102200	Cake or cupcake, apple					376.0	2.4	17.5	52.5	typ:200|cup:120
 u53102700	Cake or cupcake, banana					379.0	2.5	17.5	53.1	typ:200|cup:120
@@ -2434,7 +2434,7 @@ u53121275	Cake or cupcake, white, no icing					310.0	4.4	12.8	44.4	typ:65|cup:75
 u53123070	Cake, strawberry shortcake					214.0	3.3	4.7	40.1	typ:175|cup:150
 u53124110	Cake or cupcake, zucchini					371.0	2.5	17.5	51.1	typ:200|cup:120
 u53200100	Cookie, batter or dough, raw					435.0	5.0	22.4	54.5	typ:63|cup:250
-u53201000	Cookie					492.0	5.1	24.7	65.4	typ:60|small:20|medium:30|large:45
+u53201000	Cookie	Bánh quy	Kue kering	Galleta dulce	Biscoito doce (cookie)	492.0	5.1	24.7	65.4	typ:60|small:20|medium:30|large:45
 u53202000	Cookie, almond					514.0	5.4	26.2	63.8	typ:60|small:20|medium:30|large:45
 u53203000	Cookie, applesauce					450.0	6.2	18.1	68.7	typ:60|small:20|medium:30|large:45
 u53203500	Cookie, biscotti					373.0	7.6	8.4	67.0	typ:64
@@ -2605,7 +2605,7 @@ u53520135	Doughnut, cake type, with icing					431.0	4.3	23.2	51.2	typ:75
 u53520140	Doughnut, cake type, chocolate icing					427.0	4.5	23.5	50.3	typ:75
 u53520160	Doughnut, chocolate, with chocolate icing					413.0	5.4	22.7	51.0	typ:75
 u53520170	Doughnut holes					426.0	5.5	22.9	49.5	typ:15
-u53520200	Churros					419.0	6.0	22.2	48.9	typ:45
+u53520200	Churros	Bánh churros	Churros	Churros	Churros	419.0	6.0	22.2	48.9	typ:45
 u53520510	Beignet					417.0	5.5	20.2	53.7	typ:45
 u53521110	Doughnut, yeast type					421.0	6.1	22.7	47.9	typ:60
 u53521130	Doughnut, yeast type, with chocolate icing					416.0	5.1	21.7	51.0	typ:75
@@ -2741,7 +2741,7 @@ u54402080	Tortilla chips, reduced sodium					489.0	9.3	19.8	68.1	typ:30|cup:30
 u54402200	Snack mix					504.0	6.9	25.8	63.1	typ:60|cup:60
 u54402610	Potato chips, restructured, multigrain					505.0	5.3	24.7	65.3	typ:28|cup:25
 u54402700	Pita chips					457.0	11.8	15.2	68.3	typ:60|cup:60
-u54403001	Popcorn					518.0	9.1	30.6	55.0	typ:35
+u54403001	Popcorn	Bắp rang (bỏng ngô)	Berondong jagung (popcorn)	Palomitas de maíz	Pipoca	518.0	9.1	30.6	55.0	typ:35
 u54403005	Popcorn, movie theater, with added butter					656.0	5.0	58.8	31.6	typ:35|cup:14
 u54403006	Popcorn, movie theater, no butter added					603.0	6.2	48.7	39.9	typ:28|cup:11
 u54403010	Popcorn, air-popped, no butter added					385.0	12.9	4.5	77.5	typ:20
@@ -2877,12 +2877,12 @@ u55703000	Cake made with glutinous rice and dried beans					185.0	7.8	0.6	36.1	t
 u55801000	Funnel cake with sugar					353.0	7.9	16.6	43.5	typ:70
 u55801010	Funnel cake with sugar and fruit					380.0	5.8	15.7	55.2	typ:70
 u56104000	Pasta, vegetable, cooked					128.0	4.5	0.1	26.6	typ:140
-u56112000	Noodles, cooked					137.0	4.5	2.1	25.0	typ:160
+u56112000	Noodles, cooked	Mì sợi (đã luộc)	Mie rebus matang	Fideos cocidos	Macarrão cozido	137.0	4.5	2.1	25.0	typ:160
 u56113000	Noodles, whole grain, cooked					148.0	6.0	1.7	29.9	typ:160
 u56116000	Noodles, chow mein					521.0	10.3	31.7	51.9	typ:56|cup:56
 u56116990	Long rice noodles, made from mung beans, cooked					84.0	0.0	0.0	20.7	typ:190
-u56117090	Rice noodles, cooked					107.0	1.8	0.2	23.9	typ:175
-u56130000	Pasta, cooked					157.0	5.8	0.9	30.7	typ:140
+u56117090	Rice noodles, cooked	Bún, bánh phở (đã nấu chín)	Bihun atau kwetiau matang	Fideos de arroz cocidos	Macarrão de arroz cozido	107.0	1.8	0.2	23.9	typ:175
+u56130000	Pasta, cooked	Mì Ý (đã luộc)	Pasta matang	Pasta cocida	Massa cozida	157.0	5.8	0.9	30.7	typ:140
 u56132990	Pasta, whole grain, cooked					148.0	6.0	1.7	29.9	typ:140
 u56140100	Pasta, gluten free					179.0	3.2	1.0	38.0	typ:140
 u56200300	Cereal, cooked					64.0	2.2	1.1	11.4	typ:240
@@ -2906,7 +2906,7 @@ u56202000	Millet					118.0	3.5	1.0	23.6	typ:170
 u56202900	Oatmeal, fast food, plain					80.0	2.6	2.5	11.9	typ:240
 u56202905	Oatmeal, fast food, flavored					110.0	2.4	2.3	20.3	typ:240
 u56202960	Oatmeal					76.0	2.2	2.6	11.2	typ:240
-u56203056	Oatmeal, regular or quick, made with water, no added fat					64.0	2.2	1.1	11.4	typ:240
+u56203056	Oatmeal, regular or quick, made with water, no added fat	Cháo yến mạch	Bubur oat	Avena cocida	Mingau de aveia	64.0	2.2	1.1	11.4	typ:240
 u56203057	Oatmeal, regular or quick, made with water, fat added					76.0	2.2	2.6	11.2	typ:240
 u56203066	Oatmeal, regular or quick, made with milk, no added fat					116.0	5.6	3.3	16.2	typ:240
 u56203067	Oatmeal, regular or quick, made with milk, fat added					128.0	5.5	4.8	15.9	typ:240
@@ -2928,13 +2928,13 @@ u56204000	Quinoa					146.0	4.2	5.4	20.2	typ:170
 u56204005	Quinoa, no added fat					120.0	4.4	1.9	21.2	typ:170
 u56204010	Quinoa, fat added					146.0	4.2	5.4	20.2	typ:170
 u56205000	Rice, cooked					129.0	2.7	0.3	28.0	typ:118
-u56205001	Rice, white, cooked					129.0	2.7	0.3	28.0	typ:122
+u56205001	Rice, white, cooked	Cơm trắng	Nasi putih	Arroz blanco	Arroz branco	129.0	2.7	0.3	28.0	typ:122
 u56205002	Rice, white, cooked, made with oil					151.0	2.6	3.1	27.2	typ:122
 u56205004	Rice, white, cooked, made with butter					147.0	2.6	2.6	27.2	typ:122
 u56205006	Rice, white, cooked, made with margarine					142.0	2.6	2.1	27.2	typ:122
 u56205007	Rice, white, cooked, fat added					148.0	2.6	2.8	27.2	typ:122
 u56205008	Rice, white, cooked, no added fat					129.0	2.7	0.3	28.0	typ:118
-u56205011	Rice, brown, cooked					123.0	2.4	1.1	25.8	typ:147
+u56205011	Rice, brown, cooked	Cơm gạo lứt	Nasi merah	Arroz integral cocido	Arroz integral cozido	123.0	2.4	1.1	25.8	typ:147
 u56205012	Rice, brown, cooked, fat added, made with oil					141.0	2.4	3.4	25.2	typ:147
 u56205014	Rice, brown, cooked, made with butter					137.0	2.4	3.0	25.2	typ:147
 u56205016	Rice, brown, cooked, made with margarine					134.0	2.4	2.6	25.2	typ:147
@@ -2943,11 +2943,11 @@ u56205018	Rice, brown, cooked, no added fat					123.0	2.4	1.1	25.8	typ:147
 u56205050	Cream of rice					69.0	1.2	0.1	15.3	typ:240
 u56205060	Rice, cooked, with milk					144.0	5.1	2.3	25.0	typ:150
 u56205070	Rice, sweet, cooked with honey					139.0	2.5	0.3	31.1	typ:131
-u56205101	Congee					39.0	0.8	0.1	8.4	typ:255|cup:255
+u56205101	Congee	Cháo trắng	Bubur nasi	Sopa de arroz (congee)	Mingau de arroz (congee)	39.0	0.8	0.1	8.4	typ:255|cup:255
 u56205130	Yellow rice, cooked					88.0	1.8	0.5	19.1	typ:118
 u56205150	Yellow rice, cooked, no added fat					88.0	1.8	0.5	19.1	typ:118
 u56205170	Yellow rice, cooked, fat added					103.0	1.8	2.4	18.7	typ:122
-u56205190	Rice, white, cooked, glutinous					96.0	2.0	0.2	21.0	typ:130
+u56205190	Rice, white, cooked, glutinous	Xôi trắng (cơm nếp)	Nasi ketan putih	Arroz glutinoso cocido	Arroz glutinoso cozido	96.0	2.0	0.2	21.0	typ:130
 u56205205	Rice, wild, 100%, cooked					122.0	3.9	3.1	20.6	typ:123
 u56205210	Rice, wild, 100%, cooked, no added fat					100.0	4.0	0.3	21.2	typ:123
 u56205215	Rice, wild, 100%, cooked, fat added					122.0	3.9	3.1	20.6	typ:123
@@ -3025,7 +3025,7 @@ u58101940	Taco or tostada salad, meatless					163.0	5.3	7.4	19.3	typ:225|cup:122
 u58101945	Taco or tostada salad with meat and sour cream					181.0	6.9	10.4	15.1	typ:225|cup:122
 u58101950	Taco or tostada salad with chicken and sour cream					171.0	7.2	9.3	15.0	typ:225|cup:122
 u58101955	Taco or tostada salad, meatless with sour cream					167.0	5.0	8.7	17.6	typ:225|cup:122
-u58102000	Taco					246.0	15.3	13.6	15.6	typ:105|cup:120|large:160
+u58102000	Taco	Bánh taco	Taco	Taco	Taco mexicano	246.0	15.3	13.6	15.6	typ:105|cup:120|large:160
 u58102010	Taco, corn tortilla, beef, cheese					249.0	15.5	13.9	15.3	typ:105|cup:120|large:160
 u58102020	Taco, corn tortilla, beef, with beans, cheese					212.0	10.6	10.6	19.1	typ:105|cup:120|large:160
 u58102030	Taco, corn tortilla, pork, cheese					251.0	14.8	14.5	15.3	typ:105|cup:120|large:160
@@ -3045,7 +3045,7 @@ u58102220	Taco, meat, no cheese					243.0	15.2	13.2	15.9	typ:100|cup:120|large:1
 u58102230	Taco, meat, with beans, no cheese					205.0	10.1	9.7	20.0	typ:100|cup:120|large:150
 u58102240	Taco, with beans, no cheese					167.0	5.0	6.2	24.0	typ:100|cup:120|large:150
 u58102250	Taco, cheese only					275.0	12.2	13.4	27.8	typ:140|cup:120|large:140
-u58102300	Burrito					219.0	11.1	8.5	23.9	typ:220|cup:120|large:330
+u58102300	Burrito	Bánh burrito	Burrito	Burrito	Burrito	219.0	11.1	8.5	23.9	typ:220|cup:120|large:330
 u58102310	Burrito, beef, cheese					267.0	13.3	10.7	28.3	typ:190|cup:120|large:285
 u58102320	Burrito, beef, with rice, cheese					231.0	10.4	8.0	28.2	typ:220|cup:120|large:330
 u58102330	Burrito, beef, with beans, cheese					219.0	11.1	8.5	23.9	typ:220|cup:120|large:330
@@ -3081,7 +3081,7 @@ u58102810	Enchilada, beef					191.0	9.8	10.5	14.6	typ:150|cup:170
 u58102820	Enchilada, pork					192.0	9.5	10.7	14.6	typ:150|cup:170
 u58102830	Enchilada, chicken					178.0	10.0	9.0	14.6	typ:150|cup:170
 u58102840	Enchilada, no meat					165.0	6.4	8.2	17.3	typ:150|cup:170
-u58103100	Tamale					174.0	7.4	9.0	15.8	typ:140|cup:170
+u58103100	Tamale	Bánh tamale	Tamale	Tamal	Tamale (pamonha mexicana)	174.0	7.4	9.0	15.8	typ:140|cup:170
 u58103120	Tamale, beef					174.0	7.4	9.0	15.8	typ:140|cup:170
 u58103125	Tamale, pork					174.0	7.4	9.0	15.8	typ:140|cup:170
 u58103130	Tamale, chicken					174.0	7.4	9.0	15.8	typ:140|cup:170
@@ -3197,7 +3197,7 @@ u58107232	White pizza, cheese, with meat and vegetables, thin crust					272.0	12
 u58107234	White pizza, cheese, with meat and vegetables, thick crust					270.0	11.7	13.3	25.3	typ:310
 u58108000	Calzone, with cheese, meatless					389.0	17.6	22.5	29.5	typ:106
 u58108010	Calzone, with meat and cheese					343.0	14.8	17.7	31.3	typ:106
-u58108050	Pizza rolls					345.0	9.2	10.5	53.4	typ:85|cup:119
+u58108050	Pizza rolls	Bánh pizza cuộn	Pizza roll	Rollitos de pizza	Enroladinho de pizza	345.0	9.2	10.5	53.4	typ:85|cup:119
 u58109015	Pizza, cheese, whole wheat thin crust					267.0	11.8	12.4	28.6	typ:238
 u58109020	Pizza, cheese, whole wheat thick crust					265.0	11.4	10.4	33.0	typ:264
 u58109030	Pizza, with meat, whole wheat thin crust					289.0	13.1	16.4	23.6	typ:248
@@ -3235,7 +3235,7 @@ u58121610	Pierogi					195.0	5.3	6.1	29.6	typ:80|cup:80
 u58122210	Gnocchi, cheese					178.0	8.5	12.0	9.4	typ:70|cup:70
 u58122220	Gnocchi, potato					135.0	2.4	6.3	17.2	typ:188|cup:188|piece:26
 u58122320	Knish					345.0	10.5	19.7	31.9	typ:60
-u58123110	Bao bun					273.0	11.2	7.6	39.8	typ:100
+u58123110	Bao bun	Bánh bao nhân thịt heo	Bakpao isi daging babi	Pan bao relleno de cerdo	Pão bao recheado com carne de porco	273.0	11.2	7.6	39.8	typ:100
 u58123120	Bao bun, no meat					268.0	6.7	2.9	54.3	typ:100
 u58124210	Pastry, cheese-filled					274.0	9.9	19.2	15.4	typ:70
 u58124220	Pastry, egg and cheese filled					349.0	8.4	15.7	43.8	typ:100
@@ -3315,7 +3315,7 @@ u58136130	Lo mein, with shrimp					121.0	8.6	2.2	16.2	typ:200|cup:200
 u58136140	Lo mein, with pork					138.0	9.5	3.8	16.2	typ:200|cup:200
 u58136150	Lo mein, with beef					129.0	9.7	2.8	16.2	typ:200|cup:200
 u58136160	Lo mein, with chicken					130.0	9.2	3.1	16.1	typ:200|cup:200
-u58137210	Pad Thai					154.0	8.1	7.5	14.4	typ:200|cup:200
+u58137210	Pad Thai	Pad Thái (hủ tiếu xào Thái)	Pad Thai (kwetiau goreng Thailand)	Pad thai	Pad thai	154.0	8.1	7.5	14.4	typ:200|cup:200
 u58137220	Pad Thai, meatless					165.0	5.8	9.2	16.3	typ:200|cup:200
 u58137230	Pad Thai with chicken					154.0	8.1	7.5	14.4	typ:200|cup:200
 u58137240	Pad Thai with seafood					147.0	6.8	6.8	15.1	typ:200|cup:200
@@ -3463,14 +3463,14 @@ u58148550	Macaroni or pasta salad with meat					211.0	7.7	10.6	20.8	typ:136|cup:
 u58149110	Noodle pudding					209.0	5.9	7.4	31.0	typ:100|cup:200
 u58150100	Bibimbap, Korean					76.0	5.5	2.4	8.1	typ:121|cup:162
 u58150110	Rice, fried, meatless					174.0	3.8	3.2	32.5	typ:166|cup:166
-u58150310	Rice, fried					174.0	3.8	3.2	32.5	typ:198|cup:198
-u58150320	Rice, fried, with chicken					173.0	7.3	3.7	27.6	typ:198|cup:198
+u58150310	Rice, fried	Cơm chiên (cơm rang)	Nasi goreng	Arroz frito estilo oriental	Arroz frito oriental	174.0	3.8	3.2	32.5	typ:198|cup:198
+u58150320	Rice, fried, with chicken	Cơm chiên gà	Nasi goreng ayam	Arroz frito con pollo	Arroz frito com frango	173.0	7.3	3.7	27.6	typ:198|cup:198
 u58150330	Rice, fried, with pork					179.0	7.6	4.2	27.6	typ:198|cup:198
 u58150340	Rice, fried, with beef					178.0	7.9	4.1	27.6	typ:198|cup:198
 u58150510	Rice, fried, with shrimp					166.0	6.7	3.0	27.9	typ:198|cup:198
 u58150520	Dukboki or Tteokbokki, Korean					131.0	4.1	4.0	19.6	typ:187|cup:250
 u58150530	Adobo, with rice					181.0	17.7	7.9	8.9	typ:244|cup:244
-u58151100	Sushi					94.0	2.9	0.7	18.4	typ:180|cup:150|piece:30
+u58151100	Sushi	Sushi	Sushi	Sushi	Sushi	94.0	2.9	0.7	18.4	typ:180|cup:150|piece:30
 u58151170	Sushi roll, avocado					93.0	1.8	1.5	17.6	typ:180|cup:150|piece:30
 u58151180	Sushi roll, California					94.0	2.9	0.7	18.4	typ:180|cup:150|piece:30
 u58151190	Sushi roll, eel					116.0	6.0	3.0	15.3	typ:180|cup:150|piece:30
@@ -3655,7 +3655,7 @@ u58302080	Noodles with vegetables in tomato-based sauce, diet frozen meal					70
 u58304010	Spaghetti and meatballs dinner, frozen meal					113.0	5.6	3.4	15.1	typ:354
 u58304060	Spaghetti with meat sauce, diet frozen meal					113.0	5.6	3.4	15.1	typ:298
 u58310310	Pancakes and sausage, frozen meal					272.0	9.0	13.8	27.9	typ:170
-u58400000	Soup					49.0	3.5	1.3	6.1	typ:245|cup:245
+u58400000	Soup	Canh, súp	Sup	Sopa	Sopa	49.0	3.5	1.3	6.1	typ:245|cup:245
 u58400100	Soup, noodle					90.0	5.5	3.0	10.1	typ:245|cup:245
 u58400200	Soup, rice					51.0	3.5	1.1	6.8	typ:245|cup:245
 u58401010	Soup, barley					58.0	3.3	2.1	6.7	typ:245|cup:245
@@ -3664,14 +3664,14 @@ u58403040	Soup, chicken noodle					53.0	3.8	1.4	6.2	typ:245|cup:245
 u58403060	Soup, chicken, canned, reduced sodium					34.0	2.0	0.7	4.9	typ:245|cup:245
 u58404500	Soup, Matzo ball					73.0	3.1	2.0	10.7	typ:245|cup:245
 u58407030	Soup, ramen noodles, water added					66.0	1.5	2.6	9.0	typ:245|cup:245
-u58407034	Ramen bowl					127.0	7.1	4.6	13.9	typ:245|cup:245
+u58407034	Ramen bowl	Tô mì ramen	Semangkuk ramen	Tazón de ramen	Tigela de lámen	127.0	7.1	4.6	13.9	typ:245|cup:245
 u58407038	Ramen bowl with beef					137.0	6.8	5.2	15.4	typ:245|cup:245
 u58407042	Ramen bowl with chicken					126.0	7.0	3.9	15.4	typ:245|cup:245
 u58407046	Ramen bowl with fish					112.0	5.8	2.9	15.4	typ:245|cup:245
 u58407052	Ramen bowl, vegetarian					108.0	4.0	3.3	15.6	typ:245|cup:245
 u58407056	Ramen bowl with meat and egg					127.0	7.1	4.6	13.9	typ:245|cup:245
 u58407060	Ramen bowl, vegetarian with egg					112.0	4.8	4.0	14.1	typ:245|cup:245
-u58408010	Soup, wonton					33.0	2.4	1.3	3.0	typ:245|cup:245
+u58408010	Soup, wonton	Súp hoành thánh	Sup pangsit	Sopa wantán	Sopa de wonton	33.0	2.4	1.3	3.0	typ:245|cup:245
 u58421020	Soup, sopa de fideo aguada					95.0	2.5	3.3	13.7	typ:245|cup:245
 u58421080	Soup, tortilla					102.0	4.2	4.2	12.6	typ:245|cup:245
 u59003000	Meat substitute, cereal- and vegetable protein-based, fried					359.0	12.8	7.2	61.3	typ:73
@@ -3682,7 +3682,7 @@ u61110010	Kumquat, raw					71.0	1.9	0.9	15.9	typ:19|cup:185
 u61113010	Lemon, raw					29.0	1.1	0.3	9.3	typ:15|cup:200
 u61113500	Lemon pie filling					354.0	4.7	6.9	68.9	typ:130|cup:260
 u61116010	Lime, raw					30.0	0.7	0.2	10.5	typ:15|cup:200
-u61119010	Orange, raw					50.0	0.9	0.1	11.8	typ:154|cup:180
+u61119010	Orange, raw	Cam	Jeruk	Naranja	Laranja	50.0	0.9	0.1	11.8	typ:154|cup:180
 u61122300	Orange, canned					46.0	0.6	0.0	11.8	typ:125|cup:250
 u61122320	Orange, canned, juice pack					37.0	0.6	0.0	9.6	typ:120|cup:245
 u61122330	Orange, canned, in syrup					55.0	0.6	0.0	14.1	typ:125|cup:250
@@ -3697,7 +3697,7 @@ u61204200	Lemon juice, 100%, canned or bottled					17.0	0.5	0.1	5.6	typ:8
 u61207000	Lime juice, 100%					25.0	0.4	0.1	8.4	typ:8
 u61207010	Lime juice, 100%, freshly squeezed					25.0	0.4	0.1	8.4	typ:8
 u61207200	Lime juice, 100%, canned or bottled					21.0	0.3	0.2	6.7	typ:8
-u61210000	Orange juice, 100%					47.0	0.8	0.3	10.2	typ:248
+u61210000	Orange juice, 100%	Nước cam nguyên chất	Jus jeruk murni	Jugo de naranja natural	Suco de laranja integral	47.0	0.8	0.3	10.2	typ:248
 u61210010	Orange juice, 100%, freshly squeezed					47.0	0.8	0.4	10.0	typ:248
 u61210220	Orange juice, 100%, canned, bottled or in a carton					47.0	0.8	0.3	10.2	typ:248
 u61210250	Orange juice, 100%, with calcium added, canned, bottled or in a carton					47.0	0.8	0.3	10.2	typ:248
@@ -3726,7 +3726,7 @@ u62122100	Prune, dried					240.0	2.2	0.4	63.9	typ:40|cup:160
 u62125100	Raisins					299.0	3.3	0.3	79.3	typ:40|cup:160
 u63100100	Fruit					68.0	0.7	0.2	16.2	typ:75|cup:150
 u63100110	Fruit, pickled					63.0	0.6	0.2	15.3	cup:240
-u63101000	Apple, raw					61.0	0.2	0.1	14.8	typ:200|cup:125|small:165|medium:200|large:242|slice:25
+u63101000	Apple, raw	Táo	Apel	Manzana	Maçã	61.0	0.2	0.1	14.8	typ:200|cup:125|small:165|medium:200|large:242|slice:25
 u63101110	Applesauce, regular					75.0	0.3	0.2	18.0	typ:125|cup:250
 u63101120	Applesauce, unsweetened					52.0	0.3	0.2	12.3	typ:120|cup:245
 u63101150	Applesauce, flavored					75.0	0.3	0.2	18.0	typ:125|cup:250
@@ -3734,8 +3734,8 @@ u63101210	Apple pie filling					100.0	0.1	0.1	26.1	typ:130|cup:260
 u63101310	Apple, baked					113.0	0.3	3.1	22.7	typ:210|cup:190
 u63103010	Apricot, raw					48.0	1.4	0.4	11.1	typ:35|cup:155
 u63103110	Apricot, canned					57.0	0.7	0.2	13.8	typ:125|cup:250
-u63105010	Avocado, raw					160.0	2.0	14.7	8.5	typ:30|cup:150|slice:15
-u63107010	Banana, raw					97.0	0.7	0.3	22.7	typ:126|cup:150|slice:6
+u63105010	Avocado, raw	Quả bơ (trái bơ)	Alpukat	Aguacate (palta)	Abacate	160.0	2.0	14.7	8.5	typ:30|cup:150|slice:15
+u63107010	Banana, raw	Chuối	Pisang	Plátano (banana)	Banana	97.0	0.7	0.3	22.7	typ:126|cup:150|slice:6
 u63107410	Banana, baked					161.0	0.8	3.2	32.4	typ:140|cup:140
 u63109010	Cantaloupe, raw					38.0	0.8	0.2	8.2	typ:78|cup:155
 u63109015	Melon, frozen					35.0	0.7	0.2	8.3	typ:75|cup:150
@@ -3748,30 +3748,30 @@ u63115200	Cherries, frozen					71.0	1.0	0.2	16.2	typ:75|cup:150
 u63116010	Dragon fruit					68.0	0.7	0.2	16.2	typ:75|cup:180|slice:7
 u63119010	Fig, raw					74.0	0.8	0.3	19.2	typ:50
 u63119110	Fig, canned					76.0	0.6	0.2	19.4	typ:125|cup:250
-u63123000	Grapes, raw					83.0	0.9	0.2	19.4	typ:75|cup:150
-u63125010	Guava, raw					68.0	2.5	0.9	14.3	typ:55|cup:165|slice:15
+u63123000	Grapes, raw	Nho	Anggur	Uvas	Uva	83.0	0.9	0.2	19.4	typ:75|cup:150
+u63125010	Guava, raw	Ổi	Jambu biji	Guayaba	Goiaba	68.0	2.5	0.9	14.3	typ:55|cup:165|slice:15
 u63126500	Kiwi fruit, raw					64.0	1.1	0.4	14.0	typ:75|cup:180|slice:7
-u63126510	Lychee					66.0	0.8	0.4	16.5	typ:95|cup:190
+u63126510	Lychee	Vải thiều	Leci	Lichi	Lichia	66.0	0.8	0.4	16.5	typ:95|cup:190
 u63127010	Honeydew melon, raw					36.0	0.5	0.1	9.1	typ:78|cup:155
-u63129010	Mango, raw					60.0	0.8	0.4	15.0	typ:83|cup:165
+u63129010	Mango, raw	Xoài	Mangga	Mango	Manga	60.0	0.8	0.4	15.0	typ:83|cup:165
 u63129030	Mango, canned					65.0	0.6	0.3	16.2	typ:125|cup:250
 u63129050	Mango, frozen					60.0	0.8	0.4	15.0	typ:75|cup:150
 u63131010	Nectarine, raw					43.0	1.1	0.3	9.2	typ:140|cup:155
-u63133010	Papaya, raw					43.0	0.5	0.3	10.8	typ:83|cup:165
+u63133010	Papaya, raw	Đu đủ chín	Pepaya	Papaya	Mamão	43.0	0.5	0.3	10.8	typ:83|cup:165
 u63133100	Papaya, canned					52.0	0.3	0.2	13.1	typ:125|cup:250
 u63134010	Passion fruit, raw					97.0	2.2	0.7	23.4	typ:118|cup:236
-u63135010	Peach, raw					46.0	0.9	0.3	10.1	typ:150|cup:155
+u63135010	Peach, raw	Đào	Persik	Durazno (melocotón)	Pêssego	46.0	0.9	0.3	10.1	typ:150|cup:155
 u63135110	Peach, canned					48.0	0.4	0.1	11.9	typ:125|cup:250
 u63135140	Peach, canned, in syrup					54.0	0.4	0.1	13.6	typ:125|cup:250
 u63135170	Peach, canned, juice pack					41.0	0.5	0.1	10.3	typ:120|cup:245
 u63135620	Peach, frozen					46.0	0.9	0.3	10.1	typ:75|cup:150
-u63137010	Pear, raw					59.0	0.4	0.1	15.2	typ:180|cup:125
+u63137010	Pear, raw	Lê	Pir	Pera	Pera	59.0	0.4	0.1	15.2	typ:180|cup:125
 u63137050	Pear, Asian, raw					42.0	0.5	0.2	10.7	typ:275|cup:125
 u63137110	Pear, canned					52.0	0.2	0.1	13.5	typ:125|cup:250
 u63137140	Pear, canned, in syrup					59.0	0.2	0.1	15.2	typ:125|cup:250
 u63137170	Pear, canned, juice pack					45.0	0.2	0.1	11.8	typ:120|cup:245
 u63139010	Persimmon, raw					70.0	0.6	0.2	18.6	typ:170|slice:20
-u63141010	Pineapple, raw					60.0	0.5	0.2	14.1	typ:83|cup:165|slice:56
+u63141010	Pineapple, raw	Thơm (dứa, khóm)	Nanas	Piña	Abacaxi	60.0	0.5	0.2	14.1	typ:83|cup:165|slice:56
 u63141110	Pineapple, canned					55.0	0.4	0.1	13.9	typ:125|cup:250
 u63141140	Pineapple, canned, in syrup					62.0	0.4	0.1	15.6	typ:125|cup:250
 u63141170	Pineapple, canned, juice pack					48.0	0.4	0.1	12.2	typ:120|cup:245
@@ -3781,7 +3781,7 @@ u63143110	Plum, canned					55.0	0.5	0.2	13.5	typ:125|cup:250
 u63145010	Pomegranate, raw					83.0	1.7	1.2	18.7	typ:88|cup:175
 u63147110	Rhubarb					73.0	0.8	0.2	17.4	typ:120|cup:240
 u63148750	Tamarind					239.0	2.8	0.6	62.5	typ:2
-u63149010	Watermelon, raw					30.0	0.6	0.1	7.5	typ:78|cup:155
+u63149010	Watermelon, raw	Dưa hấu	Semangka	Sandía	Melancia	30.0	0.6	0.1	7.5	typ:78|cup:155
 u63200100	Berries					44.0	0.7	0.3	9.9	typ:75|cup:150
 u63200110	Berries, frozen					52.0	0.8	0.3	12.5	typ:75|cup:150
 u63201010	Blackberries, raw					43.0	1.4	0.5	9.6	typ:75|cup:150
@@ -3794,7 +3794,7 @@ u63207010	Cranberries, raw					46.0	0.5	0.1	12.0	typ:50|cup:100
 u63207110	Cranberry sauce					159.0	0.9	0.1	40.4	typ:70|cup:280|slice:50
 u63219000	Raspberries, raw					57.0	1.0	0.2	12.9	typ:75|cup:150
 u63219610	Raspberries, frozen					57.0	1.0	0.2	12.9	typ:75|cup:150
-u63223020	Strawberries, raw					36.0	0.6	0.2	8.0	typ:75|cup:150
+u63223020	Strawberries, raw	Dâu tây	Stroberi	Fresas (frutillas)	Morango	36.0	0.6	0.2	8.0	typ:75|cup:150
 u63223110	Strawberries, canned					92.0	0.6	0.3	23.5	typ:125|cup:250
 u63223610	Strawberries, frozen					35.0	0.4	0.1	9.1	typ:75|cup:150
 u63301010	Ambrosia					75.0	0.8	1.0	16.4	typ:97|cup:193
@@ -3864,12 +3864,12 @@ u64215010	Pear nectar					60.0	0.1	0.0	15.8	typ:248
 u64221010	Soursop, nectar					59.0	0.1	0.2	14.9	typ:248
 u64401000	Vinegar					21.0	0.0	0.0	0.9	typ:30|tbsp:15
 u71000100	Potato					126.0	1.9	4.3	20.4	typ:170|cup:160
-u71100100	Potato, baked					93.0	1.9	0.1	21.4	typ:285|cup:130|small:230|medium:285|large:400
+u71100100	Potato, baked	Khoai tây nướng	Kentang panggang	Papa al horno	Batata assada	93.0	1.9	0.1	21.4	typ:285|cup:130|small:230|medium:285|large:400
 u71101000	Potato, baked, peel not eaten					93.0	1.9	0.1	21.4	typ:285|cup:130|small:230|medium:285|large:400
 u71102980	Potato, boiled					126.0	1.9	4.3	20.4	typ:170|cup:160|small:130|medium:170|large:300
 u71102990	Potato, boiled, ready-to-heat					126.0	1.9	4.3	20.4	typ:170|cup:160|small:130|medium:170|large:300
 u71103000	Potato, boiled, from fresh, peel not eaten					126.0	1.9	4.3	20.4	typ:170|cup:160|small:130|medium:170|large:300
-u71103010	Potato, boiled, from fresh, peel not eaten, no added fat					93.0	1.9	0.1	21.5	typ:170|cup:160|small:130|medium:170|large:300
+u71103010	Potato, boiled, from fresh, peel not eaten, no added fat	Khoai tây luộc	Kentang rebus	Papa cocida	Batata cozida	93.0	1.9	0.1	21.5	typ:170|cup:160|small:130|medium:170|large:300
 u71103020	Potato, boiled, from fresh, peel not eaten, fat added					126.0	1.9	4.3	20.4	typ:170|cup:160|small:130|medium:170|large:300
 u71103030	Potato, boiled, from fresh, peel not eaten, made with oil					131.0	1.9	4.8	20.4	typ:170|cup:160|small:130|medium:170|large:300
 u71103040	Potato, boiled, from fresh, peel not eaten, made with butter					123.0	1.9	4.0	20.4	typ:170|cup:160|small:130|medium:170|large:300
@@ -3902,7 +3902,7 @@ u71106010	Potato only from Puerto Rican mixed dishes, gravy and other components
 u71106020	Potato from Puerto Rican style stuffed pot roast, with gravy					74.0	2.5	0.9	14.4	typ:100|cup:200|small:103|medium:137|large:206
 u71106050	Potato from Puerto Rican beef stew, with gravy					74.0	2.5	0.9	14.4	typ:116|cup:232|small:122|medium:160|large:238
 u71106070	Potato from Puerto Rican chicken fricassee, with sauce					72.0	1.3	1.0	14.6	typ:120|cup:240|small:123|medium:163|large:247
-u71200010	Potato chips					532.0	6.4	34.0	53.8	typ:28|cup:25
+u71200010	Potato chips	Snack khoai tây lát	Keripik kentang	Papas fritas de bolsa (chips)	Batata chips de pacote	532.0	6.4	34.0	53.8	typ:28|cup:25
 u71200100	Potato chips, plain					532.0	6.4	34.0	53.8	typ:28|cup:25
 u71200110	Potato chips, barbecue flavored					487.0	6.5	31.1	55.9	typ:28|cup:25
 u71200120	Potato chips, sour cream and onion flavored					487.0	6.5	31.1	55.9	typ:28|cup:25
@@ -3937,7 +3937,7 @@ u71305050	Potato, scalloped, from dry mix					169.0	6.9	9.8	13.5	typ:125|cup:250
 u71305060	Potato, scalloped, from dry mix, with meat					167.0	7.3	9.6	13.1	typ:125|cup:250
 u71305070	Potato, scalloped, ready-to-heat					178.0	6.8	11.0	13.3	typ:125|cup:250
 u71305080	Potato, scalloped, ready-to-heat, with meat					183.0	7.1	11.6	12.7	typ:125|cup:250
-u71400990	Potato, french fries					225.0	2.5	14.1	23.2	typ:110|cup:60
+u71400990	Potato, french fries	Khoai tây chiên	Kentang goreng	Papas fritas	Batata frita	225.0	2.5	14.1	23.2	typ:110|cup:60
 u71401010	Potato, french fries, from fresh, fried					198.0	1.9	13.1	18.5	typ:110|cup:60
 u71401015	Potato, french fries, from fresh, baked					166.0	2.0	9.2	19.3	typ:110|cup:60
 u71401020	Potato, french fries, from frozen, baked					158.0	2.8	5.5	25.6	typ:110|cup:60
@@ -3972,7 +3972,7 @@ u71410000	Potato skins without topping					151.0	2.1	7.5	19.5	typ:88
 u71410500	Potato skins, with cheese					199.0	6.1	12.4	16.3	typ:113
 u71411000	Potato skins, with cheese and bacon					215.0	7.6	13.7	15.5	typ:113
 u71411100	Potato skins					199.0	6.1	12.4	16.3	typ:88
-u71501000	Potato, mashed					114.0	2.1	4.1	17.6	typ:125|cup:250
+u71501000	Potato, mashed	Khoai tây nghiền	Kentang tumbuk	Puré de papa	Purê de batata	114.0	2.1	4.1	17.6	typ:125|cup:250
 u71501005	Potato, mashed, from fast food					89.0	1.6	2.8	14.7	typ:125|cup:250
 u71501006	Potato, mashed, from fast food, with gravy					81.0	1.5	2.8	12.8	typ:125|cup:250
 u71501007	Potato, mashed, ready-to-heat					106.0	2.0	5.0	13.3	typ:125|cup:250
@@ -4043,10 +4043,10 @@ u71905000	Plantain, raw					122.0	1.3	0.3	31.9	typ:180
 u71905008	Plantain, cooked, fat added					141.0	1.3	2.9	30.9	typ:85|cup:170|slice:25
 u71905100	Plantain, cooked with butter or margarine					138.0	1.3	2.5	30.9	typ:85|cup:170|slice:25
 u71905410	Plantain chips					531.0	2.3	29.6	63.8	typ:38|cup:38
-u71930120	Cassava, cooked					191.0	1.4	3.0	39.6	typ:80|cup:160
+u71930120	Cassava, cooked	Khoai mì (sắn) nấu có dầu mỡ	Singkong rebus dengan minyak	Yuca cocida con grasa	Mandioca cozida com gordura	191.0	1.4	3.0	39.6	typ:80|cup:160
 u71930190	Yuca fries					269.0	1.2	13.9	34.7	typ:70|cup:140
 u71930200	Casabe, cassava bread					299.0	2.5	0.5	71.2	typ:100
-u71962040	Taro, cooked					141.0	1.6	3.0	27.6	typ:80|cup:160
+u71962040	Taro, cooked	Khoai môn nấu có dầu mỡ	Talas rebus dengan minyak	Taro cocido con grasa (malanga)	Taro cozido com gordura	141.0	1.6	3.0	27.6	typ:80|cup:160
 u71970200	Fufu					166.0	1.5	3.0	33.6	typ:120
 u71980200	Taro chips					498.0	2.3	24.9	68.1	typ:28
 u72101100	Beet greens, raw					22.0	2.2	0.1	4.3	typ:19|cup:38
@@ -4094,7 +4094,7 @@ u72122222	Mustard greens, frozen, cooked, fat added					41.0	2.2	2.8	3.0	typ:85|
 u72123020	Poke greens, cooked					42.0	2.2	2.9	3.0	typ:75|cup:150
 u72124100	Radicchio, raw					23.0	1.4	0.3	4.5	typ:20|cup:40
 u72125100	Spinach, raw					27.0	2.9	0.6	2.4	typ:13|cup:25
-u72125211	Spinach, fresh, cooked, no added fat					33.0	3.4	0.7	3.1	typ:90|cup:180
+u72125211	Spinach, fresh, cooked, no added fat	Cải bó xôi nấu chín	Bayam matang	Espinaca cocida	Espinafre cozido	33.0	3.4	0.7	3.1	typ:90|cup:180
 u72125212	Spinach, frozen, cooked, no added fat					34.0	4.0	0.9	4.8	typ:108|cup:215
 u72125213	Spinach, canned, cooked, no added fat					23.0	2.8	0.5	3.4	typ:108|cup:215
 u72125217	Spinach, fresh, cooked with oil					63.0	3.3	4.1	3.0	typ:93|cup:185
@@ -4124,7 +4124,7 @@ u72132201	Bitter melon, horseradish, jute, or radish leaves, cooked					56.0	3.5
 u72133201	Sweet potato, squash, pumpkin, chrysanthemum, or bean leaves, cooked					57.0	2.1	2.9	7.2	typ:35|cup:69
 u72201100	Broccoli, raw					39.0	2.6	0.3	6.3	typ:45|cup:90|piece:10
 u72201190	Broccoli, cooked, from restaurant					77.0	2.5	4.7	6.2	typ:80|cup:160|piece:10
-u72201211	Broccoli, fresh, cooked, no added fat					41.0	2.7	0.3	6.5	typ:78|cup:155|piece:10
+u72201211	Broccoli, fresh, cooked, no added fat	Bông cải xanh nấu chín	Brokoli matang	Brócoli cocido	Brócolis cozido	41.0	2.7	0.3	6.5	typ:78|cup:155|piece:10
 u72201212	Broccoli, frozen, cooked, no added fat					28.0	3.1	0.1	5.3	typ:93|cup:185|piece:10
 u72201220	Broccoli, cooked					63.0	2.6	3.0	6.3	typ:80|cup:160|piece:10
 u72201221	Broccoli, fresh, cooked, fat added					63.0	2.6	3.0	6.3	typ:80|cup:160|piece:10
@@ -4139,11 +4139,11 @@ u72202030	Fried broccoli					223.0	4.3	12.9	22.4	typ:43|cup:85
 u72203000	Broccoli, chinese, raw					26.0	1.2	0.8	4.7	typ:18|cup:36
 u72203070	Broccoli, Chinese, cooked					50.0	1.2	3.4	4.7	typ:44|cup:88
 u72302100	Soup, broccoli cheese					82.0	4.3	4.5	6.1	typ:255|cup:255
-u73101010	Carrots, raw					44.0	0.9	0.2	9.7	typ:60|cup:120
+u73101010	Carrots, raw	Cà rốt sống	Wortel mentah	Zanahoria cruda	Cenoura crua	44.0	0.9	0.2	9.7	typ:60|cup:120
 u73101110	Carrots, raw, salad					212.0	1.3	15.7	17.6	typ:88|cup:175
 u73101210	Carrots, raw, salad with apples					181.0	0.8	16.0	8.6	typ:86|cup:171
 u73102190	Carrots, cooked, from restaurant					86.0	0.9	4.7	10.2	typ:80|cup:160
-u73102211	Carrots, fresh, cooked, no added fat					50.0	1.0	0.4	10.7	typ:78|cup:155
+u73102211	Carrots, fresh, cooked, no added fat	Cà rốt nấu chín	Wortel matang	Zanahoria cocida	Cenoura cozida	50.0	1.0	0.4	10.7	typ:78|cup:155
 u73102212	Carrots, frozen, cooked, no added fat					39.0	0.8	0.5	7.9	typ:78|cup:155
 u73102213	Carrots, canned, cooked, no added fat					25.0	0.6	0.2	5.5	typ:78|cup:155
 u73102217	Carrots, fresh, cooked with oil					76.0	0.9	3.4	10.4	typ:80|cup:160
@@ -4171,7 +4171,7 @@ u73111221	Peas and carrots, fresh, cooked, fat added					89.0	3.2	3.0	12.5	typ:8
 u73111222	Peas and carrots, frozen, cooked, fat added					80.0	2.9	2.9	10.7	typ:83|cup:165
 u73111223	Peas and carrots, canned, cooked, fat added					68.0	2.5	3.0	8.2	typ:83|cup:165
 u73201013	Pumpkin, canned, cooked					56.0	1.1	2.8	7.9	typ:123|cup:245
-u73201020	Pumpkin, cooked					52.0	1.1	2.8	6.8	typ:115|cup:230
+u73201020	Pumpkin, cooked	Bí đỏ (bí ngô) nấu có dầu mỡ	Labu kuning matang dengan minyak	Calabaza cocida con grasa	Abóbora cozida com gordura	52.0	1.1	2.8	6.8	typ:115|cup:230
 u73302010	Winter squash, raw					26.0	1.0	0.1	6.5	typ:70|cup:140
 u73303010	Winter squash, cooked, no added fat					37.0	0.9	0.3	8.8	typ:113|cup:225
 u73303020	Winter squash, cooked, fat added					59.0	0.9	2.9	8.6	typ:115|cup:230
@@ -4181,7 +4181,7 @@ u73403000	Sweet potato, baked					115.0	1.6	4.5	17.1	typ:100|small:80|medium:150
 u73403010	Sweet potato, baked, no added fat					82.0	1.6	0.4	18.0	typ:100|small:80|medium:150|large:235
 u73403020	Sweet potato, baked, fat added					115.0	1.6	4.5	17.1	typ:100|small:80|medium:150|large:235
 u73405000	Sweet potato, boiled					115.0	1.6	4.5	17.1	typ:100|small:80|medium:150|large:235
-u73405010	Sweet potato, boiled, no added fat					82.0	1.6	0.4	18.0	typ:100|small:80|medium:150|large:235
+u73405010	Sweet potato, boiled, no added fat	Khoai lang luộc	Ubi jalar rebus	Camote cocido (batata dulce)	Batata-doce cozida	82.0	1.6	0.4	18.0	typ:100|small:80|medium:150|large:235
 u73405020	Sweet potato, boiled, fat added					115.0	1.6	4.5	17.1	typ:100|small:80|medium:150|large:235
 u73406000	Sweet potato, candied					187.0	1.2	3.5	37.7	typ:100|cup:250|piece:45
 u73407000	Sweet potato, canned					124.0	1.6	4.3	20.1	typ:100
@@ -4198,7 +4198,7 @@ u73420020	Sweet potato tots					191.0	2.3	9.3	37.3	typ:65|cup:130|piece:8
 u73420100	Sweet potato tots, fast food / restaurant					240.0	2.1	15.6	34.9	typ:65|cup:130|piece:8
 u73420200	Sweet potato tots, school					192.0	2.3	9.4	37.5	typ:65|cup:130|piece:8
 u73502000	Soup, pumpkin					72.0	1.1	4.7	6.9	typ:245|cup:245
-u74101000	Tomatoes, raw					20.0	0.8	0.3	4.0	typ:90|cup:180|slice:20
+u74101000	Tomatoes, raw	Cà chua sống	Tomat mentah	Tomate crudo	Tomate cru	20.0	0.8	0.3	4.0	typ:90|cup:180|slice:20
 u74201000	Tomatoes, cooked					50.0	1.1	3.4	4.7	typ:120|cup:240
 u74201001	Tomatoes, fresh, cooked					50.0	1.1	3.4	4.7	typ:120|cup:240
 u74201003	Tomatoes, canned, cooked					43.0	0.8	3.0	3.2	typ:120|cup:240
@@ -4212,7 +4212,7 @@ u74301150	Tomato juice, 100%, low sodium					23.0	0.9	0.3	4.3	typ:248
 u74302000	Tomato juice cocktail					22.0	0.9	0.3	3.9	typ:248
 u74303000	Tomato and vegetable juice, 100%					22.0	0.9	0.3	3.9	typ:248
 u74303100	Tomato and vegetable juice, 100%, low sodium					22.0	0.6	0.1	4.6	typ:248
-u74401010	Ketchup					109.0	1.1	0.3	27.1	typ:17|cup:272|tbsp:17
+u74401010	Ketchup	Tương cà	Saus tomat	Cátsup (kétchup)	Ketchup	109.0	1.1	0.3	27.1	typ:17|cup:272|tbsp:17
 u74401110	Ketchup, reduced sodium					101.0	1.0	0.1	27.4	typ:17|cup:272|tbsp:17
 u74402010	Tomato chili sauce					92.0	2.5	0.3	19.8	typ:17|tbsp:17
 u74402100	Salsa					34.0	1.4	0.2	6.7	typ:32|cup:256|tbsp:16
@@ -4247,7 +4247,7 @@ u75100300	Sprouts					30.0	3.0	0.2	5.9	typ:28|cup:56
 u75100500	Alfalfa sprouts, raw					23.0	4.0	0.7	2.1	typ:17|cup:33
 u75100750	Artichoke					53.0	2.9	0.3	11.9	typ:75|cup:150
 u75100800	Asparagus, raw					20.0	2.2	0.1	3.9	typ:68|cup:135|piece:4
-u75101000	Bean sprouts, raw					30.0	3.0	0.2	5.9	typ:45|cup:90
+u75101000	Bean sprouts, raw	Giá đỗ sống	Taoge mentah	Brotes de frijol crudos	Broto de feijão cru	30.0	3.0	0.2	5.9	typ:45|cup:90
 u75101800	Green beans, raw					40.0	2.0	0.3	7.4	typ:55|cup:100
 u75102500	Beets, raw					43.0	1.6	0.2	9.6	typ:68|cup:135
 u75102600	Broccoflower, raw					31.0	3.0	0.3	6.1	typ:32|cup:64
@@ -4263,18 +4263,18 @@ u75109400	Basil, raw					23.0	3.1	0.6	2.6	typ:3|cup:24|tbsp:3
 u75109500	Chives, raw					30.0	3.3	0.7	4.3	typ:3|tbsp:3
 u75109550	Cilantro, raw					23.0	2.1	0.5	3.7	typ:1|cup:16
 u75109600	Corn, raw					86.0	3.3	1.4	18.7	typ:75|cup:150
-u75111000	Cucumber, raw					16.0	0.6	0.2	3.0	typ:60|cup:120
+u75111000	Cucumber, raw	Dưa leo (dưa chuột)	Mentimun	Pepino	Pepino	16.0	0.6	0.2	3.0	typ:60|cup:120
 u75111200	Eggplant, raw					25.0	1.0	0.2	5.9	typ:40|cup:80
 u75111500	Garlic, raw					143.0	6.6	0.4	28.2	typ:5|cup:135|tsp:5
 u75111800	Jicama, raw					38.0	0.7	0.1	8.8	typ:65|cup:130|slice:6
 u75112000	Kohlrabi, raw					27.0	1.7	0.1	6.2	typ:68|cup:135|slice:15
-u75113000	Lettuce, raw					20.0	0.9	0.1	3.7	typ:18|cup:35
+u75113000	Lettuce, raw	Xà lách	Selada	Lechuga	Alface	20.0	0.9	0.1	3.7	typ:18|cup:35
 u75113060	Lettuce, Boston, raw					18.0	0.9	0.1	3.3	typ:13|cup:25
 u75113080	Lettuce, arugula, raw					25.0	2.6	0.7	3.6	typ:10|cup:20
 u75114000	Mixed salad greens, raw					21.0	1.3	0.2	3.4	typ:18|cup:35
-u75115000	Mushrooms, raw					31.0	2.9	0.3	4.1	typ:35|cup:70
+u75115000	Mushrooms, raw	Nấm sống	Jamur mentah	Champiñones crudos (hongos)	Cogumelos crus	31.0	2.9	0.3	4.1	typ:35|cup:70
 u75117010	Onions, green, raw					32.0	1.8	0.2	7.3	typ:15|cup:100
-u75117020	Onions, raw					38.0	0.9	0.1	8.5	typ:15|cup:160|slice:15
+u75117020	Onions, raw	Hành tây sống	Bawang bombai mentah	Cebolla cruda	Cebola crua	38.0	0.9	0.1	8.5	typ:15|cup:160|slice:15
 u75119000	Parsley, raw					36.0	3.0	0.8	6.3	typ:4|cup:60
 u75120000	Green peas, raw					81.0	5.4	0.4	14.4	typ:73|cup:145
 u75121000	Peppers, hot, raw					34.0	1.4	0.4	7.7	typ:15|cup:150|piece:5|slice:5
@@ -4331,7 +4331,7 @@ u75204012	Lima beans, from frozen, no added fat					103.0	6.0	0.3	19.3	typ:90|cu
 u75204022	Lima beans, from frozen, fat added					123.0	5.9	2.9	18.7	typ:92|cup:185
 u75204023	Lima beans, from canned					122.0	5.9	2.9	18.6	typ:92|cup:185
 u75205005	Green beans, cooked, from restaurant					78.0	2.0	4.6	7.3	typ:73|cup:145
-u75205021	Green beans, fresh, cooked, no added fat					42.0	2.0	0.3	7.7	typ:70|cup:140
+u75205021	Green beans, fresh, cooked, no added fat	Đậu que nấu chín	Buncis matang	Ejotes cocidos (judías verdes)	Vagem cozida	42.0	2.0	0.3	7.7	typ:70|cup:140
 u75205022	Green beans, frozen, cooked, no added fat					28.0	1.5	0.2	6.4	typ:70|cup:140
 u75205023	Green beans, canned, cooked, no added fat					24.0	1.0	0.4	4.1	typ:70|cup:140
 u75205030	Green beans, cooked					55.0	1.5	2.9	5.7	typ:73|cup:145
@@ -4389,7 +4389,7 @@ u75215020	Celery, cooked					42.0	0.5	2.9	3.5	typ:78|cup:155
 u75215120	Fennel bulb, cooked					62.0	1.4	3.2	8.3	typ:78
 u75215511	Christophine, cooked					44.0	0.9	2.9	4.7	typ:83|cup:165
 u75215990	Corn, cooked, from restaurant					119.0	3.1	5.4	17.7	typ:85|cup:170
-u75216111	Corn, fresh, cooked, no added fat					86.0	3.3	1.4	18.6	typ:83|cup:165
+u75216111	Corn, fresh, cooked, no added fat	Bắp (ngô) luộc	Jagung rebus	Maíz cocido (elote)	Milho cozido	86.0	3.3	1.4	18.6	typ:83|cup:165
 u75216112	Corn, frozen, cooked, no added fat					81.0	2.5	0.7	19.2	typ:83|cup:165
 u75216113	Corn, canned, cooked, no added fat					67.0	2.3	1.2	14.3	typ:83|cup:165
 u75216120	Corn, cooked					88.0	2.2	3.7	13.9	typ:85|cup:170
@@ -4592,7 +4592,7 @@ u75611010	Soup, cream of vegetable					78.0	1.4	4.7	7.8	typ:255|cup:255
 u75647000	Soup, seaweed					37.0	3.7	1.9	1.5	typ:245|cup:245
 u75649010	Soup, vegetable, canned					38.0	1.1	0.4	7.6	typ:245|cup:245
 u75649040	Soup, vegetable, canned, reduced sodium					38.0	1.1	0.4	7.6	typ:245|cup:245
-u75649110	Soup, vegetable					27.0	0.8	0.5	5.1	typ:245|cup:245
+u75649110	Soup, vegetable	Canh rau củ	Sup sayur	Sopa de verduras	Sopa de legumes	27.0	0.8	0.5	5.1	typ:245|cup:245
 u75651000	Soup, minestrone					40.0	1.7	0.5	7.3	typ:245|cup:245
 u75652010	Soup, beef					47.0	3.3	2.0	4.0	typ:245|cup:245
 u75656060	Soup, vegetable, with meat					44.0	3.4	1.6	4.0	typ:245|cup:245
@@ -4612,7 +4612,7 @@ u78101120	Fruit and vegetable smoothie, bottled					53.0	0.6	0.3	12.5	typ:248|cu
 u78101125	Fruit and vegetable smoothie, no dairy					63.0	1.1	0.4	13.8	typ:324|cup:216|floz:27|small:540|medium:864|large:1080
 u78101130	Vegetable smoothie					89.0	2.8	6.6	5.8	typ:324|cup:216|floz:27|small:540|medium:864|large:1080
 u81100000	Table fat					677.0	0.6	75.3	0.4	typ:14|cup:224|tbsp:14
-u81100500	Butter					743.0	0.8	82.2	0.1	typ:14|cup:224|tbsp:14
+u81100500	Butter	Bơ	Mentega	Mantequilla	Manteiga	743.0	0.8	82.2	0.1	typ:14|cup:224|tbsp:14
 u81101000	Butter, stick					743.0	0.8	82.2	0.1	typ:14|cup:224|tbsp:14
 u81101010	Butter, tub					731.0	0.5	78.3	0.0	typ:14|cup:224|tbsp:14
 u81101520	Butter, light					499.0	3.3	55.1	0.0	typ:14|cup:224|tbsp:14
@@ -4638,13 +4638,13 @@ u81308100	Fry sauce					535.0	1.0	56.2	7.3	typ:15|tbsp:15
 u81308200	Sauce					109.0	1.6	5.7	12.7	typ:60|cup:240|tbsp:15
 u81312100	Curry sauce					95.0	1.4	8.2	5.0	typ:32|tbsp:16
 u81322000	Honey butter					485.0	0.5	33.9	48.5	typ:14|cup:224|tbsp:14
-u82101000	Vegetable oil					900.0	0.0	100.0	0.0	typ:14|cup:224|tbsp:14
+u82101000	Vegetable oil	Dầu ăn thực vật	Minyak sayur	Aceite vegetal	Óleo vegetal	900.0	0.0	100.0	0.0	typ:14|cup:224|tbsp:14
 u82101300	Almond oil					884.0	0.0	100.0	0.0	typ:14|cup:224|tbsp:14
 u82101500	Coconut oil					895.0	0.0	99.1	0.8	typ:14|cup:224|tbsp:14
 u82102000	Corn oil					900.0	0.0	100.0	0.0	typ:14|cup:224|tbsp:14
 u82103000	Cottonseed oil					884.0	0.0	100.0	0.0	typ:14|cup:224|tbsp:14
 u82103500	Flaxseed oil					884.0	0.1	100.0	0.0	typ:14|cup:224|tbsp:14
-u82104000	Olive oil					900.0	0.0	100.0	0.0	typ:14|cup:224|tbsp:14
+u82104000	Olive oil	Dầu ô liu	Minyak zaitun	Aceite de oliva	Azeite de oliva	900.0	0.0	100.0	0.0	typ:14|cup:224|tbsp:14
 u82105000	Peanut oil					900.0	0.0	100.0	0.0	typ:14|cup:224|tbsp:14
 u82105500	Canola oil					900.0	0.0	100.0	0.0	typ:14|cup:224|tbsp:14
 u82106000	Safflower oil					900.0	0.0	100.0	0.0	typ:14|cup:224|tbsp:14
@@ -4697,7 +4697,7 @@ u83300700	Mayonnaise, fat free					64.0	0.2	0.0	15.8	typ:11|cup:256|tbsp:16
 u83300750	Ranch dressing, fat free					107.0	1.4	2.7	20.0	typ:30|cup:240|tbsp:15
 u83300900	Salad dressing, fat free					107.0	1.4	2.7	20.0	typ:30|cup:240|tbsp:15
 u83301000	Thousand Island dressing, fat free					132.0	0.6	1.4	29.3	typ:32|cup:256|tbsp:16
-u91101000	Sugar					401.0	0.0	0.3	99.6	typ:8|cup:200|tsp:4.2
+u91101000	Sugar	Đường	Gula	Azúcar	Açúcar	401.0	0.0	0.3	99.6	typ:8|cup:200|tsp:4.2
 u91101010	Sugar, white, granulated or lump					401.0	0.0	0.3	99.6	typ:8|cup:200|tsp:4.2
 u91101020	Sugar, white, confectioner's, powdered					389.0	0.0	0.0	99.8	typ:5|cup:120|tsp:2.5
 u91102010	Sugar, brown					380.0	0.1	0.0	98.1	typ:9
@@ -4721,7 +4721,7 @@ u91301081	Chocolate syrup, light					153.0	1.4	1.0	34.6	typ:30|cup:240|tbsp:15
 u91301100	Simple syrup					184.0	0.0	0.1	45.6	typ:40|cup:320|tbsp:20
 u91301130	Strawberry drink syrup					261.0	0.0	0.0	65.1	typ:40|cup:320|tbsp:20
 u91301510	Pancake syrup, light					165.0	0.0	0.0	44.5	typ:30|cup:240|tbsp:15
-u91302010	Honey					304.0	0.3	0.0	82.4	typ:7|cup:320|tbsp:20
+u91302010	Honey	Mật ong	Madu	Miel	Mel	304.0	0.3	0.0	82.4	typ:7|cup:320|tbsp:20
 u91302020	Agave liquid sweetener					310.0	0.1	0.5	76.4	typ:20|tbsp:20
 u91303000	Molasses					290.0	0.0	0.1	74.7	typ:20|cup:320|tbsp:20
 u91304010	Topping, butterscotch or caramel					216.0	1.2	0.0	57.0	typ:40|cup:320|tbsp:20
@@ -4767,7 +4767,7 @@ u91621050	Snow cone, no sugar added					24.0	0.0	0.0	5.9	typ:200|cup:130|floz:30
 u91700010	Candy					429.0	1.9	8.3	86.6	typ:60|cup:160|piece:5
 u91701010	Almonds, chocolate covered candy					560.0	13.0	38.8	44.0	typ:55|cup:160|piece:4
 u91705005	Chocolate candy, other					535.0	7.7	29.7	59.4	typ:45|cup:160|piece:8
-u91705010	Chocolate candy					535.0	7.7	29.7	59.4	typ:45|cup:160|piece:8
+u91705010	Chocolate candy	Kẹo sô cô la	Permen cokelat	Dulce de chocolate	Doce de chocolate	535.0	7.7	29.7	59.4	typ:45|cup:160|piece:8
 u91705012	Chocolate candy with nuts, other					545.0	11.0	33.7	51.8	typ:45|cup:160|piece:8
 u91705015	Chocolate candy with nuts					545.0	11.0	33.7	51.8	typ:45|cup:160|piece:8
 u91705020	Chocolate candy with cereal					511.0	7.6	29.4	59.7	typ:45|cup:160|piece:8
@@ -4812,7 +4812,7 @@ u91750000	Candy, taffy					390.0	0.2	4.1	87.9	typ:60|cup:160|piece:5
 u91770060	Candy, non chocolate, sugar free					394.0	0.0	0.0	98.6	typ:15|cup:160|piece:5
 u91801000	Chewing gum					360.0	0.0	0.3	96.7	typ:5|piece:5
 u91802000	Chewing gum, sugar free					268.0	0.0	0.4	94.8	typ:5|piece:5
-u92100000	Coffee					1.0	0.1	0.0	0.0	typ:360|floz:30|small:360|medium:480|large:600
+u92100000	Coffee	Cà phê đen không đường	Kopi hitam tanpa gula	Café negro sin azúcar	Café preto sem açúcar	1.0	0.1	0.0	0.0	typ:360|floz:30|small:360|medium:480|large:600
 u92101000	Coffee, brewed					1.0	0.1	0.0	0.0	typ:360|floz:30|small:360|medium:480|large:600
 u92101500	Coffee, brewed, blend of regular and decaffeinated					0.0	0.1	0.0	0.0	typ:360|floz:30|small:360|medium:480|large:600
 u92101600	Coffee, Turkish					27.0	0.1	0.0	6.5	typ:372|floz:31
@@ -4946,7 +4946,7 @@ u92306100	Corn beverage					44.0	0.8	0.2	9.4	typ:260|cup:240|floz:30
 u92306700	Tea, hot, chamomile					1.0	0.0	0.0	0.2	typ:360|cup:240|floz:30|small:360|medium:480|large:600
 u92306800	Tea, hot, with milk					51.0	1.6	1.1	8.9	typ:360|cup:240|floz:30|small:360|medium:480|large:600
 u92306850	Tea, ginger					1.0	0.0	0.0	0.2	typ:360|cup:240|floz:30|small:360|medium:480|large:600
-u92306910	Tea, bubble					55.0	0.4	1.4	10.3	typ:435|cup:240|floz:30
+u92306910	Tea, bubble	Trà sữa trân châu	Teh boba (bubble tea)	Té de burbujas (bubble tea)	Chá de bolhas (bubble tea)	55.0	0.4	1.4	10.3	typ:435|cup:240|floz:30
 u92306920	Tea, kombucha					16.0	0.1	0.0	4.0	typ:372
 u92307000	Tea, iced, instant, black, unsweetened, dry					315.0	20.2	0.0	58.7	typ:1
 u92307400	Tea, iced, instant, black, pre-sweetened, dry					401.0	0.1	0.7	98.5	typ:28
@@ -4979,7 +4979,7 @@ u92400100	Soft drink, diet					2.0	0.1	0.0	0.3	typ:360
 u92410110	Water, tonic					34.0	0.0	0.0	8.8	typ:480|floz:30
 u92410210	Water, carbonated, plain					0.0	0.0	0.0	0.0	typ:480|floz:30
 u92410250	Water, carbonated, flavored					0.0	0.1	0.0	0.0	typ:480|floz:30
-u92410310	Soft drink, cola					42.0	0.0	0.3	10.4	typ:372
+u92410310	Soft drink, cola	Nước ngọt cola	Minuman soda cola	Refresco de cola	Refrigerante de cola	42.0	0.0	0.3	10.4	typ:372
 u92410320	Soft drink, cola, diet					2.0	0.1	0.0	0.3	typ:360
 u92410340	Soft drink, cola, decaffeinated					41.0	0.0	0.0	10.6	typ:372
 u92410350	Soft drink, cola, decaffeinated, diet					1.0	0.1	0.0	0.1	typ:360
@@ -5054,7 +5054,7 @@ u92900100	Fruit flavored drink, with high vitamin C, powdered, not reconstituted
 u92900110	Fruit flavored drink, powdered, not reconstituted					380.0	0.0	1.0	97.9	typ:17|tbsp:13
 u92900200	Fruit flavored drink, powdered, not reconstituted, diet					218.0	0.5	0.0	87.4	typ:2|tbsp:12
 u92900300	Sports drink, dry concentrate, not reconstituted					380.0	0.0	1.0	97.9	typ:36|tbsp:12.5
-u93101000	Beer					43.0	0.5	0.0	3.5	typ:360|floz:30
+u93101000	Beer	Bia	Bir	Cerveza	Cerveja	43.0	0.5	0.0	3.5	typ:360|floz:30
 u93102000	Beer, light					29.0	0.2	0.0	1.6	typ:360|floz:30
 u93102300	Beer, higher alcohol					58.0	0.9	0.0	0.3	typ:360|floz:30
 u93106000	Alcoholic malt beverage, sweetened					68.0	0.0	0.0	10.1	typ:360|floz:30
@@ -5126,7 +5126,7 @@ u93301550	Eggnog, alcoholic					113.0	3.7	3.5	6.6	typ:240|floz:30
 u93301600	Gin fizz					66.0	0.0	0.0	2.2	typ:225|floz:30
 u93302000	Rum, hot buttered					160.0	0.1	4.5	5.0	typ:90|floz:30
 u93401005	Wine, sparkling					75.0	0.1	0.0	2.3	typ:180|floz:30
-u93401010	Wine, red					85.0	0.1	0.0	2.6	typ:180|floz:30
+u93401010	Wine, red	Rượu vang đỏ	Anggur merah (wine)	Vino tinto	Vinho tinto	85.0	0.1	0.0	2.6	typ:180|floz:30
 u93401020	Wine, white					82.0	0.1	0.0	2.6	typ:180|floz:30
 u93401030	Wine, rose					83.0	0.4	0.0	3.8	typ:180|floz:30
 u93401100	Wine, rice					134.0	0.5	0.0	5.0	typ:180|floz:30
@@ -5144,7 +5144,7 @@ u93503000	Gin					231.0	0.0	0.0	0.0	typ:42
 u93504000	Rum					231.0	0.0	0.0	0.0	typ:42
 u93505000	Vodka					231.0	0.0	0.0	0.0	typ:42
 u93505100	Tequila					231.0	0.0	0.0	0.0	typ:42
-u94000010	Water					0.0	0.0	0.0	0.0	typ:360|cup:240|floz:30
+u94000010	Water	Nước lọc	Air putih	Agua	Água	0.0	0.0	0.0	0.0	typ:360|cup:240|floz:30
 u94000100	Water, tap					0.0	0.0	0.0	0.0	typ:360|cup:240|floz:30
 u94100100	Water, bottled, plain					0.0	0.0	0.0	0.0	typ:360|cup:240|floz:30
 u94100200	Water, non-carbonated, flavored					1.0	0.0	0.0	0.1	typ:480|cup:240|floz:30
