@@ -27,7 +27,7 @@ if (requestingSignedRelease && !hasKeystoreProperties) {
 }
 
 android {
-    namespace = "com.snapcallabs.snapcal"
+    namespace = "com.anngolabs.snapcal"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -41,7 +41,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.snapcallabs.snapcal"
+        applicationId = "com.anngolabs.snapcal"
         // Pinned so a Flutter upgrade cannot move it (brief: minSdk 24).
         minSdk = 24
         targetSdk = flutter.targetSdkVersion

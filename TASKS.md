@@ -13,7 +13,7 @@ Untagged items are open to the nightly task.
 - [x] [swarm] Repo rules (`AGENTS.md`, `CLAUDE.md`, `TASKS.md`, roadmap, sprint-01, Data Safety draft) + brief `docs/pipeline/00-brief.md` (this PR)
 - [x] [swarm] Flutter scaffold copied from FitPix core (theme, router, prefs, killable isolate) + pro feature (paywall, entitlement, free limits, RevenueCat) — PR #2
 - [x] [swarm] CI: `dart format`, gen-l10n check, `flutter analyze`, `flutter test`, manifest allow-list, R8 release AAB — PR #2
-- [x] [manual] Decide applicationId: `com.snapcallabs.snapcal` (An, 2026-12-23; permanent after first upload)
+- [x] [manual] Decide applicationId: `com.anngolabs.snapcal` (An, 2026-12-23, replaces the earlier choice; permanent after first upload)
 
 ## Phase 1 — core
 

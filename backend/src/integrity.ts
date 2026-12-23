@@ -1,7 +1,7 @@
 import { createHash, createPrivateKey, sign, type KeyObject } from 'node:crypto';
 
 /** The only app whose verdicts are accepted. Also in `android/app/build.gradle.kts`. */
-export const PACKAGE_NAME = 'com.snapcallabs.snapcal';
+export const PACKAGE_NAME = 'com.anngolabs.snapcal';
 
 export const OAUTH_TIMEOUT_MS = 4_000;
 export const DECODE_TIMEOUT_MS = 5_000;
