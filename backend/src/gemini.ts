@@ -15,6 +15,8 @@ export type GeminiResult =
       ok: false;
       code: 'upstream_timeout' | 'upstream_busy' | 'upstream_error' | 'unrecognised' | 'bad_model_output';
       usage: Usage;
+      /** false: Google will not charge for this call. Absent means it may. */
+      billed?: false;
     };
 
 export interface GeminiDeps {
@@ -30,7 +32,8 @@ const BLOCKED_FINISH = new Set([
   'IMAGE_PROHIBITED_CONTENT',
 ]);
 
-const MAX_OUTPUT_TOKENS = 4096;
+/** Thinking counts against this too; quota.ts prices its reservation from it. */
+export const MAX_OUTPUT_TOKENS = 4096;
 
 export function geminiUrl(model: string): string {
   return `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
@@ -78,8 +81,11 @@ export async function callGemini(
       body: JSON.stringify(buildGeminiRequest(image, locale)),
       signal: controller.signal,
     });
-    if (res.status === 429) return { ok: false, code: 'upstream_busy', usage };
-    if (!res.ok) return { ok: false, code: 'upstream_error', usage };
+    if (!res.ok) {
+      const code = res.status === 429 ? 'upstream_busy' : 'upstream_error';
+      // HTTP 4xx and 5xx are not billed: https://ai.google.dev/gemini-api/docs/billing
+      return res.status >= 400 ? { ok: false, code, usage, billed: false } : { ok: false, code, usage };
+    }
 
     const body: unknown = await res.json();
     if (typeof body !== 'object' || body === null) {

@@ -37,7 +37,7 @@ Untagged items are open to the nightly task.
 - [ ] [swarm] Paywall (reused from FitPix), weekly / yearly 3-day trial (no lifetime at launch)
 - [ ] [swarm] Free scan limit per day
 - [ ] [swarm] Pro fair-use cap on scans
-- [ ] [swarm] Server scan counters + daily spend kill switch on the proxy (Upstash Redis over REST)
+- [x] [swarm] Server scan counters + daily spend kill switch on the proxy (Upstash Redis over REST) (PR #25)
 - [ ] [swarm] Backend entitlement check before calling the AI (cloud option only)
 - [ ] [swarm] Play Integrity check on the proxy
 - [ ] [manual] Add Upstash Redis to the Vercel project (Marketplace) so its env values exist

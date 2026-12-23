@@ -1,0 +1,59 @@
+import { FINISH_SCRIPT, RESERVE_SCRIPT } from '../src/quota.js';
+import type { Store } from '../src/store.js';
+
+/**
+ * In-memory stand-in for Redis. It does NOT run the Lua: it mirrors the two
+ * scripts in TypeScript, so these tests cover the handler and the arguments,
+ * not the scripts themselves. Each call is atomic, like a Redis script.
+ */
+export class FakeStore implements Store {
+  values = new Map<string, number>();
+  ttls = new Map<string, number>();
+  calls: Array<{ script: string; keys: string[]; args: number[] }> = [];
+  /** Which calls throw, as an unreachable store would. */
+  failing: (script: string) => boolean = () => false;
+
+  /** The one key containing every given part; 0 when there is none. */
+  get(...parts: string[]): number {
+    const found = [...this.values].filter(([k]) => parts.every((p) => k.includes(p)));
+    if (found.length > 1) throw new Error(`ambiguous: ${parts.join(' ')}`);
+    return found[0]?.[1] ?? 0;
+  }
+
+  async eval(script: string, keys: string[], args: number[]): Promise<unknown> {
+    await Promise.resolve();
+    this.calls.push({ script, keys, args });
+    if (this.failing(script)) throw new Error('store down');
+    const count = (i: number): number => this.values.get(keys[i]!) ?? 0;
+    const add = (i: number, n: number): void => {
+      this.values.set(keys[i]!, count(i) + n);
+    };
+    if (script === RESERVE_SCRIPT) {
+      const [day, month, ip, cap, cost, dayTtl, monthTtl] = args as [
+        number, number, number, number, number, number, number,
+      ];
+      if (count(0) >= day) return 'day';
+      if (month >= 0 && count(1) >= month) return 'month';
+      if (count(2) >= ip) return 'ip';
+      if (count(3) + cost > cap) return 'spend';
+      const writes: Array<[number, number, number]> = [
+        [0, 1, dayTtl],
+        [2, 1, dayTtl],
+        [3, cost, dayTtl],
+      ];
+      if (month >= 0) writes.push([1, 1, monthTtl]);
+      for (const [i, n, ttl] of writes) {
+        add(i, n);
+        this.ttls.set(keys[i]!, ttl);
+      }
+      return 'ok';
+    }
+    if (script === FINISH_SCRIPT) {
+      const [refund, delta] = args as [number, number];
+      for (let i = 0; i < refund; i++) if (count(i) > 0) add(i, -1);
+      if (delta !== 0 && this.values.has(keys[2]!)) add(2, delta);
+      return 'ok';
+    }
+    throw new Error('unknown script');
+  }
+}

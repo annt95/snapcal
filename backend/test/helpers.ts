@@ -3,10 +3,16 @@ import { join } from 'node:path';
 import type { Deps } from '../src/handler.js';
 import { devTokenAuthorize } from '../src/handler.js';
 import type { LogEvent } from '../src/log.js';
+import { FakeStore } from './fakeStore.js';
 
 export const KEY = 'test-gemini-key-123';
 export const TOKEN = 'dev-token-abc';
 export const MODEL = 'gemini-test-model';
+export const STORE_URL = 'https://store.test.invalid';
+export const STORE_TOKEN = 'test-store-token-456';
+export const HASH_SECRET = 'test-hash-secret-0123456789';
+export const USER = '$RCAnonymousID:0123456789abcdef0123456789abcdef';
+export const IP = '203.0.113.7';
 
 /** Fixtures live outside backend/ (not deployed); tests run from backend/. */
 export function fixture(name: string): unknown {
@@ -24,6 +30,9 @@ export const GOOD_ENV = {
   GEMINI_API_KEY: KEY,
   GEMINI_MODEL: MODEL,
   PROXY_DEV_TOKEN: TOKEN,
+  KV_REST_API_URL: STORE_URL,
+  KV_REST_API_TOKEN: STORE_TOKEN,
+  QUOTA_HASH_SECRET: HASH_SECRET,
 };
 
 export interface Call {
@@ -67,7 +76,8 @@ export function item(name: string, mul = 1): Record<string, unknown> {
 export function makeDeps(
   respond: (call: Call) => Response | Promise<Response>,
   env: Record<string, string | undefined> = GOOD_ENV,
-): { deps: Deps; calls: Call[]; logs: LogEvent[]; raw: string[] } {
+  store: FakeStore = new FakeStore(),
+): { deps: Deps; calls: Call[]; logs: LogEvent[]; raw: string[]; store: FakeStore } {
   const calls: Call[] = [];
   const logs: LogEvent[] = [];
   const raw: string[] = [];
@@ -84,8 +94,9 @@ export function makeDeps(
     },
     now: () => 0,
     authorize: devTokenAuthorize,
+    store,
   };
-  return { deps, calls, logs, raw };
+  return { deps, calls, logs, raw, store };
 }
 
 export function okResponse(output: unknown, finishReason = 'STOP'): Response {
@@ -94,10 +105,18 @@ export function okResponse(output: unknown, finishReason = 'STOP'): Response {
 
 export function post(
   body: Uint8Array | string,
-  opts: { type?: string; token?: string | null; query?: string } = {},
+  opts: {
+    type?: string;
+    token?: string | null;
+    query?: string;
+    user?: string | null;
+    ip?: string | null;
+  } = {},
 ): Request {
   const headers: Record<string, string> = { 'content-type': opts.type ?? 'image/jpeg' };
   if (opts.token !== null) headers['x-snapcal-dev-token'] = opts.token ?? TOKEN;
+  if (opts.user !== null) headers['x-snapcal-user'] = opts.user ?? USER;
+  if (opts.ip !== null) headers['x-vercel-forwarded-for'] = opts.ip ?? IP;
   return new Request(`https://proxy.test/api/estimate${opts.query ?? '?locale=vi'}`, {
     method: 'POST',
     headers,
