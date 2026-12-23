@@ -572,4 +572,8 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get favouritesLoadFailed =>
       'Não foi possível carregar seus favoritos.';
+
+  @override
+  String get favouritesNewerVersion =>
+      'Seus favoritos foram salvos com uma versão mais recente do SnapCal. Atualize o app para vê-los.';
 }

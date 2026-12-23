@@ -23,10 +23,14 @@ class FavouritesStore {
   File get _file =>
       File('${root.path}${Platform.pathSeparator}favourites.json');
 
-  /// Oldest first. Missing, corrupt (moved aside) and newer-version files all
-  /// read as empty; the last is never touched.
-  Future<List<Favourite>> list() =>
-      _queue.run(() async => (await _load()).favourites);
+  /// Oldest first. Missing and corrupt (moved aside) files read as empty. A
+  /// newer-version file throws [FavouritesNewerVersionException], so it is not
+  /// shown as "no favourites"; it is never touched.
+  Future<List<Favourite>> list() => _queue.run(() async {
+    final loaded = await _load();
+    if (loaded.readOnly) throw const FavouritesNewerVersionException();
+    return loaded.favourites;
+  });
 
   /// Throws [FavouritesFullException] at [kMaxFavourites].
   Future<void> add(Favourite favourite) => _change((favourites) {
@@ -80,7 +84,11 @@ class FavouritesStore {
     if (!await file.exists()) {
       return (favourites: <Favourite>[], readOnly: false);
     }
-    switch (decodeFavourites(await file.readAsString())) {
+    final raw = await readUtf8OrNull(file);
+    final decoded = raw == null
+        ? const FavouritesCorrupt()
+        : decodeFavourites(raw);
+    switch (decoded) {
       case FavouritesOk(:final favourites):
         return (favourites: favourites, readOnly: false);
       case FavouritesNewerVersion():

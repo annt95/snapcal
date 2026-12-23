@@ -14,6 +14,11 @@ class FavouritesFullException implements Exception {
   const FavouritesFullException();
 }
 
+/// The file was written by a newer app, so this one cannot read the list.
+class FavouritesNewerVersionException implements Exception {
+  const FavouritesNewerVersionException();
+}
+
 /// A meal kept for quick add. It has no date: adding it makes a new log entry.
 class Favourite {
   const Favourite({required this.id, required this.name, required this.meal});
@@ -40,6 +45,10 @@ class Favourite {
   /// The name a new favourite starts with: its dishes.
   static String defaultName(MealEstimate meal) =>
       cleanItemName(meal.items.map((i) => i.name).join(', '));
+
+  /// Whether this is a favourite of exactly [other], whatever it was named.
+  bool holds(MealEstimate other) =>
+      jsonEncode(meal.toJson()) == jsonEncode(other.toJson());
 
   Favourite renamed(String name) => Favourite(id: id, name: name, meal: meal);
 

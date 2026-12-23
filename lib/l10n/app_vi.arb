@@ -173,6 +173,7 @@
   "favouriteRemoveConfirmBody": "Các bữa đã có trong nhật ký của bạn vẫn được giữ nguyên.",
   "favouritesFull": "Bạn có thể giữ tối đa {max} mục yêu thích. Hãy xóa một mục để thêm mục khác.",
   "favouritesLoadFailed": "Không tải được danh sách yêu thích của bạn.",
+  "favouritesNewerVersion": "Danh sách yêu thích của bạn được lưu bằng phiên bản SnapCal mới hơn. Hãy cập nhật ứng dụng để xem.",
   "@favouritesFull": {"placeholders": {"max": {"type": "int"}}},
   "closeLabel": "Đóng"
 }

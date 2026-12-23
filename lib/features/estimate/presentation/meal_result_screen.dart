@@ -623,8 +623,9 @@ class _ActionButtonState extends ConsumerState<_ActionButton> {
 }
 
 /// Keeps the meal as shown (with the user's edits) as a favourite. Unlike the
-/// log buttons it leaves the screen open, and turns itself off once this exact
-/// meal is saved so a second tap cannot add a copy.
+/// log buttons it leaves the screen open. It is off while this exact meal is
+/// among the favourites: checked by content, because this button's own state is
+/// lost when it scrolls away or the screen is reopened.
 class _FavouriteButton extends ConsumerStatefulWidget {
   const _FavouriteButton({required this.meal});
 
@@ -636,7 +637,6 @@ class _FavouriteButton extends ConsumerStatefulWidget {
 
 class _FavouriteButtonState extends ConsumerState<_FavouriteButton> {
   bool _busy = false;
-  MealEstimate? _saved;
 
   Future<void> _press() async {
     final l = AppLocalizations.of(context);
@@ -646,7 +646,6 @@ class _FavouriteButtonState extends ConsumerState<_FavouriteButton> {
     String text;
     try {
       await ref.read(favouritesProvider.notifier).add(meal);
-      _saved = meal;
       text = l.favouriteSaved;
     } on FavouritesFullException {
       text = l.favouritesFull(kMaxFavourites);
@@ -660,7 +659,8 @@ class _FavouriteButtonState extends ConsumerState<_FavouriteButton> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final saved = identical(_saved, widget.meal);
+    final favourites = ref.watch(favouritesProvider).valueOrNull;
+    final saved = favourites?.any((f) => f.holds(widget.meal)) ?? false;
     return OutlinedButton.icon(
       onPressed: saved || _busy ? null : _press,
       icon: Icon(saved ? Icons.favorite : Icons.favorite_border),

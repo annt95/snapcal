@@ -565,4 +565,8 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get favouritesLoadFailed =>
       'Không tải được danh sách yêu thích của bạn.';
+
+  @override
+  String get favouritesNewerVersion =>
+      'Danh sách yêu thích của bạn được lưu bằng phiên bản SnapCal mới hơn. Hãy cập nhật ứng dụng để xem.';
 }

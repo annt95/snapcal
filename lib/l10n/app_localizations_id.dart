@@ -569,4 +569,8 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get favouritesLoadFailed => 'Favorit Anda tidak dapat dimuat.';
+
+  @override
+  String get favouritesNewerVersion =>
+      'Favorit Anda disimpan dengan versi SnapCal yang lebih baru. Perbarui aplikasi untuk melihatnya.';
 }

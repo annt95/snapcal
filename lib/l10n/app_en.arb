@@ -206,6 +206,7 @@
   "favouriteRemoveConfirmBody": "Meals already in your log stay there.",
   "favouritesFull": "You can keep up to {max} favourites. Remove one to add another.",
   "favouritesLoadFailed": "Couldn't load your favourites.",
+  "favouritesNewerVersion": "Your favourites were saved with a newer version of SnapCal. Update the app to see them.",
   "@favouritesFull": {"placeholders": {"max": {"type": "int"}}},
   "closeLabel": "Close"
 }

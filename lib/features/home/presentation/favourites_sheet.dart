@@ -28,7 +28,8 @@ class _FavouritesSheet extends ConsumerStatefulWidget {
 class _FavouritesSheetState extends ConsumerState<_FavouritesSheet> {
   bool _busy = false;
 
-  /// Shown inside the sheet: a SnackBar would be hidden behind it.
+  /// Shown inside the sheet, above the list so it is seen however far the list
+  /// is scrolled: a SnackBar would be hidden behind the sheet.
   bool _failed = false;
 
   /// Runs one write at a time, so a double tap cannot add a meal twice.
@@ -57,11 +58,19 @@ class _FavouritesSheetState extends ConsumerState<_FavouritesSheet> {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
+    final route = ModalRoute.of(context);
     final log = ref.read(mealLogTodayProvider.notifier);
     final ok = await _write(() => log.save(favourite.meal));
-    if (!ok) return;
-    messenger.showSnackBar(SnackBar(content: Text(l.logSaved)));
-    if (mounted) navigator.pop();
+    // The sheet can be dismissed while the save runs (and is still mounted as
+    // it slides out): popping then would remove Home.
+    final open = route?.isCurrent ?? false;
+    // A failure is shown in the sheet, unless there is no sheet left to show it.
+    if (ok || !open) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(ok ? l.logSaved : l.logSaveFailed)),
+      );
+    }
+    if (ok && open) navigator.pop();
   }
 
   Future<void> _rename(Favourite favourite) async {
@@ -107,58 +116,89 @@ class _FavouritesSheetState extends ConsumerState<_FavouritesSheet> {
     );
     final favourites = ref.watch(favouritesProvider);
     final list = favourites.valueOrNull;
-    return ListView(
-      shrinkWrap: true,
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+    // Title and error stay put; only the list scrolls.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l.favouritesTitle, style: theme.textTheme.titleLarge),
-        const SizedBox(height: 8),
-        if (_failed) Text(l.logSaveFailed),
-        if (list == null && favourites.hasError)
-          Text(l.favouritesLoadFailed)
-        else if (list != null && list.isEmpty)
-          Text(l.favouritesEmpty),
-        // Newest first.
-        for (final favourite in (list ?? const <Favourite>[]).reversed)
-          Card(
-            key: ValueKey(favourite.id),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Stacked: name, range and buttons do not share a row at
-                  // large text sizes.
-                  Text(favourite.name, style: theme.textTheme.titleMedium),
-                  if (fmt.kcal(favourite.meal.totals.kcal)
-                      case final kcal?) ...[
-                    Text(kcal),
-                    Text(l.estimateLabel, style: theme.textTheme.bodySmall),
-                  ],
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      FilledButton.tonalIcon(
-                        onPressed: _busy ? null : () => _addAgain(favourite),
-                        icon: const Icon(Icons.add),
-                        label: Text(l.favouriteAddAgain),
-                      ),
-                      TextButton.icon(
-                        onPressed: _busy ? null : () => _rename(favourite),
-                        icon: const Icon(Icons.edit_outlined),
-                        label: Text(l.itemRename),
-                      ),
-                      TextButton.icon(
-                        onPressed: _busy ? null : () => _remove(favourite),
-                        icon: const Icon(Icons.delete_outline),
-                        label: Text(l.itemRemove),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.favouritesTitle, style: theme.textTheme.titleLarge),
+              if (_failed)
+                Semantics(liveRegion: true, child: Text(l.logSaveFailed)),
+            ],
           ),
+        ),
+        Flexible(
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            children: [
+              if (favourites.error is FavouritesNewerVersionException)
+                Text(l.favouritesNewerVersion)
+              else if (list == null && favourites.hasError)
+                Text(l.favouritesLoadFailed)
+              else if (list != null && list.isEmpty)
+                Text(l.favouritesEmpty),
+              // Newest first.
+              for (final favourite in (list ?? const <Favourite>[]).reversed)
+                Card(
+                  key: ValueKey(favourite.id),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Stacked: name, range and buttons do not share a row at
+                        // large text sizes.
+                        Text(
+                          favourite.name,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        if (fmt.kcal(favourite.meal.totals.kcal)
+                            case final kcal?) ...[
+                          Text(kcal),
+                          Text(
+                            l.estimateLabel,
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ],
+                        Wrap(
+                          spacing: 8,
+                          children: [
+                            FilledButton.tonalIcon(
+                              onPressed: _busy
+                                  ? null
+                                  : () => _addAgain(favourite),
+                              icon: const Icon(Icons.add),
+                              label: Text(l.favouriteAddAgain),
+                            ),
+                            TextButton.icon(
+                              onPressed: _busy
+                                  ? null
+                                  : () => _rename(favourite),
+                              icon: const Icon(Icons.edit_outlined),
+                              label: Text(l.itemRename),
+                            ),
+                            TextButton.icon(
+                              onPressed: _busy
+                                  ? null
+                                  : () => _remove(favourite),
+                              icon: const Icon(Icons.delete_outline),
+                              label: Text(l.itemRemove),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ],
     );
   }

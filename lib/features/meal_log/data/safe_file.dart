@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 /// The file pattern shared by the stores in `meal_log/`.
@@ -13,6 +14,17 @@ class SerialQueue {
     // The queue must keep going after a failed action.
     _queue = result.then<void>((_) {}, onError: (Object _) {});
     return result;
+  }
+}
+
+/// The file as text, or null when it is not valid UTF-8: the stores treat that
+/// as corrupt, not as an error to retry (`readAsString` would throw for ever).
+Future<String?> readUtf8OrNull(File file) async {
+  final bytes = await file.readAsBytes();
+  try {
+    return utf8.decode(bytes);
+  } on FormatException {
+    return null;
   }
 }
 

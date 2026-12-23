@@ -73,12 +73,28 @@ void main() {
     expect(await store.list(), hasLength(1));
   });
 
-  test('a newer version is read as empty and never written', () async {
+  test('a file that is not UTF-8 is moved aside, not thrown', () async {
+    root.createSync(recursive: true);
+    const bytes = [0x7B, 0xC3, 0x28, 0x7D];
+    file().writeAsBytesSync(bytes);
+    final store = FavouritesStore(root);
+    expect(await store.list(), isEmpty);
+    final aside = names().single;
+    expect(aside, startsWith('favourites.corrupt-'));
+    expect(File('${root.path}/$aside').readAsBytesSync(), bytes);
+    await store.add(favourite('a'));
+    expect(await store.list(), hasLength(1));
+  });
+
+  test('a newer version is reported and never written', () async {
     root.createSync(recursive: true);
     const raw = '{"v":2,"favourites":[]}';
     file().writeAsStringSync(raw);
     final store = FavouritesStore(root);
-    expect(await store.list(), isEmpty);
+    await expectLater(
+      store.list(),
+      throwsA(isA<FavouritesNewerVersionException>()),
+    );
     for (final write in [
       () => store.add(favourite('a')),
       () => store.rename('a', 'x'),

@@ -1021,6 +1021,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load your favourites.'**
   String get favouritesLoadFailed;
+
+  /// No description provided for @favouritesNewerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Your favourites were saved with a newer version of SnapCal. Update the app to see them.'**
+  String get favouritesNewerVersion;
 }
 
 class _AppLocalizationsDelegate

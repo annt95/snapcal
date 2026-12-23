@@ -565,4 +565,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get favouritesLoadFailed => 'Couldn\'t load your favourites.';
+
+  @override
+  String get favouritesNewerVersion =>
+      'Your favourites were saved with a newer version of SnapCal. Update the app to see them.';
 }

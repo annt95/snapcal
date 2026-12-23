@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snapcal/core/prefs.dart';
@@ -7,6 +9,7 @@ import 'package:snapcal/features/home/presentation/favourites_sheet.dart';
 import 'package:snapcal/features/home/presentation/home_screen.dart';
 import 'package:snapcal/features/meal_log/data/meal_log_store.dart';
 import 'package:snapcal/features/meal_log/domain/favourite.dart';
+import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
 import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
 import 'package:snapcal/features/pro/domain/free_limits.dart';
 
@@ -14,6 +17,27 @@ import '../../../helpers/fakes.dart';
 
 Favourite favourite(String id, [String name = 'Lunch']) =>
     Favourite(id: id, name: name, meal: ScriptedMealEstimator.meal());
+
+/// Holds every write until [gate] completes.
+class GatedMealLogStore extends FakeMealLogStore {
+  final gate = Completer<void>();
+
+  @override
+  Future<void> upsert(MealEntry entry) async {
+    await gate.future;
+    await super.upsert(entry);
+  }
+}
+
+/// A favourite of some other meal than the scripted one.
+Favourite otherFavourite(String id) => Favourite(
+  id: id,
+  name: 'Other',
+  meal: MealEstimate(
+    items: [ScriptedMealEstimator.meal().items.first],
+    confidence: ScriptedMealEstimator.meal().confidence,
+  ),
+);
 
 Future<void> openSheet(WidgetTester tester) async {
   await tester.tap(find.widgetWithText(OutlinedButton, 'Favourites'));
@@ -59,6 +83,28 @@ void main() {
     expect(favourites.favourites, hasLength(1));
   });
 
+  testWidgets('a meal already in favourites cannot be saved again', (
+    tester,
+  ) async {
+    final favourites = FakeFavouritesStore()
+      ..favourites.add(favourite('a', 'Renamed'));
+    await openResult(tester, favourites);
+    await tester.tap(find.text('Saved to favourites'));
+    await tester.pumpAndSettle();
+    expect(favourites.favourites, hasLength(1));
+
+    // Different content can be saved, and going back to the first cannot.
+    await tester.tap(find.text('Large').first);
+    await tester.pump();
+    await tester.tap(find.text('Save as favourite'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Regular').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Saved to favourites'), findsWidgets);
+    expect(find.text('Save as favourite'), findsNothing);
+    expect(favourites.favourites, hasLength(2));
+  });
+
   testWidgets('entry screen saves a favourite', (tester) async {
     final favourites = FakeFavouritesStore();
     final log = FakeMealLogStore();
@@ -76,7 +122,7 @@ void main() {
   testWidgets('a full list and a failed save are explained', (tester) async {
     final favourites = FakeFavouritesStore()
       ..favourites.addAll([
-        for (var i = 0; i < kMaxFavourites; i++) favourite('f$i'),
+        for (var i = 0; i < kMaxFavourites; i++) otherFavourite('f$i'),
       ]);
     await openResult(tester, favourites);
     await tester.tap(find.text('Save as favourite'));
@@ -146,6 +192,74 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text("Couldn't save. Try again."), findsOneWidget);
     expect(find.text('Add again'), findsOneWidget);
+  });
+
+  for (final fails in [false, true]) {
+    testWidgets('dismissing during Add again keeps Home (fails: $fails)', (
+      tester,
+    ) async {
+      final favourites = FakeFavouritesStore()..favourites.add(favourite('a'));
+      final log = GatedMealLogStore();
+      await pumpApp(tester, favourites: favourites, mealLog: log);
+      await openSheet(tester);
+      await tester.tap(find.text('Add again'));
+      await tester.pump();
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pump();
+      // Still sliding out, so the sheet is mounted when the save ends.
+      expect(find.byType(BottomSheet), findsOneWidget);
+      if (fails) log.writeError = const MealLogWriteException('disk');
+      log.gate.complete();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(
+        find.text(fails ? "Couldn't save. Try again." : 'Saved to your log'),
+        findsOneWidget,
+      );
+      expect(log.entries, hasLength(fails ? 0 : 1));
+    });
+  }
+
+  testWidgets('a failed add is seen and announced in a scrolled list', (
+    tester,
+  ) async {
+    final favourites = FakeFavouritesStore()
+      ..favourites.addAll([for (var i = 0; i < 20; i++) favourite('f$i')]);
+    final log = FakeMealLogStore()
+      ..writeError = const MealLogWriteException('disk');
+    await pumpApp(tester, favourites: favourites, mealLog: log);
+    await openSheet(tester);
+    final last = find.byKey(const ValueKey('f0'));
+    await tester.scrollUntilVisible(
+      last,
+      300,
+      scrollable: find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    final add = find.descendant(of: last, matching: find.text('Add again'));
+    await tester.ensureVisible(add);
+    await tester.pumpAndSettle();
+    await tester.tap(add);
+    await tester.pumpAndSettle();
+    final error = find.text("Couldn't save. Try again.");
+    expect(error.hitTestable(), findsOneWidget);
+    expect(tester.getSemantics(error), isSemantics(isLiveRegion: true));
+  });
+
+  testWidgets('a list from a newer app is not shown as empty', (tester) async {
+    final favourites = FakeFavouritesStore()
+      ..listError = const FavouritesNewerVersionException();
+    await pumpApp(tester, favourites: favourites);
+    await openSheet(tester);
+    expect(
+      find.textContaining('saved with a newer version of SnapCal'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('No favourites yet'), findsNothing);
   });
 
   testWidgets('rename and remove a favourite', (tester) async {

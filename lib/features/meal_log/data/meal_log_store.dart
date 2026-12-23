@@ -84,7 +84,8 @@ class MealLogStore {
   Future<_Loaded> _load(String yyyyMm) async {
     final file = _file(yyyyMm);
     if (!await file.exists()) return const _Loaded([]);
-    final decoded = decodeMonth(await file.readAsString());
+    final raw = await readUtf8OrNull(file);
+    final decoded = raw == null ? const MealLogCorrupt() : decodeMonth(raw);
     switch (decoded) {
       case MealLogOk(:final entries):
         return _Loaded(_oldestFirst(entries));

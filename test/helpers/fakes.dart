@@ -176,8 +176,15 @@ class FakeFavouritesStore implements FavouritesStore {
   @override
   Directory get root => throw UnimplementedError();
 
+  /// Thrown by [list] when set.
+  Object? listError;
+
   @override
-  Future<List<Favourite>> list() async => [...favourites];
+  Future<List<Favourite>> list() async {
+    final error = listError;
+    if (error != null) throw error;
+    return [...favourites];
+  }
 
   @override
   Future<void> add(Favourite favourite) async {

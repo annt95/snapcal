@@ -173,6 +173,7 @@
   "favouriteRemoveConfirmBody": "Makanan yang sudah ada di catatan Anda tetap tersimpan.",
   "favouritesFull": "Anda bisa menyimpan hingga {max} favorit. Hapus satu untuk menambahkan yang lain.",
   "favouritesLoadFailed": "Favorit Anda tidak dapat dimuat.",
+  "favouritesNewerVersion": "Favorit Anda disimpan dengan versi SnapCal yang lebih baru. Perbarui aplikasi untuk melihatnya.",
   "@favouritesFull": {"placeholders": {"max": {"type": "int"}}},
   "closeLabel": "Tutup"
 }
