@@ -6,6 +6,8 @@ import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/core/platform/url_opener.dart';
 import 'package:snapcal/core/widgets/medical_disclaimer.dart';
 import 'package:snapcal/features/estimate/presentation/range_format.dart';
+import 'package:snapcal/features/food_search/domain/food_source.dart';
+import 'package:snapcal/features/food_search/presentation/food_search_providers.dart';
 import 'package:snapcal/features/onboarding/domain/help_resources.dart';
 import 'package:snapcal/features/onboarding/presentation/target_dialog.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
@@ -83,6 +85,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         content: const SingleChildScrollView(
           child: MedicalDisclaimer(long: true),
         ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l.closeLabel),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showFoodSources() {
+    final l = AppLocalizations.of(context);
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.foodSourcesTitle),
+        content: const SingleChildScrollView(child: _FoodSources()),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
@@ -221,6 +240,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.menu_book_outlined),
+            title: Text(l.foodSourcesTitle),
+            onTap: _showFoodSources,
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.privacy_tip_outlined),
             title: Text(l.paywallPrivacyPolicy),
             onTap: () => context.push('/privacy'),
@@ -233,6 +258,36 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Citations of the sources that have foods in the bundled tables: a source
+/// whose file is still empty is not cited.
+class _FoodSources extends ConsumerWidget {
+  const _FoodSources();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final table = ref.watch(foodTableProvider);
+    final foods = table.valueOrNull;
+    if (foods == null && !table.hasError) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final source in kFoodSources)
+          // Unreadable tables: cite everything rather than nothing.
+          if (foods == null ||
+              foods.any((f) => f.row.id.startsWith(source.prefix))) ...[
+            Text(source.citation),
+            const SizedBox(height: 12),
+          ],
+        Text(l.foodSourcesNote),
+      ],
     );
   }
 }

@@ -170,7 +170,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get disclaimerLong =>
-      'SnapCal đưa ra ước tính từ một bức ảnh. Ước tính có thể chưa chính xác. SnapCal không phải lời khuyên y tế và không chẩn đoán hay điều trị bất kỳ bệnh lý nào. Hãy hỏi chuyên gia y tế để được tư vấn về chế độ ăn của bạn.';
+      'SnapCal đưa ra ước tính từ một bức ảnh hoặc bảng dữ liệu thực phẩm. Ước tính có thể chưa chính xác. SnapCal không phải lời khuyên y tế và không chẩn đoán hay điều trị bất kỳ bệnh lý nào. Hãy hỏi chuyên gia y tế để được tư vấn về chế độ ăn của bạn.';
 
   @override
   String get editReset => 'Hoàn tác thay đổi';
@@ -651,4 +651,85 @@ class AppLocalizationsVi extends AppLocalizations {
 
     return 'Bạn hãy nhập số từ 0 đến $maxString.';
   }
+
+  @override
+  String get foodSearchTitle => 'Tìm món ăn';
+
+  @override
+  String get foodSearchHint => 'Tên món ăn';
+
+  @override
+  String get foodSearchNoResult =>
+      'Không tìm thấy món nào. Hãy thử tên khác hoặc tự nhập.';
+
+  @override
+  String get foodSearchMore => 'Gõ thêm để thu hẹp danh sách.';
+
+  @override
+  String get foodSearchLoadError => 'Không tải được danh sách món ăn.';
+
+  @override
+  String get foodSearchLanguageNote =>
+      'Phần lớn món ăn được ghi bằng tiếng Anh. Các món phổ biến có thêm tên tiếng Việt.';
+
+  @override
+  String get foodNameEnglish => 'Tiếng Anh';
+
+  @override
+  String get foodNamePortuguese => 'Tiếng Bồ Đào Nha';
+
+  @override
+  String get foodAmount => 'Lượng ăn';
+
+  @override
+  String foodGramsRange(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Nhập một số từ 1 đến $maxString.';
+  }
+
+  @override
+  String foodUnitGrams(String unit, String grams) {
+    return '$unit ($grams g)';
+  }
+
+  @override
+  String get foodUnitTypical => 'Lượng thường dùng';
+
+  @override
+  String get foodUnitCup => '1 cốc';
+
+  @override
+  String get foodUnitTbsp => '1 thìa canh';
+
+  @override
+  String get foodUnitTsp => '1 thìa cà phê';
+
+  @override
+  String get foodUnitFloz => '1 ounce chất lỏng';
+
+  @override
+  String get foodUnitSmall => '1 phần nhỏ';
+
+  @override
+  String get foodUnitMedium => '1 phần vừa';
+
+  @override
+  String get foodUnitLarge => '1 phần lớn';
+
+  @override
+  String get foodUnitPiece => '1 miếng';
+
+  @override
+  String get foodUnitSlice => '1 lát';
+
+  @override
+  String get foodSourcesTitle => 'Nguồn dữ liệu thực phẩm';
+
+  @override
+  String get foodSourcesNote =>
+      'SnapCal đã rút gọn tên món và làm tròn số liệu thành khoảng. Các tổ chức này không bảo trợ hay chứng thực ứng dụng.';
 }

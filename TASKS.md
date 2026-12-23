@@ -30,7 +30,10 @@ Untagged items are open to the nightly task.
 - [x] [swarm] History and weekly charts (PR #17)
 - [x] [swarm] Favourites / quick add (PR #18)
 - [x] [swarm] Manual entry (PR #19)
-- [ ] [swarm] Search in a nutrition database (waits for An: data source, brief Q9 / Q10)
+- [x] [swarm] Food search, PR 1 of 4: USDA FNDDS table, build tool, search screen, sources text (plan `docs/pipeline/03-food-search-plan.md`; data sources chosen by An on 2026-12-23)
+- [ ] [swarm] Food search, PR 2 of 4: TACO table and food names in vi / id / es / pt
+- [ ] [swarm] Food search, PR 3 of 4: recipe pipeline and 50 VN / ID dishes, all pending review
+- [ ] [swarm] Food search, PR 4 of 4: switch on the approved dishes
 - [ ] Export meal log as CSV
 
 ## Phase 3 — monetisation

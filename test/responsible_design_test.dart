@@ -68,6 +68,7 @@ void main() {
         'summary',
         'onboarding',
         'history',
+        'food_search',
       ])
         ...() {
           final dir = Directory('lib/features/$feature/presentation');

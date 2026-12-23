@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/estimate/presentation/meal_result_screen.dart';
+import 'package:snapcal/features/food_search/presentation/food_search_screen.dart';
 import 'package:snapcal/features/history/presentation/history_day_screen.dart';
 import 'package:snapcal/features/history/presentation/history_screen.dart';
 import 'package:snapcal/features/home/presentation/home_screen.dart';
@@ -87,6 +88,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 state.extra is! PreparedPhoto ? '/' : null,
             builder: (context, state) =>
                 MealResultScreen(photo: state.extra! as PreparedPhoto),
+          ),
+          GoRoute(
+            path: 'foods',
+            builder: (context, state) => const FoodSearchScreen(),
           ),
           GoRoute(
             path: 'manual',

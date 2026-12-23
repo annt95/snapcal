@@ -174,7 +174,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get disclaimerLong =>
-      'O SnapCal mostra estimativas a partir de uma foto. Elas podem estar erradas. O SnapCal não é aconselhamento médico e não diagnostica nem trata nenhuma condição. Converse com um profissional de saúde para receber orientação sobre sua alimentação.';
+      'O SnapCal mostra estimativas a partir de uma foto ou de uma tabela de alimentos. Elas podem estar erradas. O SnapCal não é aconselhamento médico e não diagnostica nem trata nenhuma condição. Converse com um profissional de saúde para receber orientação sobre sua alimentação.';
 
   @override
   String get editReset => 'Desfazer alterações';
@@ -658,4 +658,86 @@ class AppLocalizationsPt extends AppLocalizations {
 
     return 'Digite um número de 0 a $maxString.';
   }
+
+  @override
+  String get foodSearchTitle => 'Buscar alimentos';
+
+  @override
+  String get foodSearchHint => 'Nome do alimento';
+
+  @override
+  String get foodSearchNoResult =>
+      'Nenhum alimento encontrado. Tente outro nome ou adicione você.';
+
+  @override
+  String get foodSearchMore => 'Digite mais para reduzir a lista.';
+
+  @override
+  String get foodSearchLoadError =>
+      'Não foi possível carregar a lista de alimentos.';
+
+  @override
+  String get foodSearchLanguageNote =>
+      'A maioria dos alimentos aparece em inglês. Os mais comuns também têm nome no seu idioma.';
+
+  @override
+  String get foodNameEnglish => 'Inglês';
+
+  @override
+  String get foodNamePortuguese => 'Português';
+
+  @override
+  String get foodAmount => 'Quantidade';
+
+  @override
+  String foodGramsRange(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Digite um número de 1 a $maxString.';
+  }
+
+  @override
+  String foodUnitGrams(String unit, String grams) {
+    return '$unit ($grams g)';
+  }
+
+  @override
+  String get foodUnitTypical => 'Quantidade típica';
+
+  @override
+  String get foodUnitCup => '1 xícara';
+
+  @override
+  String get foodUnitTbsp => '1 colher de sopa';
+
+  @override
+  String get foodUnitTsp => '1 colher de chá';
+
+  @override
+  String get foodUnitFloz => '1 onça líquida';
+
+  @override
+  String get foodUnitSmall => '1 pequeno';
+
+  @override
+  String get foodUnitMedium => '1 médio';
+
+  @override
+  String get foodUnitLarge => '1 unidade grande';
+
+  @override
+  String get foodUnitPiece => '1 pedaço';
+
+  @override
+  String get foodUnitSlice => '1 fatia';
+
+  @override
+  String get foodSourcesTitle => 'Fontes de dados de alimentos';
+
+  @override
+  String get foodSourcesNote =>
+      'O SnapCal encurtou os nomes e arredondou os valores em faixas. Essas instituições não endossam o aplicativo.';
 }

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
+import 'package:snapcal/features/meal_log/domain/favourite.dart';
 
 EstimatedItem item(String name, double kcalLow, double kcalHigh) =>
     EstimatedItem(
@@ -144,4 +145,34 @@ void main() {
       throwsFormatException,
     );
   });
+
+  test(
+    'foodTable survives save, edit and favourite; photo writes no source',
+    () {
+      Map<String, dynamic> stored(Map<String, dynamic> json) =>
+          jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
+      final meal = MealEstimate(
+        items: [item('Rice', 100, 200)],
+        confidence: EstimateConfidence.medium,
+        source: MealSource.foodTable,
+      );
+      final saved = MealEstimate.fromJson(stored(meal.toJson()));
+      expect(saved.source, MealSource.foodTable);
+      expect(saved.isManual, isFalse);
+      final edited = saved.withItems([saved.items.single.copyWith(portion: 2)]);
+      expect(
+        MealEstimate.fromJson(stored(edited.toJson())).source,
+        MealSource.foodTable,
+      );
+      final favourite = Favourite.fromJson(
+        stored(Favourite(id: 'f1', name: 'Rice', meal: saved).toJson()),
+      );
+      expect(favourite.meal.source, MealSource.foodTable);
+      final photo = MealEstimate(
+        items: [item('Rice', 100, 200)],
+        confidence: EstimateConfidence.medium,
+      );
+      expect(photo.toJson(), isNot(contains('source')));
+    },
+  );
 }

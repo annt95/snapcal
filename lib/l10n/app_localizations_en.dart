@@ -172,7 +172,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disclaimerLong =>
-      'SnapCal shows estimates from a photo. They can be wrong. SnapCal is not medical advice and does not diagnose or treat any condition. Talk to a health professional for advice about your diet.';
+      'SnapCal shows estimates from a photo or a food table. They can be wrong. SnapCal is not medical advice and does not diagnose or treat any condition. Talk to a health professional for advice about your diet.';
 
   @override
   String get editReset => 'Undo changes';
@@ -652,4 +652,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return 'Enter a number from 0 to $maxString.';
   }
+
+  @override
+  String get foodSearchTitle => 'Search foods';
+
+  @override
+  String get foodSearchHint => 'Food name';
+
+  @override
+  String get foodSearchNoResult =>
+      'No food found. Try another name, or add it yourself.';
+
+  @override
+  String get foodSearchMore => 'Type more to narrow the list.';
+
+  @override
+  String get foodSearchLoadError => 'Couldn\'t load the food list.';
+
+  @override
+  String get foodSearchLanguageNote =>
+      'Most foods are listed in English. Common foods also have a name in your language.';
+
+  @override
+  String get foodNameEnglish => 'English';
+
+  @override
+  String get foodNamePortuguese => 'Portuguese';
+
+  @override
+  String get foodAmount => 'Amount';
+
+  @override
+  String foodGramsRange(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Enter a number from 1 to $maxString.';
+  }
+
+  @override
+  String foodUnitGrams(String unit, String grams) {
+    return '$unit ($grams g)';
+  }
+
+  @override
+  String get foodUnitTypical => 'Typical amount';
+
+  @override
+  String get foodUnitCup => '1 cup';
+
+  @override
+  String get foodUnitTbsp => '1 tablespoon';
+
+  @override
+  String get foodUnitTsp => '1 teaspoon';
+
+  @override
+  String get foodUnitFloz => '1 fl oz';
+
+  @override
+  String get foodUnitSmall => '1 small';
+
+  @override
+  String get foodUnitMedium => '1 medium';
+
+  @override
+  String get foodUnitLarge => '1 large';
+
+  @override
+  String get foodUnitPiece => '1 piece';
+
+  @override
+  String get foodUnitSlice => '1 slice';
+
+  @override
+  String get foodSourcesTitle => 'Food data sources';
+
+  @override
+  String get foodSourcesNote =>
+      'SnapCal shortened the food names and rounded the values into ranges. These institutions do not endorse the app.';
 }
