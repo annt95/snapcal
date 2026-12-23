@@ -35,9 +35,9 @@ Untagged items are open to the nightly task.
 
 ## Phase 3 — monetisation
 
-- [x] [swarm] Paywall (reused from FitPix), weekly / yearly 3-day trial; no lifetime plan at launch (PR phase-3-app-limits)
-- [x] [swarm] Free scan limit per day: 2, app counter for display, server enforces (PR phase-3-app-limits)
-- [ ] [swarm] Pro fair-use cap on scans: 8 / day, 150 / month (app copy and messages done in PR phase-3-app-limits; server check is PR #28)
+- [x] [swarm] Paywall (reused from FitPix), weekly / yearly 3-day trial; no lifetime plan at launch (PR #26)
+- [x] [swarm] Free scan limit per day: 2, app counter for display, server enforces (PR #26)
+- [ ] [swarm] Pro fair-use cap on scans: 8 / day, 150 / month (app copy and messages done in PR #26; server check is PR #28)
 - [x] [swarm] Server scan counters + daily spend kill switch on the proxy (Upstash Redis over REST) (PR #25)
 - [ ] [swarm] Backend entitlement check before calling the AI (cloud option only)
 - [ ] [swarm] Play Integrity check on the proxy
