@@ -6,7 +6,7 @@ Last updated: 2026-12-23
 
 ## Your meal photos
 
-- To estimate a meal, SnapCal sends the photo you scan over HTTPS to our server (hosted on Vercel, Singapore region), which passes it to Google Gemini to produce the estimate. We do not store the photo and we do not log it; the estimate is returned to your phone. Google keeps the photo and the estimate for up to 55 days, only to detect misuse of its service; authorised Google employees may look at content that was flagged. Google does not use them to improve its products. Your meal log stays on your phone.
+- To estimate a meal, SnapCal sends the photo you scan over HTTPS to our server (hosted on Vercel, Singapore region), which passes it to Google Gemini to produce the estimate. We do not store the photo and we do not log it; the estimate is returned to your phone. Google keeps the photo and the estimate for up to 55 days, only to detect and prevent misuse of its service (this can include training its misuse filters); authorised Google employees may look at content that was flagged. Google does not use them to improve its products. Your meal log stays on your phone.
 - To limit the number of scans and prevent abuse, each scan also sends an anonymous app-user identifier. Our server keeps a scrambled (keyed hash) form of that identifier and of your IP address (for IPv6, only its network prefix) with a scan count, in a database run by Upstash on our behalf. Daily counts are deleted 48 hours after your last scan and monthly counts 35 days after it. The identifier and IP address are not stored there in readable form. To apply the right limit, our server sends the identifier to RevenueCat to ask whether it has SnapCal Pro, keeps the yes or no answer under the scrambled identifier for up to 10 minutes (a yes for up to 24 hours, used only when we cannot get a fresh answer from RevenueCat), and counts these checks per scrambled IP address for 48 hours.
 - Our hosting platform keeps ordinary request logs (IP address, time, request path and the app language) for a limited time. They never contain your photo.
 - SnapCal does not require an account.
@@ -14,12 +14,13 @@ Last updated: 2026-12-23
 
 ## Who receives data
 
-These companies process data for us, only to run SnapCal:
+These companies receive data so that SnapCal can work:
 
-- Google (Gemini): the meal photo and the estimate.
+- Google (Gemini): the meal photo, the language you use in the app, and the estimate.
 - Vercel: hosts our server; keeps the ordinary request logs described above.
-- Upstash: keeps the scrambled scan counts described above.
-- RevenueCat and Google Play: subscriptions, described below.
+- Upstash: keeps the scrambled scan counts and SnapCal Pro answers described above.
+- RevenueCat: subscriptions and Pro screen statistics, described below.
+- Google Play: handles your payment under Google's own privacy policy.
 
 We do not sell data and we do not use it for advertising. All data is sent over encrypted connections (HTTPS).
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snapcal/l10n/app_localizations.dart';
 import 'package:snapcal/core/killable_isolate.dart';
 import 'package:snapcal/core/platform/picker_service.dart';
 import 'package:snapcal/core/prefs.dart';
@@ -123,6 +124,21 @@ void main() {
     expect(find.text('Take a photo'), findsOneWidget);
     expect(find.text('Choose from gallery'), findsOneWidget);
   });
+
+  for (final code in ['en', 'vi', 'id', 'es', 'pt']) {
+    testWidgets('$code photo sheet, 320 px, scale 2.0: no overflow', (
+      tester,
+    ) async {
+      await pumpApp(tester, locale: Locale(code), textScale: 2.0);
+      tester.view.physicalSize = const Size(320, 640);
+      await tester.pumpAndSettle();
+      final l = lookupAppLocalizations(Locale(code));
+      await tester.tap(find.text(l.homeSnapMeal));
+      await tester.pumpAndSettle();
+      expect(find.text(l.photoUploadNotice), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('a cancelled pick stays on home', (tester) async {
     final picker = FakePickerService();
