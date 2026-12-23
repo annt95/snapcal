@@ -10,7 +10,7 @@ As of 2026-12-20. Input: `AGENTS.md`, `TASKS.md`, `docs/sprints/sprint-01.md`, `
 
 **Decision list as planned. Ask An about open items, never choose.** The plan works under the defaults shown. Any PR that needs one of these lists it under "Decisions An needs to make" and is not merged.
 
-| # | Open decision | Default the plan uses until An decides | First PR blocked by it |
+| # | Decision | Default used while it was open | First PR blocked by it |
 |---|---|---|---|
 | D1 | applicationId (SNC-04) | `com.snapcallabs.snapcal` stays in Gradle as it is | Phase 4 signing / first upload |
 | D2 | Lifetime plan: **decided, dropped at launch** | Paywall unchanged | Phase 3 paywall |
