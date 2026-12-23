@@ -842,4 +842,66 @@ void main() {
     ]..sort();
     expect(users, [service, 'lib/features/pro/domain/paywall_source.dart']);
   });
+
+  group('food search boundaries', () {
+    const loader = 'lib/features/food_search/data/food_table_loader.dart';
+
+    test('only the loader reads the food assets, and parses them inside '
+        'runKillable', () {
+      expect(
+        filesWhere((p) => sources[p]!.any((l) => l.contains('assets/foods'))),
+        [loader],
+      );
+      final parsers = filesWhere(
+        (p) => sources[p]!.any(
+          (l) => l.contains('parseFoodTable(') || l.contains('parseFoodRow('),
+        ),
+      ).toList()..sort();
+      expect(parsers, [
+        loader,
+        'lib/features/food_search/domain/food_row.dart',
+      ]);
+      final code = sources[loader]!.join('\n');
+      expect(code, contains('runKillable(() => _index(files))'));
+      expect('_index('.allMatches(code), hasLength(2));
+      expect('parseFoodTable('.allMatches(code), hasLength(1));
+    });
+
+    test('food search uses no estimator, scan counter or network', () {
+      final banned = RegExp(
+        r'meal_estimator|estimate/data/|estimate_providers|free_limits|'
+        r'scanCounter|MealEstimator|HttpClient|package:http/|package:dio/',
+      );
+      final files = filesWhere((p) => p.contains('/food_search/'));
+      expect(files, isNotEmpty);
+      for (final path in files) {
+        expect(sources[path]!.where(banned.hasMatch), isEmpty, reason: path);
+      }
+    });
+
+    test('only the router and Settings import food search', () {
+      final importers = filesWhere(
+        (p) =>
+            !p.contains('/food_search/') &&
+            sources[p]!.any((l) => l.contains('features/food_search/')),
+      ).toList()..sort();
+      expect(importers, [
+        'lib/core/router.dart',
+        'lib/features/pro/presentation/settings_screen.dart',
+      ]);
+    });
+
+    test('only router.dart and Home spell /foods', () {
+      final spelled = RegExp(r'''['"/]foods['"?]''');
+      final offenders = filesWhere(
+        (p) => sources[p]!.any(
+          (l) => !l.contains('assets/foods') && spelled.hasMatch(l),
+        ),
+      ).toList()..sort();
+      expect(offenders, [
+        'lib/core/router.dart',
+        'lib/features/home/presentation/home_screen.dart',
+      ]);
+    });
+  });
 }

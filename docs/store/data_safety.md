@@ -36,6 +36,10 @@ Because SnapCal ships **RevenueCat (`purchases_flutter`)**, the form can **never
 - Stored **only on the device**. Not sent anywhere, so **not declared**.
   If a later feature syncs or backs up the log, update this sheet in the same PR.
 
+### Food search
+- On the device only, not declared. The search text is not sent, stored or logged, and
+  the food tables are bundled with the app.
+
 ### Camera
 - `CAMERA` is asked only when the user opens the in-app camera. No microphone
   (`RECORD_AUDIO` removed). Camera hardware is `required="false"`.

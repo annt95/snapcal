@@ -383,7 +383,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerLong.
   ///
   /// In en, this message translates to:
-  /// **'SnapCal shows estimates from a photo. They can be wrong. SnapCal is not medical advice and does not diagnose or treat any condition. Talk to a health professional for advice about your diet.'**
+  /// **'SnapCal shows estimates from a photo or a food table. They can be wrong. SnapCal is not medical advice and does not diagnose or treat any condition. Talk to a health professional for advice about your diet.'**
   String get disclaimerLong;
 
   /// No description provided for @editReset.
@@ -1147,6 +1147,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a number from 0 to {max}.'**
   String manualOutOfRange(int max);
+
+  /// No description provided for @foodSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search foods'**
+  String get foodSearchTitle;
+
+  /// No description provided for @foodSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Food name'**
+  String get foodSearchHint;
+
+  /// No description provided for @foodSearchNoResult.
+  ///
+  /// In en, this message translates to:
+  /// **'No food found. Try another name, or add it yourself.'**
+  String get foodSearchNoResult;
+
+  /// No description provided for @foodSearchMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Type more to narrow the list.'**
+  String get foodSearchMore;
+
+  /// No description provided for @foodSearchLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the food list.'**
+  String get foodSearchLoadError;
+
+  /// No description provided for @foodSearchLanguageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Food names are listed in English.'**
+  String get foodSearchLanguageNote;
+
+  /// No description provided for @foodNameEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get foodNameEnglish;
+
+  /// No description provided for @foodNamePortuguese.
+  ///
+  /// In en, this message translates to:
+  /// **'Portuguese'**
+  String get foodNamePortuguese;
+
+  /// No description provided for @foodAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get foodAmount;
+
+  /// No description provided for @foodGramsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 1 to {max}.'**
+  String foodGramsRange(int max);
+
+  /// No description provided for @foodUnitGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} ({grams} g)'**
+  String foodUnitGrams(String unit, String grams);
+
+  /// No description provided for @foodUnitTypical.
+  ///
+  /// In en, this message translates to:
+  /// **'Typical amount'**
+  String get foodUnitTypical;
+
+  /// No description provided for @foodUnitCup.
+  ///
+  /// In en, this message translates to:
+  /// **'1 cup'**
+  String get foodUnitCup;
+
+  /// No description provided for @foodUnitTbsp.
+  ///
+  /// In en, this message translates to:
+  /// **'1 tablespoon'**
+  String get foodUnitTbsp;
+
+  /// No description provided for @foodUnitTsp.
+  ///
+  /// In en, this message translates to:
+  /// **'1 teaspoon'**
+  String get foodUnitTsp;
+
+  /// No description provided for @foodUnitFloz.
+  ///
+  /// In en, this message translates to:
+  /// **'1 fl oz'**
+  String get foodUnitFloz;
+
+  /// No description provided for @foodUnitSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'1 small'**
+  String get foodUnitSmall;
+
+  /// No description provided for @foodUnitMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'1 medium'**
+  String get foodUnitMedium;
+
+  /// No description provided for @foodUnitLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'1 large'**
+  String get foodUnitLarge;
+
+  /// No description provided for @foodUnitPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'1 piece'**
+  String get foodUnitPiece;
+
+  /// No description provided for @foodUnitSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'1 slice'**
+  String get foodUnitSlice;
+
+  /// No description provided for @foodSourcesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Food data sources'**
+  String get foodSourcesTitle;
+
+  /// No description provided for @foodSourcesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'SnapCal shortened the food names and rounded the values into ranges. These institutions do not endorse the app.'**
+  String get foodSourcesNote;
 }
 
 class _AppLocalizationsDelegate

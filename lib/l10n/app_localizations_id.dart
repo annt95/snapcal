@@ -173,7 +173,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get disclaimerLong =>
-      'SnapCal menampilkan estimasi dari sebuah foto. Estimasi bisa saja keliru. SnapCal bukan saran medis dan tidak mendiagnosis atau mengobati kondisi apa pun. Bicaralah dengan tenaga kesehatan untuk mendapatkan saran tentang pola makan Anda.';
+      'SnapCal menampilkan estimasi dari sebuah foto atau tabel makanan. Estimasi bisa saja keliru. SnapCal bukan saran medis dan tidak mendiagnosis atau mengobati kondisi apa pun. Bicaralah dengan tenaga kesehatan untuk mendapatkan saran tentang pola makan Anda.';
 
   @override
   String get editReset => 'Batalkan perubahan';
@@ -655,4 +655,85 @@ class AppLocalizationsId extends AppLocalizations {
 
     return 'Masukkan angka dari 0 sampai $maxString.';
   }
+
+  @override
+  String get foodSearchTitle => 'Cari makanan';
+
+  @override
+  String get foodSearchHint => 'Nama makanan';
+
+  @override
+  String get foodSearchNoResult =>
+      'Makanan tidak ditemukan. Coba nama lain, atau tambahkan sendiri.';
+
+  @override
+  String get foodSearchMore => 'Ketik lebih banyak untuk mempersempit daftar.';
+
+  @override
+  String get foodSearchLoadError => 'Daftar makanan tidak bisa dimuat.';
+
+  @override
+  String get foodSearchLanguageNote =>
+      'Nama makanan tercantum dalam bahasa Inggris.';
+
+  @override
+  String get foodNameEnglish => 'Bahasa Inggris';
+
+  @override
+  String get foodNamePortuguese => 'Bahasa Portugis';
+
+  @override
+  String get foodAmount => 'Jumlah';
+
+  @override
+  String foodGramsRange(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Masukkan angka dari 1 sampai $maxString.';
+  }
+
+  @override
+  String foodUnitGrams(String unit, String grams) {
+    return '$unit ($grams g)';
+  }
+
+  @override
+  String get foodUnitTypical => 'Porsi umum';
+
+  @override
+  String get foodUnitCup => '1 cangkir';
+
+  @override
+  String get foodUnitTbsp => '1 sendok makan';
+
+  @override
+  String get foodUnitTsp => '1 sendok teh';
+
+  @override
+  String get foodUnitFloz => '1 ons cairan';
+
+  @override
+  String get foodUnitSmall => '1 ukuran kecil';
+
+  @override
+  String get foodUnitMedium => '1 ukuran sedang';
+
+  @override
+  String get foodUnitLarge => '1 ukuran besar';
+
+  @override
+  String get foodUnitPiece => '1 potong';
+
+  @override
+  String get foodUnitSlice => '1 iris';
+
+  @override
+  String get foodSourcesTitle => 'Sumber data makanan';
+
+  @override
+  String get foodSourcesNote =>
+      'SnapCal menyingkat nama makanan dan membulatkan nilai menjadi rentang. Lembaga-lembaga ini tidak mendukung atau mengesahkan aplikasi ini.';
 }

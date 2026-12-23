@@ -165,6 +165,13 @@ class HomeScreen extends ConsumerWidget {
             label: Text(l.favouritesTitle),
           ),
           const SizedBox(height: 8),
+          // Bundled tables: offline, no AI call, so no scan limit either.
+          OutlinedButton.icon(
+            onPressed: () => context.push('/foods'),
+            icon: const Icon(Icons.search),
+            label: Text(l.foodSearchTitle),
+          ),
+          const SizedBox(height: 8),
           // Typed values: no photo and no AI call either.
           OutlinedButton.icon(
             onPressed: () => context.push('/manual'),

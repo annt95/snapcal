@@ -26,7 +26,7 @@ NutrientRange _storedRange(Object? pair, double max) {
 enum EstimateConfidence { low, medium, high }
 
 /// Where the numbers came from, so the screen can label them honestly.
-enum MealSource { photo, manual }
+enum MealSource { photo, manual, foodTable }
 
 /// One dish in a photo. Every amount is a range; [portion] is the user's
 /// scale on top of the model's guess (1.0 = as estimated).
@@ -190,7 +190,7 @@ class MealEstimate {
 
   Map<String, dynamic> toJson() => {
     'confidence': confidence.name,
-    if (isManual) 'source': source.name,
+    if (source != MealSource.photo) 'source': source.name,
     'items': [for (final item in items) item.toJson()],
   };
 }

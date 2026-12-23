@@ -15,6 +15,7 @@ void main() {
     'gramsZero',
     'kcalRange',
     'gramsRange',
+    'foodUnitGrams',
   };
 
   // Words that are genuinely spelled the same in that language.
