@@ -8,11 +8,22 @@ How An builds, checks and uploads a signed release bundle (`.aab`) for Google Pl
 - **Play Integrity is live on the proxy** (`TASKS.md`, Phase 3). Until then the app needs
   `SNAPCAL_PROXY_TOKEN`, and anyone can unpack the APK and read it. Internal testing is fine.
 - The proxy is deployed with its env values, Upstash Redis and a Google Cloud budget alert
-  (`backend/README.md`).
+  (`backend/README.md`), on a Vercel plan that allows commercial use and with Upstash on
+  pay-as-you-go.
+- `PROXY_DEV_TOKEN` has been changed since the last build that contained it, and the build
+  you publish was made **without** `SNAPCAL_PROXY_TOKEN`. Never promote an internal-testing
+  bundle that carries the token to production: build a new one.
 - RevenueCat's sandbox testing access is restricted (`backend/README.md`, "Pro check").
-- `assets/legal/privacy_policy.md` is no longer marked DRAFT and is hosted at a public URL.
+- `assets/legal/privacy_policy.md` is no longer marked DRAFT.
 - `docs/store/data_safety.md` has no open TODO, and the native-speaker reviews in
   `TASKS.md` are done.
+
+Needed even for the first **internal testing** upload:
+
+- PR #26 (app sends the app user ID, 2 free scans) and PR #28 (Pro check on the proxy) are
+  merged, and the proxy is deployed from a `main` that contains them.
+- The privacy policy is at a public URL and entered in Play Console. The app asks for
+  `CAMERA`, and Play may refuse a bundle with that permission when the URL is missing.
 
 ## 1. Create the upload keystore (once, An only)
 
@@ -21,11 +32,15 @@ Keep it outside the repository, with an offline backup of the file and both pass
 passwords, so they do not end up in the shell history.
 
 ```powershell
+New-Item -ItemType Directory -Force "$HOME\keystores"
+```
+
+```powershell
 keytool -genkeypair -v -keystore "$HOME\keystores\snapcal-upload.jks" -alias snapcal-upload -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-Use a different keystore from FitPix. Turn on Play App Signing in Play Console: Google then
-holds the app signing key, and a lost upload key can be replaced.
+Use a different keystore from FitPix. New apps use Play App Signing: Google holds the app
+signing key, and a lost upload key can be replaced.
 
 ## 2. Create `android/key.properties` (never committed)
 
@@ -54,6 +69,10 @@ Raise `version` in `pubspec.yaml` first: Play refuses a build number it has alre
 flutter build appbundle --release --dart-define=SNAPCAL_PROXY_URL=<PROXY_URL> --dart-define=SNAPCAL_PROXY_TOKEN=<DEV_TOKEN> --dart-define=RC_ANDROID_KEY=<GOOG_KEY> --dart-define=APP_VERSION=1.0.0+1
 ```
 
+Everything passed with `--dart-define` can be read from the finished app, and the command
+stays in the PowerShell history. Only pass values that are safe to expose; the token above is
+acceptable for internal testing because the proxy's limits and spend cap still hold.
+
 Output: `build/app/outputs/bundle/release/app-release.aab`, shrunk by R8. Keep
 `build/app/outputs/mapping/release/mapping.txt` of every upload, to read crash reports.
 
@@ -70,6 +89,9 @@ check was skipped). No `READ_MEDIA_*`, storage or microphone permission may appe
 
 ## 5. Smoke test on a real phone
 
+Set up first: Play products (weekly, yearly with trial), licence testers, the RevenueCat
+project with its `REVENUECAT_*` values on Vercel, and `ESTIMATE_ENABLED=1`.
+
 CI proves that the release build compiles with R8, not that it runs. Install the build from
 Play's internal testing track, signed in as a licence tester, and check:
 
@@ -81,7 +103,7 @@ Play's internal testing track, signed in as a licence tester, and check:
 6. Free plan: the third scan of the day opens the paywall.
 7. Paywall: weekly and yearly with Play's real prices, trial text only when eligible, no
    lifetime plan. Buy, restore, and see the plan in Settings.
-8. As Pro, a third scan works, and the Vercel log line says `"plan":"pro"`.
+8. Wait a minute after buying (the proxy remembers "free" for 1 minute). As Pro, a third scan works, and the Vercel log line says `"plan":"pro"`.
 9. Aeroplane mode: the scan shows the network message; the log still works.
 
 If R8 strips something at runtime, add one targeted `-keep` rule with a comment in
@@ -92,7 +114,8 @@ If R8 strips something at runtime, add one targeted `-keep` rule with a comment 
 Upload the `.aab` to the internal testing track first. The applicationId
 `com.snapcallabs.snapcal` is permanent after this first upload. Store texts are in
 `docs/store/listing/`, the 512 px icon in `docs/store/graphics/`, the Data Safety answers in
-`docs/store/data_safety.md`. The Play health apps declaration is also required.
+`docs/store/data_safety.md`. Before closed testing, open testing or production, complete
+the Play health apps declaration too.
 
 ## Rollback
 
