@@ -119,8 +119,7 @@ void main() {
 
   testWidgets('text scale 2.0 does not overflow settings', (tester) async {
     await pumpApp(tester, textScale: 2.0);
-    await tester.tap(find.byTooltip('Settings'));
-    await tester.pumpAndSettle();
+    await tapHomeAction(tester, find.byTooltip('Settings'), 'Settings');
     expect(tester.takeException(), isNull);
   });
 

@@ -4,7 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/estimate/presentation/meal_result_screen.dart';
+import 'package:snapcal/features/history/presentation/history_day_screen.dart';
+import 'package:snapcal/features/history/presentation/history_screen.dart';
 import 'package:snapcal/features/home/presentation/home_screen.dart';
+import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
 import 'package:snapcal/features/onboarding/presentation/blocked_screen.dart';
 import 'package:snapcal/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
@@ -53,6 +56,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const SettingsScreen(),
       ),
       GoRoute(
+        path: '/history',
+        builder: (context, state) => const HistoryScreen(),
+        routes: [
+          GoRoute(
+            path: 'day/:dateKey',
+            redirect: (context, state) =>
+                isRealDateKey(state.pathParameters['dateKey']!)
+                ? null
+                : '/history',
+            builder: (context, state) =>
+                HistoryDayScreen(dateKey: state.pathParameters['dateKey']!),
+          ),
+        ],
+      ),
+      GoRoute(
         path: '/privacy',
         builder: (context, state) => const PrivacyScreen(),
       ),
@@ -71,8 +89,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: 'meal/entry/:id',
-            builder: (context, state) =>
-                MealEntryScreen(entryId: state.pathParameters['id']!),
+            builder: (context, state) {
+              // `d`: the entry's day, set when History opens an older meal.
+              final day = state.uri.queryParameters['d'];
+              return MealEntryScreen(
+                entryId: state.pathParameters['id']!,
+                dateKey: day != null && isRealDateKey(day) ? day : null,
+              );
+            },
           ),
         ],
       ),

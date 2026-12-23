@@ -46,16 +46,12 @@ class TodayCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Chip(label: Text(l.estimateLabel)),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    l.summaryTodayTitle,
-                    style: theme.textTheme.labelLarge,
-                  ),
-                ),
+                Text(l.summaryTodayTitle, style: theme.textTheme.labelLarge),
               ],
             ),
             if (kcal != null) ...[

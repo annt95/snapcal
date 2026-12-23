@@ -37,7 +37,7 @@ class MealEntry {
       throw const FormatException('bad id');
     }
     final dateKey = json['dateKey'];
-    if (dateKey is! String || !_isRealDate(dateKey)) {
+    if (dateKey is! String || !isRealDateKey(dateKey)) {
       throw const FormatException('bad dateKey');
     }
     final meal = json['meal'];
@@ -86,7 +86,8 @@ DateTime _utc(Object? raw) {
   return parsed.toUtc();
 }
 
-bool _isRealDate(String key) {
+/// True for a `yyyy-MM-dd` key that is a real calendar date.
+bool isRealDateKey(String key) {
   if (!_dateKeyPattern.hasMatch(key)) return false;
   final y = int.parse(key.substring(0, 4));
   final m = int.parse(key.substring(5, 7));

@@ -503,4 +503,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get closeLabel => 'Close';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get historyPrevWeek => 'Earlier week';
+
+  @override
+  String get historyNextWeek => 'Later week';
+
+  @override
+  String get historyChartTitle => 'Estimates by day';
+
+  @override
+  String get historyChartNote =>
+      'Each bar marks the middle of that day\'s estimated range. The thin line shows the whole range.';
+
+  @override
+  String historyBarShown(String day, String range) {
+    return '$day: $range, estimate';
+  }
+
+  @override
+  String historyBarMeals(String day) {
+    return '$day: meals logged';
+  }
+
+  @override
+  String historyBarNone(String day) {
+    return '$day: no meals';
+  }
 }

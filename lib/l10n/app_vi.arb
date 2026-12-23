@@ -152,5 +152,16 @@
   "settingsHelpResources": "Hỗ trợ và nguồn trợ giúp",
   "settingsHelpResourcesSubtitle": "Nếu việc ăn uống khiến bạn thấy khó khăn, luôn có nơi để bạn tìm sự hỗ trợ.",
   "settingsHelpOpenFailed": "Không mở được liên kết.",
-  "closeLabel": "Đóng"
+  "closeLabel": "Đóng",
+  "historyTitle": "Lịch sử",
+  "historyPrevWeek": "Tuần trước",
+  "historyNextWeek": "Tuần sau",
+  "historyChartTitle": "Ước tính theo ngày",
+  "historyChartNote": "Mỗi cột đánh dấu điểm giữa của khoảng ước tính trong ngày. Đường mảnh thể hiện toàn bộ khoảng.",
+  "historyBarShown": "{day}: {range}, ước tính",
+  "@historyBarShown": {"placeholders": {"day": {"type": "String"}, "range": {"type": "String"}}},
+  "historyBarMeals": "{day}: đã ghi bữa ăn",
+  "@historyBarMeals": {"placeholders": {"day": {"type": "String"}}},
+  "historyBarNone": "{day}: chưa có bữa ăn",
+  "@historyBarNone": {"placeholders": {"day": {"type": "String"}}}
 }

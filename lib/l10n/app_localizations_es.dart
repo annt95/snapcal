@@ -507,4 +507,35 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get closeLabel => 'Cerrar';
+
+  @override
+  String get historyTitle => 'Historial';
+
+  @override
+  String get historyPrevWeek => 'Semana anterior';
+
+  @override
+  String get historyNextWeek => 'Semana siguiente';
+
+  @override
+  String get historyChartTitle => 'Estimaciones por día';
+
+  @override
+  String get historyChartNote =>
+      'Cada barra marca el punto medio del rango estimado de ese día. La línea fina muestra el rango completo.';
+
+  @override
+  String historyBarShown(String day, String range) {
+    return '$day: $range, estimación';
+  }
+
+  @override
+  String historyBarMeals(String day) {
+    return '$day: comidas registradas';
+  }
+
+  @override
+  String historyBarNone(String day) {
+    return '$day: sin comidas';
+  }
 }

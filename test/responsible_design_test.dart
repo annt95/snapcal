@@ -62,7 +62,13 @@ void main() {
 
   test('food screens use no error or red colours', () {
     final files = [
-      for (final feature in ['estimate', 'meal_log', 'summary', 'onboarding'])
+      for (final feature in [
+        'estimate',
+        'meal_log',
+        'summary',
+        'onboarding',
+        'history',
+      ])
         ...() {
           final dir = Directory('lib/features/$feature/presentation');
           return dir.existsSync()
@@ -179,5 +185,55 @@ void main() {
         if (arb[k] is String && praise.hasMatch(arb[k] as String)) k,
     ];
     expect(offenders, isEmpty);
+  });
+
+  test('history: no alarm colour, no target line, no streak or verdict', () {
+    final files = dartFiles('lib/features/history');
+    expect(files, isNotEmpty);
+    final alarm = RegExp(
+      r'Colors\.|colorScheme\.error|errorContainer|streak|target',
+      caseSensitive: false,
+    );
+    final offenders = [
+      for (final f in files)
+        if (alarm.hasMatch(
+          f
+              .readAsLinesSync()
+              .where((l) => !l.trimLeft().startsWith('//'))
+              .join('\n'),
+        ))
+          f.path,
+    ];
+    expect(offenders, isEmpty);
+  });
+
+  test('history shows numbers only as ranges with the estimate label', () {
+    final screen = File(
+      'lib/features/history/presentation/history_screen.dart',
+    ).readAsStringSync();
+    final day = File(
+      'lib/features/history/presentation/history_day_screen.dart',
+    ).readAsStringSync();
+    for (final text in [screen, day]) {
+      expect(text, contains('RangeFormatter('));
+      expect(text, contains('hideNumbersProvider'));
+      expect(text, contains('estimateLabel'));
+    }
+  });
+
+  test('history strings use no praise, shame or streak words', () {
+    final arb =
+        jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
+            as Map<String, dynamic>;
+    final words = RegExp(
+      r'\b(good|bad|great|best|worst|goal|on track|streak)\b',
+      caseSensitive: false,
+    );
+    final keys = arb.keys.where((k) => k.startsWith('history'));
+    expect(keys, isNotEmpty);
+    expect([
+      for (final k in keys)
+        if (arb[k] is String && words.hasMatch(arb[k] as String)) k,
+    ], isEmpty);
   });
 }

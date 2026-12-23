@@ -502,4 +502,35 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get closeLabel => 'Đóng';
+
+  @override
+  String get historyTitle => 'Lịch sử';
+
+  @override
+  String get historyPrevWeek => 'Tuần trước';
+
+  @override
+  String get historyNextWeek => 'Tuần sau';
+
+  @override
+  String get historyChartTitle => 'Ước tính theo ngày';
+
+  @override
+  String get historyChartNote =>
+      'Mỗi cột đánh dấu điểm giữa của khoảng ước tính trong ngày. Đường mảnh thể hiện toàn bộ khoảng.';
+
+  @override
+  String historyBarShown(String day, String range) {
+    return '$day: $range, ước tính';
+  }
+
+  @override
+  String historyBarMeals(String day) {
+    return '$day: đã ghi bữa ăn';
+  }
+
+  @override
+  String historyBarNone(String day) {
+    return '$day: chưa có bữa ăn';
+  }
 }

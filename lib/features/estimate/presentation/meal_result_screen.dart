@@ -452,9 +452,13 @@ class _TextDialogState extends State<_TextDialog> {
 /// A saved meal, opened from Home: the same editable ranges as the result
 /// screen, with "Save changes" and "Delete" in place of "Save to log".
 class MealEntryScreen extends ConsumerStatefulWidget {
-  const MealEntryScreen({super.key, required this.entryId});
+  const MealEntryScreen({super.key, required this.entryId, this.dateKey});
 
   final String entryId;
+
+  /// The entry's day when it is not necessarily today (opened from History).
+  /// Null: look in today's list.
+  final String? dateKey;
 
   @override
   ConsumerState<MealEntryScreen> createState() => _MealEntryScreenState();
@@ -470,10 +474,16 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     if (_entry == null) {
-      final entries = ref.watch(mealLogTodayProvider);
-      final found = entries.valueOrNull
-          ?.where((e) => e.id == widget.entryId)
-          .firstOrNull;
+      final day = widget.dateKey;
+      final AsyncValue<MealEntry?> entries = day == null
+          ? ref
+                .watch(mealLogTodayProvider)
+                .whenData(
+                  (list) =>
+                      list.where((e) => e.id == widget.entryId).firstOrNull,
+                )
+          : ref.watch(mealEntryProvider((id: widget.entryId, dateKey: day)));
+      final found = entries.valueOrNull;
       if (found != null) {
         _entry = found;
         // Portion choices are relative to the meal as saved ("Regular" = as
@@ -483,9 +493,14 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
           confidence: found.meal.confidence,
         );
       } else if (!entries.isLoading) {
-        // Deleted, or not from today: nothing to edit.
+        // Deleted, or not from the day it says: nothing to edit.
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) context.go('/');
+          if (!mounted) return;
+          if (day != null && context.canPop()) {
+            context.pop();
+          } else {
+            context.go('/');
+          }
         });
       }
     }
