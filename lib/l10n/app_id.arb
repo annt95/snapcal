@@ -11,7 +11,7 @@
   "homeScansLeft": "{count, plural, other{Sisa {count} pindaian AI gratis hari ini}}",
   "homeTakePhoto": "Ambil foto",
   "homeChooseFromGallery": "Pilih dari galeri",
-  "photoUploadNotice": "Foto Anda dikirim ke server kami dan Google Gemini untuk memperkirakan makanan. Foto tidak disimpan.",
+  "photoUploadNotice": "Foto Anda dikirim ke server kami dan Google Gemini untuk memperkirakan makanan. Kami tidak menyimpannya. Google dapat menyimpannya hingga 55 hari untuk memeriksa penyalahgunaan.",
   "mealPreviewTitle": "Makanan Anda",
   "mealPhotoSemantics": "Foto makanan",
   "capturePreparing": "Menyiapkan foto…",

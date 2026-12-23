@@ -46,17 +46,22 @@ never logs the photo or the response body.
 
 ### Photos and videos → Photos
 - **Collected:** Yes (the meal photo the user chooses to scan)
-- **Shared:** No. Google acts as our service provider on the paid Gemini tier. An re-checks
-  Google's paid-tier data terms (retention, no training on prompts) before submission; if
-  they allow either, answer **Shared: Yes**.
-- **Processed ephemerally:** Yes (proxy stores nothing; the result is returned and kept
-  only on the device)
+- **Shared:** No. Google processes it for us as a service provider: on the paid Gemini tier
+  prompts fall under Google's data **processor** addendum and are not used to improve its
+  products ([terms](https://aistudio.google.com/docs/terms), checked 2026-12-23).
+- **Processed ephemerally:** **No.** Our proxy stores nothing, but Google keeps prompts and
+  output for 55 days to detect misuse, and authorised employees may review flagged content
+  ([usage policies](https://aistudio.google.com/docs/usage-policies), checked 2026-12-23).
+  This cannot be switched off on the Gemini API
+  ([ZDR](https://aistudio.google.com/docs/zdr)).
 - **Required or optional:** Required to use the scan feature (manual entry works without it)
 - **Purposes:** App functionality
 
 ### Health and fitness
-- **Not collected:** the calorie and macro estimate is only returned to the device and
-  stored there. TODO (An): confirm against Play's current definition of Health info.
+- **Not declared:** Play defines Health info as "information about a user's health, such as
+  medical records or symptoms" ([Data safety](https://support.google.com/googleplay/android-developer/answer/10787469)).
+  A meal photo and its calorie estimate are declared as Photos. The page does not mention
+  calorie estimates, so this is our reading; An confirms it when filling in the form.
 
 ### Network logs on the platform
 - Vercel's platform logs record the request's IP address, path and query string (the query
@@ -70,8 +75,10 @@ never logs the photo or the response body.
   never the photo.
 - Kept: daily counters 48 hours after the last scan; the monthly Pro counter 35 days after
   the last scan.
-- The App User ID is declared under Device or other IDs. TODO (An): confirm whether Play
-  treats the hashed IP address as data to declare, and pick the Upstash region.
+- The App User ID and the hashed IP address are both declared under **Device or other IDs**:
+  Play wants pseudonymous data declared when it can be linked to a user again. We never
+  derive a location from the IP address, so location is not declared.
+- TODO (An): pick the Upstash region (recommended: Singapore, next to the proxy).
 
 ### Entitlement check on the proxy
 - The proxy sends the App User ID to RevenueCat to ask whether it is Pro.
@@ -102,4 +109,4 @@ saved to the gallery.
 
 - Host the privacy policy at a public HTTPS URL and paste it in Play Console → **App content → Privacy policy**.
 - Re-check RevenueCat's Google Play Data Safety guide (and the AI provider's or model SDK's data terms) before submitting.
-- File the **Health apps** declaration in Play Console → App content.
+- File the **Health apps** declaration in Play Console → App content. Category: **Nutrition and Weight Management** ([list](https://support.google.com/googleplay/android-developer/answer/14738291)).

@@ -11,7 +11,7 @@
   "homeScansLeft": "{count, plural, other{Còn {count} lượt quét AI miễn phí hôm nay}}",
   "homeTakePhoto": "Chụp ảnh",
   "homeChooseFromGallery": "Chọn từ thư viện",
-  "photoUploadNotice": "Ảnh của bạn được gửi tới máy chủ của chúng tôi và Google Gemini để ước tính bữa ăn. Ảnh không được lưu lại.",
+  "photoUploadNotice": "Ảnh của bạn được gửi tới máy chủ của chúng tôi và Google Gemini để ước tính bữa ăn. Chúng tôi không lưu ảnh. Google có thể giữ ảnh tối đa 55 ngày để kiểm tra việc lạm dụng.",
   "mealPreviewTitle": "Bữa ăn của bạn",
   "mealPhotoSemantics": "Ảnh món ăn",
   "capturePreparing": "Đang chuẩn bị ảnh…",

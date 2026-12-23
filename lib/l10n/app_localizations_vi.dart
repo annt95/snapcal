@@ -50,7 +50,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get photoUploadNotice =>
-      'Ảnh của bạn được gửi tới máy chủ của chúng tôi và Google Gemini để ước tính bữa ăn. Ảnh không được lưu lại.';
+      'Ảnh của bạn được gửi tới máy chủ của chúng tôi và Google Gemini để ước tính bữa ăn. Chúng tôi không lưu ảnh. Google có thể giữ ảnh tối đa 55 ngày để kiểm tra việc lạm dụng.';
 
   @override
   String get mealPreviewTitle => 'Bữa ăn của bạn';

@@ -39,7 +39,7 @@ SOBRE LAS ESTIMACIONES DE LA IA
 Los resultados de las fotos los genera un modelo de IA y pueden ser incorrectos. Los ingredientes ocultos, las salsas, el aceite y los platos mezclados son difíciles de juzgar en una imagen. Revisa cada resultado y edítalo.
 
 TUS FOTOS
-Para hacer la estimación, tu foto se envía a nuestro servidor y a Google Gemini. No guardamos tu foto ni la anotamos en nuestros registros del servidor. Tu registro de comidas se queda en tu teléfono. No necesitas cuenta. Las estimaciones con foto requieren conexión a internet.
+Para hacer la estimación, tu foto se envía a nuestro servidor y a Google Gemini. No guardamos tu foto ni la anotamos en nuestros registros del servidor. Google puede conservarla hasta 55 días para detectar usos indebidos y no la usa para mejorar sus productos. Tu registro de comidas se queda en tu teléfono. No necesitas cuenta. Las estimaciones con foto requieren conexión a internet.
 
 GRATIS Y PRO
 Los escaneos gratis de fotos tienen un límite diario. SnapCal Pro, una suscripción opcional, te da más escaneos al día (uso razonable).

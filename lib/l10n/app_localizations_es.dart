@@ -51,7 +51,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get photoUploadNotice =>
-      'Tu foto se envía a nuestro servidor y a Google Gemini para estimar la comida. No se guarda.';
+      'Tu foto se envía a nuestro servidor y a Google Gemini para estimar la comida. Nosotros no la guardamos. Google puede conservarla hasta 55 días para detectar usos indebidos.';
 
   @override
   String get mealPreviewTitle => 'Tu comida';

@@ -11,7 +11,7 @@
   "homeScansLeft": "{count, plural, =1{Te queda 1 escaneo con IA gratis hoy} other{Te quedan {count} escaneos con IA gratis hoy}}",
   "homeTakePhoto": "Tomar una foto",
   "homeChooseFromGallery": "Elegir de la galería",
-  "photoUploadNotice": "Tu foto se envía a nuestro servidor y a Google Gemini para estimar la comida. No se guarda.",
+  "photoUploadNotice": "Tu foto se envía a nuestro servidor y a Google Gemini para estimar la comida. Nosotros no la guardamos. Google puede conservarla hasta 55 días para detectar usos indebidos.",
   "mealPreviewTitle": "Tu comida",
   "mealPhotoSemantics": "Foto de la comida",
   "capturePreparing": "Preparando la foto…",

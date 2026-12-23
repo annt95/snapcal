@@ -173,7 +173,7 @@ abstract class AppLocalizations {
   /// Shown under the camera / gallery choice: the photo leaves the phone to be estimated.
   ///
   /// In en, this message translates to:
-  /// **'Your photo is sent to our server and Google Gemini to estimate the meal. It isn\'t stored.'**
+  /// **'Your photo is sent to our server and Google Gemini to estimate the meal. We don\'t store it. Google may keep it for up to 55 days to check for misuse.'**
   String get photoUploadNotice;
 
   /// No description provided for @mealPreviewTitle.

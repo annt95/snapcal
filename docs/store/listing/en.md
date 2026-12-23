@@ -39,7 +39,7 @@ ABOUT THE AI ESTIMATES
 Photo results come from an AI model and can be wrong. Hidden ingredients, sauces, oil and mixed dishes are hard to judge from a picture. Check each result and edit it.
 
 YOUR PHOTOS
-To make an estimate, your photo is sent to our server and to Google Gemini. We don't store or log your photo. Your meal log stays on your phone. No account is needed. Photo estimates need an internet connection.
+To make an estimate, your photo is sent to our server and to Google Gemini. We don't store or log your photo. Google may keep it for up to 55 days to check for misuse, and doesn't use it to improve its products. Your meal log stays on your phone. No account is needed. Photo estimates need an internet connection.
 
 FREE AND PRO
 Free photo scans are limited each day. SnapCal Pro, an optional subscription, gives you more scans each day (fair use).

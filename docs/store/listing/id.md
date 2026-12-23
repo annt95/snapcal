@@ -39,7 +39,7 @@ TENTANG ESTIMASI AI
 Hasil dari foto dibuat oleh model AI dan bisa saja keliru. Bahan yang tersembunyi, saus, minyak, dan masakan campur sulit dinilai dari gambar. Periksa setiap hasil dan ubah bila perlu.
 
 FOTO ANDA
-Untuk membuat estimasi, foto Anda dikirim ke server kami dan ke Google Gemini. Kami tidak menyimpan atau mencatat foto Anda. Catatan makanan tetap ada di ponsel Anda. Tidak perlu akun. Estimasi dari foto memerlukan koneksi internet.
+Untuk membuat estimasi, foto Anda dikirim ke server kami dan ke Google Gemini. Kami tidak menyimpan atau mencatat foto Anda. Google dapat menyimpannya hingga 55 hari untuk memeriksa penyalahgunaan, dan tidak menggunakannya untuk meningkatkan produknya. Catatan makanan tetap ada di ponsel Anda. Tidak perlu akun. Estimasi dari foto memerlukan koneksi internet.
 
 GRATIS DAN PRO
 Pemindaian foto gratis dibatasi per hari. Langganan opsional SnapCal Pro memberi Anda lebih banyak pemindaian per hari (penggunaan wajar).
