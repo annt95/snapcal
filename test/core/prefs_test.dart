@@ -16,6 +16,41 @@ void main() {
     return container;
   }
 
+  test(
+    'an under-18 answer is sticky, in the session and after a restart',
+    () async {
+      final prefs = await freshPrefs();
+      final container = containerWith(prefs);
+      final notifier = container.read(onboardingProvider.notifier);
+      await notifier.answerAge(adult: false);
+      await notifier.answerAge(adult: true);
+      expect(container.read(onboardingProvider).ageGate, AgeGate.under18);
+      expect(prefs.getString(kAgeGateKey), kAgeGateUnder18);
+
+      final restarted = containerWith(prefs);
+      expect(restarted.read(onboardingProvider).blocked, isTrue);
+      await restarted.read(onboardingProvider.notifier).answerAge(adult: true);
+      expect(restarted.read(onboardingProvider).ageGate, AgeGate.under18);
+      expect(prefs.getString(kAgeGateKey), kAgeGateUnder18);
+    },
+  );
+
+  test(
+    'a stored target outside 500-10,000 or damaged reads as no target',
+    () async {
+      for (final bad in [0, 499, 10001, -5]) {
+        final prefs = await freshPrefs({kDailyTargetKey: bad});
+        expect(AppPrefs(prefs).dailyTarget, isNull, reason: '$bad');
+      }
+      final damaged = await freshPrefs({kDailyTargetKey: 'abc'});
+      expect(AppPrefs(damaged).dailyTarget, isNull);
+      for (final ok in [500, 1800, 10000]) {
+        final prefs = await freshPrefs({kDailyTargetKey: ok});
+        expect(AppPrefs(prefs).dailyTarget, ok);
+      }
+    },
+  );
+
   test('the scan counter and Pro status round-trip as JSON strings', () async {
     final prefs = await freshPrefs();
     final app = AppPrefs(prefs);

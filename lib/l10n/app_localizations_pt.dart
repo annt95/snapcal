@@ -404,4 +404,106 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsSaveFailed => 'Could not save the setting. Try again.';
+
+  @override
+  String get onboardingAgeTitle => 'Are you 18 or older?';
+
+  @override
+  String get onboardingAgeBody => 'SnapCal is made for adults.';
+
+  @override
+  String get onboardingYes => 'Yes, I\'m 18 or older';
+
+  @override
+  String get onboardingNo => 'No';
+
+  @override
+  String get blockedTitle => 'SnapCal is for adults';
+
+  @override
+  String get blockedBody =>
+      'Thanks for your interest. SnapCal is only for people aged 18 and over.';
+
+  @override
+  String get onboardingDisclaimerTitle => 'Before you start';
+
+  @override
+  String get onboardingUnderstand => 'I understand';
+
+  @override
+  String get onboardingTargetTitle => 'Daily target (optional)';
+
+  @override
+  String get onboardingTargetBody =>
+      'You can set a daily calorie target, or skip this. You can change it any time in Settings.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get targetCustomHint => 'Your own number (kcal)';
+
+  @override
+  String get targetSave => 'Save target';
+
+  @override
+  String get targetInvalid => 'Enter a whole number.';
+
+  @override
+  String targetOutOfRange(int min, int max) {
+    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String minString = minNumberFormat.format(min);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Enter a number between $minString and $maxString.';
+  }
+
+  @override
+  String get targetLowCautionTitle => 'This target is very low';
+
+  @override
+  String targetLowCautionBody(int min) {
+    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String minString = minNumberFormat.format(min);
+
+    return 'Targets under $minString kcal a day are below what is generally recommended for adults. Please talk to a health professional before using a target this low. Do you still want to use it?';
+  }
+
+  @override
+  String get targetUseAnyway => 'Use this target';
+
+  @override
+  String get targetChange => 'Change it';
+
+  @override
+  String get targetRemove => 'Remove target';
+
+  @override
+  String get settingsTarget => 'Daily target';
+
+  @override
+  String get settingsTargetNone => 'Not set';
+
+  @override
+  String get settingsDisclaimer => 'Not medical advice';
+
+  @override
+  String get settingsHelpResources => 'Help and support resources';
+
+  @override
+  String get settingsHelpResourcesSubtitle =>
+      'If food or eating feels hard, support is available.';
+
+  @override
+  String get settingsHelpOpenFailed => 'Couldn\'t open the link.';
+
+  @override
+  String get closeLabel => 'Close';
 }

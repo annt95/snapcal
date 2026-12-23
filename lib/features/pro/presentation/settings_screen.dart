@@ -3,6 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:snapcal/core/prefs.dart';
+import 'package:snapcal/core/platform/url_opener.dart';
+import 'package:snapcal/core/widgets/medical_disclaimer.dart';
+import 'package:snapcal/features/estimate/presentation/range_format.dart';
+import 'package:snapcal/features/onboarding/domain/help_resources.dart';
+import 'package:snapcal/features/onboarding/presentation/target_dialog.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/open_paywall.dart';
@@ -59,10 +64,47 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  Future<void> _openHelp() async {
+    final opened = await ref.read(urlOpenerProvider).openUrl(kHelpResourcesUrl);
+    if (opened || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context).settingsHelpOpenFailed),
+      ),
+    );
+  }
+
+  void _showDisclaimer() {
+    final l = AppLocalizations.of(context);
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.settingsDisclaimer),
+        content: const SingleChildScrollView(
+          child: MedicalDisclaimer(long: true),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l.closeLabel),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final target = ref.watch(onboardingProvider).target;
+    final targetText = target == null
+        ? l.settingsTargetNone
+        : RangeFormatter(
+            l,
+            Localizations.localeOf(context).toLanguageTag(),
+            hidden: ref.watch(hideNumbersProvider),
+          ).number(target);
     final pro = ref.watch(proProvider);
     final status = pro.status;
 
@@ -145,6 +187,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             subtitle: Text(l.settingsHideNumbersSubtitle),
             value: ref.watch(hideNumbersProvider),
             onChanged: _setHideNumbers,
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.flag_outlined),
+            title: Text(l.settingsTarget),
+            subtitle: targetText == null ? null : Text(targetText),
+            onTap: () => showTargetDialog(context),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.info_outline),
+            title: Text(l.settingsDisclaimer),
+            onTap: _showDisclaimer,
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.support_outlined),
+            title: Text(l.settingsHelpResources),
+            subtitle: Text(l.settingsHelpResourcesSubtitle),
+            onTap: _openHelp,
           ),
           const Divider(height: 24),
           Text(l.settingsAboutSection, style: theme.textTheme.labelLarge),

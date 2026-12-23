@@ -22,7 +22,7 @@ Untagged items are open to the nightly task.
 - [x] [swarm] Result screen: calorie range + macros with "estimate" label; edit portion size and items
 - [x] [swarm] Meal log (local storage on the device)
 - [x] [swarm] Daily summary (range totals, neutral wording, "hide numbers" mode)
-- [ ] [swarm] Onboarding: age gate (18+), "not medical advice" disclaimer, optional target with the 1,200 kcal floor and low-target caution
+- [x] [swarm] Onboarding: age gate (18+), "not medical advice" disclaimer, optional target with the 1,200 kcal floor and low-target caution
 - [ ] [manual] Create Vercel project `snapcal-proxy` (Root Directory `backend`, region `sin1`) + env `GEMINI_API_KEY` (Sensitive) and `GEMINI_MODEL`
 
 ## Phase 2 — advanced
