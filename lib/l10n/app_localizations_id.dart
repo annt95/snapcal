@@ -674,7 +674,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get foodSearchLanguageNote =>
-      'Sebagian besar makanan tercantum dalam bahasa Inggris. Makanan umum juga punya nama dalam bahasa Anda.';
+      'Nama makanan tercantum dalam bahasa Inggris.';
 
   @override
   String get foodNameEnglish => 'Bahasa Inggris';

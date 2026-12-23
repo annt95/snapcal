@@ -205,7 +205,7 @@
   "foodSearchNoResult": "No se encontró ningún alimento. Prueba otro nombre o añádelo tú.",
   "foodSearchMore": "Escribe más para acortar la lista.",
   "foodSearchLoadError": "No se pudo cargar la lista de alimentos.",
-  "foodSearchLanguageNote": "La mayoría de los alimentos aparecen en inglés. Los más comunes también tienen nombre en tu idioma.",
+  "foodSearchLanguageNote": "Los nombres de los alimentos están en inglés.",
   "foodNameEnglish": "Inglés",
   "foodNamePortuguese": "Portugués",
   "foodAmount": "Cantidad",

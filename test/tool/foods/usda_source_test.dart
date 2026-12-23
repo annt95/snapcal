@@ -129,6 +129,66 @@ void main() {
     );
   });
 
+  test('names lose calorie figures, "or NFS", double spaces and trailing '
+      'commas', () {
+    expect(
+      [
+        cleanFoodName('Bar (Chewy 90 Calorie Granola Bar)'),
+        cleanFoodName('Snack, 100-calorie pack'),
+        cleanFoodName('Bread, white or NFS, toasted'),
+        cleanFoodName('Cheese,  with wine'),
+        cleanFoodName('Meat with gravy,'),
+        cleanFoodName('Sports drink, low calorie (Gatorade G2)'),
+      ],
+      [
+        'Bar (Chewy Granola Bar)',
+        'Snack, pack',
+        'Bread, white, toasted',
+        'Cheese, with wine',
+        'Meat with gravy',
+        'Sports drink, low calorie (Gatorade G2)',
+      ],
+    );
+  });
+
+  test('a name the cleaning missed stops the build', () {
+    for (final name in [
+      '',
+      'Bar, 90 calories',
+      'Bar, 90kcal',
+      'Bar, 1.5 Calorie',
+      'Milk (NFS)',
+      'Meat,',
+      'Cheese  wine',
+    ]) {
+      expect(
+        () => checkFoodName(name),
+        _fails('unclean food name'),
+        reason: name,
+      );
+    }
+    checkFoodName('Sports drink, low calorie (Gatorade G2)');
+    expect(
+      () => _build([_Food('11000000', 'Milk NFS')]),
+      _fails('unclean food name'),
+    );
+  });
+
+  test('-0.0 is written as 0.0', () {
+    final out = _build([
+      _Food(
+        '11000000',
+        'Water',
+        kcal: '-0.0',
+        fat: '-0.0',
+        carbs: '-0.0',
+        portions: [('1 cup', '-0.0')],
+      ),
+    ]);
+    expect(out.tsv, isNot(contains('-0')));
+    expect(_rows(out.tsv).single.portions, isEmpty);
+  });
+
   test('"Quantity not specified" becomes typ; unknown, zero and huge '
       'portions are left out', () {
     final out = _build([
@@ -183,7 +243,7 @@ void main() {
     });
 
     test('the default expected count is the released one', () {
-      expect(kUsdaRows, 5213);
+      expect(kUsdaRows, 5212);
     });
 
     test('a negative value', () {
@@ -191,6 +251,23 @@ void main() {
         () => _build([_Food('11000000', 'A', fat: '-1')]),
         _fails('bad amount'),
       );
+    });
+
+    test('a nutrient or gram weight that is not a finite number', () {
+      for (final bad in ['NaN', 'Infinity', '-Infinity']) {
+        expect(
+          () => _build([_Food('11000000', 'A', kcal: bad)]),
+          _fails('bad amount'),
+          reason: bad,
+        );
+        expect(
+          () => _build([
+            _Food('11000000', 'A', portions: [('1 cup', bad)]),
+          ]),
+          _fails('bad gram weight'),
+          reason: bad,
+        );
+      }
     });
 
     test('energy over 902 kcal or a macro over 100 g', () {

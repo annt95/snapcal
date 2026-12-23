@@ -205,7 +205,7 @@
   "foodSearchNoResult": "Makanan tidak ditemukan. Coba nama lain, atau tambahkan sendiri.",
   "foodSearchMore": "Ketik lebih banyak untuk mempersempit daftar.",
   "foodSearchLoadError": "Daftar makanan tidak bisa dimuat.",
-  "foodSearchLanguageNote": "Sebagian besar makanan tercantum dalam bahasa Inggris. Makanan umum juga punya nama dalam bahasa Anda.",
+  "foodSearchLanguageNote": "Nama makanan tercantum dalam bahasa Inggris.",
   "foodNameEnglish": "Bahasa Inggris",
   "foodNamePortuguese": "Bahasa Portugis",
   "foodAmount": "Jumlah",

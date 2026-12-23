@@ -240,7 +240,7 @@
   "foodSearchNoResult": "No food found. Try another name, or add it yourself.",
   "foodSearchMore": "Type more to narrow the list.",
   "foodSearchLoadError": "Couldn't load the food list.",
-  "foodSearchLanguageNote": "Most foods are listed in English. Common foods also have a name in your language.",
+  "foodSearchLanguageNote": "Food names are listed in English.",
   "foodNameEnglish": "English",
   "foodNamePortuguese": "Portuguese",
   "foodAmount": "Amount",

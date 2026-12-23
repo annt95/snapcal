@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +11,7 @@ import 'package:snapcal/features/food_search/domain/food_search.dart';
 import 'package:snapcal/features/food_search/presentation/food_search_providers.dart';
 import 'package:snapcal/features/food_search/presentation/food_search_screen.dart';
 import 'package:snapcal/features/home/presentation/home_screen.dart';
+import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
 import 'package:snapcal/features/meal_log/presentation/manual_entry_screen.dart';
 
 import '../../../helpers/fakes.dart';
@@ -57,7 +60,55 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 String _grams(WidgetTester tester) =>
     tester.widget<TextField>(find.byType(TextField).last).controller!.text;
 
+/// Holds every write until [release] completes.
+class _SlowStore extends FakeMealLogStore {
+  final release = Completer<void>();
+  int writes = 0;
+
+  @override
+  Future<void> upsert(MealEntry entry) async {
+    writes++;
+    await release.future;
+    return super.upsert(entry);
+  }
+}
+
+Future<_SlowStore> _startSlowSave(WidgetTester tester) async {
+  final store = _SlowStore();
+  await pumpApp(tester, mealLog: store, overrides: [_loads()]);
+  await _openSearch(tester);
+  await _search(tester, 'white');
+  await _tap(tester, find.text('Rice, white, cooked'));
+  await _tap(tester, find.text('Save to log'));
+  return store;
+}
+
 void main() {
+  testWidgets('a second tap while saving writes nothing more', (tester) async {
+    final store = await _startSlowSave(tester);
+    await tester.tap(find.text('Save to log'), warnIfMissed: false);
+    await tester.pump();
+    expect(store.writes, 1);
+    store.release.complete();
+    await tester.pumpAndSettle();
+    expect(store.entries, hasLength(1));
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  testWidgets('closing the sheet mid-save saves once and stays on search', (
+    tester,
+  ) async {
+    final store = await _startSlowSave(tester);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    store.release.complete();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(store.entries, hasLength(1));
+    expect(find.byType(FoodSearchScreen), findsOneWidget);
+    expect(find.text('Save to log'), findsNothing);
+  });
+
   testWidgets('Home, search, chip, save: the meal is on Home as an estimate, '
       'and no scan is used', (tester) async {
     final store = FakeMealLogStore();
@@ -177,7 +228,7 @@ void main() {
   ) async {
     await pumpApp(tester, locale: const Locale('vi'), overrides: [_loads()]);
     await _openSearch(tester, 'Tìm món ăn');
-    expect(find.textContaining('Phần lớn món ăn'), findsOneWidget);
+    expect(find.textContaining('ghi bằng tiếng Anh'), findsOneWidget);
     await _search(tester, 'white');
     expect(find.text('Tiếng Anh'), findsOneWidget);
   });
@@ -204,6 +255,63 @@ void main() {
       const NutrientRange(160, 250),
     );
     expect(find.textContaining(number), findsNothing);
+  });
+
+  testWidgets('without a typical amount the first portion is chosen, hidden '
+      'or not', (tester) async {
+    final foods = [
+      IndexedFood(
+        parseFoodRow('u1\tCake\t\t\t\t\t400\t5\t15\t60\tpiece:60|slice:90'),
+      ),
+    ];
+    for (final hidden in [false, true]) {
+      final store = FakeMealLogStore();
+      await pumpApp(
+        tester,
+        prefs: await freshPrefs({kHideNumbersKey: hidden}),
+        mealLog: store,
+        overrides: [_loads(foods)],
+      );
+      await _openSearch(tester);
+      await _search(tester, 'cake');
+      await _tap(tester, find.text('Cake'));
+      expect(_grams(tester), hidden ? '' : '60');
+      expect(
+        tester.widget<ChoiceChip>(find.byType(ChoiceChip).first).selected,
+        isTrue,
+      );
+      await _tap(tester, find.text('Save to log'));
+      // 60 g, not 100 g.
+      expect(
+        store.entries.single.meal.items.single.kcal,
+        const NutrientRange(190, 290),
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  testWidgets('hidden numbers and no portions: an amount has to be typed', (
+    tester,
+  ) async {
+    final store = FakeMealLogStore();
+    await pumpApp(
+      tester,
+      prefs: await freshPrefs({kHideNumbersKey: true}),
+      mealLog: store,
+      overrides: [_loads()],
+    );
+    await _openSearch(tester);
+    await _search(tester, 'brown');
+    await _tap(tester, find.textContaining('Rice, brown'));
+    expect(_grams(tester), isEmpty);
+    expect(
+      tester.widget<FilledButton>(find.byType(FilledButton).last).onPressed,
+      isNull,
+    );
+    await tester.enterText(find.byType(TextField).last, '80');
+    await tester.pump();
+    await _tap(tester, find.text('Save to log'));
+    expect(store.entries, hasLength(1));
   });
 
   testWidgets('large text on a narrow phone: Home, search and sheet fit', (

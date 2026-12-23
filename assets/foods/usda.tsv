@@ -2,7 +2,7 @@
 #version 2024-10-31
 #license CC0-1.0
 #url https://fdc.nal.usda.gov/download-datasets
-#rows 5213
+#rows 5212
 u11100000	Milk					52.0	3.3	2.1	4.8	typ:244|cup:244|floz:30.5
 u11111000	Milk, whole					61.0	3.3	3.2	4.6	typ:244|cup:244|floz:30.5
 u11112110	Milk, reduced fat (2%)					50.0	3.4	1.9	4.9	typ:244|cup:244|floz:30.5
@@ -114,7 +114,7 @@ u11519040	Strawberry milk					65.0	3.2	2.1	8.5	typ:248|cup:248|floz:31
 u11519050	Strawberry milk, whole					86.0	3.0	3.0	11.8	typ:248|cup:248|floz:31
 u11519105	Strawberry milk, reduced fat (2%)					71.0	3.2	1.8	10.7	typ:248|cup:248|floz:31
 u11519200	Strawberry milk, low fat (1%)					69.0	3.1	0.9	12.3	typ:248|cup:248|floz:31
-u11519205	Strawberry milk, fat free  (skim)					61.0	3.2	0.1	12.1	typ:248|cup:248|floz:31
+u11519205	Strawberry milk, fat free (skim)					61.0	3.2	0.1	12.1	typ:248|cup:248|floz:31
 u11519210	Strawberry milk, reduced sugar					59.0	3.3	2.1	6.7	typ:248|cup:248|floz:31
 u11526000	Milk, malted					66.0	3.2	2.0	8.6	typ:256|cup:256|floz:32
 u11531000	Eggnog					88.0	4.5	4.2	8.1	typ:256|cup:256|floz:32
@@ -320,7 +320,7 @@ u14410330	Cheese spread, American or Cheddar cheese base, reduced fat					176.0	
 u14410380	Cream cheese, fat free					105.0	15.7	1.0	7.7	typ:30|cup:240|tbsp:15
 u14410500	Cheese, processed cheese food					307.0	16.1	23.1	8.8	typ:21|slice:21
 u14410600	Cheese, processed, with vegetables					356.0	14.1	31.7	3.5	typ:21|slice:21
-u14410620	Cheese,  with wine					307.0	16.1	23.1	8.8	typ:14
+u14410620	Cheese, with wine					307.0	16.1	23.1	8.8	typ:14
 u14420100	Cheese spread, American or Cheddar cheese base					290.0	16.4	21.2	8.7	typ:21|cup:244|slice:21
 u14420160	Cheese spread, Swiss cheese base					290.0	16.4	21.2	8.7	typ:30|cup:244
 u14420200	Cheese spread, cream cheese					295.0	7.1	28.6	3.5	typ:30|cup:240
@@ -386,7 +386,7 @@ u21102180	Beef, steak, strip					239.0	27.1	14.0	0.0	typ:240|cup:135
 u21102190	Beef, steak, strip, lean and fat eaten					262.0	26.2	16.6	0.0	typ:240|cup:135
 u21103140	Beef, steak, strip, lean only eaten					216.0	28.1	11.3	0.0	typ:240|cup:135
 u21103150	Beef, steak, T-bone					252.0	26.2	15.6	0.0	typ:300|cup:135
-u21103160	Beef, steak, T-bone,  lean and fat eaten					274.0	25.2	18.4	0.0	typ:300|cup:135
+u21103160	Beef, steak, T-bone, lean and fat eaten					274.0	25.2	18.4	0.0	typ:300|cup:135
 u21103170	Beef, steak, T-bone, lean only eaten					230.0	27.1	12.7	0.0	typ:300|cup:135
 u21103180	Beef, steak, tenderloin					196.0	30.5	8.3	0.0	typ:160|cup:135
 u21104110	Beef, steak, country fried					306.0	19.9	21.1	7.9	typ:160|cup:135
@@ -1013,7 +1013,7 @@ u27162010	Meat with tomato-based sauce					149.0	21.7	6.4	1.6	typ:187|cup:249
 u27162040	Spaghetti sauce with meat					90.0	5.9	4.4	6.5	typ:65|cup:260
 u27162060	Spaghetti sauce with meat and added vegetables					86.0	6.0	4.1	6.0	typ:65|cup:260
 u27162500	Stewed, seasoned, ground beef and pork, Mexican style					139.0	16.7	7.0	1.4	typ:166|cup:222
-u27163010	Meat with gravy,					156.0	21.6	7.0	1.6	typ:183|cup:244
+u27163010	Meat with gravy					156.0	21.6	7.0	1.6	typ:183|cup:244
 u27211000	Beef and potatoes, no sauce					133.0	7.9	4.9	14.5	typ:142|cup:190
 u27211190	Beef and potatoes with cream sauce, white sauce or mushroom sauce					100.0	8.0	3.8	8.7	typ:189|cup:252
 u27211300	Beef, roast, hash					140.0	13.2	5.1	10.7	typ:142|cup:190
@@ -1198,10 +1198,10 @@ u27320450	Ham, potatoes, and vegetables including carrots, broccoli, and/or dark
 u27320500	Sweet and sour pork with rice					187.0	9.8	8.8	16.5	typ:244|cup:244
 u27330050	Lamb or mutton, rice, and vegetables excluding carrots, broccoli, and dark-green leafy; gravy					136.0	5.0	5.5	16.3	typ:315|cup:252
 u27330060	Lamb or mutton, rice, and vegetables including carrots, broccoli, and/or dark-green leafy; tomato-based sauce					130.0	5.1	5.3	15.2	typ:315|cup:252
-u27330080	Lamb or mutton, rice, and vegetables  including carrots, broccoli, and/or dark-green leafy; gravy					133.0	5.0	5.5	15.2	typ:315|cup:252
+u27330080	Lamb or mutton, rice, and vegetables including carrots, broccoli, and/or dark-green leafy; gravy					133.0	5.0	5.5	15.2	typ:315|cup:252
 u27330170	Stuffed grape leaves with lamb and rice					271.0	8.2	21.5	11.9	typ:202|cup:162
 u27330210	Stew, lamb					117.0	8.2	6.4	6.3	typ:255|cup:255
-u27335500	Stewed rabbit, Puerto Rican style,					214.0	17.1	12.7	6.8	typ:164
+u27335500	Stewed rabbit, Puerto Rican style					214.0	17.1	12.7	6.8	typ:164
 u27336200	Venison or deer, potatoes, and vegetables including carrots, broccoli, and/or dark-green leafy; gravy					127.0	6.0	6.5	11.2	typ:189|cup:252
 u27336250	Venison or deer, potatoes, and vegetables excluding carrots, broccoli, and dark-green leafy; gravy					127.0	6.0	6.1	12.3	typ:189|cup:252
 u27336300	Venison or deer, noodles, and vegetables including carrots, broccoli, and/or dark-green leafy; tomato-based sauce					130.0	7.4	5.1	13.6	typ:311|cup:249
@@ -1285,7 +1285,7 @@ u27415140	Hunan beef					105.0	7.1	5.3	7.3	typ:163|cup:217
 u27415150	Beef chow mein or chop suey, no noodles					82.0	10.8	2.6	3.9	typ:165|cup:220
 u27415170	Kung Pao beef					216.0	17.9	14.4	4.5	typ:121|cup:162
 u27415200	Beef and vegetables excluding carrots, broccoli, and dark-green leafy; no potatoes, soy-based sauce					147.0	12.1	9.2	4.3	typ:163|cup:217
-u27415220	Beef, tofu, and vegetables excluding carrots, broccoli,  and dark-green leafy; no potatoes, soy-based sauce					117.0	7.5	8.0	4.5	typ:163|cup:217
+u27415220	Beef, tofu, and vegetables excluding carrots, broccoli, and dark-green leafy; no potatoes, soy-based sauce					117.0	7.5	8.0	4.5	typ:163|cup:217
 u27416100	Beef and vegetables, Hawaiian style					93.0	4.8	2.2	14.2	typ:189|cup:252
 u27416150	Pepper steak					145.0	11.9	9.1	4.3	typ:163|cup:217
 u27416200	Beef, ground, with egg and onion					228.0	21.9	14.5	1.1	typ:143|cup:190
@@ -1313,8 +1313,8 @@ u27420350	Pork and vegetables excluding carrots, broccoli, and dark-green leafy;
 u27420370	Pork, tofu, and vegetables, excluding carrots, broccoli, and dark-green leafy; no potatoes, soy-based sauce					118.0	7.2	8.1	4.5	typ:163|cup:217
 u27420390	Pork chow mein or chop suey, no noodles					98.0	10.3	4.3	3.9	typ:165|cup:220
 u27420400	Pork and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, tomato-based sauce					111.0	7.8	7.1	4.5	typ:187|cup:249
-u27420410	Pork and vegetables excluding  carrots, broccoli, and dark-green leafy; no potatoes, tomato-based sauce					118.0	7.8	7.1	6.4	typ:187|cup:249
-u27420450	Sausage and vegetables including  carrots, broccoli, and/or dark-green leafy; no potatoes, tomato-based sauce					113.0	5.6	8.3	4.9	typ:187|cup:249
+u27420410	Pork and vegetables excluding carrots, broccoli, and dark-green leafy; no potatoes, tomato-based sauce					118.0	7.8	7.1	6.4	typ:187|cup:249
+u27420450	Sausage and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, tomato-based sauce					113.0	5.6	8.3	4.9	typ:187|cup:249
 u27420460	Sausage and vegetables, excluding carrots, broccoli, and dark-green leafy; no potatoes, tomato-based sauce					120.0	5.6	8.3	6.9	typ:187|cup:249
 u27420470	Sausage and peppers, no sauce					247.0	14.0	19.9	3.3	typ:115|cup:154
 u27420500	Pork and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, soy-based sauce					145.0	11.0	9.0	4.7	typ:163|cup:217
@@ -1406,7 +1406,7 @@ u27450660	Shellfish mixture and vegetables excluding carrots, broccoli, and dark
 u27450700	Fish and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, tomato-based sauce					106.0	6.3	7.3	4.4	typ:112|cup:224
 u27450710	Fish and vegetables excluding carrots, broccoli, and dark- green leafy; no potatoes, tomato-based sauce					112.0	6.3	7.3	6.3	typ:112|cup:224
 u27450740	Fish and vegetables including carrots, broccoli, and/or dark-green leafy; no potatoes, soy-based sauce					104.0	7.8	6.0	4.6	typ:163|cup:217
-u27450750	Fish and vegetables excluding  carrots, broccoli, and dark-green leafy; no potatoes, soy-based sauce					106.0	8.0	6.2	4.3	typ:163|cup:217
+u27450750	Fish and vegetables excluding carrots, broccoli, and dark-green leafy; no potatoes, soy-based sauce					106.0	8.0	6.2	4.3	typ:163|cup:217
 u27450760	Fish shish kabob with vegetables, excluding potatoes					68.0	9.4	1.1	5.1	typ:77|cup:154
 u27451010	Fried fish with sauce, Puerto Rican style					155.0	11.8	10.3	3.4	typ:135
 u27451030	Lobster with sauce, Puerto Rican style					154.0	10.8	10.6	3.9	typ:121|cup:242
@@ -2170,10 +2170,10 @@ u51121065	Garlic bread, with melted cheese, from fast food / restaurant					339.
 u51121075	Garlic bread, with melted cheese, from frozen					343.0	10.4	17.1	36.9	typ:88
 u51121110	Bread, onion					238.0	8.8	3.0	44.3	typ:31
 u51121120	Bread, onion, toasted					262.0	9.7	3.2	48.7	typ:28
-u51122000	Bread, reduced calorie and/or high fiber, white or NFS					207.0	8.7	2.5	44.3	typ:29
-u51122010	Bread, reduced calorie and/or high fiber, white or NFS, toasted					227.0	9.6	2.8	48.7	typ:26
-u51122100	Bread, reduced calorie and/or high fiber, white or NFS, with fruit and/or nuts					222.0	7.8	2.1	50.0	typ:29
-u51122110	Bread, reduced calorie and/or high fiber, white or NFS, with fruit and/or nuts, toasted					244.0	8.6	2.4	54.9	typ:26
+u51122000	Bread, reduced calorie and/or high fiber, white					207.0	8.7	2.5	44.3	typ:29
+u51122010	Bread, reduced calorie and/or high fiber, white, toasted					227.0	9.6	2.8	48.7	typ:26
+u51122100	Bread, reduced calorie and/or high fiber, white, with fruit and/or nuts					222.0	7.8	2.1	50.0	typ:29
+u51122110	Bread, reduced calorie and/or high fiber, white, with fruit and/or nuts, toasted					244.0	8.6	2.4	54.9	typ:26
 u51122300	Bread, white, special formula, added fiber					238.0	10.7	2.1	43.9	typ:28
 u51122310	Bread, white, special formula, added fiber, toasted					262.0	11.7	2.4	48.3	typ:25
 u51123020	Bread, high protein, toasted					269.0	13.3	2.4	48.1	typ:25
@@ -2631,7 +2631,6 @@ u53710902	Cereal or granola bar, with yogurt coating (General Mills Nature Valle
 u53710904	Cereal or granola bar (General Mills Nature Valley Sweet and Salty Granola Bar)					487.0	9.1	22.9	61.1	typ:35
 u53710906	Cereal or granola bar (General Mills Nature Valley Crunchy Granola Bar)					471.0	10.1	19.8	64.4	typ:21
 u53711000	Cereal or granola bar (Quaker Chewy Granola Bar)					418.0	5.7	16.6	70.2	typ:24
-u53711002	Cereal or granola bar (Quaker Chewy 90 Calorie Granola Bar)					408.0	4.2	8.3	79.2	typ:24
 u53711004	Cereal or granola bar (Quaker Chewy 25% Less Sugar Granola Bar)					412.0	5.5	12.5	69.4	typ:24
 u53711006	Cereal or granola bar (Quaker Chewy Dipps Granola Bar)					480.0	7.5	20.4	65.0	typ:31
 u53711100	Cereal or granola bar (Quaker Granola Bites)					451.0	7.2	17.5	66.3	typ:20
@@ -3152,7 +3151,7 @@ u58106514	Pizza with pepperoni, from frozen, medium crust					275.0	11.5	13.1	27
 u58106516	Pizza with pepperoni, from frozen, thick crust					276.0	10.7	13.4	28.1	typ:288
 u58106540	Pizza with pepperoni, from restaurant or fast food					282.0	11.7	11.9	32.0	typ:248
 u58106550	Pizza with pepperoni, from restaurant or fast food, thin crust					282.0	11.7	11.9	32.0	typ:182
-u58106555	Pizza with pepperoni, from restaurant or fast food,  medium crust					282.0	11.7	11.9	32.0	typ:248
+u58106555	Pizza with pepperoni, from restaurant or fast food, medium crust					282.0	11.7	11.9	32.0	typ:248
 u58106560	Pizza with pepperoni, from restaurant or fast food, thick crust					287.0	11.5	12.6	31.8	typ:278
 u58106565	Pizza with pepperoni, stuffed crust					296.0	12.9	15.0	27.2	typ:328
 u58106570	Pizza with pepperoni, from school lunch, thin crust					254.0	12.8	8.6	31.2	typ:142
@@ -3699,7 +3698,7 @@ u61207000	Lime juice, 100%					25.0	0.4	0.1	8.4	typ:8
 u61207010	Lime juice, 100%, freshly squeezed					25.0	0.4	0.1	8.4	typ:8
 u61207200	Lime juice, 100%, canned or bottled					21.0	0.3	0.2	6.7	typ:8
 u61210000	Orange juice, 100%					47.0	0.8	0.3	10.2	typ:248
-u61210010	Orange juice, 100%,  freshly squeezed					47.0	0.8	0.4	10.0	typ:248
+u61210010	Orange juice, 100%, freshly squeezed					47.0	0.8	0.4	10.0	typ:248
 u61210220	Orange juice, 100%, canned, bottled or in a carton					47.0	0.8	0.3	10.2	typ:248
 u61210250	Orange juice, 100%, with calcium added, canned, bottled or in a carton					47.0	0.8	0.3	10.2	typ:248
 u61210620	Orange juice, 100%, frozen, reconstituted					42.0	0.7	0.1	10.0	typ:248
@@ -3877,7 +3876,7 @@ u71103040	Potato, boiled, from fresh, peel not eaten, made with butter					123.0
 u71103050	Potato, boiled, from fresh, peel not eaten, made with margarine					116.0	1.9	3.2	20.5	typ:170|cup:160|small:130|medium:170|large:300
 u71103105	Potato, boiled, from fresh, peel eaten					126.0	2.4	4.3	20.1	typ:170|cup:160|small:130|medium:170|large:300
 u71103115	Potato, boiled, from fresh, peel eaten, fat added					126.0	2.4	4.3	20.1	typ:170|cup:160|small:130|medium:170|large:300
-u71103125	Potato, boiled, from fresh,  peel eaten, no added fat					93.0	2.5	0.1	21.1	typ:170|cup:160|small:130|medium:170|large:300
+u71103125	Potato, boiled, from fresh, peel eaten, no added fat					93.0	2.5	0.1	21.1	typ:170|cup:160|small:130|medium:170|large:300
 u71103135	Potato, boiled, from fresh, peel eaten, made with oil					131.0	2.4	4.9	20.1	typ:170|cup:160|small:130|medium:170|large:300
 u71103140	Potato, boiled, from fresh, peel eaten, made with butter					123.0	2.4	4.0	20.1	typ:170|cup:160|small:130|medium:170|large:300
 u71103150	Potato, boiled, from fresh, peel eaten, made with margarine					116.0	2.4	3.2	20.1	typ:170|cup:160|small:130|medium:170|large:300
@@ -4680,7 +4679,7 @@ u83201500	Creamy Italian dressing, light					111.0	0.6	7.8	9.5	typ:30|cup:240|tb
 u83202020	French or Catalina dressing, light					222.0	0.6	11.5	31.2	typ:32|cup:260|tbsp:16.2
 u83203000	Caesar dressing, light					110.0	0.3	4.4	18.6	typ:30|cup:240|tbsp:15
 u83204000	Mayonnaise, light					238.0	0.4	22.2	9.2	typ:10|cup:250|tbsp:15.6
-u83204030	Mayonnaise, reduced fat,  with olive oil					361.0	0.4	40.0	0.0	typ:9|cup:220|tbsp:13.8
+u83204030	Mayonnaise, reduced fat, with olive oil					361.0	0.4	40.0	0.0	typ:9|cup:220|tbsp:13.8
 u83204050	Mayonnaise-type salad dressing, light					158.0	0.7	10.0	16.4	typ:10|cup:232|tbsp:14.5
 u83204500	Honey mustard dressing, light					207.0	1.0	10.0	28.3	typ:30|cup:240|tbsp:15
 u83205450	Italian dressing, light					102.0	0.4	6.7	10.0	typ:28|cup:216|tbsp:14

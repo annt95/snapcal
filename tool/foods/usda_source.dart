@@ -10,7 +10,7 @@ import 'csv.dart';
 
 /// Foods that must survive the filter for release 2024-10-31. A different
 /// count means the input or the rules changed, and someone has to look.
-const int kUsdaRows = 5213;
+const int kUsdaRows = 5212;
 
 /// Kept foods whose energy is far from 4P + 9F + 4C are only counted (alcohol,
 /// fibre and sweeteners do that); more than this many means misread columns.
@@ -64,8 +64,36 @@ final _droppedName = RegExp(
 // "Not further specified" and "not specified as to ..." mean nothing to a user.
 final _noise = RegExp(r', (NFS\b|NS as to [^,]*)');
 
-String cleanFoodName(String description) =>
-    description.replaceAll(_noise, '').trim();
+final _orNfs = RegExp(r' or NFS\b');
+// A calorie figure in a name would be an exact number, and would show even with
+// numbers hidden.
+final _energyInName = RegExp(
+  r'\b\d+[ -]?(calories?|kcal)\b',
+  caseSensitive: false,
+);
+final _spaces = RegExp(r'\s{2,}');
+final _trailingComma = RegExp(r'[,\s]+$');
+
+/// What no cleaned name may still hold.
+final _unclean = RegExp(
+  r'\d\s*-?\s*([Cc]alorie|CALORIE|[Kk]cal)|\bNFS\b|,\s*$|\s{2}',
+);
+
+String cleanFoodName(String description) => description
+    .replaceAll(_noise, '')
+    .replaceAll(_orNfs, '')
+    .replaceAll(_energyInName, '')
+    .replaceAll(_spaces, ' ')
+    .replaceAll(_trailingComma, '')
+    .trim();
+
+/// Throws when [name] holds something the cleaning should have removed: a new
+/// release may word it in a way the rules above do not catch.
+void checkFoodName(String name) {
+  if (name.isEmpty || _unclean.hasMatch(name)) {
+    throw BuildException('unclean food name "$name"');
+  }
+}
 
 /// The table file text, the number of foods in it and how many of them have an
 /// energy gap.
@@ -109,7 +137,8 @@ String cleanFoodName(String description) =>
         'food ${r['fdc_id']}: $text per 100 g of nutrient $nutrient',
       );
     }
-    (amounts[r['fdc_id']!] ??= {})[nutrient] = value;
+    // -0.0 would be written as "-0.0", which the app refuses to read.
+    (amounts[r['fdc_id']!] ??= {})[nutrient] = value == 0 ? 0 : value;
   }
 
   final portions = <String, List<({int order, FoodPortion portion})>>{};
@@ -123,7 +152,7 @@ String cleanFoodName(String description) =>
     final unit = units[r['portion_description']];
     if (unit == null) continue;
     final grams = double.tryParse(r['gram_weight']!);
-    if (grams == null || grams < 0) {
+    if (grams == null || !grams.isFinite || grams < 0) {
       throw BuildException('food ${r['fdc_id']}: bad gram weight');
     }
     if (grams == 0 || grams > _maxPortionGrams) continue;
@@ -166,7 +195,7 @@ String cleanFoodName(String description) =>
     if (_droppedCategory.hasMatch(category)) continue;
     if (_droppedName.hasMatch(description)) continue;
     final name = cleanFoodName(description);
-    if (name.isEmpty) throw BuildException('food $fdc: empty name');
+    checkFoodName(name);
     if (!names.add(name)) continue;
 
     final kcal = v[_kcal]!;

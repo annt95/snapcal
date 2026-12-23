@@ -37,6 +37,52 @@ final Map<int, String> _base = {
 final _marks = RegExp(r'[\u0300-\u036F]');
 final _gap = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
 
+const _tones = '\u0300\u0301\u0303\u0309\u0323';
+const _shaped = {
+  'a\u0302': 'â',
+  'a\u0306': 'ă',
+  'e\u0302': 'ê',
+  'o\u0302': 'ô',
+  'o\u031B': 'ơ',
+  'u\u031B': 'ư',
+};
+// Each vowel with the tones of [_tones], in that order.
+const _toned = {
+  'a': 'àáãảạ',
+  'ă': 'ằắẵẳặ',
+  'â': 'ầấẫẩậ',
+  'e': 'èéẽẻẹ',
+  'ê': 'ềếễểệ',
+  'i': 'ìíĩỉị',
+  'o': 'òóõỏọ',
+  'ô': 'ồốỗổộ',
+  'ơ': 'ờớỡởợ',
+  'u': 'ùúũủụ',
+  'ư': 'ừứữửự',
+  'y': 'ỳýỹỷỵ',
+};
+final _decomposed = RegExp(r'([aăâeêioôơuưy])([\u0300-\u036F]+)');
+
+/// Puts decomposed Vietnamese vowels back together, in whatever order the marks
+/// came. Ranking compares typed diacritics with the names, which are composed.
+String composeVietnamese(String lower) =>
+    lower.replaceAllMapped(_decomposed, (m) {
+      var letter = m[1]!;
+      var tone = -1;
+      final rest = StringBuffer();
+      for (final mark in m[2]!.split('')) {
+        final shaped = _shaped['$letter$mark'];
+        if (shaped != null) {
+          letter = shaped;
+        } else if (tone < 0 && _tones.contains(mark)) {
+          tone = _tones.indexOf(mark);
+        } else {
+          rest.write(mark);
+        }
+      }
+      return '${tone < 0 ? letter : _toned[letter]![tone]}$rest';
+    });
+
 /// Lower case without diacritics.
 String foldText(String text) {
   final out = StringBuffer();

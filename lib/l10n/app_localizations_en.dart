@@ -670,8 +670,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get foodSearchLoadError => 'Couldn\'t load the food list.';
 
   @override
-  String get foodSearchLanguageNote =>
-      'Most foods are listed in English. Common foods also have a name in your language.';
+  String get foodSearchLanguageNote => 'Food names are listed in English.';
 
   @override
   String get foodNameEnglish => 'English';

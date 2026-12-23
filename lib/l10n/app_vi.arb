@@ -205,7 +205,7 @@
   "foodSearchNoResult": "Không tìm thấy món nào. Hãy thử tên khác hoặc tự nhập.",
   "foodSearchMore": "Gõ thêm để thu hẹp danh sách.",
   "foodSearchLoadError": "Không tải được danh sách món ăn.",
-  "foodSearchLanguageNote": "Phần lớn món ăn được ghi bằng tiếng Anh. Các món phổ biến có thêm tên tiếng Việt.",
+  "foodSearchLanguageNote": "Tên món ăn được ghi bằng tiếng Anh.",
   "foodNameEnglish": "Tiếng Anh",
   "foodNamePortuguese": "Tiếng Bồ Đào Nha",
   "foodAmount": "Lượng ăn",

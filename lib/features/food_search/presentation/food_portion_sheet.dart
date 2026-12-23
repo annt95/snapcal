@@ -40,7 +40,7 @@ Future<bool> showFoodPortionSheet(BuildContext context, FoodRow food) async =>
     ) ??
     false;
 
-/// Grams used when a food has no typical amount.
+/// Grams used when a food has no portions.
 const int _fallbackGrams = 100;
 
 class _PortionSheet extends ConsumerStatefulWidget {
@@ -55,9 +55,12 @@ class _PortionSheet extends ConsumerStatefulWidget {
 class _PortionSheetState extends ConsumerState<_PortionSheet> {
   final _field = TextEditingController();
   late final int _max = maxGramsFor(widget.food);
+
+  /// The selected chip: the typical amount, else the first one. Null only for
+  /// a food without portions.
   late FoodUnit? _unit = widget.food.portions.any((p) => p.unit == FoodUnit.typ)
       ? FoodUnit.typ
-      : null;
+      : widget.food.portions.firstOrNull?.unit;
   bool _busy = false;
   bool _failed = false;
 
@@ -87,9 +90,12 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
   }
 
   /// Null when the field holds no usable amount. Empty means the selected chip
-  /// only while numbers are hidden.
+  /// only while numbers are hidden; with no chip an amount has to be typed, or
+  /// a figure the user never saw would be saved.
   int? _grams({required bool hidden}) {
-    if (_field.text.isEmpty) return hidden ? _chosenGrams : null;
+    if (_field.text.isEmpty) {
+      return hidden && _unit != null ? _chosenGrams : null;
+    }
     final grams = int.tryParse(_field.text);
     return grams == null || grams < 1 || grams > _max ? null : grams;
   }

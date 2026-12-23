@@ -22,7 +22,7 @@ Rejected: *two PRs (table, dishes)*: TACO extraction and four languages of names
 - **TACO's shuffling comes from `pdftotext -layout`.** `pdftotext -table -enc UTF-8` (Xpdf 4.06) on the same PDF gives all 597 foods in order. The kJ and Atwater checks then flag only alcohol (474 beer, 472 cachaça). `-layout` lost 67 rows and misaligned about 250. **Use `-table`; `taco_u8.txt` must not be used.**
 - TACO energy or macros are `*` for foods 450, 457, 458, 591: dropped, so 593 ship.
 - FNDDS has nearly all recipe ingredients (fish sauce, rice paper, rice noodles, coconut milk, hoisin, pate). Missing: tempeh, water spinach, jackfruit, plain flours. These come from USDA SR Legacy.
-- Asset size: USDA 5,213 foods 422 KB raw / 94 KB gzip; TACO about 29 KB / 10 KB. Dishes will add under 10 KB.
+- Asset size: USDA 5,212 foods 422 KB raw / 94 KB gzip; TACO about 29 KB / 10 KB. Dishes will add under 10 KB.
 - Speed on a desktop (Dart VM, 5,784 rows): parse + fold 25 ms cold, one query 1-3 ms. Not measured on a phone.
 
 ## 2. Decisions
@@ -55,13 +55,13 @@ One UTF-8 TSV per source, LF: `assets/foods/usda.tsv`, `taco.tsv`, `dishes.tsv`.
 
 Rejected: *SQLite* (new dependency, no gain at 6,000 rows); *JSON* (bigger, slower to parse); *generated Dart constants* (bloats native code and the analyzer).
 
-**Which FNDDS foods ship: a rule in the tool, not a hand choice.** Drop a food if it (a) lacks one of the four values, (b) is in a WWEIA category starting "Baby", "Formula" or "Human milk" (adults-only app), (c) says `as ingredient`, `for use with` or `for use on`. Clean names by removing `, NFS` and `, NS as to ...`; if two names become equal, keep the lower food code. Result: 5,213 kept, 219 dropped. Keep only portions whose description equals exactly one of `FoodUnit`'s source texts ("Quantity not specified", "1 cup", ...) and weighs over 0 and at most 2,500 g. The other 1,100 or so descriptions are free English text nobody could translate. Rejected: *a "common foods" subset*: FNDDS has no popularity field, and it would save under 90 KB.
+**Which FNDDS foods ship: a rule in the tool, not a hand choice.** Drop a food if it (a) lacks one of the four values, (b) is in a WWEIA category starting "Baby", "Formula" or "Human milk" (adults-only app), (c) says `as ingredient`, `for use with` or `for use on`. Clean names by removing `, NFS`, `, NS as to ...`, ` or NFS`, calorie figures ("90 Calorie"), double spaces and trailing commas, and fail if any is left; if two names become equal, keep the lower food code. Result: 5,212 kept, 220 dropped. Keep only portions whose description equals exactly one of `FoodUnit`'s source texts ("Quantity not specified", "1 cup", ...) and weighs over 0 and at most 2,500 g. The other 1,100 or so descriptions are free English text nobody could translate. Rejected: *a "common foods" subset*: FNDDS has no popularity field, and it would save under 90 KB.
 
 ### 2.3 Build tool
 
 `dart run tool/foods/build.dart --usda <dir> --taco <taco_table.txt> [--sr <dir>]`; `--dishes-only` needs no raw files. No new package; own small RFC-4180 CSV reader. Output is sorted by source then numeric id, contains no timestamps, and is identical on every run.
 
-The build **fails** (non-zero exit, nothing written) on: a missing column; a duplicate or badly formed id; a kept row count other than the constants in the tool (USDA 5,213; TACO 593 of exactly 597 read, numbers 1-597 in order); a negative value; kcal over 902 or a macro over 100 per 100 g; TACO kcal x 4.184 differing from kJ by more than 5; energy far from 4P + 9F + 4C (more than the larger of 25 kcal and 25%) for a TACO row other than 472 and 474. For USDA the same Atwater gap is only counted and printed (100 rows today: alcohol, fibre, sweeteners); fail above 120. Unknown TACO tokens fail; `Tr` and `NA` are 0; `*` in kcal or a macro drops the row.
+The build **fails** (non-zero exit, nothing written) on: a missing column; a duplicate or badly formed id; a kept row count other than the constants in the tool (USDA 5,212; TACO 593 of exactly 597 read, numbers 1-597 in order); a negative value; kcal over 902 or a macro over 100 per 100 g; TACO kcal x 4.184 differing from kJ by more than 5; energy far from 4P + 9F + 4C (more than the larger of 25 kcal and 25%) for a TACO row other than 472 and 474. For USDA the same Atwater gap is only counted and printed (100 rows today: alcohol, fibre, sweeteners); fail above 120. Unknown TACO tokens fail; `Tr` and `NA` are 0; `*` in kcal or a macro drops the row.
 
 The numeric checks prove that a row's numbers belong together, **not that the name is right**. So the PR 2 author also compares 30 TACO rows with the PDF by eye (1-3, 33, 114, 221, 259, 442, 472, 520-524, 526, 534, 540, 549, 552, 556, 557, 577-586, 597), and those values go in the golden test. Known trap: vitamin-table lines can look like food rows (33 repeats); the first match wins, inside Table 1 only.
 
@@ -76,24 +76,24 @@ CI has no raw files, so it cannot rebuild USDA or TACO; it checks format, counts
 
 - The query is matched against **all** names of a food, so typing English works in every UI language.
 - Shown name: UI language, else English, else the only one (Portuguese). When it is not in the UI language, a small tag says "English" or "Portuguese".
-- When the UI is not English, a line above the results says so plainly: "Most foods are listed in English. Common foods also have a name in your language." The table is never presented as complete.
+- When the UI is not English, a line above the results says so plainly: "Most foods are listed in English. Common foods also have a name in your language." The table is never presented as complete. PR 1 has no translated names, so its line says only that food names are listed in English; **PR 2 restores the second sentence** ("Common foods also have a name in your language.").
 - PR 2 adds names for a **fixed list of 144 foods** (Appendix A) in `tool/foods/names.tsv` (`id vi id es pt`), merged by the build. All are machine-drafted; the file header says "not reviewed by native speakers" and `TASKS.md` gets a `[manual]` review item.
 
-Rejected: *machine-translating all 5,213 names* (nobody could review 20,000 strings; a wrong name gives a wrong meal); *hiding untranslated foods* (a Vietnamese user would lose 97% of the table).
+Rejected: *machine-translating all 5,212 names* (nobody could review 20,000 strings; a wrong name gives a wrong meal); *hiding untranslated foods* (a Vietnamese user would lose 97% of the table).
 
 ### 2.5 Search
 
 - `foldText`: lower case; đ to d; precomposed Latin-1, Latin Extended-A and Vietnamese (U+1EA0-1EF9) letters to their base letter; drop combining marks U+0300-036F (so NFD input works). Split on anything not a letter or digit.
 - A food matches when **every** query word is a prefix of some word of **one** of its names. Needs 2+ characters.
 - Rank, in order: name is in the UI language; if the query has diacritics, the name contains the typed words with them ("bơ" before "bò"); first query word starts the name; all query words are whole words; shorter name; id. Return the best 50; if there are more, the list ends with "Type more to narrow the list".
-- **Where it runs:** load with `rootBundle.load`, decode + parse + fold in `runKillable` (AGENTS isolate rule); the first frame shows a spinner. A query runs on the UI thread after a 150 ms debounce. On a phone 5-10 times slower than the desktop expect 125-250 ms to load and 5-30 ms per query (estimate). If the device check in section 5 shows jank, move `searchFoods` into `runKillable` too: it is a pure function.
+- **Where it runs:** load with `rootBundle.load`, decode + parse + fold in `runKillable` (AGENTS isolate rule); the first frame shows a spinner. A query runs on the UI thread after a 150 ms debounce. On a phone 5-10 times slower than the desktop expect 125-250 ms to load and 5-30 ms per query (estimate). If the device check in section 5 shows jank, search in a long-lived worker isolate holding the index. Not a spawn per query: that copies the index and cost 10.3 ms against 6.1 ms inline on a desktop (measured).
 - Memory: a few MB. The provider is `autoDispose`, so it is freed when the screen closes.
 - No typo tolerance in v1. No result, or a load error: a short message and an **Add manually** button. The same button sits under the results.
 
 ### 2.6 Choosing an amount and saving
 
 A tap opens a bottom sheet: name, language tag, source, amount chips, a grams field, the live range, "Estimate" chip, `MedicalDisclaimer`, Save.
-- Chips only fill the grams field; the calculation always uses grams. Start with `typ`, or 100 g without portions.
+- Chips only fill the grams field; the calculation always uses grams. Start with `typ`, else the first portion, else 100 g; with numbers hidden and no portions the user must type the grams.
 - Per nutrient: `NutrientRange(low, high).scaled(g/100).widened().cappedAt(max).roundedOutward(step)`. The food's weight goes through the same steps, as for a scanned item.
 - `cappedAt` would quietly understate a huge amount (2,500 g of oil is about 22,000 kcal), so `maxGramsFor(food)` gives the largest whole gram that keeps every widened value inside `estimate_bounds.dart`; above it the field says "Enter a number from 1 to {max}". Whole grams only, so "1.200" is never misread.
 - Result: a one-item `MealEstimate` named with the shown name through `cleanItemName`, `confidence: medium`, saved with `mealLogTodayProvider.notifier.save`, then back to Home. It can be edited, resized and made a favourite like any other meal. No `scanCounterProvider`, no `MealEstimator`.
@@ -193,7 +193,7 @@ New code lives in `lib/features/food_search/`. It may import `estimate/domain`, 
 - **US foods for Asian users.** "Congee" or "Soup, pho" follow US recipes. The source line makes that visible; the dishes help.
 - **Dish review may stall**: 50 dishes is an hour or two for a person. PR 4 may ship any approved part, repeatedly.
 - **Home gets longer.** Existing Home tests that tap a button below the new one may need `ensureVisible`.
-- **PR 1 diff** contains 5,213 generated lines. Review the tool and the tests; the PR says how to rebuild and compare.
+- **PR 1 diff** contains 5,212 generated lines. Review the tool and the tests; the PR says how to rebuild and compare.
 
 ## 7. Decisions for An
 

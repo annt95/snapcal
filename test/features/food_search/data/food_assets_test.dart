@@ -8,6 +8,8 @@ import 'package:snapcal/features/food_search/domain/food_meal.dart';
 import 'package:snapcal/features/food_search/domain/food_row.dart';
 import 'package:snapcal/features/food_search/domain/food_source.dart';
 
+import '../../../../tool/foods/usda_source.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -27,7 +29,7 @@ void main() {
         expect(ids.add(row.id), isTrue, reason: row.id);
       }
     }
-    expect(ids, hasLength(5213));
+    expect(ids, hasLength(5212));
   });
 
   test('the tables stay inside the size budget', () {
@@ -57,6 +59,16 @@ void main() {
     }
   });
 
+  test('no name holds a calorie figure or cleaning leftovers', () {
+    for (final source in kFoodSources) {
+      for (final row in parseFoodTable(text(source)).rows) {
+        for (final name in row.names.values) {
+          checkFoodName(name);
+        }
+      }
+    }
+  });
+
   test('golden USDA rows', () {
     final lines = const LineSplitter().convert(text(kUsdaSource)).toSet();
     for (final line in _golden) {
@@ -66,7 +78,7 @@ void main() {
 
   test('the bundled asset loads through the loader', () async {
     final foods = await loadFoodTable(rootBundle);
-    expect(foods, hasLength(5213));
+    expect(foods, hasLength(5212));
   });
 }
 

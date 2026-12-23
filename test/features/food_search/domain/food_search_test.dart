@@ -75,6 +75,60 @@ void main() {
     expect(ids(foods, 'ap'), ['u1']);
   });
 
+  test('odd queries: punctuation, emoji and very long input find nothing '
+      'without failing; decomposed and digit queries still match', () {
+    final foods = [
+      food('u1', 'Milk, reduced fat (2%)', vi: 'S\u1eefa b\u00e9o'),
+    ];
+    for (final query in ['', '   ', '!!', '%()', '\u{1F35A}\u{1F35A}', '2%']) {
+      expect(ids(foods, query), isEmpty, reason: query);
+    }
+    expect(ids(foods, 'rice ' * 2000), isEmpty);
+    expect(ids(foods, 'milk ' * 2000), ['u1']);
+    expect(ids(foods, 'milk 2%'), ['u1']);
+    expect(ids(foods, 'milk \u{1F95B}'), ['u1']);
+    // "sua beo" as a decomposed keyboard sends it.
+    expect(ids(foods, 'su\u031b\u0303a be\u0301o', 'vi'), ['u1']);
+  });
+
+  test('a plural finds the singular, as the same whole word', () {
+    final foods = [
+      food('u1', 'Chef salad with eggs'),
+      food('u2', 'Eggplant'),
+      food('u3', 'Egg, whole, boiled'),
+    ];
+    expect(ids(foods, 'eggs'), ['u3', 'u1', 'u2']);
+    expect(ids([food('u1', 'Banana, raw')], 'bananas'), ['u1']);
+    expect(ids([food('u1', "Reese's Pieces")], 'reeses'), ['u1']);
+    // Three letters are left alone.
+    expect(ids([food('u1', 'Ga')], 'gas'), isEmpty);
+  });
+
+  test('the singular never pushes a food holding the word itself down', () {
+    final foods = [food('u1', 'Peach'), food('u2', 'Chicken and peas')];
+    expect(ids(foods, 'peas'), ['u2', 'u1']);
+    for (final word in ['hummus', 'molasses', 'swiss', 'asparagus']) {
+      final named = [food('u1', 'Soup with $word'), food('u2', word)];
+      expect(ids(named, word), ['u2', 'u1'], reason: word);
+    }
+  });
+
+  test('decomposed diacritics rank like composed ones', () {
+    final foods = [
+      food('u1', 'x', vi: 'Bò'),
+      food('u2', 'y', vi: 'Bơ'),
+      food('u3', 'z', vi: 'Pho mát'),
+      food('u4', 'w', vi: 'Phở'),
+    ];
+    // "bơ" and "phở" with combining marks, the second in both mark orders.
+    expect(ids(foods, 'bo\u031b', 'vi'), ids(foods, 'bơ', 'vi'));
+    expect(ids(foods, 'bo\u031b', 'vi').first, 'u2');
+    for (final query in ['pho\u031b\u0309', 'pho\u0309\u031b']) {
+      expect(ids(foods, query, 'vi'), ids(foods, 'phở', 'vi'));
+      expect(ids(foods, query, 'vi').first, 'u4');
+    }
+  });
+
   test('the best 50 are returned, and it says when there are more', () {
     final foods = [for (var i = 100; i < 151; i++) food('u$i', 'Rice $i')];
     final capped = searchFoods(foods, 'rice', 'en');

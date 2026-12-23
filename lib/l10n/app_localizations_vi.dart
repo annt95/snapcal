@@ -669,8 +669,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get foodSearchLoadError => 'Không tải được danh sách món ăn.';
 
   @override
-  String get foodSearchLanguageNote =>
-      'Phần lớn món ăn được ghi bằng tiếng Anh. Các món phổ biến có thêm tên tiếng Việt.';
+  String get foodSearchLanguageNote => 'Tên món ăn được ghi bằng tiếng Anh.';
 
   @override
   String get foodNameEnglish => 'Tiếng Anh';

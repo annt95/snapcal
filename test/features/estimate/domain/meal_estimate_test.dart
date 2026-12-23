@@ -175,4 +175,16 @@ void main() {
       expect(photo.toJson(), isNot(contains('source')));
     },
   );
+
+  test('a source this version does not know reads as photo', () {
+    final json = MealEstimate(
+      items: [item('Rice', 100, 200)],
+      confidence: EstimateConfidence.medium,
+    ).toJson();
+    final read = MealEstimate.fromJson(
+      jsonDecode(jsonEncode({...json, 'source': 'barcode'}))
+          as Map<String, dynamic>,
+    );
+    expect(read.source, MealSource.photo);
+  });
 }
