@@ -12,7 +12,7 @@ As of 2026-12-20. Input: `AGENTS.md`, `TASKS.md`, `docs/sprints/sprint-01.md`, `
 
 | # | Decision | Default used while it was open | First PR blocked by it |
 |---|---|---|---|
-| D1 | applicationId (SNC-04): **decided 2026-12-23** | `com.snapcallabs.snapcal` stays in Gradle as it is | Phase 4 signing / first upload |
+| D1 | applicationId (SNC-04): **decided 2026-12-23** | `com.anngolabs.snapcal` | Phase 4 signing / first upload |
 | D2 | Lifetime plan: **decided, dropped at launch** | Paywall unchanged | Phase 3 paywall |
 | D3 | Scan limits: **decided, free 2 / day; Pro 8 / day, 150 / month** | App `kFreeScansPerDay = 3` (scaffold value), no Pro cap | Phase 3 limits |
 | D4 | Daily spend cap: **decided, 10 USD** | Kill switch env only, no automatic cap | Phase 3 kill switch |

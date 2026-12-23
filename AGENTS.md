@@ -1,6 +1,6 @@
 # AGENTS.md — rules for every AI agent working on SnapCal
 
-The app is **SnapCal** (applicationId `com.snapcallabs.snapcal`, see
+The app is **SnapCal** (applicationId `com.anngolabs.snapcal`, see
 "Decisions An needs to make"); the repository is `annt95/snapcal`.
 
 This repo is worked on by several agents: the Claude feature swarm (lead session),
@@ -41,8 +41,10 @@ Decided by An on 2026-12-20 (chat), recorded in `docs/pipeline/00-brief.md`:
 
 Decided by An on 2026-12-23 (chat); monetisation details in `docs/pipeline/03-monetisation-decisions.md`:
 
-- **applicationId** (SNC-04): `com.snapcallabs.snapcal`. Never change it: it is permanent
-  after the first Play upload.
+- **applicationId** (SNC-04): `com.anngolabs.snapcal`. Changed by An on 2026-12-23 (chat),
+  before any Play upload: every one of An's apps uses `com.anngolabs.<app>` as
+  applicationId, namespace and Kotlin package. Do not change it again: it is permanent
+  after the first Play upload. The proxy checks the same ID (`backend/src/integrity.ts`).
 - **Lifetime plan:** dropped at launch.
 - **Scan limits (starting values, env on the proxy):** free 2 / day; Pro 8 / day and
   150 / month.

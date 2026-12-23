@@ -1,4 +1,4 @@
-package com.snapcallabs.snapcal
+package com.anngolabs.snapcal
 
 import android.content.Context
 import android.util.Base64

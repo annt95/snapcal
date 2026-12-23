@@ -1,7 +1,7 @@
 # SnapCal: Android release and signing guide
 
 How An builds, checks and uploads a signed release bundle (`.aab`) for Google Play
-(`com.snapcallabs.snapcal`). Nothing in this guide puts a secret in the repo.
+(`com.anngolabs.snapcal`). Nothing in this guide puts a secret in the repo.
 
 ## 0. Before you start
 
@@ -128,7 +128,7 @@ If R8 strips something at runtime, add one targeted `-keep` rule with a comment 
 ## 6. Upload
 
 Upload the `.aab` to the internal testing track first. The applicationId
-`com.snapcallabs.snapcal` is permanent after this first upload. Store texts are in
+`com.anngolabs.snapcal` is permanent after this first upload. Store texts are in
 `docs/store/listing/`, the 512 px icon in `docs/store/graphics/`, the Data Safety answers in
 `docs/store/data_safety.md`. Before closed testing, open testing or production, complete
 the Play health apps declaration too.
