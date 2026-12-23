@@ -30,7 +30,9 @@ Untagged items are open to the nightly task.
 - [ ] [swarm] History and weekly charts
 - [ ] [swarm] Favourites / quick add
 - [ ] [swarm] Manual entry + search in a nutrition database
-- [ ] Export meal log as CSV
+- [ ] Export meal log as CSV (split 2026-12-23)
+  - [x] CSV encoder in `lib/features/meal_log/domain/meal_log_csv.dart` (pure Dart: one row per item, low / high estimate pairs, RFC 4180 quoting, CSV-injection guard, UTF-8 BOM, date range) + unit tests
+  - [ ] Export screen / button + share sheet or system file picker (no storage permission), translated column headers in en / vi / id / es / pt; after the Phase 2 swarm PRs (#17–#19) merge, since they touch `home_screen.dart`, `meal_log/**` and the ARB files. Needs An's choice of share mechanism (e.g. `share_plus`, a new dependency)
 
 ## Phase 3 — monetisation
 
