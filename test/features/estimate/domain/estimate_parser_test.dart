@@ -6,6 +6,7 @@ import 'package:snapcal/features/estimate/domain/estimate_failure.dart';
 import 'package:snapcal/features/estimate/domain/estimate_parser.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
+import 'package:snapcal/features/estimate/domain/estimate_bounds.dart';
 
 String fixture(String name) =>
     File('contract/estimate/$name').readAsStringSync();
@@ -314,8 +315,22 @@ void main() {
             'kcal': [v, v],
           }),
         ).items.single.kcal;
-        expect(r.low, lessThanOrEqualTo(v * 0.8 + 1e-6), reason: 'v=$v');
-        expect(r.high, greaterThanOrEqualTo(v * 1.2 - 1e-6), reason: 'v=$v');
+        expect(r.high, lessThanOrEqualTo(kMaxKcalPerItem), reason: 'v=$v');
+        if (v * 1.2 <= kMaxKcalPerItem) {
+          expect(r.low, lessThanOrEqualTo(v * 0.8 + 1e-6), reason: 'v=$v');
+          expect(r.high, greaterThanOrEqualTo(v * 1.2 - 1e-6), reason: 'v=$v');
+        } else {
+          // Near the bound the widened range is scaled down to the cap; it
+          // stays at least +-20% around its own midpoint.
+          expect(r.high, kMaxKcalPerItem, reason: 'v=$v');
+          // [0.8v, 1.2v] scaled to high 5000 is low 3333.3, rounded down.
+          expect(r.low, 3330, reason: 'v=$v');
+          expect(
+            (r.high - r.low) / 2,
+            greaterThanOrEqualTo(0.2 * (r.high + r.low) / 2 - 1e-6),
+            reason: 'v=$v',
+          );
+        }
         expect(r.low % 10, 0, reason: 'v=$v');
         expect(r.high % 10, 0, reason: 'v=$v');
       }
@@ -342,6 +357,32 @@ void main() {
       expect(failureOf(''), EstimateFailureKind.server);
       expect(failureOf('[]'), EstimateFailureKind.server);
       expect(failureOf('null'), EstimateFailureKind.server);
+    });
+  });
+
+  group('ranges near the bounds', () {
+    test('widened values at the bounds stay within what the log accepts', () {
+      final estimate = successOf(
+        bodyWith({
+          'grams': [3000, 3000],
+          'kcal': [5000, 5000],
+          'protein': [500, 500],
+          'carbs': [490, 500],
+          'fat': [500, 500],
+        }),
+      );
+      final item = estimate.items.single;
+      expect(item.grams.high, lessThanOrEqualTo(kMaxGramsPerItem));
+      expect(item.kcal.high, lessThanOrEqualTo(kMaxKcalPerItem));
+      expect(item.protein.high, lessThanOrEqualTo(kMaxMacroGramsPerItem));
+      expect(item.fat.high, lessThanOrEqualTo(kMaxMacroGramsPerItem));
+      // Still a range, still at least +-20% (before outward rounding).
+      expect(item.kcal.low, lessThan(item.kcal.high));
+      // Survives the round trip the meal log does on every read.
+      final reloaded = MealEstimate.fromJson(
+        jsonDecode(jsonEncode(estimate.toJson())) as Map<String, dynamic>,
+      );
+      expect(reloaded.items.single.kcal, item.kcal);
     });
   });
 }
