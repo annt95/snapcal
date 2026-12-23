@@ -1,8 +1,16 @@
+import type { EntitlementFlag } from './entitlement.js';
+
 export interface LogEvent {
   outcome: 'ok' | 'not_food' | 'error';
   code?: string;
   /** Which limit refused the scan; tells a store outage from the spend cap. */
   limit?: 'day' | 'month' | 'ip' | 'spend' | 'store';
+  /** Only ever set from the server's own check. */
+  plan?: 'pro';
+  /** Why the plan may not be RevenueCat's answer. */
+  entitlement?: EntitlementFlag;
+  /** Pro from the last known answer; `entitlement` says why. */
+  stalePro?: true;
   /** The refund or settle call failed, so the counters are now too high. */
   settleFailed?: true;
   ms: number;

@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { BodyTooLargeError, isJpeg, readCappedBody } from './body.js';
 import { readConfig, type Config, type Env } from './config.js';
+import { resolvePlan } from './entitlement.js';
 import { errorResponse, jsonResponse, type ErrorCode } from './errors.js';
 import { callGemini, type Usage } from './gemini.js';
 import { logEvent, type LogEvent, type Logger } from './log.js';
@@ -14,7 +15,10 @@ export type AuthResult =
   | { ok: true; plan?: Plan }
   | { ok: false; code: 'unauthorized' | 'quota_exceeded' | 'bad_request' };
 
-/** Phase 3 seam: entitlement and Play Integrity replace the dev token here. */
+/**
+ * Phase 3 seam: Play Integrity replaces the dev token here. Entitlement is not
+ * checked here but after the body checks, so junk requests cost no lookup.
+ */
 export type Authorize = (request: Request, cfg: Config) => Promise<AuthResult>;
 
 export interface Deps {
@@ -76,8 +80,9 @@ export function createEstimateHandler(deps: Deps): (request: Request) => Promise
     let bytes = 0;
     let model: string | undefined;
     let usage: Usage = {};
+    let seen: Pick<LogEvent, 'plan' | 'entitlement' | 'stalePro'> = {};
     const fail = (code: ErrorCode, extra: Partial<LogEvent> = {}): Response => {
-      deps.log({ outcome: 'error', code, ms: deps.now() - started, bytes, model, ...usage, ...extra });
+      deps.log({ outcome: 'error', code, ms: deps.now() - started, bytes, model, ...usage, ...seen, ...extra });
       return errorResponse(code);
     };
 
@@ -112,7 +117,15 @@ export function createEstimateHandler(deps: Deps): (request: Request) => Promise
       // Reserved only now, after every check, so junk does not use up a scan.
       const q = cfg.quota;
       const store = deps.store ?? createUpstashStore(deps.fetch, q.storeUrl, q.storeToken);
-      const slot = await reserve(store, q, who, auth.plan ?? 'free', deps.now());
+      const answer = auth.plan
+        ? { plan: auth.plan }
+        : await resolvePlan({ fetch: deps.fetch, store, now: deps.now }, cfg.revenueCat, q, who);
+      seen = {
+        ...(answer.plan === 'pro' && { plan: answer.plan }),
+        ...('flag' in answer && { entitlement: answer.flag }),
+        ...('stalePro' in answer && { stalePro: answer.stalePro }),
+      };
+      const slot = await reserve(store, q, who, answer.plan, deps.now());
       if (!slot.ok) {
         const overBudget = slot.limit === 'spend' || slot.limit === 'store';
         return fail(overBudget ? 'disabled' : 'quota_exceeded', { limit: slot.limit });
@@ -131,6 +144,7 @@ export function createEstimateHandler(deps: Deps): (request: Request) => Promise
         bytes,
         model,
         ...usage,
+        ...seen,
         ...extra,
       });
       return jsonResponse(out.wire);

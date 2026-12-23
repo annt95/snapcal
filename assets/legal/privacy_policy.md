@@ -7,7 +7,7 @@ Last updated: 2026-12-23
 ## Your meal photos
 
 - To estimate a meal, SnapCal sends the photo you scan over HTTPS to our server (hosted on Vercel, Singapore region), which passes it to Google Gemini to produce the estimate. We do not store the photo and we do not log it; the estimate is returned to your phone. Your meal log stays on your phone.
-- To limit the number of scans and prevent abuse, each scan also sends an anonymous app-user identifier. Our server keeps a scrambled (keyed hash) form of that identifier and of your IP address (for IPv6, only its network prefix) with a scan count, in a database run by Upstash on our behalf. Daily counts are deleted 48 hours after your last scan and monthly counts 35 days after it. The identifier and IP address are not stored there in readable form.
+- To limit the number of scans and prevent abuse, each scan also sends an anonymous app-user identifier. Our server keeps a scrambled (keyed hash) form of that identifier and of your IP address (for IPv6, only its network prefix) with a scan count, in a database run by Upstash on our behalf. Daily counts are deleted 48 hours after your last scan and monthly counts 35 days after it. The identifier and IP address are not stored there in readable form. To apply the right limit, our server sends the identifier to RevenueCat to ask whether it has SnapCal Pro, keeps the yes or no answer under the scrambled identifier for up to 10 minutes (a yes for up to 24 hours, used only when we cannot get a fresh answer from RevenueCat), and counts these checks per scrambled IP address for 48 hours.
 - Our hosting platform keeps ordinary request logs (IP address, time, request path and the app language) for a limited time. They never contain your photo.
 - SnapCal does not require an account.
 - Photos you choose from your gallery are picked with the Android Photo Picker, so SnapCal never gets access to the rest of your photos.
@@ -23,7 +23,7 @@ SnapCal does not include advertising SDKs or third-party analytics SDKs. The onl
 
 **RevenueCat & Google Play Billing (SnapCal Pro subscriptions)**
 
-- When you scan a meal, or view or purchase SnapCal Pro, RevenueCat creates or reads an anonymous app-user identifier. If you view or purchase SnapCal Pro, RevenueCat and Google Play Billing process purchase receipts, subscription status, and an anonymous app-user identifier so your Pro entitlement works across reinstalls and offline.
+- When you open SnapCal, RevenueCat creates or reads an anonymous app-user identifier. If you view or purchase SnapCal Pro, RevenueCat and Google Play Billing process purchase receipts, subscription status, and an anonymous app-user identifier so your Pro entitlement works across reinstalls and offline.
 - Pro screen statistics: when the Pro screen shows plans, SnapCal tells RevenueCat that it was shown and which feature opened it (for example "scan limit"); when you start a purchase, the same feature name is stored with your anonymous RevenueCat identifier. Only a fixed list of feature names is sent, never photos. You can turn this off in Settings → Pro screen statistics; turning it off does not affect purchases and does not delete data already sent.
 - SnapCal never sees your payment card or Google account credentials.
 

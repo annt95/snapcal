@@ -1,3 +1,4 @@
+import { readRevenueCatConfig, type RevenueCatConfig } from './entitlement.js';
 import { readQuotaConfig, type QuotaConfig } from './quota.js';
 
 export interface Config {
@@ -9,6 +10,8 @@ export interface Config {
   enabled: boolean;
   devToken: string;
   quota: QuotaConfig;
+  /** Absent = not set up: everyone is on the free plan. */
+  revenueCat?: RevenueCatConfig;
 }
 
 export type ConfigResult =
@@ -18,10 +21,11 @@ export type ConfigResult =
 export const DEFAULT_TIMEOUT_MS = 30_000;
 export const MIN_TIMEOUT_MS = 1_000;
 /**
- * Stays under maxDuration 60 s in vercel.json, with room for the two store
- * calls around Gemini, so the function lives long enough to refund and settle.
+ * Stays under maxDuration 60 s in vercel.json, so the function lives long enough
+ * to refund and settle: four store calls (plan lookup, plan cache, reserve,
+ * settle) and one RevenueCat call at 2 s each, plus this, is 55 s.
  */
-export const MAX_TIMEOUT_MS = 50_000;
+export const MAX_TIMEOUT_MS = 45_000;
 
 export type Env = Record<string, string | undefined>;
 
@@ -42,5 +46,9 @@ export function readConfig(env: Env): ConfigResult {
       ? Math.min(MAX_TIMEOUT_MS, Math.max(MIN_TIMEOUT_MS, Math.floor(raw)))
       : DEFAULT_TIMEOUT_MS;
   const enabled = env['ESTIMATE_ENABLED'] === '1';
-  return { ok: true, config: { apiKey, model, timeoutMs, enabled, devToken, quota } };
+  const revenueCat = readRevenueCatConfig(env);
+  return {
+    ok: true,
+    config: { apiKey, model, timeoutMs, enabled, devToken, quota, revenueCat },
+  };
 }

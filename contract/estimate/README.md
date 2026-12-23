@@ -12,7 +12,7 @@ cannot share code. Change a rule here and in both places in the same PR.
 POST {base}/api/estimate?locale=vi
 Content-Type: image/jpeg
 X-SnapCal-Client: android/{appVersion}
-X-SnapCal-Dev-Token: {token}        (until entitlement lands, see below)
+X-SnapCal-Dev-Token: {token}        (until Play Integrity lands, see below)
 X-SnapCal-User: {appUserId}         (required, see below)
 
 <JPEG bytes, at most 1,048,576>
@@ -22,15 +22,18 @@ X-SnapCal-User: {appUserId}         (required, see below)
 anything else is treated as `en`. Item names come back in that language.
 
 `X-SnapCal-Dev-Token` ships in the debug APK, so anyone who unpacks the app can
-read it: it is only a guard against a leaked URL until the user's entitlement
-and Play Integrity replace it. It is not a secret.
+read it: it is only a guard against a leaked URL until Play Integrity replaces
+it. It is not a secret.
 
 `X-SnapCal-User` is the RevenueCat app user ID: 8 to 100 characters from
 `A-Z a-z 0-9 $ : . _ -`. Missing or anything else is `bad_request`. The proxy
 counts scans against it and stores only a keyed hash.
 
-Free users get 2 estimates per UTC day (Pro, once the proxy can verify it: 8 a
-day and 150 a month). Only a returned estimate counts; `not_food` and errors do
+Free users get 2 estimates per UTC day, Pro users 8 a day and 150 a month. The
+proxy decides which by asking RevenueCat about `X-SnapCal-User`; a client cannot
+claim it. A new purchase can take 1 minute to count, and if RevenueCat cannot be
+asked, its last Pro answer (up to 24 hours old)
+stands, else the user gets the free limit. Only a returned estimate counts; `not_food` and errors do
 not. There is also a daily attempt limit per IP address (IPv6: per /64 network) that counts every try.
 
 The app reads at most 64 KiB of any response body (SNC-07c) and treats a longer
