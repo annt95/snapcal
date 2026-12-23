@@ -33,8 +33,8 @@ energy is far from 4P + 9F + 4C, or a number of kept foods other than the one in
 
 Left out: foods without all of energy, protein, fat and carbohydrate; baby
 food, formula and human milk; foods listed "as ingredient" or "for use with /
-on" something else. ", NFS", ", NS as to ...", " or NFS", calorie figures, double spaces
-and trailing commas are removed from names, and the build fails if one is left;
+on" something else. ", NFS", ", NS as to ...", " or NFS", calorie figures, double spaces,
+spaces before a comma and trailing commas are removed from names, and the build fails if one is left;
 on a clash the lower food code is kept. Only the portions in `FoodUnit` are kept.
 
 CI has no raw files, so it checks the committed asset (format, count, golden

@@ -73,10 +73,11 @@ final _energyInName = RegExp(
 );
 final _spaces = RegExp(r'\s{2,}');
 final _trailingComma = RegExp(r'[,\s]+$');
+final _spaceComma = RegExp(r'\s+,');
 
 /// What no cleaned name may still hold.
 final _unclean = RegExp(
-  r'\d\s*-?\s*([Cc]alorie|CALORIE|[Kk]cal)|\bNFS\b|,\s*$|\s{2}',
+  r'\d\s*-?\s*([Cc]alorie|CALORIE|[Kk]cal)|\bNFS\b|,\s*$|\s{2}|\s,',
 );
 
 String cleanFoodName(String description) => description
@@ -84,6 +85,7 @@ String cleanFoodName(String description) => description
     .replaceAll(_orNfs, '')
     .replaceAll(_energyInName, '')
     .replaceAll(_spaces, ' ')
+    .replaceAll(_spaceComma, ',')
     .replaceAll(_trailingComma, '')
     .trim();
 

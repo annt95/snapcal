@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
 import 'package:snapcal/features/food_search/domain/food_row.dart';
@@ -126,6 +128,91 @@ void main() {
     for (final query in ['pho\u031b\u0309', 'pho\u0309\u031b']) {
       expect(ids(foods, query, 'vi'), ids(foods, 'phở', 'vi'));
       expect(ids(foods, query, 'vi').first, 'u4');
+    }
+  });
+
+  test('one singular form is shared by both numbers', () {
+    const pairs = {
+      'peach': 'peaches',
+      'mango': 'mangoes',
+      'strawberry': 'strawberries',
+      'cherry': 'cherries',
+      'potato': 'potatoes',
+      'sandwich': 'sandwiches',
+      'cookie': 'cookies',
+      'brownie': 'brownies',
+      'smoothie': 'smoothies',
+      'glass': 'glasses',
+      'egg': 'eggs',
+      'pea': 'peas',
+    };
+    for (final e in pairs.entries) {
+      expect(singular(e.value), singular(e.key), reason: e.value);
+    }
+    for (final word in [
+      'hummus',
+      'swiss',
+      'asparagus',
+      'couscous',
+      'gas',
+      'pie',
+      'anis',
+    ]) {
+      expect(singular(word), word);
+    }
+  });
+
+  test('the noun of an English name ranks before a longer phrase', () {
+    final foods = [food('u1', 'Pea salad'), food('u2', 'Green peas, raw')];
+    expect(ids(foods, 'peas'), ['u2', 'u1']);
+    expect(ids(foods, 'pea'), ['u2', 'u1']);
+  });
+
+  group('the bundled table puts the plain food in the first five', () {
+    late final List<IndexedFood> table;
+    setUpAll(() {
+      table = [
+        for (final row in parseFoodTable(
+          File('assets/foods/usda.tsv').readAsStringSync(),
+        ).rows)
+          IndexedFood(row),
+      ];
+    });
+
+    List<String> top(String query) => [
+      for (final f in searchFoods(table, query, 'en').foods.take(5))
+        f.names['en']!,
+    ];
+
+    // FNDDS has no food called just "Egg" or "Peas": the closest are listed.
+    const plain = {
+      'peach peaches': 'Peach, raw',
+      'mango mangoes': 'Mango, raw',
+      'strawberr strawberri strawberrie strawberry strawberries':
+          'Strawberries, raw',
+      'cherr cherry cherries': 'Cherries, raw',
+      'potato potatoes': 'Potato',
+      'sandwich sandwiches': 'Sandwich',
+      'egg eggs': 'Egg, whole, raw',
+      'banana bananas': 'Banana, raw',
+      'tomato tomatoes': 'Tomatoes, raw',
+      'cookie cookies': 'Cookie',
+      'pea peas': 'Green peas, raw',
+      'bean beans': 'Beans',
+      'brownie brownies': 'Cookie, brownie',
+      'smoothie smoothies': 'Fruit smoothie',
+      'hummus': 'Hummus, plain',
+      'molasses': 'Molasses',
+      'swiss': 'Cheese, Swiss',
+      'asparagus': 'Asparagus, raw',
+      'couscous': 'Couscous, plain, cooked',
+    };
+    for (final e in plain.entries) {
+      for (final query in e.key.split(' ')) {
+        test('"$query" finds ${e.value}', () {
+          expect(top(query), contains(e.value));
+        });
+      }
     }
   });
 

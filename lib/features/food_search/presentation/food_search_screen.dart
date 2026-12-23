@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:snapcal/features/food_search/domain/food_row.dart';
@@ -11,6 +12,9 @@ import 'package:snapcal/l10n/app_localizations.dart';
 
 /// Long enough to skip the keystrokes in the middle of a word.
 const Duration kSearchDebounce = Duration(milliseconds: 150);
+
+/// Longer than any food name, short enough that a pasted page is not searched.
+const int kMaxQueryLength = 100;
 
 /// Search the bundled food tables, offline. Result rows carry no calories: the
 /// screen is for finding a food, not for ranking foods by them.
@@ -74,6 +78,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
           controller: _field,
           autofocus: true,
           textInputAction: TextInputAction.search,
+          inputFormatters: [LengthLimitingTextInputFormatter(kMaxQueryLength)],
           decoration: InputDecoration(
             hintText: l.foodSearchHint,
             prefixIcon: const Icon(Icons.search),

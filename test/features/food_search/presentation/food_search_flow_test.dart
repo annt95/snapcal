@@ -314,6 +314,16 @@ void main() {
     expect(store.entries, hasLength(1));
   });
 
+  testWidgets('the search field keeps at most 100 characters', (tester) async {
+    await pumpApp(tester, overrides: [_loads()]);
+    await _openSearch(tester);
+    await _search(tester, 'a' * 500);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      hasLength(100),
+    );
+  });
+
   testWidgets('large text on a narrow phone: Home, search and sheet fit', (
     tester,
   ) async {

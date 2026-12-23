@@ -138,6 +138,7 @@ void main() {
         cleanFoodName('Bread, white or NFS, toasted'),
         cleanFoodName('Cheese,  with wine'),
         cleanFoodName('Meat with gravy,'),
+        cleanFoodName('Rice , cooked'),
         cleanFoodName('Sports drink, low calorie (Gatorade G2)'),
       ],
       [
@@ -146,6 +147,7 @@ void main() {
         'Bread, white, toasted',
         'Cheese, with wine',
         'Meat with gravy',
+        'Rice, cooked',
         'Sports drink, low calorie (Gatorade G2)',
       ],
     );
@@ -159,6 +161,7 @@ void main() {
       'Bar, 1.5 Calorie',
       'Milk (NFS)',
       'Meat,',
+      'Rice , cooked',
       'Cheese  wine',
     ]) {
       expect(

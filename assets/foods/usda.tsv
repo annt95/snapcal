@@ -101,7 +101,7 @@ u11513804	Chocolate milk, reduced sugar, fat free (skim)					49.0	3.2	0.2	8.6	ty
 u11514100	Hot chocolate / cocoa, dry mix, made with water					54.0	0.9	0.5	11.3	typ:248|cup:248|floz:31
 u11514110	Hot chocolate / cocoa, dry mix, made with whole or reduced fat (2%) milk					97.0	3.8	2.2	15.5	typ:248|cup:248|floz:31
 u11514130	Hot chocolate / cocoa, dry mix, made with lowfat (1%) or fat free (skim) milk					83.0	3.9	0.6	15.5	typ:248|cup:248|floz:31
-u11514150	Hot chocolate / cocoa, dry mix , made with non-dairy milk					81.0	1.9	1.9	13.9	typ:248|cup:248|floz:31
+u11514150	Hot chocolate / cocoa, dry mix, made with non-dairy milk					81.0	1.9	1.9	13.9	typ:248|cup:248|floz:31
 u11514160	Hot chocolate / cocoa, dry mix, made with water, with whipped cream					65.0	0.9	1.8	11.2	typ:248|cup:248|floz:31
 u11514310	Hot chocolate / cocoa, dry mix, reduced sugar, made with water					31.0	1.3	0.2	5.9	typ:248|cup:248|floz:31
 u11514320	Hot chocolate / cocoa, dry mix, reduced sugar, made with whole or reduced fat (2%) milk					77.0	4.3	2.0	10.4	typ:248|cup:248|floz:31
@@ -2640,7 +2640,7 @@ u53712200	Cereal or granola bar, lowfat					408.0	4.2	8.3	79.2	typ:24
 u53712210	Cereal or granola bar, nonfat					342.0	5.9	0.9	77.6	typ:43
 u53713000	Cereal or granola bar, reduced sugar					412.0	5.5	12.5	69.4	typ:24
 u53713010	Cereal or granola bar, fruit and nut					502.0	13.9	32.3	43.7	typ:40
-u53713100	Cereal or granola bar, peanuts , oats, sugar, wheat germ					471.0	10.1	19.8	64.4	typ:43
+u53713100	Cereal or granola bar, peanuts, oats, sugar, wheat germ					471.0	10.1	19.8	64.4	typ:43
 u53714200	Cereal or granola bar, chocolate coated					480.0	7.5	20.4	65.0	typ:35|cup:117
 u53714210	Cereal or granola bar, with coconut, chocolate coated					531.0	5.2	32.2	55.2	typ:39
 u53714220	Cereal or granola bar with nuts, chocolate coated					536.0	9.6	31.2	54.1	typ:35
