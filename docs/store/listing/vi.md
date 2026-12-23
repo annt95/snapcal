@@ -41,6 +41,9 @@ Kết quả từ ảnh do mô hình AI tạo ra và có thể sai. Nguyên liệ
 ẢNH CỦA BẠN
 Để ước tính, ảnh của bạn được gửi tới máy chủ của chúng tôi và Google Gemini. Chúng tôi không lưu và không ghi log ảnh của bạn. Nhật ký bữa ăn nằm trên điện thoại của bạn. Không cần tài khoản. Ước tính từ ảnh cần có kết nối Internet.
 
+MIỄN PHÍ VÀ PRO
+Số lượt quét ảnh miễn phí mỗi ngày có giới hạn. Gói đăng ký SnapCal Pro (không bắt buộc) cho bạn thêm lượt quét mỗi ngày (sử dụng hợp lý).
+
 XIN LƯU Ý
 • Mọi số liệu về calo và dinh dưỡng đều là ước tính.
 • SnapCal không phải lời khuyên y tế.

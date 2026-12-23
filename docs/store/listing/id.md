@@ -41,6 +41,9 @@ Hasil dari foto dibuat oleh model AI dan bisa saja keliru. Bahan yang tersembuny
 FOTO ANDA
 Untuk membuat estimasi, foto Anda dikirim ke server kami dan ke Google Gemini. Kami tidak menyimpan atau mencatat foto Anda. Catatan makanan tetap ada di ponsel Anda. Tidak perlu akun. Estimasi dari foto memerlukan koneksi internet.
 
+GRATIS DAN PRO
+Pemindaian foto gratis dibatasi per hari. Langganan opsional SnapCal Pro memberi Anda lebih banyak pemindaian per hari (penggunaan wajar).
+
 HARAP DIBACA
 • Semua angka kalori dan nutrisi adalah estimasi.
 • SnapCal bukan saran medis.

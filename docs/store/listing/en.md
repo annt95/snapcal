@@ -41,6 +41,9 @@ Photo results come from an AI model and can be wrong. Hidden ingredients, sauces
 YOUR PHOTOS
 To make an estimate, your photo is sent to our server and to Google Gemini. We don't store or log your photo. Your meal log stays on your phone. No account is needed. Photo estimates need an internet connection.
 
+FREE AND PRO
+Free photo scans are limited each day. SnapCal Pro, an optional subscription, gives you more scans each day (fair use).
+
 PLEASE READ
 • All calorie and nutrition figures are estimates.
 • SnapCal is not medical advice.

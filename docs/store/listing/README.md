@@ -7,11 +7,11 @@ The listing describes the app including history, favourites and manual entry, so
 
 | Language | App name (max 30) | Short description (max 80) | Full description (max 4000) | Captions (6-8) | Longest caption (max 40) |
 | --- | --- | --- | --- | --- | --- |
-| en | 29 | 74 | 1653 | 8 | 38 |
-| vi | 24 | 70 | 1686 | 8 | 39 |
-| id | 25 | 65 | 1798 | 8 | 39 |
-| es | 27 | 71 | 1962 | 8 | 37 |
-| pt | 25 | 67 | 1926 | 8 | 37 |
+| en | 29 | 74 | 1787 | 8 | 38 |
+| vi | 24 | 70 | 1842 | 8 | 39 |
+| id | 25 | 65 | 1953 | 8 | 39 |
+| es | 27 | 71 | 2110 | 8 | 37 |
+| pt | 25 | 67 | 2076 | 8 | 37 |
 
 Counts are Unicode code points. To recount, run from the repository root (Git Bash):
 
@@ -39,7 +39,7 @@ Checked by reading the text against `AGENTS.md` and the brief. This is not a Pla
 - AI-generated content: results come from an AI model, can be wrong, and can be edited.
 - Disclaimer in every language: estimates, not medical advice, not for under-18s, not for diagnosing or treating a condition, support resources in Settings (no URL or helpline named).
 - Photo handling matches the privacy policy and `docs/store/data_safety.md`: the photo goes to our server and Google Gemini. No "never leaves your phone" claim.
-- Not mentioned: food database search, barcode, accounts (except "no account needed"), sync, prices, scan limits, lifetime plan, CSV export.
+- Not mentioned: food database search, barcode, accounts (except "no account needed"), sync, prices, the exact scan limits, lifetime plan, CSV export.
 
 ## Before publishing
 

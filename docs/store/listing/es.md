@@ -41,12 +41,15 @@ Los resultados de las fotos los genera un modelo de IA y pueden ser incorrectos.
 TUS FOTOS
 Para hacer la estimación, tu foto se envía a nuestro servidor y a Google Gemini. No guardamos tu foto ni la anotamos en nuestros registros del servidor. Tu registro de comidas se queda en tu teléfono. No necesitas cuenta. Las estimaciones con foto requieren conexión a internet.
 
+GRATIS Y PRO
+Los escaneos gratis de fotos tienen un límite diario. SnapCal Pro, una suscripción opcional, te da más escaneos al día (uso razonable).
+
 IMPORTANTE
 • Todas las cifras de calorías y nutrientes son estimaciones.
 • SnapCal no es consejo médico.
 • SnapCal no es para menores de 18 años.
 • SnapCal no está pensada para diagnosticar ni tratar ninguna condición. Consulta a un profesional de la salud sobre tu alimentación.
-• Si la comida o el comer se siente difícil, hay apoyo disponible. En Configuración hay un enlace a recursos de ayuda y apoyo.
+• Si comer o la comida te resulta difícil, hay apoyo disponible. En Configuración hay un enlace a recursos de ayuda y apoyo.
 ```
 
 ## Screenshot captions
