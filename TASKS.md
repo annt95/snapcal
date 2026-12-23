@@ -29,7 +29,7 @@ Untagged items are open to the nightly task.
 
 - [x] [swarm] History and weekly charts (PR #17)
 - [x] [swarm] Favourites / quick add (PR #18)
-- [x] [swarm] Manual entry (PR phase-2-manual-entry)
+- [x] [swarm] Manual entry (PR #19)
 - [ ] [swarm] Search in a nutrition database (waits for An: data source, brief Q9 / Q10)
 - [ ] Export meal log as CSV
 
