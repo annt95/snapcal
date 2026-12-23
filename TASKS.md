@@ -36,9 +36,9 @@ Untagged items are open to the nightly task.
 - [ ] [swarm] Food search, PR 4 of 4: switch on the approved dishes
 - [ ] [manual] Native-speaker review of the food names in `tool/foods/names.tsv` (vi / id / es / pt, machine-drafted), before production
 - [ ] [manual] Ask NEPA (taco@unicamp.br) for written confirmation of commercial use of TACO; if refused, remove its `kFoodSources` entry and `assets/foods/taco.tsv`
-- [ ] Export meal log as CSV (split 2026-12-23)
+- [x] Export meal log as CSV (split 2026-12-23)
   - [x] CSV encoder in `lib/features/meal_log/domain/meal_log_csv.dart` (pure Dart: one row per item, low / high estimate pairs, RFC 4180 quoting, CSV-injection guard, UTF-8 BOM, date range) + unit tests (PR #21)
-  - [ ] Settings > "Export your log (CSV)": system "save as" screen (`ACTION_CREATE_DOCUMENT`, no permission, no new dependency), column headers in en / vi / id / es / pt, no numbers in the file while they are hidden
+  - [x] Settings > "Export your log (CSV)": system "save as" screen (`ACTION_CREATE_DOCUMENT`, no permission, no new dependency), column headers in en / vi / id / es / pt, no numbers in the file while they are hidden (PR #36)
 
 ## Phase 3 — monetisation
 
