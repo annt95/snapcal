@@ -214,6 +214,17 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(Card), findsOneWidget);
       expect(tester.takeException(), isNull);
+
+      // Both dialogs opened from the sheet.
+      for (final icon in [Icons.edit_outlined, Icons.delete_outline]) {
+        await tester.ensureVisible(find.byIcon(icon));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byIcon(icon));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.byType(TextButton).last);
+        await tester.pumpAndSettle();
+      }
     });
   }
 }

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snapcal/features/estimate/domain/estimate_bounds.dart';
 import 'package:snapcal/features/meal_log/data/favourites_store.dart';
 import 'package:snapcal/features/meal_log/data/meal_log_store.dart';
 import 'package:snapcal/features/meal_log/domain/favourite.dart';
@@ -111,5 +112,50 @@ void main() {
     );
     expect(await FavouritesStore(root).list(), hasLength(1));
     expect(names(), ['favourites.json']);
+  });
+
+  test('rename cleans and caps the name like a dish name', () async {
+    final store = FavouritesStore(root);
+    await store.add(favourite('a'));
+    final long = '\u{1F35C}' * (kMaxNameLength + 5);
+    await store.rename('a', '\u200B$long\n');
+    final name = (await store.list()).single.name;
+    expect(name, '\u{1F35C}' * kMaxNameLength);
+  });
+
+  test('concurrent adds never pass the cap', () async {
+    final store = FavouritesStore(root);
+    for (var i = 0; i < kMaxFavourites - 1; i++) {
+      await store.add(favourite('f$i'));
+    }
+    var full = 0;
+    await Future.wait([
+      for (var i = 0; i < 3; i++)
+        store
+            .add(favourite('x$i'))
+            .catchError(
+              (Object _) => full++,
+              test: (e) => e is FavouritesFullException,
+            ),
+    ]);
+    expect(full, 2);
+    expect(await store.list(), hasLength(kMaxFavourites));
+  });
+
+  test('wrong shapes are corrupt, repeated ids are dropped', () {
+    for (final raw in [
+      '',
+      '[]',
+      '{}',
+      '{"v":0,"favourites":[]}',
+      '{"v":"1","favourites":[]}',
+      '{"v":1}',
+      '{"v":1,"favourites":{}}',
+    ]) {
+      expect(decodeFavourites(raw), isA<FavouritesCorrupt>(), reason: raw);
+    }
+    final twice = encodeFavourites([favourite('a'), favourite('a', 'Two')]);
+    final decoded = decodeFavourites(twice) as FavouritesOk;
+    expect([for (final f in decoded.favourites) f.name], ['Phở']);
   });
 }
