@@ -323,6 +323,8 @@ void main() {
           // Near the bound the widened range is scaled down to the cap; it
           // stays at least +-20% around its own midpoint.
           expect(r.high, kMaxKcalPerItem, reason: 'v=$v');
+          // [0.8v, 1.2v] scaled to high 5000 is low 3333.3, rounded down.
+          expect(r.low, 3330, reason: 'v=$v');
           expect(
             (r.high - r.low) / 2,
             greaterThanOrEqualTo(0.2 * (r.high + r.low) / 2 - 1e-6),
