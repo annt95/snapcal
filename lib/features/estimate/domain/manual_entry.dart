@@ -70,6 +70,7 @@ MealEstimate manualMeal({
         protein: protein ?? NutrientRange.zero,
         carbs: carbs ?? NutrientRange.zero,
         fat: fat ?? NutrientRange.zero,
+        hasMacros: protein != null || carbs != null || fat != null,
       ),
     ],
     // Not shown for manual meals; the field is required by the stored format.

@@ -1,7 +1,12 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snapcal/core/prefs.dart';
+import 'package:snapcal/features/estimate/domain/manual_entry.dart';
+import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
+import 'package:snapcal/features/pro/domain/free_limits.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
 import 'package:snapcal/features/estimate/presentation/meal_result_screen.dart';
@@ -128,4 +133,95 @@ void main() {
       });
     }
   }
+
+  testWidgets('hide numbers: a saved entry shows no amounts', (tester) async {
+    final store = FakeMealLogStore();
+    await pumpApp(tester, mealLog: store);
+    tester.view.physicalSize = const Size(360, 2400);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(HomeScreen)),
+    );
+    await container.read(hideNumbersProvider.notifier).set(true);
+    await tester.pumpAndSettle();
+    await openForm(tester, 'Add manually');
+    await type(tester, 0, 'Tea');
+    await type(tester, 1, '450');
+    await type(tester, 3, '20');
+    await save(tester);
+    expect(find.textContaining('kcal'), findsNothing);
+    await tester.tap(find.text('Tea'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('kcal'), findsNothing);
+    expect(find.textContaining('Protein'), findsNothing);
+  });
+
+  for (final code in ['en', 'vi', 'id', 'es', 'pt']) {
+    testWidgets('$code manual entry detail, 320 px, scale 2.0', (tester) async {
+      final meal = manualMeal(
+        name: 'Rice bowl with a rather long name',
+        kcal: const NutrientRange(3330, 5000),
+        protein: const NutrientRange(333, 500),
+      );
+      final now = DateTime.now();
+      final store = FakeMealLogStore()
+        ..entries.add(
+          MealEntry(
+            id: 'a',
+            eatenAt: now.toUtc(),
+            dateKey: localDateKey(now),
+            meal: meal,
+            updatedAt: now.toUtc(),
+          ),
+        );
+      await pumpApp(tester, mealLog: store, locale: Locale(code), textScale: 2);
+      tester.view.physicalSize = const Size(320, 640);
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text(meal.items.single.name),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(find.text(meal.items.single.name));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(meal.items.single.name));
+      await tester.pumpAndSettle();
+      expect(find.byType(MealEntryScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('a mixed day says how many meals the macros cover', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    MealEntry entry(String id, NutrientRange? protein) => MealEntry(
+      id: id,
+      eatenAt: now.toUtc(),
+      dateKey: localDateKey(now),
+      meal: manualMeal(
+        name: id,
+        kcal: const NutrientRange(100, 200),
+        protein: protein,
+      ),
+      updatedAt: now.toUtc(),
+    );
+    final store = FakeMealLogStore()
+      ..entries.addAll([
+        entry('a', const NutrientRange(8, 12)),
+        entry('b', const NutrientRange(8, 12)),
+        entry('c', null),
+      ]);
+    await pumpApp(tester, mealLog: store);
+    tester.view.physicalSize = const Size(360, 2400);
+    await tester.pumpAndSettle();
+    expect(find.text('Macros from 2 of 3 meals'), findsOneWidget);
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(HomeScreen)),
+    );
+    await container.read(hideNumbersProvider.notifier).set(true);
+    await tester.pumpAndSettle();
+    expect(find.text('Macros from 2 of 3 meals'), findsNothing);
+    expect(find.text('Macros from some meals'), findsOneWidget);
+  });
 }

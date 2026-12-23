@@ -84,11 +84,10 @@ void main() {
       );
     });
 
-    test('an unknown source is refused', () {
-      expect(
-        () => MealEstimate.fromJson(meal.toJson()..['source'] = 'barcode'),
-        throwsFormatException,
-      );
+    test('an unknown source keeps the meal and reads as photo', () {
+      final back = MealEstimate.fromJson(meal.toJson()..['source'] = 'barcode');
+      expect(back.source, MealSource.photo);
+      expect(back.items.single.kcal, meal.items.single.kcal);
     });
 
     test('edits keep the source', () {

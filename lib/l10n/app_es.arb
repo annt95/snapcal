@@ -116,6 +116,11 @@
   "@summaryMeals": {
     "placeholders": {"count": {"type": "int"}}
   },
+  "summaryMacrosPartial": "{total, plural, =1{Macros de {count} de 1 comida} other{Macros de {count} de {total} comidas}}",
+  "@summaryMacrosPartial": {
+    "placeholders": {"count": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "summaryMacrosPartialHidden": "Macros de algunas comidas",
   "summaryTarget": "Tu objetivo: {kcal} kcal",
   "@summaryTarget": {
     "placeholders": {"kcal": {"type": "String"}}

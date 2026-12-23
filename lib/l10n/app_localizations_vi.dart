@@ -384,6 +384,20 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String summaryMacrosPartial(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'Chất đa lượng từ $count/$total bữa',
+      one: 'Chất đa lượng từ $count/1 bữa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get summaryMacrosPartialHidden => 'Chất đa lượng chỉ từ một số bữa';
+
+  @override
   String summaryTarget(String kcal) {
     return 'Mục tiêu của bạn: $kcal kcal';
   }

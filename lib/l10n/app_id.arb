@@ -116,6 +116,11 @@
   "@summaryMeals": {
     "placeholders": {"count": {"type": "int"}}
   },
+  "summaryMacrosPartial": "{total, plural, =1{Makro dari {count} dari 1 makanan} other{Makro dari {count} dari {total} makanan}}",
+  "@summaryMacrosPartial": {
+    "placeholders": {"count": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "summaryMacrosPartialHidden": "Makro dari sebagian makanan",
   "summaryTarget": "Target Anda: {kcal} kcal",
   "@summaryTarget": {
     "placeholders": {"kcal": {"type": "String"}}

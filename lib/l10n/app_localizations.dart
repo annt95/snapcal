@@ -728,6 +728,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No meals yet} =1{1 meal} other{{count} meals}}'**
   String summaryMeals(int count);
 
+  /// No description provided for @summaryMacrosPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{Macros from {count} of 1 meal} other{Macros from {count} of {total} meals}}'**
+  String summaryMacrosPartial(int count, int total);
+
+  /// No description provided for @summaryMacrosPartialHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Macros from some meals'**
+  String get summaryMacrosPartialHidden;
+
   /// No description provided for @summaryTarget.
   ///
   /// In en, this message translates to:

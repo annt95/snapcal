@@ -116,6 +116,11 @@
   "@summaryMeals": {
     "placeholders": {"count": {"type": "int"}}
   },
+  "summaryMacrosPartial": "{total, plural, =1{Chất đa lượng từ {count}/1 bữa} other{Chất đa lượng từ {count}/{total} bữa}}",
+  "@summaryMacrosPartial": {
+    "placeholders": {"count": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "summaryMacrosPartialHidden": "Chất đa lượng chỉ từ một số bữa",
   "summaryTarget": "Mục tiêu của bạn: {kcal} kcal",
   "@summaryTarget": {
     "placeholders": {"kcal": {"type": "String"}}

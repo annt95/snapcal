@@ -46,6 +46,10 @@ class TodayCard extends ConsumerWidget {
             macro(l.estimateCarbs, totals.carbs),
             macro(l.estimateFat, totals.fat),
           ].whereType<String>().toList();
+    // With no meal carrying macros there are no macro figures to qualify.
+    final partial =
+        summary.mealsWithMacros > 0 &&
+        summary.mealsWithMacros < summary.mealCount;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -70,6 +74,18 @@ class TodayCard extends ConsumerWidget {
             if (macros.isNotEmpty) ...[
               const SizedBox(height: 4),
               Wrap(spacing: 16, children: [for (final m in macros) Text(m)]),
+            ],
+            if (partial) ...[
+              const SizedBox(height: 4),
+              Text(
+                fmt.hidden
+                    ? l.summaryMacrosPartialHidden
+                    : l.summaryMacrosPartial(
+                        summary.mealsWithMacros,
+                        summary.mealCount,
+                      ),
+                style: theme.textTheme.bodySmall,
+              ),
             ],
             const SizedBox(height: 8),
             Text(

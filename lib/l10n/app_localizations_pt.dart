@@ -390,6 +390,20 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String summaryMacrosPartial(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'Macros de $count de $total refeições',
+      one: 'Macros de $count de 1 refeição',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get summaryMacrosPartialHidden => 'Macros de algumas refeições';
+
+  @override
   String summaryTarget(String kcal) {
     return 'Sua meta: $kcal kcal';
   }
