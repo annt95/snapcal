@@ -248,7 +248,7 @@ void main() {
     expect(found, isEmpty);
   });
 
-  test('FR-TRK-06: only http_meal_estimator.dart uses an HTTP, socket or '
+  test('FR-TRK-06: only the two proxy clients use an HTTP, socket or '
       'WebSocket client', () {
     final network = RegExp(
       r'HttpClient|\bSocket\b|WebSocket|package:http/|package:dio/',
@@ -257,14 +257,23 @@ void main() {
       for (final e in sources.entries)
         if (e.value.any(network.hasMatch)) e.key,
     };
-    expect(offenders, {'lib/features/estimate/data/http_meal_estimator.dart'});
+    expect(offenders, {
+      'lib/features/estimate/data/http_meal_estimator.dart',
+      'lib/features/estimate/data/session_client.dart',
+    });
   });
 
-  test('no lib file calls the test-only HttpMealEstimator.forTest', () {
+  test('no lib file calls the test-only HttpMealEstimator.forTest or '
+      'SessionClient.forTest', () {
     final offenders = [
       for (final e in sources.entries)
         if (e.key != 'lib/features/estimate/data/http_meal_estimator.dart' &&
-            e.value.any((l) => l.contains('HttpMealEstimator.forTest')))
+            e.key != 'lib/features/estimate/data/session_client.dart' &&
+            e.value.any(
+              (l) =>
+                  l.contains('HttpMealEstimator.forTest') ||
+                  l.contains('SessionClient.forTest'),
+            ))
           e.key,
     ];
     expect(offenders, isEmpty);

@@ -15,11 +15,14 @@ flutter test
 flutter run
 ```
 
-Estimating a meal needs the proxy in `backend/`. Pass its URL (and the Phase 1 dev token)
-at build time; both are placeholders here, never commit real values:
+Estimating a meal needs the proxy in `backend/`. Pass its URL at build time, plus the
+Google Cloud project number for Play Integrity (release builds) or the dev token (debug
+builds only, while the proxy has `ALLOW_DEV_TOKEN=1`); placeholders here, never commit
+real values:
 
 ```
 flutter run --dart-define=SNAPCAL_PROXY_URL=https://<prod-url> --dart-define=SNAPCAL_PROXY_TOKEN=<token>
+flutter build appbundle --dart-define=SNAPCAL_PROXY_URL=https://<prod-url> --dart-define=SNAPCAL_CLOUD_PROJECT_NUMBER=<number>
 ```
 
 Without `SNAPCAL_PROXY_URL`, debug builds use a fake estimator and release builds report

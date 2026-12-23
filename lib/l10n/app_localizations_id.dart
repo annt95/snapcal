@@ -129,6 +129,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get estimateErrorVerify =>
+      'Instalasi ini belum dapat diverifikasi, jadi pemindaian foto belum bisa digunakan. Menginstal atau memperbarui SnapCal dari Google Play mungkin membantu. Entri manual dan favorit tetap bisa digunakan.';
+
+  @override
   String get estimateErrorServer =>
       'Terjadi masalah di pihak kami. Coba lagi sebentar lagi.';
 

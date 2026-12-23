@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Deps } from '../src/handler.js';
-import { devTokenAuthorize } from '../src/handler.js';
+import { authorize } from '../src/handler.js';
 import type { LogEvent } from '../src/log.js';
 import { FakeStore } from './fakeStore.js';
 
@@ -30,6 +30,7 @@ export const GOOD_ENV = {
   GEMINI_API_KEY: KEY,
   GEMINI_MODEL: MODEL,
   PROXY_DEV_TOKEN: TOKEN,
+  ALLOW_DEV_TOKEN: '1',
   KV_REST_API_URL: STORE_URL,
   KV_REST_API_TOKEN: STORE_TOKEN,
   QUOTA_HASH_SECRET: HASH_SECRET,
@@ -93,7 +94,7 @@ export function makeDeps(
       raw.push(JSON.stringify(e));
     },
     now: () => 0,
-    authorize: devTokenAuthorize,
+    authorize,
     store,
   };
   return { deps, calls, logs, raw, store };

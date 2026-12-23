@@ -129,6 +129,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get estimateErrorVerify =>
+      'Não foi possível verificar esta instalação, por isso a análise de fotos não está disponível. Instalar ou atualizar o SnapCal pelo Google Play pode ajudar. A entrada manual e os favoritos continuam funcionando.';
+
+  @override
   String get estimateErrorServer =>
       'Algo deu errado do nosso lado. Tente novamente em instantes.';
 

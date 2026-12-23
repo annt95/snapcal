@@ -128,6 +128,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get estimateErrorVerify =>
+      'This install couldn\'t be verified, so photo scans aren\'t available. Installing or updating SnapCal from Google Play may help. Manual entry and favourites still work.';
+
+  @override
   String get estimateErrorServer =>
       'Something went wrong on our side. Try again in a moment.';
 

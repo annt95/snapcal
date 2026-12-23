@@ -20,6 +20,7 @@ String estimateErrorText(
     QuotaReason.freeRefused => l.estimateErrorQuotaServer,
     QuotaReason.freeDayUsed || null => l.estimateErrorQuota,
   },
+  EstimateFailureKind.integrity => l.estimateErrorVerify,
   EstimateFailureKind.server => l.estimateErrorServer,
   EstimateFailureKind.unavailable => l.estimateErrorUnavailable,
 };

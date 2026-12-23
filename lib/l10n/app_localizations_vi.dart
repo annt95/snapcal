@@ -127,6 +127,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get estimateErrorVerify =>
+      'Chưa xác minh được bản cài đặt này nên chưa dùng được tính năng quét ảnh. Cài đặt hoặc cập nhật SnapCal từ Google Play có thể giúp ích. Bạn vẫn có thể nhập tay và dùng mục yêu thích.';
+
+  @override
   String get estimateErrorServer =>
       'Đã có sự cố từ phía chúng tôi. Hãy thử lại sau ít phút.';
 

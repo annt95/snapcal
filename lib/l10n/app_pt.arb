@@ -39,6 +39,7 @@
   "estimateErrorQuota": "Você já usou as análises grátis de hoje.",
   "estimateErrorQuotaServer": "As análises grátis não estão disponíveis no momento. Tente novamente mais tarde. A entrada manual e os favoritos continuam funcionando.",
   "estimateProFairUse": "Por enquanto, você atingiu o limite de uso justo do Pro (até {perDay} análises por dia e {perMonth} por mês). Analise novamente mais tarde. A entrada manual e os favoritos continuam funcionando.",
+  "estimateErrorVerify": "Não foi possível verificar esta instalação, por isso a análise de fotos não está disponível. Instalar ou atualizar o SnapCal pelo Google Play pode ajudar. A entrada manual e os favoritos continuam funcionando.",
   "estimateErrorServer": "Algo deu errado do nosso lado. Tente novamente em instantes.",
   "estimateErrorUnavailable": "As estimativas não estão disponíveis nesta versão.",
   "disclaimerShort": "Apenas estimativas. Não é aconselhamento médico.",

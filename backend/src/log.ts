@@ -1,6 +1,13 @@
 import type { EntitlementFlag } from './entitlement.js';
+import type { GoogleFailure, Refusal } from './integrity.js';
 
 export interface LogEvent {
+  /** Absent = `/api/estimate`. */
+  route?: 'session';
+  /** Which check of the accept policy refused the verdict. */
+  refusal?: Refusal;
+  /** Why Google gave no verdict. */
+  google?: GoogleFailure;
   outcome: 'ok' | 'not_food' | 'error';
   code?: string;
   /** Which limit refused the scan; tells a store outage from the spend cap. */

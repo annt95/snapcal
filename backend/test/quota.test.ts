@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { readConfig } from '../src/config.js';
 import { STATUS } from '../src/errors.js';
-import { createEstimateHandler, devTokenAuthorize, type Deps } from '../src/handler.js';
+import { createEstimateHandler, authorize, type Deps } from '../src/handler.js';
 import {
   DAY_TTL_S, FINISH_SCRIPT, MONTH_TTL_S, RESERVE_SCRIPT, readQuotaConfig,
 } from '../src/quota.js';
@@ -32,7 +32,7 @@ function setup(
     ...made.deps,
     now: () => clock.now,
     authorize: async (req, cfg) => {
-      const auth = await devTokenAuthorize(req, cfg);
+      const auth = await authorize(req, cfg, 0);
       return auth.ok ? { ok: true, plan } : auth;
     },
   };

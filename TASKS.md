@@ -40,7 +40,8 @@ Untagged items are open to the nightly task.
 - [x] [swarm] Pro fair-use cap on scans: 8 / day, 150 / month (app PR #26, server PR #28)
 - [x] [swarm] Server scan counters + daily spend kill switch on the proxy (Upstash Redis over REST) (PR #25)
 - [x] [swarm] Backend entitlement check before calling the AI (cloud option only) (PR #28)
-- [ ] [swarm] Play Integrity check on the proxy
+- [x] [swarm] Play Integrity check on the proxy (PR phase-3-play-integrity)
+- [ ] [manual] Set up Play Integrity: Google Cloud project link, service account, Vercel env values (`backend/README.md`)
 - [ ] [manual] Add Upstash Redis to the Vercel project (Marketplace) so its env values exist
 - [x] [manual] Decide the lifetime plan: dropped at launch (An, 2026-12-23)
 - [ ] [manual] Create RevenueCat project, Play products (weekly, yearly 3-day trial), API key

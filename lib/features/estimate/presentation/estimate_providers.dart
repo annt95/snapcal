@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:snapcal/core/platform/play_integrity.dart';
 import 'package:snapcal/features/estimate/data/fake_meal_estimator.dart';
 import 'package:snapcal/features/estimate/data/http_meal_estimator.dart';
+import 'package:snapcal/features/estimate/data/session_client.dart';
 import 'package:snapcal/features/estimate/data/unavailable_meal_estimator.dart';
 import 'package:snapcal/features/estimate/domain/estimate_failure.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimator.dart';
@@ -11,10 +13,16 @@ import 'package:snapcal/features/pro/data/revenuecat_service.dart';
 /// Never written in source and never defaulted.
 const kProxyUrl = String.fromEnvironment('SNAPCAL_PROXY_URL');
 
-/// Phase 1 guard against a leaked URL, from
+/// Dev token for debug builds only, from
 /// `--dart-define=SNAPCAL_PROXY_TOKEN=…`. It ships in the APK, so it is not a
 /// secret (see `contract/estimate/README.md`); never defaulted.
 const kProxyToken = String.fromEnvironment('SNAPCAL_PROXY_TOKEN');
+
+/// Google Cloud project number linked for Play Integrity, from
+/// `--dart-define=SNAPCAL_CLOUD_PROJECT_NUMBER=…`. Not a secret.
+const kCloudProjectNumber = String.fromEnvironment(
+  'SNAPCAL_CLOUD_PROJECT_NUMBER',
+);
 
 /// Stands in for the RevenueCat ID in debug builds only, so the proxy can be
 /// tried before RevenueCat is set up.
@@ -23,11 +31,16 @@ const kDebugAppUserId = 'snapcal-debug-user';
 /// The headers the proxy needs on every call. Without a RevenueCat ID a
 /// release build sends nothing: a made-up ID would count against the wrong
 /// user. Never log the ID.
+///
+/// Who may scan is shown by the [session] token; only a debug build with a dev
+/// [token] sends that instead. A release build with no [session] (built without
+/// a project number) cannot scan.
 Future<Map<String, String>> proxyHeaders({
   required String token,
   required Future<String?> Function() appUserId,
   required bool hasApiKey,
   required bool debug,
+  Future<String> Function(String userId)? session,
 }) async {
   var id = await appUserId();
   if (id == null || id.isEmpty) {
@@ -41,10 +54,14 @@ Future<Map<String, String>> proxyHeaders({
     }
     id = kDebugAppUserId;
   }
-  return {
-    'X-SnapCal-User': id,
-    if (token.isNotEmpty) 'X-SnapCal-Dev-Token': token,
-  };
+  if (debug && token.isNotEmpty) {
+    return {'X-SnapCal-User': id, 'X-SnapCal-Dev-Token': token};
+  }
+  if (session != null) {
+    return {'X-SnapCal-User': id, 'X-SnapCal-Session': await session(id)};
+  }
+  if (!debug) throw const EstimateFailure(EstimateFailureKind.unavailable);
+  return {'X-SnapCal-User': id};
 }
 
 /// A proxy URL gives the real client; without one, debug builds use the fake
@@ -54,6 +71,7 @@ MealEstimator buildMealEstimator({
   bool hasApiKey = false,
   String url = kProxyUrl,
   String token = kProxyToken,
+  String cloudProjectNumber = kCloudProjectNumber,
   bool debug = kDebugMode,
 }) {
   if (url.isNotEmpty) {
@@ -61,6 +79,16 @@ MealEstimator buildMealEstimator({
     // no-URL behaviour instead.
     final base = Uri.tryParse(url);
     if (base != null && base.scheme == 'https' && base.host.isNotEmpty) {
+      final project = int.tryParse(cloudProjectNumber);
+      final sessions = project == null || project <= 0
+          ? null
+          : SessionClient(
+              base,
+              integrityToken: (payload) => requestIntegrityToken(
+                cloudProjectNumber: project,
+                payload: payload,
+              ),
+            );
       return HttpMealEstimator(
         base,
         extraHeaders: () => proxyHeaders(
@@ -68,7 +96,14 @@ MealEstimator buildMealEstimator({
           appUserId: appUserId,
           hasApiKey: hasApiKey,
           debug: debug,
+          session: sessions?.token,
         ),
+        onUnauthorized: sessions == null || (debug && token.isNotEmpty)
+            ? null
+            : () {
+                sessions.invalidate();
+                return true;
+              },
       );
     }
   }

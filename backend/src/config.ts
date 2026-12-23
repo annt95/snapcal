@@ -1,5 +1,6 @@
 import { readRevenueCatConfig, type RevenueCatConfig } from './entitlement.js';
 import { readQuotaConfig, type QuotaConfig } from './quota.js';
+import { MIN_TOKEN_SECRET_LENGTH } from './session.js';
 
 export interface Config {
   apiKey: string;
@@ -8,7 +9,10 @@ export interface Config {
   timeoutMs: number;
   /** ESTIMATE_ENABLED=1. Checked by the handler after auth, so callers cannot probe it. */
   enabled: boolean;
-  devToken: string;
+  /** Verifies the session tokens of `/api/session`. */
+  tokenSecret?: string;
+  /** Only set with ALLOW_DEV_TOKEN=1: for An's debug builds, never for public ones. */
+  devToken?: string;
   quota: QuotaConfig;
   /** Absent = not set up: everyone is on the free plan. */
   revenueCat?: RevenueCatConfig;
@@ -31,15 +35,22 @@ export type Env = Record<string, string | undefined>;
 
 /**
  * Fail closed: a deploy costs nothing until An sets ESTIMATE_ENABLED=1 (the
- * handler answers 503 disabled), and a missing key / model / token / store or a
+ * handler answers 503 disabled), and a missing key / model / store, no way to
+ * authorise a caller or a
  * bad limit is a 500, never a fallback value.
  */
 export function readConfig(env: Env): ConfigResult {
   const apiKey = env['GEMINI_API_KEY'];
   const model = env['GEMINI_MODEL'];
-  const devToken = env['PROXY_DEV_TOKEN'];
+  const tokenSecret = env['PROXY_TOKEN_SECRET'] || undefined;
+  const allowDev = env['ALLOW_DEV_TOKEN'] === '1';
+  const devToken = allowDev ? env['PROXY_DEV_TOKEN'] || undefined : undefined;
   const quota = readQuotaConfig(env);
-  if (!apiKey || !model || !devToken || !quota) return { ok: false, code: 'misconfigured' };
+  if (!apiKey || !model || !quota) return { ok: false, code: 'misconfigured' };
+  const weak = tokenSecret !== undefined && tokenSecret.length < MIN_TOKEN_SECRET_LENGTH;
+  if (weak || (allowDev && !devToken) || (!tokenSecret && !devToken)) {
+    return { ok: false, code: 'misconfigured' };
+  }
   const raw = Number(env['GEMINI_TIMEOUT_MS']);
   const timeoutMs =
     Number.isFinite(raw) && raw > 0
@@ -49,6 +60,6 @@ export function readConfig(env: Env): ConfigResult {
   const revenueCat = readRevenueCatConfig(env);
   return {
     ok: true,
-    config: { apiKey, model, timeoutMs, enabled, devToken, quota, revenueCat },
+    config: { apiKey, model, timeoutMs, enabled, tokenSecret, devToken, quota, revenueCat },
   };
 }

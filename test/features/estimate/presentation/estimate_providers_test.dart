@@ -57,36 +57,44 @@ void main() {
   test('the test build has no URL or token baked in', () {
     expect(kProxyUrl, isEmpty);
     expect(kProxyToken, isEmpty);
+    expect(kCloudProjectNumber, isEmpty);
   });
 
-  test(
-    'the RevenueCat ID is sent, with the dev token when there is one',
-    () async {
-      for (final debug in [true, false]) {
-        expect(
-          await proxyHeaders(
-            token: '',
-            appUserId: _id,
-            hasApiKey: true,
-            debug: debug,
-          ),
-          {'X-SnapCal-User': r'$RCAnonymousID:abc123'},
-        );
-      }
-      expect(
-        await proxyHeaders(
-          token: 'tok',
+  test('the dev token is sent by debug builds only', () async {
+    Future<Map<String, String>> headers(bool debug, String token) =>
+        proxyHeaders(
+          token: token,
           appUserId: _id,
           hasApiKey: true,
-          debug: false,
+          debug: debug,
+          session: (id) async => 'session-for-$id',
+        );
+    const user = r'$RCAnonymousID:abc123';
+    final session = {
+      'X-SnapCal-User': user,
+      'X-SnapCal-Session': 'session-for-$user',
+    };
+    expect(await headers(true, 'tok'), {
+      'X-SnapCal-User': user,
+      'X-SnapCal-Dev-Token': 'tok',
+    });
+    expect(await headers(true, ''), session);
+    expect(await headers(false, 'tok'), session);
+    expect(await headers(false, ''), session);
+  });
+
+  test('release without a project number cannot scan', () async {
+    await expectLater(
+      proxyHeaders(token: 'tok', appUserId: _id, hasApiKey: true, debug: false),
+      throwsA(
+        isA<EstimateFailure>().having(
+          (e) => e.kind,
+          'kind',
+          EstimateFailureKind.unavailable,
         ),
-        {
-          'X-SnapCal-User': r'$RCAnonymousID:abc123',
-          'X-SnapCal-Dev-Token': 'tok',
-        },
-      );
-    },
-  );
+      ),
+    );
+  });
 
   test('no ID in release: a failure, never a made-up ID', () async {
     for (final (hasApiKey, kind) in [
@@ -139,6 +147,7 @@ void main() {
               appUserId: appUserId,
               hasApiKey: true,
               debug: false,
+              session: (_) async => 's',
             ),
           );
       final photo = PreparedPhoto(jpeg: kTinyJpeg, width: 1, height: 1);

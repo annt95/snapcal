@@ -128,6 +128,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get estimateErrorVerify =>
+      'No se pudo verificar esta instalación, así que el escaneo de fotos no está disponible. Instalar o actualizar SnapCal desde Google Play puede ayudar. Puedes seguir usando la entrada manual y tus favoritos.';
+
+  @override
   String get estimateErrorServer =>
       'Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.';
 

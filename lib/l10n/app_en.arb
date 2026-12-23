@@ -46,6 +46,7 @@
   "estimateErrorQuotaServer": "Free scans aren't available right now. Try again later. Manual entry and favourites still work.",
   "estimateProFairUse": "You've reached the Pro fair use limit for now (up to {perDay} scans a day and {perMonth} a month). Please scan again later. Manual entry and favourites still work.",
   "@estimateProFairUse": {"placeholders": {"perDay": {"type": "int"}, "perMonth": {"type": "int"}}},
+  "estimateErrorVerify": "This install couldn't be verified, so photo scans aren't available. Installing or updating SnapCal from Google Play may help. Manual entry and favourites still work.",
   "estimateErrorServer": "Something went wrong on our side. Try again in a moment.",
   "estimateErrorUnavailable": "Estimates aren't available in this build.",
   "disclaimerShort": "Estimates only. Not medical advice.",
