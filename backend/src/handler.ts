@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual } from 'node:crypto';
 import { BodyTooLargeError, isJpeg, readCappedBody } from './body.js';
 import { readConfig, type Config, type Env } from './config.js';
 import { resolvePlan } from './entitlement.js';
@@ -7,6 +7,7 @@ import { callGemini, type Usage } from './gemini.js';
 import { logEvent, type LogEvent, type Logger } from './log.js';
 import { parseLocale, type Locale } from './prompt.js';
 import { finish, readIdentity, reserve, type Plan } from './quota.js';
+import { digest, verifySession } from './session.js';
 import { createUpstashStore, type Store } from './store.js';
 import { validateModelOutput, type Wire } from './validate.js';
 
@@ -16,10 +17,10 @@ export type AuthResult =
   | { ok: false; code: 'unauthorized' | 'quota_exceeded' | 'bad_request' };
 
 /**
- * Phase 3 seam: Play Integrity replaces the dev token here. Entitlement is not
- * checked here but after the body checks, so junk requests cost no lookup.
+ * Entitlement is not checked here but after the body checks, so junk requests
+ * cost no lookup.
  */
-export type Authorize = (request: Request, cfg: Config) => Promise<AuthResult>;
+export type Authorize = (request: Request, cfg: Config, nowMs: number) => Promise<AuthResult>;
 
 export interface Deps {
   fetch: typeof fetch;
@@ -31,14 +32,19 @@ export interface Deps {
   store?: Store;
 }
 
-function digest(s: string): Buffer {
-  return createHash('sha256').update(s).digest();
-}
-
-/** Hash both sides so timingSafeEqual never sees a length mismatch. */
-export const devTokenAuthorize: Authorize = async (request, cfg) => {
+/**
+ * A session token from `/api/session` for this user ID, or, only when the
+ * config allows it, the dev token.
+ */
+export const authorize: Authorize = async (request, cfg, nowMs) => {
+  const session = request.headers.get('x-snapcal-session');
+  const user = request.headers.get('x-snapcal-user') ?? '';
+  if (session && cfg.tokenSecret && verifySession(cfg.tokenSecret, session, user, nowMs)) {
+    return { ok: true };
+  }
   const given = request.headers.get('x-snapcal-dev-token') ?? '';
-  return timingSafeEqual(digest(given), digest(cfg.devToken))
+  // Hash both sides so timingSafeEqual never sees a length mismatch.
+  return cfg.devToken && timingSafeEqual(digest(given), digest(cfg.devToken))
     ? { ok: true }
     : { ok: false, code: 'unauthorized' };
 };
@@ -49,7 +55,7 @@ export function defaultDeps(): Deps {
     env: process.env,
     log: logEvent,
     now: () => Date.now(),
-    authorize: devTokenAuthorize,
+    authorize,
   };
 }
 
@@ -92,7 +98,7 @@ export function createEstimateHandler(deps: Deps): (request: Request) => Promise
       const cfg = cfgResult.config;
       model = cfg.model;
 
-      const auth = await deps.authorize(request, cfg);
+      const auth = await deps.authorize(request, cfg, deps.now());
       if (!auth.ok) return fail(auth.code);
       // After auth so an unauthenticated caller cannot learn whether the proxy is on.
       if (!cfg.enabled) return fail('disabled');

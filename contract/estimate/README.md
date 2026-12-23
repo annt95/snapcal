@@ -12,7 +12,7 @@ cannot share code. Change a rule here and in both places in the same PR.
 POST {base}/api/estimate?locale=vi
 Content-Type: image/jpeg
 X-SnapCal-Client: android/{appVersion}
-X-SnapCal-Dev-Token: {token}        (until Play Integrity lands, see below)
+X-SnapCal-Session: {session token}  (from POST /api/session, see below)
 X-SnapCal-User: {appUserId}         (required, see below)
 
 <JPEG bytes, at most 1,048,576>
@@ -21,9 +21,10 @@ X-SnapCal-User: {appUserId}         (required, see below)
 `locale` is the app language, whitelisted to `en`, `vi`, `id`, `es`, `pt`;
 anything else is treated as `en`. Item names come back in that language.
 
-`X-SnapCal-Dev-Token` ships in the debug APK, so anyone who unpacks the app can
-read it: it is only a guard against a leaked URL until Play Integrity replaces
-it. It is not a secret.
+A request needs a valid `X-SnapCal-Session` for the same `X-SnapCal-User`;
+otherwise it is `unauthorized`. For debug builds only, the proxy also accepts
+`X-SnapCal-Dev-Token` while its env has `ALLOW_DEV_TOKEN=1`. That token ships
+in the debug APK, so it is not a secret.
 
 `X-SnapCal-User` is the RevenueCat app user ID: 8 to 100 characters from
 `A-Z a-z 0-9 $ : . _ -`. Missing or anything else is `bad_request`. The proxy
@@ -38,6 +39,37 @@ not. There is also a daily attempt limit per IP address (IPv6: per /64 network) 
 
 The app reads at most 64 KiB of any response body (SNC-07c) and treats a longer
 one as a `server` failure; the proxy never sends more than that.
+
+## Session
+
+```
+POST {base}/api/session
+Content-Type: application/json
+X-SnapCal-User: {appUserId}
+
+{"integrityToken":"<Play Integrity standard API token>"}
+```
+
+The integrity token is requested with `requestHash` = base64url, without
+padding, of SHA-256 of the UTF-8 text `snapcal-session-v1\n{appUserId}` (the app
+sends the text to `PlayIntegrity.kt`, which hashes it). Test vector: ID
+`snapcal-debug-user` gives `U34g33U6BK27jN7EiuOHiIF_tpGjqKw3VXMGzzi0wGA`.
+
+200: `{"token":"v1.…","expiresIn":3600}`. The token is opaque to the app, bound
+to that user ID and kept in memory only. On a 401 from `/api/estimate` the app
+gets a new one and resends once.
+
+| code | HTTP | App failure |
+|---|---|---|
+| `integrity_refused` | 403 | integrity |
+| `quota_exceeded` | 429 | server |
+| `disabled`, `upstream_busy` | 503 | server |
+| `upstream_timeout` | 504 | timeout |
+| any other | | server |
+
+`upstream_busy` here means Google's daily Play Integrity quota is used up.
+`quota_exceeded` here is only the per-address limit on this endpoint (IPv6: per
+/48), so the app shows "try again later", never the used-up-scans message.
 
 ## 200 responses
 
@@ -84,6 +116,7 @@ Non-2xx with `{"error":{"code":"<code>"}}`:
 |---|---|---|
 | `bad_request` | 400 | server |
 | `unauthorized` | 401 | server |
+| `integrity_refused` | 403 | integrity |
 | `payload_too_large` | 413 | server |
 | `unsupported_media_type` | 415 | server |
 | `unrecognised` | 422 | notFood |

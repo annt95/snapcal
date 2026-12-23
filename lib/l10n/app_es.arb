@@ -39,6 +39,7 @@
   "estimateErrorQuota": "Ya usaste los escaneos gratis de hoy.",
   "estimateErrorQuotaServer": "Los escaneos gratis no están disponibles en este momento. Inténtalo más tarde. Puedes seguir usando la entrada manual y tus favoritos.",
   "estimateProFairUse": "Por ahora llegaste al límite de uso razonable de Pro (hasta {perDay} escaneos al día y {perMonth} al mes). Vuelve a escanear más tarde. Puedes seguir usando la entrada manual y tus favoritos.",
+  "estimateErrorVerify": "No se pudo verificar esta instalación, así que el escaneo de fotos no está disponible. Instalar o actualizar SnapCal desde Google Play puede ayudar. Puedes seguir usando la entrada manual y tus favoritos.",
   "estimateErrorServer": "Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.",
   "estimateErrorUnavailable": "Las estimaciones no están disponibles en esta versión.",
   "disclaimerShort": "Solo estimaciones. No es consejo médico.",

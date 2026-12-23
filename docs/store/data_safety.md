@@ -46,6 +46,28 @@ Because SnapCal ships **RevenueCat (`purchases_flutter`)**, the form can **never
 
 ---
 
+## Play Integrity (before a scan)
+
+The app uses Google's Play Integrity API to check that a scan comes from the Play
+install on a genuine device. Google documents what it collects
+([data safety](https://developer.android.com/google/play/integrity/terms#data-safety)):
+the request hash, the app's package name, version and signing certificate, the
+Play licence status of the signed-in accounts, and device information including a
+key attestation certificate and a device attestation token. Encrypted, not
+transferred to third parties, deleted after a fixed retention period. We opt in
+to no environment details.
+
+- Our request hash is a SHA-256 of the App User ID with a fixed prefix.
+- Our proxy receives the token, has Google decode it and keeps none of it. It
+  logs only which check failed. It counts these calls per hashed IP address
+  (IPv6: its /48 prefix) for 48 hours.
+- **Device or other IDs:** already declared above. Add the purpose "Fraud
+  prevention, security and compliance".
+- TODO (An): decide with the current Play form whether the licence status and
+  device attestation need their own rows.
+
+---
+
 ## Meal photo through our backend proxy
 
 The app sends the meal photo (a JPEG of at most 1 MiB, no EXIF / GPS) over HTTPS to **our
@@ -80,7 +102,7 @@ never logs the photo or the response body.
 
 ### Scan-limit counters
 - The proxy stores, in Upstash Redis (our service provider), **HMAC-SHA256 hashes** of the
-  RevenueCat App User ID and of the IP address (IPv6: its /64 prefix) with a scan count. Never the raw values and
+  RevenueCat App User ID and of the IP address (IPv6: its /64 prefix; /48 for the session check) with a scan count. Never the raw values and
   never the photo.
 - Kept: daily counters 48 hours after the last scan; the monthly Pro counter 35 days after
   the last scan.

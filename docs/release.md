@@ -7,23 +7,30 @@ How An builds, checks and uploads a signed release bundle (`.aab`) for Google Pl
 
 Do not release **publicly** before:
 
-- **Play Integrity is live on the proxy** (`TASKS.md`, Phase 3). Until then the app needs
-  `SNAPCAL_PROXY_TOKEN`, and anyone can unpack the APK and read it. Internal testing is fine.
+- **Play Integrity works** on an install from Play: the Vercel log line with
+  `"route":"session"` says `ok` (`backend/README.md`, "Play Integrity").
+- `ALLOW_DEV_TOKEN` is **not** set on Vercel. While it is `1`, the dev token bypasses Play
+  Integrity.
 - The proxy is deployed with its env values, Upstash Redis and a Google Cloud budget alert
   (`backend/README.md`), on a Vercel plan that allows commercial use and with Upstash on
   pay-as-you-go.
-- `PROXY_DEV_TOKEN` has been changed since the last build that contained it, and the build
-  you publish was made **without** `SNAPCAL_PROXY_TOKEN`. Never promote an internal-testing
-  bundle that carries the token to production: build a new one.
+- You have checked the Play Integrity quota against the users you expect, and asked for more
+  if needed (`backend/README.md`, "Quota").
 - RevenueCat's sandbox testing access is restricted (`backend/README.md`, "Pro check").
 - `assets/legal/privacy_policy.md` is no longer marked DRAFT.
 - `docs/store/data_safety.md` has no open TODO, and the native-speaker reviews in
   `TASKS.md` are done.
 
-Needed even for the first **internal testing** upload:
+Needed before photo scans work on **internal testing** (`backend/README.md`, "Play
+Integrity" > "Setup"):
 
-- PR #26 (app sends the app user ID, 2 free scans) and PR #28 (Pro check on the proxy) are
-  merged, and the proxy is deployed from a `main` that contains them.
+- A Google Cloud project with the Play Integrity API, **linked** to the app in Play Console.
+  Note its project number for the build. If Play Console does not offer the link before the
+  app has a bundle, upload one to internal testing first, then link it.
+- A service account in that project; its key on Vercel as `GOOGLE_SERVICE_ACCOUNT_JSON`,
+  plus `PROXY_TOKEN_SECRET`. The proxy is deployed from a `main` that has `/api/session`.
+- Upstash Redis added to the Vercel project (the proxy refuses scans without it), the other
+  env values from `backend/README.md`, and `ESTIMATE_ENABLED=1`.
 - The privacy policy is at a public URL and entered in Play Console. The app asks for
   `CAMERA`, and Play may refuse a bundle with that permission when the URL is missing.
 
@@ -63,17 +70,21 @@ Raise `version` in `pubspec.yaml` first: Play refuses a build number it has alre
 | `--dart-define` | Value | If left out |
 |---|---|---|
 | `SNAPCAL_PROXY_URL` | `https://` address of the proxy | Release builds say estimates are not available |
-| `SNAPCAL_PROXY_TOKEN` | Same value as `PROXY_DEV_TOKEN` on Vercel. Internal testing only | The proxy answers 401 |
+| `SNAPCAL_CLOUD_PROJECT_NUMBER` | Number of the linked Google Cloud project | Release builds say estimates are not available |
 | `RC_ANDROID_KEY` | RevenueCat **public** Android SDK key (`goog_…`), never a secret `sk_…` key | No purchases, and scans fail: the proxy needs the app user ID |
 | `APP_VERSION` | Same as `version` in `pubspec.yaml` | Settings shows `dev` |
 
 ```powershell
-flutter build appbundle --release --dart-define=SNAPCAL_PROXY_URL=<PROXY_URL> --dart-define=SNAPCAL_PROXY_TOKEN=<DEV_TOKEN> --dart-define=RC_ANDROID_KEY=<GOOG_KEY> --dart-define=APP_VERSION=1.0.0+1
+flutter build appbundle --release --dart-define=SNAPCAL_PROXY_URL=<PROXY_URL> --dart-define=SNAPCAL_CLOUD_PROJECT_NUMBER=<PROJECT_NUMBER> --dart-define=RC_ANDROID_KEY=<GOOG_KEY> --dart-define=APP_VERSION=1.0.0+1
 ```
 
 Everything passed with `--dart-define` can be read from the finished app, and the command
-stays in the PowerShell history. Only pass values that are safe to expose; the token above is
-acceptable for internal testing because the proxy's limits and spend cap still hold.
+stays in the PowerShell history. Only pass values that are safe to expose; none of these is
+a secret.
+
+`SNAPCAL_PROXY_TOKEN` (the dev token) is for `flutter run` debug builds only, while the
+proxy has `ALLOW_DEV_TOKEN=1`. Release builds ignore it; do not pass it. If an earlier
+build carried it, change `PROXY_DEV_TOKEN` before turning the dev token on again.
 
 Output: `build/app/outputs/bundle/release/app-release.aab`, shrunk by R8. Keep
 `build/app/outputs/mapping/release/mapping.txt` of every upload, to read crash reports.
@@ -95,8 +106,10 @@ Upload to internal testing first (section 6): Play needs an uploaded build befor
 create the products. Then set up: Play products (weekly, yearly with trial), licence testers, the RevenueCat
 project with its `REVENUECAT_*` values on Vercel, and `ESTIMATE_ENABLED=1`.
 
-CI proves that the release build compiles with R8, not that it runs. Install the build from
-Play's internal testing track, signed in as a licence tester, and check:
+CI proves that the release build compiles with R8, not that it runs. **Install the build
+from Play's internal testing track** (the tester opt-in link), signed in as a licence
+tester. A sideloaded APK, or one from `flutter run` or CI, cannot scan: Play Integrity
+refuses it. So do rooted or uncertified devices and ordinary emulators. Check:
 
 1. Launcher icon (also themed, Android 13+) and splash, light and dark.
 2. Onboarding: 18+ gate, disclaimer, optional target with the 1,200 kcal floor, help link.

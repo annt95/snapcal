@@ -76,6 +76,12 @@ android {
     }
 }
 
+dependencies {
+    // The only dependency of our own: the Play Integrity check before a scan
+    // (PlayIntegrity.kt). Pinned; needs the owner's approval to add or bump.
+    implementation("com.google.android.play:integrity:1.7.0")
+}
+
 flutter {
     source = "../.."
 }

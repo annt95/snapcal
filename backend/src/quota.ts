@@ -13,8 +13,12 @@ export interface QuotaConfig {
   proPerDay: number;
   proPerMonth: number;
   ipPerDay: number;
+  /** `/api/session` calls per address: each one costs Google quota. */
+  sessionsPerIpDay: number;
   /** Money is counted in integer micro-USD so counters never drift. */
   spendCapMicroUsd: number;
+  /** Where free scans stop, so the rest of the cap is left for Pro. */
+  freeSpendCapMicroUsd: number;
   /** USD per 1M tokens, which is the same number as micro-USD per token. */
   priceIn: number;
   priceOut: number;
@@ -37,6 +41,8 @@ function parse(env: Env, name: string, fallback: number, pattern: RegExp): numbe
 
 const COUNT = /^\d{1,9}$/;
 const DECIMAL = /^\d{1,6}(\.\d{1,6})?$/;
+/** 0 to 1. */
+const SHARE = /^(0(\.\d{1,6})?|1(\.0{1,6})?)$/;
 
 /**
  * undefined = misconfigured. Only an unset limit falls back to its default: a
@@ -57,7 +63,9 @@ export function readQuotaConfig(env: Env): QuotaConfig | undefined {
   const proPerDay = parse(env, 'PRO_SCANS_PER_DAY', 8, COUNT);
   const proPerMonth = parse(env, 'PRO_SCANS_PER_MONTH', 150, COUNT);
   const ipPerDay = parse(env, 'IP_ATTEMPTS_PER_DAY', 60, COUNT);
+  const sessionsPerIpDay = parse(env, 'SESSION_ATTEMPTS_PER_IP_DAY', 60, COUNT);
   const capUsd = parse(env, 'DAILY_SPEND_CAP_USD', 10, DECIMAL);
+  const freeShare = parse(env, 'FREE_SPEND_SHARE', 0.7, SHARE);
   const priceIn = parse(env, 'PRICE_IN_PER_MTOK', 2, DECIMAL);
   const priceOut = parse(env, 'PRICE_OUT_PER_MTOK', 12, DECIMAL);
   if (
@@ -65,7 +73,9 @@ export function readQuotaConfig(env: Env): QuotaConfig | undefined {
     proPerDay === undefined ||
     proPerMonth === undefined ||
     ipPerDay === undefined ||
+    sessionsPerIpDay === undefined ||
     capUsd === undefined ||
+    freeShare === undefined ||
     !priceIn ||
     !priceOut
   ) {
@@ -79,7 +89,9 @@ export function readQuotaConfig(env: Env): QuotaConfig | undefined {
     proPerDay,
     proPerMonth,
     ipPerDay,
+    sessionsPerIpDay,
     spendCapMicroUsd: Math.round(capUsd * 1_000_000),
+    freeSpendCapMicroUsd: Math.round(capUsd * 1_000_000 * freeShare),
     priceIn,
     priceOut,
   };
@@ -99,17 +111,20 @@ export interface Identity {
  * from `x-vercel-forwarded-for`, which Vercel sets itself and a client cannot
  * override (https://vercel.com/docs/headers/request-headers).
  */
-export function readIdentity(headers: Headers): Identity | undefined {
+export function readIdentity(headers: Headers, ipv6Groups = 4): Identity | undefined {
   const userId = headers.get('x-snapcal-user') ?? '';
   const ip = (headers.get('x-vercel-forwarded-for') ?? '').split(',')[0]!.trim();
-  return USER_ID.test(userId) && isIP(ip) ? { userId, ip: ipBucket(ip) } : undefined;
+  return USER_ID.test(userId) && isIP(ip)
+    ? { userId, ip: ipBucket(ip, ipv6Groups) }
+    : undefined;
 }
 
 /**
  * What the IP limit counts. One IPv6 subscriber usually holds a whole /64, so
- * counting full addresses would hand out unlimited identities.
+ * counting full addresses would hand out unlimited identities. [ipv6Groups] is
+ * the prefix length in 16-bit groups: 4 = /64, 3 = /48.
  */
-function ipBucket(ip: string): string {
+function ipBucket(ip: string, ipv6Groups: number): string {
   if (isIP(ip) === 4) return ip;
   // The URL parser yields one spelling per address: lower case, hex groups,
   // at most one `::`. It does not accept a zone suffix.
@@ -121,7 +136,8 @@ function ipBucket(ip: string): string {
   if (groups.slice(0, 5).every((g) => g === 0) && groups[5] === 0xffff) {
     return groups.slice(6).flatMap((g) => [g >> 8, g & 0xff]).join('.');
   }
-  return `${groups.slice(0, 4).map((g) => g.toString(16)).join(':')}::/64`;
+  const prefix = groups.slice(0, ipv6Groups).map((g) => g.toString(16));
+  return `${prefix.join(':')}::/${ipv6Groups * 16}`;
 }
 
 /** Keys every stored ID and IP, so the store never holds a raw one. */
@@ -216,7 +232,7 @@ export async function reserve(
         plan === 'pro' ? q.proPerDay : q.freePerDay,
         plan === 'pro' ? q.proPerMonth : -1,
         q.ipPerDay,
-        q.spendCapMicroUsd,
+        plan === 'pro' ? q.spendCapMicroUsd : q.freeSpendCapMicroUsd,
         microUsd,
         DAY_TTL_S,
         MONTH_TTL_S,
@@ -258,5 +274,33 @@ export async function finish(
     return true;
   } catch {
     return false;
+  }
+}
+
+// KEYS: session calls of this IP today. ARGV: limit, TTL.
+export const SESSION_SCRIPT = `
+if tonumber(redis.call('GET', KEYS[1]) or '0') >= tonumber(ARGV[1]) then return 'ip' end
+redis.call('INCR', KEYS[1])
+redis.call('EXPIRE', KEYS[1], ARGV[2])
+return 'ok'
+`;
+
+/** Fails closed like `reserve`. Never given back: the point is to bound tries. */
+export async function reserveSession(
+  store: Store,
+  q: QuotaConfig,
+  ip: string,
+  nowMs: number,
+): Promise<'ok' | 'ip' | 'store'> {
+  const day = new Date(nowMs).toISOString().slice(0, 10); // UTC
+  try {
+    const reply = await store.eval(
+      SESSION_SCRIPT,
+      [`q:session:${keyedHash(q, 'ip', ip)}:${day}`],
+      [q.sessionsPerIpDay, DAY_TTL_S],
+    );
+    return reply === 'ok' || reply === 'ip' ? reply : 'store';
+  } catch {
+    return 'store';
   }
 }

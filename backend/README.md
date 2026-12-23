@@ -1,6 +1,8 @@
 # snapcal-proxy
 
-Vercel Function `POST /api/estimate`: receives a meal photo (raw JPEG), asks
+Two Vercel Functions. `POST /api/session` checks a Play Integrity token and
+returns a session token (see [Play Integrity](#play-integrity)).
+`POST /api/estimate` receives a meal photo (raw JPEG), asks
 Gemini for an estimate with structured output, validates the answer and returns
 the wire format in `contract/estimate/README.md`. Scan limits and a daily spend
 cap are enforced with counters in Upstash Redis. Plain `fetch`, no runtime
@@ -13,7 +15,11 @@ dependencies (dev only: `typescript`, `@types/node`).
 | `GEMINI_API_KEY` | Your Gemini key, from a project on the **paid tier** (the privacy policy depends on it). Mark it **Sensitive**. Only sent in the `x-goog-api-key` header. |
 | `GEMINI_MODEL` | Model ID, e.g. `gemini-3.1-pro-preview`. No default in code; check the ID in Google's docs (preview IDs get renamed). |
 | `ESTIMATE_ENABLED` | `1` to switch on. Anything else answers 503 `disabled`, so a fresh deploy costs nothing. |
-| `PROXY_DEV_TOKEN` | Any long random string. Missing = 500 `misconfigured`. |
+| `PROXY_TOKEN_SECRET` | Signs session tokens. At least 32 characters (`openssl rand -hex 32`). Mark it **Sensitive**. Changing it ends every session. |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | The whole JSON key file of the service account, see [Play Integrity](#play-integrity). Mark it **Sensitive**. |
+| `ALLOW_DEV_TOKEN` | Optional. Only `1` lets the dev token in. Leave it unset once public builds exist. |
+| `PROXY_DEV_TOKEN` | Only with `ALLOW_DEV_TOKEN=1`: any long random string. |
+| `SESSION_ATTEMPTS_PER_IP_DAY` | Optional, default `60`. `/api/session` calls per IP per day. |
 | `GEMINI_TIMEOUT_MS` | Optional, default `30000`, clamped to 1000..45000, see [Time budget](#time-budget). |
 | `KV_REST_API_URL` | Required. Added by the Upstash integration (step 2 below). Must be `https`. `UPSTASH_REDIS_REST_URL` is read if it is absent. |
 | `KV_REST_API_TOKEN` | Required. Same source; the read-only token does not work. `UPSTASH_REDIS_REST_TOKEN` is read if it is absent. |
@@ -26,6 +32,7 @@ dependencies (dev only: `typescript`, `@types/node`).
 | `REVENUECAT_PROJECT_ID` | RevenueCat project ID (`proj…`). |
 | `REVENUECAT_ENTITLEMENT_ID` | RevenueCat's internal ID (`entl…`) of the entitlement whose lookup key is `pro`. Not the word `pro`. |
 | `DAILY_SPEND_CAP_USD` | Optional, default `10`. `0` stops all scans. |
+| `FREE_SPEND_SHARE` | Optional, default `0.7`, from `0` to `1`. Free scans stop once the day's spend would pass this share of the cap; Pro may use all of it. |
 | `PRICE_IN_PER_MTOK` | Optional, default `2` (USD per 1M input tokens). Must be above 0. |
 | `PRICE_OUT_PER_MTOK` | Optional, default `12` (USD per 1M output tokens, thinking included). Must be above 0. |
 
@@ -33,13 +40,83 @@ Limits are whole numbers, money values plain decimals. A variable that is set bu
 empty or unreadable makes every request answer 500 `misconfigured`. The three
 `REVENUECAT_*` variables are the exception, see [Pro check](#pro-check).
 
-### About `PROXY_DEV_TOKEN`
+`/api/estimate` needs `PROXY_TOKEN_SECRET`, or `ALLOW_DEV_TOKEN=1` with
+`PROXY_DEV_TOKEN`; with neither it answers 500 `misconfigured`.
+`/api/session` needs `PROXY_TOKEN_SECRET`, `GOOGLE_SERVICE_ACCOUNT_JSON` and
+the store variables.
 
-The app sends it as `X-SnapCal-Dev-Token`. It ships inside An's debug APK, so
-it only guards against a leaked URL, not against a determined attacker who
-unpacks the APK. Play Integrity replaces it later.
-Until then the quotas limit what the endpoint can spend, but keep the Google
-Cloud billing budget alert and keep the URL out of public builds.
+### About the dev token
+
+The app sends it as `X-SnapCal-Dev-Token`, from debug builds only. It ships
+inside An's debug APK, so it only guards against a leaked URL, not against a
+determined attacker who unpacks the APK. It is off unless `ALLOW_DEV_TOKEN=1`,
+and while it is on it bypasses Play Integrity, so turn it off before a public
+release. Keep the Google Cloud billing budget alert either way.
+
+## Play Integrity
+
+The app makes a
+[standard request](https://developer.android.com/google/play/integrity/standard)
+and sends the token to `/api/session`. The proxy has Google decode it, applies
+the accept policy (`judge` in `src/integrity.ts`, the only copy) and returns an
+HMAC token that `/api/estimate` accepts for one hour for that user ID.
+
+**Accept policy** (all must hold): package name `com.snapcallabs.snapcal`;
+`requestHash` of this user ID; requested at most 5 minutes ago;
+`PLAY_RECOGNIZED`; `LICENSED`; `MEETS_DEVICE_INTEGRITY`
+([fields](https://developer.android.com/google/play/integrity/verdicts)). So
+**photo scans do not work** on sideloaded or repackaged copies, on devices
+without Play or without a signed-in account, on rooted or uncertified devices,
+or on ordinary emulators. Manual entry, favourites and the log still work.
+
+**Quota** ([Google](https://developer.android.com/google/play/integrity/setup)):
+by default 10,000 token requests and 10,000 decodes a day. A cold session (new
+app process) costs one provider preparation, one token request and one decode.
+Plan with both preparation and token request counting: a user with 3 cold
+sessions a day makes 6 token requests, so the quota covers about **1,600 daily
+users**. (Google's table names only preparations and decodes; read the real
+number in the Cloud console.) **Ask for a higher quota well before that**, with
+Google's
+[form](https://support.google.com/googleplay/android-developer/contact/piaqr)
+(up to a week; the app must be on Play and the Cloud project linked), and set a
+quota alert. When it is used up, `/api/session` answers 503 `upstream_busy` and
+new sessions fail until it resets; sessions already issued keep working.
+
+**Abuse bound:** `SESSION_ATTEMPTS_PER_IP_DAY` is checked atomically before
+Google is called, so one address (IPv6: one /48) costs at most 60 decodes a
+day; assume a junk token costs one too. About 170 addresses could still use up
+the default quota. If that happens (many `"route":"session"` lines with
+`"google":"rejected"` or `"quota"`), add a rule in Vercel > the project >
+Firewall on the path `/api/session`: rate limit by IP, or deny the offending
+addresses or networks (they are in Vercel's request logs). Do not turn on a
+browser challenge: the app cannot answer it.
+
+**Replay:** Google does not promise that a token decodes only once. A replayed
+token can at most give a session for the same user ID, within 5 minutes of the
+request.
+
+Time budget: store 2 s + Google sign-in 4 s + decode 5 s, under `maxDuration`
+15 s.
+
+### Setup (An)
+
+1. [Google Cloud console](https://console.cloud.google.com/): pick or create a
+   project and enable the **Play Integrity API**. Note the **project number**.
+2. Play Console > your app > **Protected with Play** > Play Integrity API >
+   **Link Cloud project**. Keep the default responses and Google-managed
+   encryption; no optional verdict is needed.
+3. Cloud console > IAM & Admin > Service Accounts: create one **in that
+   project**, used for nothing else. Google's steps name no IAM role, so grant
+   none (not Owner or Editor). Then Keys > Add key > JSON.
+4. Vercel: add the file's content as `GOOGLE_SERVICE_ACCOUNT_JSON` and a fresh
+   `PROXY_TOKEN_SECRET` (both Sensitive, Production), delete the downloaded
+   file, redeploy.
+5. Build the app with
+   `--dart-define=SNAPCAL_CLOUD_PROJECT_NUMBER=<project number>` (not a
+   secret). A release build without it cannot scan.
+6. Test with an install **from Play** (internal testing track is enough). The
+   log line with `"route":"session"` says `ok`, or names the failed check in
+   `refusal` or `google`.
 
 ## Pro check
 
@@ -114,11 +191,13 @@ requests cannot all take the last slot. Days and months are **UTC**.
 | user, per day | free 2, Pro 8 | 429 `quota_exceeded` | 48 h after the last scan |
 | user, per month (Pro only) | 150 | 429 `quota_exceeded` | 35 days after the last scan |
 | IP (IPv6: its /64), per day | 60 attempts | 429 `quota_exceeded` | 48 h |
-| whole proxy, spend per day | 10 USD | 503 `disabled` | 48 h |
+| whole proxy, spend per day | 10 USD; free scans only up to 70% (7 USD) | 503 `disabled` | 48 h |
 
 The IP limit is loose on purpose: mobile carriers and offices put many people
 behind one address, and 60 covers 30 free users using both scans. It still
 bounds one address to about 3.90 USD a day in the worst case.
+
+`/api/session` has its own counter, see [Play Integrity](#play-integrity).
 
 Requests refused for auth, the off switch, headers, type, size or JPEG check do
 not count. A refused limit writes nothing.
@@ -139,7 +218,7 @@ Money is counted in micro-USD, and USD per 1M tokens is micro-USD per token.
   **65,152 micro-USD (0.065 USD)**.
 - Settled afterwards: `promptTokens` x 2 + (`outputTokens` + `thoughtsTokens`) x 12.
   For example 1,200 / 300 / 50 is 6,600 micro-USD.
-- With a 10 USD cap at most 153 calls can be in flight at once, and new scans
+- With a 10 USD cap at most 153 calls (107 of them free) can be in flight at once, and new scans
   stop once less than 0.065 USD is left.
 
 These prices are not verified. Read real token counts from the logs. At the
@@ -159,8 +238,8 @@ month) who scans more than about once a day costs more than they pay.
 
 ### Known limitations
 
-- `X-SnapCal-User` is whatever the client sends. Someone with the dev token can
-  invent IDs and get a fresh free quota each time; only the IP limit and the
+- `X-SnapCal-User` is whatever the client sends. A genuine install (or the dev token, while allowed) can
+  send invented IDs and get a fresh free quota each time; only the IP limit and the
   spend cap stop them.
 - App builds from before PR #26 do not send `X-SnapCal-User`, so their requests
   are refused with 400 `bad_request`.
@@ -202,12 +281,17 @@ Cost arithmetic above).
    | cached plan | 15 | 18 |
    | cache miss | 21 | 24 |
 
-   So the free 500K commands a month are about 21K scans (all Pro misses) to 33K
-   (all free, cached); refused scans use commands too. Running out
+   A new session (`/api/session`, about one per hour of scanning) adds 4 (the
+   script, `GET`, `INCR`, `EXPIRE`); a refused one uses 2. With a new session
+   for every scan the table becomes 17 / 20, 19 / 22 and 25 / 28.
+
+   So the free 500K commands a month are about 18K scans (all Pro misses, each
+   with a new session) to 33K (all free, cached, sessions aside); refused scans
+   use commands too. Running out
    fails closed (503 `disabled`): switch to pay-as-you-go before launch.
 3. Add `QUOTA_HASH_SECRET` and the other env vars above (Production). Redeploy
    after changing them.
-4. Try it (placeholders only):
+4. Try it (placeholders only; needs `ALLOW_DEV_TOKEN=1`):
 
 ```
 curl -X POST "https://<your-proxy-domain>/api/estimate?locale=en" \
@@ -225,7 +309,8 @@ Vercel Hobby is non-commercial; a paid app needs Pro.
 - Never store or log the image, base64, headers, query, IP, user ID, item names
   or the model text. The store gets only HMAC-SHA256 hashes of user ID and IP.
   RevenueCat gets the user ID; its response body is never logged or stored.
-  Never log the store URL, token or keys (RevenueCat's included). `src/log.ts` has the only log line (outcome, code, size,
+  Never log the store URL, token or keys (RevenueCat's included). `src/log.ts` has the only log line (route, failed integrity check,
+  why Google gave no verdict, outcome, code, size,
   timings, token counts, which limit refused, failed settle, `plan: "pro"` and why a Pro check fell back). A caught error's message or stack is never logged.
 - `locale` is whitelisted (`en vi id es pt`, else `en`) before it reaches the
   prompt. The prompt tells the model to treat text in the photo as data.

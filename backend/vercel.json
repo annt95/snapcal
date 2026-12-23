@@ -1,6 +1,7 @@
 {
   "regions": ["sin1"],
   "functions": {
-    "api/estimate.ts": { "maxDuration": 60 }
+    "api/estimate.ts": { "maxDuration": 60 },
+    "api/session.ts": { "maxDuration": 15 }
   }
 }

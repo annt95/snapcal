@@ -1,5 +1,5 @@
 import { LOOKUP_SCRIPT, REMEMBER_SCRIPT, STALE_SCRIPT } from '../src/entitlement.js';
-import { FINISH_SCRIPT, RESERVE_SCRIPT } from '../src/quota.js';
+import { FINISH_SCRIPT, RESERVE_SCRIPT, SESSION_SCRIPT } from '../src/quota.js';
 import type { Store } from '../src/store.js';
 
 /**
@@ -34,6 +34,13 @@ export class FakeStore implements Store {
     const add = (i: number, n: number): void => {
       this.values.set(keys[i]!, count(i) + n);
     };
+    if (script === SESSION_SCRIPT) {
+      const [limit, ttl] = args as [number, number];
+      if (count(0) >= limit) return 'ip';
+      add(0, 1);
+      this.ttls.set(keys[0]!, ttl);
+      return 'ok';
+    }
     if (script === LOOKUP_SCRIPT) {
       const hit = this.plans.get(keys[0]!);
       if (hit && hit.until > this.now()) return hit.plan;

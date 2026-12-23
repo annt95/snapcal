@@ -302,6 +302,12 @@ abstract class AppLocalizations {
   /// **'You\'ve reached the Pro fair use limit for now (up to {perDay} scans a day and {perMonth} a month). Please scan again later. Manual entry and favourites still work.'**
   String estimateProFairUse(int perDay, int perMonth);
 
+  /// No description provided for @estimateErrorVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'This install couldn\'t be verified, so photo scans aren\'t available. Installing or updating SnapCal from Google Play may help. Manual entry and favourites still work.'**
+  String get estimateErrorVerify;
+
   /// No description provided for @estimateErrorServer.
   ///
   /// In en, this message translates to:

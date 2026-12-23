@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { readConfig } from '../src/config.js';
 import { STATUS } from '../src/errors.js';
-import { createEstimateHandler, devTokenAuthorize, type Deps } from '../src/handler.js';
+import { createEstimateHandler, authorize, type Deps } from '../src/handler.js';
 import {
   DAY_TTL_S, FINISH_SCRIPT, MONTH_TTL_S, RESERVE_SCRIPT, readQuotaConfig,
 } from '../src/quota.js';
@@ -32,7 +32,7 @@ function setup(
     ...made.deps,
     now: () => clock.now,
     authorize: async (req, cfg) => {
-      const auth = await devTokenAuthorize(req, cfg);
+      const auth = await authorize(req, cfg, 0);
       return auth.ok ? { ok: true, plan } : auth;
     },
   };
@@ -106,7 +106,7 @@ test('parallel requests on the last slot: exactly one passes', async () => {
   for (const env of [
     { FREE_SCANS_PER_DAY: '1' },
     { IP_ATTEMPTS_PER_DAY: '1' },
-    { DAILY_SPEND_CAP_USD: String(RESERVED / 1e6) },
+    { DAILY_SPEND_CAP_USD: String(RESERVED / 1e6), FREE_SPEND_SHARE: '1' },
   ]) {
     const s = setup(env);
     const results = await Promise.all(Array.from({ length: 10 }, () => s.scan()));
@@ -116,16 +116,49 @@ test('parallel requests on the last slot: exactly one passes', async () => {
 });
 
 test('spend cap: the reservation must fit, otherwise 503 disabled for everyone', async () => {
-  const fits = setup({ DAILY_SPEND_CAP_USD: String(RESERVED / 1e6) });
+  const fits = setup({ DAILY_SPEND_CAP_USD: String(RESERVED / 1e6), FREE_SPEND_SHARE: '1' });
   assert.deepEqual(await fits.scan(), OK);
   assert.deepEqual(await fits.scan({ user: otherUser(1), ip: '198.51.100.1' }), DISABLED);
   assert.equal(fits.logs.at(-1)!.limit, 'spend');
   assert.equal(fits.calls.length, 1);
 
-  const short = setup({ DAILY_SPEND_CAP_USD: String((RESERVED - 1) / 1e6) });
+  const short = setup({ DAILY_SPEND_CAP_USD: String((RESERVED - 1) / 1e6), FREE_SPEND_SHARE: '1' });
   assert.deepEqual(await short.scan(), DISABLED);
   assert.equal(short.calls.length, 0);
   assert.equal(short.store.values.size, 0, 'a refused scan writes nothing');
+});
+
+test('free scans stop at their share of the cap; Pro may use all of it', async () => {
+  // 70% of the cap is exactly one reservation, then one micro-USD less.
+  for (const [cap, free] of [
+    [Math.ceil(RESERVED / 0.7), OK],
+    [Math.floor(RESERVED / 0.7) - 1, DISABLED],
+  ] as const) {
+    const env = { DAILY_SPEND_CAP_USD: String(cap / 1e6) };
+    const s = setup(env);
+    assert.deepEqual(await s.scan(), free);
+    assert.deepEqual(await setup(env, ok, 'pro').scan(), OK);
+  }
+
+  const env = { DAILY_SPEND_CAP_USD: String(RESERVED / 1e6) };
+  const pro = setup(env, ok, 'pro');
+  assert.deepEqual(await pro.scan(), OK, 'Pro may spend up to the whole cap');
+  const free = setup(env);
+  assert.deepEqual(await free.scan(), DISABLED);
+  assert.equal(free.logs.at(-1)!.limit, 'spend');
+  assert.equal(free.store.values.size, 0);
+});
+
+test('FREE_SPEND_SHARE is 0..1, anything else is misconfigured', () => {
+  const free = (share?: string) =>
+    readQuotaConfig({ ...GOOD_ENV, FREE_SPEND_SHARE: share })?.freeSpendCapMicroUsd;
+  assert.equal(free(undefined), 7_000_000);
+  assert.equal(free('0'), 0);
+  assert.equal(free('0.5'), 5_000_000);
+  assert.equal(free('1'), 10_000_000);
+  for (const bad of ['1.1', '2', '-0.1', '', '70%', '.7', 'all']) {
+    assert.equal(free(bad), undefined, bad);
+  }
 });
 
 test('prices come from env', async () => {
@@ -367,7 +400,7 @@ test('boundaries: after a settle, the next reservation may fill the cap to the m
     [ACTUAL + RESERVED, OK],
     [ACTUAL + RESERVED - 1, DISABLED],
   ] as const) {
-    const s = setup({ DAILY_SPEND_CAP_USD: String(cap / 1e6) });
+    const s = setup({ DAILY_SPEND_CAP_USD: String(cap / 1e6), FREE_SPEND_SHARE: '1' });
     assert.deepEqual(await s.scan(), OK);
     assert.deepEqual(await s.scan(), second, String(cap));
   }
@@ -441,7 +474,7 @@ test('every Gemini 4xx / 5xx releases the money and the scan, not the IP attempt
 
 test('200 unbilled failures from many IPs do not trip the cap', async () => {
   let status = 400;
-  const s = setup({ DAILY_SPEND_CAP_USD: String(RESERVED / 1e6) }, () =>
+  const s = setup({ DAILY_SPEND_CAP_USD: String(RESERVED / 1e6), FREE_SPEND_SHARE: '1' }, () =>
     status === 200 ? ok() : new Response('x', { status }),
   );
   for (let i = 0; i < 200; i++) {

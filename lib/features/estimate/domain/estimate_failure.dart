@@ -12,6 +12,9 @@ enum EstimateFailureKind {
   /// No scans left (free daily limit now, server quota in Phase 3).
   quota,
 
+  /// Play Integrity could not vouch for this install or device.
+  integrity,
+
   /// Any other proxy failure or a response the app cannot trust.
   server,
 

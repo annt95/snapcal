@@ -18,6 +18,19 @@ const int kMaxResponseBytes = 64 * 1024;
 /// Languages the proxy accepts for item names; anything else is sent as `en`.
 const Set<String> kProxyLocales = {'en', 'vi', 'id', 'es', 'pt'};
 
+/// Reads at most [kMaxResponseBytes] of a proxy response; a longer body aborts
+/// the call.
+Future<String> readCapped(HttpClientResponse response) async {
+  final bytes = BytesBuilder(copy: false);
+  await for (final chunk in response) {
+    bytes.add(chunk);
+    if (bytes.length > kMaxResponseBytes) {
+      throw const EstimateFailure(EstimateFailureKind.server);
+    }
+  }
+  return utf8.decode(bytes.takeBytes());
+}
+
 /// App version for the `X-SnapCal-Client` header (`package_info_plus` is not an
 /// approved dependency, so CI passes it as a define).
 const String _kClientVersion = String.fromEnvironment(
@@ -30,18 +43,26 @@ const String _kClientVersion = String.fromEnvironment(
 /// No automatic retry: every call that reaches the model costs money, so the
 /// user decides whether to try again.
 class HttpMealEstimator implements MealEstimator {
-  /// [base] must be `https`. [extraHeaders] is the seam for Phase 3 (Play
-  /// Integrity token, RevenueCat app user ID, the Phase 1 dev token); it is
-  /// asked on every call and can never override `Content-Type`.
+  /// [base] must be `https`. [extraHeaders] gives the RevenueCat app user ID
+  /// and the session (or debug) token; it is asked before every send and can
+  /// never override `Content-Type`. [onUnauthorized] is called on a 401: true
+  /// means new headers may work, and the photo is sent once more.
+  ///
+  /// Getting the headers (a session fetch can take long) has its own
+  /// [headersTimeout]; [timeout] starts when the photo is sent.
   HttpMealEstimator(
     Uri base, {
     HttpClient Function()? clientFactory,
     Future<Map<String, String>> Function()? extraHeaders,
+    bool Function()? onUnauthorized,
     Duration timeout = const Duration(seconds: 55),
+    Duration headersTimeout = const Duration(seconds: 35),
   }) : this._(
          base,
          clientFactory: clientFactory,
+         headersTimeout: headersTimeout,
          extraHeaders: extraHeaders,
+         onUnauthorized: onUnauthorized,
          timeout: timeout,
          requireHttps: true,
        );
@@ -52,11 +73,15 @@ class HttpMealEstimator implements MealEstimator {
   HttpMealEstimator.forTest(
     Uri base, {
     Future<Map<String, String>> Function()? extraHeaders,
+    bool Function()? onUnauthorized,
     Duration timeout = const Duration(seconds: 55),
+    Duration headersTimeout = const Duration(seconds: 35),
   }) : this._(
          base,
          clientFactory: null,
+         headersTimeout: headersTimeout,
          extraHeaders: extraHeaders,
+         onUnauthorized: onUnauthorized,
          timeout: timeout,
          requireHttps: false,
        );
@@ -65,11 +90,15 @@ class HttpMealEstimator implements MealEstimator {
     this._base, {
     required HttpClient Function()? clientFactory,
     required Future<Map<String, String>> Function()? extraHeaders,
+    required bool Function()? onUnauthorized,
     required Duration timeout,
+    required Duration headersTimeout,
     required bool requireHttps,
   }) : _clientFactory = clientFactory ?? HttpClient.new,
        _extraHeaders = extraHeaders,
-       _timeout = timeout {
+       _onUnauthorized = onUnauthorized,
+       _timeout = timeout,
+       _headersTimeout = headersTimeout {
     if (requireHttps && _base.scheme != 'https') {
       throw ArgumentError.value(_base.scheme, 'base', 'must be https');
     }
@@ -78,7 +107,9 @@ class HttpMealEstimator implements MealEstimator {
   final Uri _base;
   final HttpClient Function() _clientFactory;
   final Future<Map<String, String>> Function()? _extraHeaders;
+  final bool Function()? _onUnauthorized;
   final Duration _timeout;
+  final Duration _headersTimeout;
 
   @override
   Future<MealEstimate> estimate(
@@ -89,11 +120,16 @@ class HttpMealEstimator implements MealEstimator {
     cancel?.throwIfCancelled();
     final client = _clientFactory()
       ..connectionTimeout = const Duration(seconds: 10);
-    cancel?.onCancel(() => client.close(force: true));
+    // Fetching the headers can take seconds and no socket close interrupts it,
+    // so cancel also completes this.
+    final cancelled = Completer<Never>();
+    cancelled.future.ignore();
+    cancel?.onCancel(() {
+      client.close(force: true);
+      cancelled.completeError(const CancelledException());
+    });
     try {
-      final extra = await _extraHeaders?.call() ?? const {};
-      cancel?.throwIfCancelled();
-      return await _call(client, photo, locale, extra).timeout(_timeout);
+      return await _send(client, photo, locale, cancel, cancelled.future);
     } on TimeoutException {
       throw const EstimateFailure(EstimateFailureKind.timeout);
     } on SocketException {
@@ -121,6 +157,36 @@ class HttpMealEstimator implements MealEstimator {
     }
   }
 
+  Future<MealEstimate> _send(
+    HttpClient client,
+    PreparedPhoto photo,
+    String locale,
+    CancelToken? cancel,
+    Future<Never> cancelled,
+  ) async {
+    Future<T> within<T>(Future<T> work, Duration limit) =>
+        Future.any([work, cancelled]).timeout(limit);
+    for (var resent = false; ; resent = true) {
+      final extra = await within(
+        Future.sync(
+          () async => await _extraHeaders?.call() ?? const <String, String>{},
+        ),
+        _headersTimeout,
+      );
+      cancel?.throwIfCancelled();
+      final estimate = await within(
+        _call(client, photo, locale, extra),
+        _timeout,
+      );
+      if (estimate != null) return estimate;
+      // 401: once more with new headers, never in a loop. The proxy refuses
+      // before it counts or bills anything.
+      if (resent || !(_onUnauthorized?.call() ?? false)) {
+        throw const EstimateFailure(EstimateFailureKind.server);
+      }
+    }
+  }
+
   static void _throwIfCancelled(CancelToken? cancel) {
     if (cancel != null && cancel.isCancelled) throw const CancelledException();
   }
@@ -137,7 +203,8 @@ class HttpMealEstimator implements MealEstimator {
     );
   }
 
-  Future<MealEstimate> _call(
+  /// Null means 401.
+  Future<MealEstimate?> _call(
     HttpClient client,
     PreparedPhoto photo,
     String locale,
@@ -146,9 +213,12 @@ class HttpMealEstimator implements MealEstimator {
     final request = await client.postUrl(_uri(locale));
     // Never follow a redirect: dart:io may turn a 303 into a GET and resend
     // custom headers (the dev token) to wherever `Location` points.
+    // No reuse: a proxy that answers 401 without reading the photo leaves the
+    // connection unusable for the resend.
     request
       ..followRedirects = false
-      ..maxRedirects = 0;
+      ..maxRedirects = 0
+      ..persistentConnection = false;
     extra.forEach(request.headers.set);
     request.headers
       ..set(HttpHeaders.contentTypeHeader, 'image/jpeg')
@@ -160,7 +230,8 @@ class HttpMealEstimator implements MealEstimator {
       await response.drain<void>();
       throw const EstimateFailure(EstimateFailureKind.server);
     }
-    final body = await _readCapped(response);
+    final body = await readCapped(response);
+    if (response.statusCode == HttpStatus.unauthorized) return null;
     if (response.statusCode == HttpStatus.ok) {
       return switch (parseEstimateResponse(body)) {
         EstimateSuccess(:final estimate) => estimate,
@@ -172,20 +243,9 @@ class HttpMealEstimator implements MealEstimator {
     throw EstimateFailure(_kindForError(response.statusCode));
   }
 
-  /// Reads at most [kMaxResponseBytes]; a longer body aborts the call.
-  Future<String> _readCapped(HttpClientResponse response) async {
-    final bytes = BytesBuilder(copy: false);
-    await for (final chunk in response) {
-      bytes.add(chunk);
-      if (bytes.length > kMaxResponseBytes) {
-        throw const EstimateFailure(EstimateFailureKind.server);
-      }
-    }
-    return utf8.decode(bytes.takeBytes());
-  }
-
   /// Contract table, by status: 422 not food, 429 quota, 504 timeout; every
-  /// other non-200 (401, 413, 415, 5xx, anything unknown) is `server`.
+  /// other non-200 (413, 415, 5xx, anything unknown) is `server`, and so is a
+  /// 401 that new headers did not fix.
   static EstimateFailureKind _kindForError(int status) => switch (status) {
     HttpStatus.unprocessableEntity => EstimateFailureKind.notFood,
     HttpStatus.tooManyRequests => EstimateFailureKind.quota,

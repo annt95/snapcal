@@ -5,6 +5,7 @@ export type ErrorCode =
   | 'unsupported_media_type'
   | 'unrecognised'
   | 'quota_exceeded'
+  | 'integrity_refused'
   | 'misconfigured'
   | 'upstream_error'
   | 'bad_model_output'
@@ -16,6 +17,7 @@ export type ErrorCode =
 export const STATUS: Record<ErrorCode, number> = {
   bad_request: 400,
   unauthorized: 401,
+  integrity_refused: 403,
   payload_too_large: 413,
   unsupported_media_type: 415,
   unrecognised: 422,

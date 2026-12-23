@@ -8,10 +8,13 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private val playIntegrity by lazy { PlayIntegrity(applicationContext) }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // Small platform calls without adding plugins: opening HTTPS URLs
-        // (Manage subscription). Copied from FitPix, trimmed to what SnapCal uses.
+        // (Manage subscription, copied from FitPix and trimmed) and the Play
+        // Integrity token.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "snapcal/platform").setMethodCallHandler { call, result ->
             when (call.method) {
                 "openUrl" -> {
@@ -33,6 +36,7 @@ class MainActivity : FlutterActivity() {
                         result.success(false)
                     }
                 }
+                "integrityToken" -> playIntegrity.token(call, result)
                 else -> result.notImplemented()
             }
         }
