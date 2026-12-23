@@ -55,15 +55,14 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
   không micro) hoặc Android Photo Picker; thu nhỏ ảnh trong isolate.
   Nghiệm thu: không có `READ_MEDIA_*` / `READ_EXTERNAL_STORAGE`; test kích thước ảnh.
   Kết quả: PR snc-06-capture
-- [ ] ⚠ **SNC-07** [swarm, cần SNC-05 nếu cloud] Ước tính calo theo cách brief đã chọn
+- [x] ⚠ **SNC-07** [swarm, cần SNC-05 nếu cloud] Ước tính calo theo cách brief đã chọn
   (proxy backend hoặc model on-device). Key không bao giờ nằm trong app. Chia 3 PR:
   SNC-07a (domain + parser trong app), SNC-07b (`backend/` proxy Vercel), SNC-07c
   (client HTTP trong app + Data Safety). Proxy không lưu và không log ảnh, body hay
   header của request.
   Nghiệm thu: trả về danh sách món + khoảng calo + macro; lỗi mạng / không nhận ra món có
   thông báo rõ ràng; unit test phần parse kết quả.
-  SNC-07a PR #9, SNC-07b PR #10 (chờ An duyệt devDependency), SNC-07c PR #11.
-  Tick SNC-07 khi cả ba đã merge.
+  SNC-07a PR #9, SNC-07b PR #10, SNC-07c PR #11.
 - [x] **SNC-08** [swarm] Màn kết quả: khoảng calo (vd. "450–600 kcal") + macro, nhãn
   "ước tính", sửa khẩu phần và món, disclaimer "không phải tư vấn y tế".
   Nghiệm thu: unit test tính khoảng theo khẩu phần; widget test có nhãn ước tính.

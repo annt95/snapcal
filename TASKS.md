@@ -18,7 +18,7 @@ Untagged items are open to the nightly task.
 ## Phase 1 — core
 
 - [x] [swarm] Capture / import: in-app camera or Android Photo Picker; resize in an isolate
-- [ ] [swarm] AI estimate: Gemini 3.1 Pro through our Vercel proxy in `backend/` (SNC-07a app domain, SNC-07b proxy, SNC-07c app client)
+- [x] [swarm] AI estimate: Gemini 3.1 Pro through our Vercel proxy in `backend/` (SNC-07a app domain, SNC-07b proxy, SNC-07c app client)
 - [x] [swarm] Result screen: calorie range + macros with "estimate" label; edit portion size and items
 - [x] [swarm] Meal log (local storage on the device)
 - [x] [swarm] Daily summary (range totals, neutral wording, "hide numbers" mode)
