@@ -97,6 +97,34 @@ void main() {
     expect(find.text('Restore purchases'), findsOneWidget);
   });
 
+  testWidgets('lifetime listed first: weekly is preselected and bought', (
+    tester,
+  ) async {
+    final rc = FakeRevenueCatService(
+      configured: true,
+      offering: const PaywallOffering([
+        PaywallPackage(
+          id: 'lifetime',
+          kind: PlanKind.lifetime,
+          priceString: r'$39.99',
+        ),
+        PaywallPackage(
+          id: 'weekly',
+          kind: PlanKind.weekly,
+          priceString: r'$1.99',
+        ),
+      ]),
+    );
+    await _openPaywall(tester, rc: rc);
+
+    expect(find.textContaining(r'$39.99'), findsNothing);
+    final continueBtn = find.widgetWithText(FilledButton, 'Continue');
+    await tester.ensureVisible(continueBtn);
+    await tester.tap(continueBtn);
+    await tester.pumpAndSettle();
+    expect(rc.purchasedIds, ['weekly']);
+  });
+
   testWidgets('unconfigured build shows unavailable message without crashing', (
     tester,
   ) async {

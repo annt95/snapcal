@@ -270,5 +270,15 @@ void main() {
       ];
       expect(offenders, isEmpty, reason: locale);
     }
+    // Store listings and in-app legal text too.
+    final docs = [
+      for (final dir in ['docs/store/listing', 'assets/legal'])
+        ...Directory(dir).listSync().whereType<File>(),
+    ];
+    expect(docs, isNotEmpty);
+    expect([
+      for (final f in docs)
+        if (claim.hasMatch(f.readAsStringSync())) f.path,
+    ], isEmpty);
   });
 }

@@ -22,6 +22,17 @@ void main() {
       expect(kProScansPerDay, 8);
       expect(kProScansPerMonth, 150);
     });
+
+    test('a count of 3 saved under the old limit stays spent', () {
+      final now = DateTime(2026, 12, 23, 9);
+      const stored = ScanCounter(date: '2026-12-23', count: 3);
+      for (final at in [now, now.subtract(const Duration(days: 1))]) {
+        expect(stored.remaining(at), 0, reason: '$at');
+        expect(stored.canScan(at, isPro: false), isFalse, reason: '$at');
+      }
+      expect(stored.canScan(now, isPro: false, alreadyCounted: true), isTrue);
+      expect(stored.remaining(now.add(const Duration(days: 1))), 2);
+    });
   });
 
   group('ScanCounter domain math (FR-LIM-03)', () {

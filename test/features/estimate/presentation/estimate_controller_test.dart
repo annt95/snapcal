@@ -9,6 +9,7 @@ import 'package:snapcal/features/estimate/domain/estimate_failure.dart';
 import 'package:snapcal/features/estimate/domain/meal_estimate.dart';
 import 'package:snapcal/features/estimate/presentation/estimate_controller.dart';
 import 'package:snapcal/features/estimate/presentation/estimate_providers.dart';
+import 'package:snapcal/features/pro/domain/entitlement.dart';
 import 'package:snapcal/features/pro/domain/free_limits.dart';
 import 'package:snapcal/features/pro/presentation/pro_controller.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
@@ -140,6 +141,65 @@ void main() {
       expect(usedScans(c), 1);
     });
   }
+
+  test('3 used before the limit became 2: blocked, count kept', () async {
+    final estimator = ScriptedMealEstimator();
+    final c = await makeContainer(estimator, used: 3);
+    final photo = newPhoto();
+    await controllerFor(c, photo).run(locale: 'en');
+    final state = c.read(estimateControllerProvider(photo)) as EstimateFailed;
+    expect(state.quota, QuotaReason.freeDayUsed);
+    expect(estimator.photos, isEmpty);
+    expect(usedScans(c), 3);
+    expect(c.read(scanCounterProvider.notifier).remainingToday(), 0);
+  });
+
+  for (final (startsPro, reason) in [
+    (false, QuotaReason.proFairUse),
+    (true, QuotaReason.freeRefused),
+  ]) {
+    test('Pro flips from $startsPro mid-scan, then 429: $reason', () async {
+      final estimator = ScriptedMealEstimator(
+        failure: EstimateFailureKind.quota,
+        gate: Completer<void>(),
+      );
+      final c = await makeContainer(estimator, isPro: startsPro);
+      final photo = newPhoto();
+      final run = controllerFor(c, photo).run(locale: 'en');
+      await c
+          .read(proProvider.notifier)
+          .applyStatus(
+            ProStatus(
+              isPro: !startsPro,
+              checkedAt: _now.toUtc().add(const Duration(hours: 1)),
+            ),
+          );
+      expect(c.read(proProvider).isPro, !startsPro);
+      estimator.gate!.complete();
+      await run;
+      final state = c.read(estimateControllerProvider(photo)) as EstimateFailed;
+      expect(state.quota, reason);
+      expect(usedScans(c), 0);
+    });
+  }
+
+  test('buying Pro after a refusal keeps the label, retry works', () async {
+    final estimator = ScriptedMealEstimator(failure: EstimateFailureKind.quota);
+    final c = await makeContainer(estimator, used: 1);
+    final photo = newPhoto();
+    final ctrl = controllerFor(c, photo);
+    await ctrl.run(locale: 'en');
+    await c
+        .read(proProvider.notifier)
+        .applyStatus(ProStatus(isPro: true, checkedAt: _now.toUtc()));
+    final state = c.read(estimateControllerProvider(photo));
+    expect((state as EstimateFailed).quota, QuotaReason.freeRefused);
+    estimator.failure = null;
+    await ctrl.run(locale: 'en');
+    final after = c.read(estimateControllerProvider(photo));
+    expect(after, isA<EstimateReady>());
+    expect(usedScans(c), 1);
+  });
 
   test('no scans left: quota, estimator not called', () async {
     final estimator = ScriptedMealEstimator();

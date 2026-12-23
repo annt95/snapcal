@@ -367,6 +367,36 @@ void main() {
     }
   }
 
+  for (final locale in AppLocalizations.supportedLocales) {
+    testWidgets('free refusal text fits 320 px at 2.0, $locale', (
+      tester,
+    ) async {
+      // Pushed over home so the paywall redirect has a router.
+      await pumpApp(
+        tester,
+        estimator: ScriptedMealEstimator(failure: EstimateFailureKind.quota),
+        locale: locale,
+        textScale: 2.0,
+      );
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1.0;
+      await tester.pumpAndSettle();
+      final home = tester.element(find.byType(HomeScreen));
+      unawaited(GoRouter.of(home).push('/meal', extra: newPhoto()));
+      await tester.pumpAndSettle();
+      // The paywall itself, then the message behind it.
+      expect(find.byType(PaywallScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      tester.element(find.byType(PaywallScreen)).pop(false);
+      await tester.pumpAndSettle();
+      final l = AppLocalizations.of(
+        tester.element(find.byType(MealResultScreen)),
+      );
+      expect(find.text(l.estimateErrorQuotaServer), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('Vietnamese uses the Vietnamese number format and unit', (
     tester,
   ) async {
