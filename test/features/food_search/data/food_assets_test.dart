@@ -169,11 +169,49 @@ void main() {
     }
   });
 
+  // Each was once on a look-alike row with very different figures. Moving any
+  // one back has to fail here.
+  test('names moved off a look-alike row stay off it', () {
+    final rows = {
+      for (final row in parseFoodTable(text(kUsdaSource)).rows)
+        row.names['en']!: row,
+    };
+    for (final (now, before) in _movedNames) {
+      expect(rows[now]?.names.keys, hasLength(5), reason: now);
+      expect(rows[before]?.names.keys, ['en'], reason: before);
+    }
+  });
+
   test('the bundled asset loads through the loader', () async {
     final foods = await loadFoodTable(rootBundle);
     expect(foods, hasLength(5212 + 592));
   });
 }
+
+// (English name of the row that carries the translations, of the row that did)
+const _movedNames = [
+  ('Coconut milk, used in cooking', 'Coconut milk'),
+  ('Hot dog sandwich, on white bun', 'Hot dog'),
+  ('Fish, baked or broiled', 'Fish'),
+  ('Fish, catfish, baked or broiled', 'Fish, catfish'),
+  ('Shrimp, steamed or boiled', 'Shrimp'),
+  ('Beans, from dried, no added fat', 'Beans'),
+  ('Black beans, from dried, no added fat', 'Black beans'),
+  ('Chickpeas, from dried, no added fat', 'Chickpeas'),
+  ('Lentils, from dried, no added fat', 'Lentils'),
+  ('Oatmeal, regular or quick, made with water, no added fat', 'Oatmeal'),
+  (
+    'Potato, boiled, from fresh, peel not eaten, no added fat',
+    'Potato, boiled',
+  ),
+  ('Spinach, fresh, cooked, no added fat', 'Spinach, cooked'),
+  ('Broccoli, fresh, cooked, no added fat', 'Broccoli, cooked'),
+  ('Carrots, fresh, cooked, no added fat', 'Carrots, cooked'),
+  ('Sweet potato, boiled, no added fat', 'Sweet potato'),
+  ('Green beans, fresh, cooked, no added fat', 'Green beans, cooked'),
+  ('Bean sprouts, raw', 'Bean sprouts, cooked'),
+  ('Corn, fresh, cooked, no added fat', 'Corn, cooked'),
+];
 
 // Compared by eye with the FNDDS files when first built.
 const _golden = [
