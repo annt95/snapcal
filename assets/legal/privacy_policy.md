@@ -23,7 +23,7 @@ SnapCal does not include advertising SDKs or third-party analytics SDKs. The onl
 
 **RevenueCat & Google Play Billing (SnapCal Pro subscriptions)**
 
-- If you view or purchase SnapCal Pro, RevenueCat and Google Play Billing process purchase receipts, subscription status, and an anonymous app-user identifier so your Pro entitlement works across reinstalls and offline.
+- When you scan a meal, or view or purchase SnapCal Pro, RevenueCat creates or reads an anonymous app-user identifier. If you view or purchase SnapCal Pro, RevenueCat and Google Play Billing process purchase receipts, subscription status, and an anonymous app-user identifier so your Pro entitlement works across reinstalls and offline.
 - Pro screen statistics: when the Pro screen shows plans, SnapCal tells RevenueCat that it was shown and which feature opened it (for example "scan limit"); when you start a purchase, the same feature name is stored with your anonymous RevenueCat identifier. Only a fixed list of feature names is sent, never photos. You can turn this off in Settings → Pro screen statistics; turning it off does not affect purchases and does not delete data already sent.
 - SnapCal never sees your payment card or Google account credentials.
 
