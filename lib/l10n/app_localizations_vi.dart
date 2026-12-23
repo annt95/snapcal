@@ -118,6 +118,15 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bạn đã dùng hết lượt quét miễn phí hôm nay.';
 
   @override
+  String get estimateErrorQuotaServer =>
+      'Hiện chưa dùng được lượt quét miễn phí. Bạn hãy thử lại sau. Bạn vẫn có thể nhập tay và dùng mục yêu thích.';
+
+  @override
+  String estimateProFairUse(int perDay, int perMonth) {
+    return 'Bạn đã đạt giới hạn sử dụng hợp lý của Pro (tối đa $perDay lượt quét mỗi ngày và $perMonth lượt mỗi tháng). Bạn hãy quét lại sau. Bạn vẫn có thể nhập tay và dùng mục yêu thích.';
+  }
+
+  @override
   String get estimateErrorServer =>
       'Đã có sự cố từ phía chúng tôi. Hãy thử lại sau ít phút.';
 
@@ -169,11 +178,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get paywallTitle => 'SnapCal Pro';
 
   @override
-  String get paywallSubtitle => 'Quét mọi bữa ăn, không giới hạn mỗi ngày.';
+  String get paywallSubtitle => 'Quét được nhiều bữa ăn hơn mỗi ngày.';
 
   @override
-  String get paywallBenefitUnlimited =>
-      'Quét món ăn bằng AI không giới hạn mỗi ngày';
+  String paywallBenefitMoreScans(int perDay, int perMonth) {
+    return 'Thêm lượt quét món ăn bằng AI: sử dụng hợp lý, tối đa $perDay lượt mỗi ngày và $perMonth lượt mỗi tháng';
+  }
 
   @override
   String get paywallBenefitMacros => 'Ước tính calo cho mọi bữa ăn bạn chụp';

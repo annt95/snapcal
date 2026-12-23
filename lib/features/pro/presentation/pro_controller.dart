@@ -397,7 +397,7 @@ class ScanCounterController extends Notifier<ScanCounter> {
   bool tryConsume(String scanId) {
     if (_disposed) return false;
     final isPro = ref.read(proProvider).isPro;
-    if (isAllowed(ProFeature.unlimitedScans, isPro: isPro)) return false;
+    if (isAllowed(ProFeature.moreScans, isPro: isPro)) return false;
     final current = _current();
     if (_countedScanIds.contains(scanId)) return false;
     _countedScanIds.add(scanId);

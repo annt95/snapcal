@@ -119,6 +119,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get estimateErrorQuota => 'Ya usaste los escaneos gratis de hoy.';
 
   @override
+  String get estimateErrorQuotaServer =>
+      'Los escaneos gratis no están disponibles en este momento. Inténtalo más tarde. Puedes seguir usando la entrada manual y tus favoritos.';
+
+  @override
+  String estimateProFairUse(int perDay, int perMonth) {
+    return 'Por ahora llegaste al límite de uso razonable de Pro (hasta $perDay escaneos al día y $perMonth al mes). Vuelve a escanear más tarde. Puedes seguir usando la entrada manual y tus favoritos.';
+  }
+
+  @override
   String get estimateErrorServer =>
       'Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.';
 
@@ -171,11 +180,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paywallTitle => 'SnapCal Pro';
 
   @override
-  String get paywallSubtitle => 'Escanea todas tus comidas sin límite diario.';
+  String get paywallSubtitle => 'Escanea más comidas cada día.';
 
   @override
-  String get paywallBenefitUnlimited =>
-      'Escaneos de comidas con IA ilimitados cada día';
+  String paywallBenefitMoreScans(int perDay, int perMonth) {
+    return 'Más escaneos de comidas con IA: uso razonable de hasta $perDay al día y $perMonth al mes';
+  }
 
   @override
   String get paywallBenefitMacros =>

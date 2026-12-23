@@ -29,7 +29,7 @@ class HomeScreen extends ConsumerWidget {
   Future<void> _snapMeal(BuildContext context, WidgetRef ref) async {
     final isPro = ref.read(proProvider).isPro;
     final left = ref.read(scanCounterProvider.notifier).remainingToday();
-    if (!isAllowed(ProFeature.unlimitedScans, isPro: isPro) && left == 0) {
+    if (!isAllowed(ProFeature.moreScans, isPro: isPro) && left == 0) {
       await openPaywall(context, PaywallSource.scanLimit);
       return;
     }

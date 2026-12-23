@@ -120,6 +120,15 @@ class AppLocalizationsId extends AppLocalizations {
       'Anda telah menggunakan pemindaian gratis hari ini.';
 
   @override
+  String get estimateErrorQuotaServer =>
+      'Pemindaian gratis belum bisa digunakan saat ini. Coba lagi nanti. Entri manual dan favorit tetap bisa digunakan.';
+
+  @override
+  String estimateProFairUse(int perDay, int perMonth) {
+    return 'Anda telah mencapai batas pemakaian wajar Pro untuk saat ini (hingga $perDay pemindaian per hari dan $perMonth per bulan). Silakan memindai lagi nanti. Entri manual dan favorit tetap bisa digunakan.';
+  }
+
+  @override
   String get estimateErrorServer =>
       'Terjadi masalah di pihak kami. Coba lagi sebentar lagi.';
 
@@ -172,11 +181,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get paywallTitle => 'SnapCal Pro';
 
   @override
-  String get paywallSubtitle => 'Pindai setiap makanan tanpa batas harian.';
+  String get paywallSubtitle => 'Pindai lebih banyak makanan setiap hari.';
 
   @override
-  String get paywallBenefitUnlimited =>
-      'Pindaian makanan AI tanpa batas setiap hari';
+  String paywallBenefitMoreScans(int perDay, int perMonth) {
+    return 'Lebih banyak pindaian makanan AI: pemakaian wajar hingga $perDay per hari dan $perMonth per bulan';
+  }
 
   @override
   String get paywallBenefitMacros =>

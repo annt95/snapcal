@@ -39,7 +39,7 @@ void main() {
     expect(find.text('Today (estimate)'), findsOneWidget);
     expect(find.text('No meals yet'), findsOneWidget);
     expect(find.text('Snap a meal'), findsOneWidget);
-    expect(find.text('3 free AI scans left today'), findsOneWidget);
+    expect(find.text('2 free AI scans left today'), findsOneWidget);
     expect(find.text('Go Pro'), findsOneWidget);
   });
 
@@ -176,7 +176,7 @@ void main() {
   testWidgets('Vietnamese strings show on home', (tester) async {
     await pumpApp(tester, locale: const Locale('vi'));
     expect(find.text('Chụp món ăn'), findsOneWidget);
-    expect(find.text('Còn 3 lượt quét AI miễn phí hôm nay'), findsOneWidget);
+    expect(find.text('Còn 2 lượt quét AI miễn phí hôm nay'), findsOneWidget);
   });
 
   testWidgets('text scale 2.0 does not overflow home', (tester) async {

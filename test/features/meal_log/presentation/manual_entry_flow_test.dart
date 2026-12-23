@@ -56,7 +56,7 @@ void main() {
     expect(find.text('400–600 kcal'), findsNWidgets(2));
     // No macro was typed, so none is claimed; the scan count is untouched.
     expect(find.textContaining('Protein'), findsNothing);
-    expect(find.text('3 free AI scans left today'), findsOneWidget);
+    expect(find.text('2 free AI scans left today'), findsOneWidget);
 
     await tester.tap(find.text('Rice bowl'));
     await tester.pumpAndSettle();

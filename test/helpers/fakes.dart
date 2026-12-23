@@ -254,6 +254,12 @@ class FakeRevenueCatService implements RevenueCatService {
     outcome: RestoreOutcome.nothingFound,
   );
 
+  /// What [appUserId] answers when configured.
+  String? userId;
+
+  @override
+  Future<String?> appUserId() async => configured ? userId : null;
+
   int ensureConfiguredCalls = 0;
   int fetchCalls = 0;
   int offeringCalls = 0;

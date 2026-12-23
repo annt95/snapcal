@@ -106,6 +106,8 @@ void main() {
     };
     expect(used, {
       'addCustomerInfoUpdateListener',
+      // The proxy looks the entitlement up by this ID (X-SnapCal-User).
+      'appUserID',
       'configure',
       'getCustomerInfo',
       'getOfferings',

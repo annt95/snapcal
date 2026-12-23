@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:snapcal/core/platform/url_opener.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
+import 'package:snapcal/features/pro/domain/free_limits.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/pro_controller.dart';
 import 'package:snapcal/l10n/app_localizations.dart';
@@ -58,10 +59,16 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   Future<void> _loadOffering() async {
     if (!mounted) return;
     if (!_loading) setState(() => _loading = true);
-    final offering = await ref
-        .read(revenueCatServiceProvider)
-        .currentOffering();
+    final loaded = await ref.read(revenueCatServiceProvider).currentOffering();
     if (!mounted) return;
+    // No lifetime plan at launch, even if the store offering still has one.
+    // Lifetime entitlements already bought still count and restore.
+    final offering = loaded == null
+        ? null
+        : PaywallOffering([
+            for (final p in loaded.packages)
+              if (p.kind != PlanKind.lifetime) p,
+          ]);
     setState(() {
       _offering = offering;
       _selectedId = offering?.defaultPackage?.id;
@@ -230,7 +237,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final theme = Theme.of(context);
     final offering = _offering;
 
-    final benefits = [l.paywallBenefitUnlimited, l.paywallBenefitMacros];
+    final benefits = [
+      l.paywallBenefitMoreScans(kProScansPerDay, kProScansPerMonth),
+      l.paywallBenefitMacros,
+    ];
 
     return Scaffold(
       appBar: AppBar(
