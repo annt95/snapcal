@@ -39,6 +39,22 @@ void main() {
     });
   });
 
+  test('QA: every day of 2026-2028 steps by one calendar day (DST safe)', () {
+    var key = '2026-01-01';
+    for (var i = 0; i < 3 * 365 + 1; i++) {
+      final next = addDaysToKey(key, 1);
+      final a = DateTime.parse('${key}T00:00:00Z');
+      final b = DateTime.parse('${next}T00:00:00Z');
+      expect(b.difference(a).inDays, 1, reason: key);
+      expect(
+        DateTime.parse('${weekStartKey(key)}T00:00:00Z').weekday,
+        DateTime.monday,
+        reason: key,
+      );
+      key = next;
+    }
+  });
+
   group('summariseWeek', () {
     test('seven days, Monday first, empty days have no meals', () {
       final week = summariseWeek('2026-12-14', const [], '2026-12-20');

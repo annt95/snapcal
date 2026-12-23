@@ -1,16 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:snapcal/core/killable_isolate.dart';
 import 'package:snapcal/core/platform/picker_service.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
+import 'package:snapcal/features/history/presentation/history_screen.dart';
 import 'package:snapcal/features/home/presentation/home_screen.dart';
+import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
+import 'package:snapcal/features/pro/presentation/settings_screen.dart';
 import 'package:snapcal/features/estimate/presentation/meal_result_screen.dart';
 import 'package:snapcal/features/pro/domain/free_limits.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/pro_controller.dart';
 
 import '../../helpers/fakes.dart';
+
+const _menu = PopupMenuButton<VoidCallback>;
+
+MealEntry _todayEntry() {
+  final now = DateTime.now();
+  return MealEntry(
+    id: 'today',
+    eatenAt: now.toUtc(),
+    dateKey: localDateKey(now),
+    meal: ScriptedMealEstimator.meal(),
+    updatedAt: now.toUtc(),
+  );
+}
 
 void main() {
   testWidgets('free user sees the empty day, Snap a meal and scans left', (
@@ -33,6 +50,63 @@ void main() {
     expect(find.text('Snap a meal'), findsOneWidget);
     expect(find.textContaining('free AI scan'), findsNothing);
     expect(find.text('Go Pro'), findsNothing);
+  });
+
+  for (final width in [320.0, 360.0]) {
+    for (final code in ['en', 'vi', 'id', 'es', 'pt']) {
+      testWidgets('$code Home, ${width.toInt()} px, scale 2.0: no overflow', (
+        tester,
+      ) async {
+        final store = FakeMealLogStore()..entries.add(_todayEntry());
+        await pumpApp(
+          tester,
+          mealLog: store,
+          locale: Locale(code),
+          textScale: 2.0,
+        );
+        tester.view.physicalSize = Size(width, 640);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        final title = tester.renderObject<RenderParagraph>(
+          find.text('SnapCal'),
+        );
+        expect(title.size.width, title.getMaxIntrinsicWidth(double.infinity));
+        await tester.tap(find.byType(_menu));
+        await tester.pumpAndSettle();
+        expect(find.byType(PopupMenuItem<VoidCallback>), findsNWidgets(3));
+        expect(tester.takeException(), isNull);
+        await tester.tapAt(const Offset(5, 600));
+        await tester.pumpAndSettle();
+        await tester.drag(find.byType(ListView), const Offset(0, -3000));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
+  for (final (item, screen) in [
+    ('History', HistoryScreen),
+    ('Settings', SettingsScreen),
+  ]) {
+    testWidgets('large text: the menu opens $item', (tester) async {
+      await pumpApp(tester, textScale: 2.0);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(_menu));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(item));
+      await tester.pumpAndSettle();
+      expect(find.byType(screen), findsOneWidget);
+    });
+  }
+
+  testWidgets('large text: the menu opens the paywall', (tester) async {
+    await pumpApp(tester, textScale: 2.0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(_menu));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Go Pro'));
+    await tester.pumpAndSettle();
+    expectPaywallFrom(tester, PaywallSource.home);
   });
 
   testWidgets('Go Pro opens the paywall from home', (tester) async {

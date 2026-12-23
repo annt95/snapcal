@@ -29,8 +29,7 @@ Future<void> _openPaywall(
     urlOpener: urlOpener,
     textScale: textScale,
   );
-  await tester.tap(find.text('Go Pro'));
-  await tester.pumpAndSettle();
+  await tapHomeAction(tester, find.text('Go Pro'), 'Go Pro');
 }
 
 void main() {

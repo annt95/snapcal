@@ -97,26 +97,44 @@ class HomeScreen extends ConsumerWidget {
     // Watched so the line below follows the counter.
     ref.watch(scanCounterProvider);
     final left = ref.read(scanCounterProvider.notifier).remainingToday();
+    // With large text the actions would overflow a narrow phone and squeeze
+    // the title, so they all move into one menu.
+    final compact = MediaQuery.textScalerOf(context).scale(14) > 14 * 1.15;
+    void goPro() => openPaywall(context, PaywallSource.home);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l.appTitle),
         actions: [
-          if (!isPro)
-            TextButton(
-              onPressed: () => openPaywall(context, PaywallSource.home),
-              child: Text(l.homeGoPro),
+          if (compact)
+            PopupMenuButton<VoidCallback>(
+              onSelected: (action) => action(),
+              itemBuilder: (_) => [
+                if (!isPro)
+                  PopupMenuItem(value: goPro, child: Text(l.homeGoPro)),
+                PopupMenuItem(
+                  value: () => context.push('/history'),
+                  child: Text(l.historyTitle),
+                ),
+                PopupMenuItem(
+                  value: () => context.push('/settings'),
+                  child: Text(l.actionSettings),
+                ),
+              ],
+            )
+          else ...[
+            if (!isPro) TextButton(onPressed: goPro, child: Text(l.homeGoPro)),
+            IconButton(
+              tooltip: l.historyTitle,
+              icon: const Icon(Icons.bar_chart_outlined),
+              onPressed: () => context.push('/history'),
             ),
-          IconButton(
-            tooltip: l.historyTitle,
-            icon: const Icon(Icons.bar_chart_outlined),
-            onPressed: () => context.push('/history'),
-          ),
-          IconButton(
-            tooltip: l.actionSettings,
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => context.push('/settings'),
-          ),
+            IconButton(
+              tooltip: l.actionSettings,
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () => context.push('/settings'),
+            ),
+          ],
         ],
       ),
       body: ListView(

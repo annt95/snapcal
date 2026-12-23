@@ -114,7 +114,8 @@ class _WeekBody extends ConsumerWidget {
 
     String barLabel(DayTotal d) {
       final day = weekday.format(dateOfKey(d.dateKey));
-      if (!d.hasMeals) return l.historyBarNone(day);
+      // A day still to come is not a day without meals: name it only.
+      if (!d.hasMeals) return d.isFuture ? day : l.historyBarNone(day);
       final range = fmt.kcal(d.kcal);
       // Hidden: say that meals exist, with no figure and no digit.
       return range == null
@@ -122,9 +123,11 @@ class _WeekBody extends ConsumerWidget {
           : l.historyBarShown(day, range);
     }
 
-    final pastDays = [
+    // A future day is listed only if it has meals (logged before travelling to
+    // an earlier time zone): whatever the chart shows must be reachable.
+    final listedDays = [
       for (final d in summary.days.reversed)
-        if (!d.isFuture) d,
+        if (!d.isFuture || d.hasMeals) d,
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -135,15 +138,14 @@ class _WeekBody extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                Wrap(
+                  spacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Chip(label: Text(l.estimateLabel)),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l.historyChartTitle,
-                        style: theme.textTheme.labelLarge,
-                      ),
+                    Text(
+                      l.historyChartTitle,
+                      style: theme.textTheme.labelLarge,
                     ),
                   ],
                 ),
@@ -159,7 +161,7 @@ class _WeekBody extends ConsumerWidget {
             ),
           ),
         ),
-        for (final d in pastDays)
+        for (final d in listedDays)
           Card(
             child: ListTile(
               title: Text(rowDate.format(dateOfKey(d.dateKey))),

@@ -524,6 +524,24 @@ Future<void> pumpScreen(
 }
 
 /// A phone-sized view, so overflow shows up the way it would on a device.
+/// Taps a Home app bar action: [direct] when it is on the bar, else the item
+/// called [label] in the menu the bar collapses into at large text.
+Future<void> tapHomeAction(
+  WidgetTester tester,
+  Finder direct,
+  String label,
+) async {
+  final menu = find.byType(PopupMenuButton<VoidCallback>);
+  if (menu.evaluate().isEmpty) {
+    await tester.tap(direct);
+  } else {
+    await tester.tap(menu);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(label));
+  }
+  await tester.pumpAndSettle();
+}
+
 void _configureView(
   WidgetTester tester, {
   required Locale locale,
