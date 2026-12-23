@@ -28,7 +28,7 @@ Untagged items are open to the nightly task.
 ## Phase 2 — advanced
 
 - [x] [swarm] History and weekly charts (PR #17)
-- [ ] [swarm] Favourites / quick add
+- [x] [swarm] Favourites / quick add (PR #18)
 - [ ] [swarm] Manual entry + search in a nutrition database
 - [ ] Export meal log as CSV
 

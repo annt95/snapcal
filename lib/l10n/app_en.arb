@@ -196,5 +196,17 @@
   "historyBarMeals": "{day}: meals logged",
   "@historyBarMeals": {"placeholders": {"day": {"type": "String"}}},
   "historyBarNone": "{day}: no meals",
-  "@historyBarNone": {"placeholders": {"day": {"type": "String"}}}
+  "@historyBarNone": {"placeholders": {"day": {"type": "String"}}},
+  "favouritesTitle": "Favourites",
+  "favouriteSave": "Save as favourite",
+  "favouriteSaved": "Saved to favourites",
+  "favouriteAddAgain": "Add again",
+  "favouritesEmpty": "No favourites yet. Save a meal as a favourite from its screen.",
+  "favouriteRemoveConfirmTitle": "Remove this favourite?",
+  "favouriteRemoveConfirmBody": "Meals already in your log stay there.",
+  "favouritesFull": "You can keep up to {max} favourites. Remove one to add another.",
+  "favouritesLoadFailed": "Couldn't load your favourites.",
+  "favouritesNewerVersion": "Your favourites were saved with a newer version of SnapCal. Update the app to see them.",
+  "@favouritesFull": {"placeholders": {"max": {"type": "int"}}},
+  "closeLabel": "Close"
 }

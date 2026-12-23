@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:snapcal/features/meal_log/data/safe_file.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
 import 'package:snapcal/features/meal_log/domain/meal_log_file.dart';
 
@@ -25,36 +26,29 @@ class MealLogWriteException implements Exception {
 class MealLogStore {
   MealLogStore(
     this.root, {
-    Future<void> Function(File from, String to)? rename,
+    RenameFile? rename,
     List<Duration> renameRetryDelays = defaultRenameRetryDelays,
-  }) : _rename = rename ?? ((from, to) async => from.rename(to)),
+  }) : _rename = rename ?? renameFile,
        _renameRetryDelays = renameRetryDelays;
 
-  /// Waits between the attempts to rename the temp file over the month file.
-  static const defaultRenameRetryDelays = [
-    Duration(milliseconds: 20),
-    Duration(milliseconds: 40),
-    Duration(milliseconds: 80),
-    Duration(milliseconds: 160),
-    Duration(milliseconds: 320),
-  ];
+  static const defaultRenameRetryDelays = kRenameRetryDelays;
 
   final Directory root;
-  final Future<void> Function(File from, String to) _rename;
+  final RenameFile _rename;
   final List<Duration> _renameRetryDelays;
 
-  Future<void> _queue = Future<void>.value();
+  final _queue = SerialQueue();
 
   /// Entries of [yyyyMm] (`2026-12`), oldest first. A missing file is an empty
   /// month. A corrupt file is renamed aside (the user's data is kept for
   /// recovery by hand) and the month starts empty. A file from a newer app
   /// reads as empty and is never touched.
   Future<List<MealEntry>> month(String yyyyMm) =>
-      _run(() async => (await _load(yyyyMm)).entries);
+      _queue.run(() async => (await _load(yyyyMm)).entries);
 
   /// Adds the entry, or replaces the one with the same id. It goes into the
   /// month of its [MealEntry.dateKey].
-  Future<void> upsert(MealEntry entry) => _run(() async {
+  Future<void> upsert(MealEntry entry) => _queue.run(() async {
     final month = monthOfDateKey(entry.dateKey);
     final loaded = await _load(month);
     _requireWritable(loaded);
@@ -68,7 +62,7 @@ class MealLogStore {
 
   /// Removes the entry with [id] from [yyyyMm]; nothing happens if it is not
   /// there.
-  Future<void> delete(String id, String yyyyMm) => _run(() async {
+  Future<void> delete(String id, String yyyyMm) => _queue.run(() async {
     final loaded = await _load(yyyyMm);
     _requireWritable(loaded);
     final entries = [
@@ -78,13 +72,6 @@ class MealLogStore {
     if (entries.length == loaded.entries.length) return;
     await _write(yyyyMm, entries);
   });
-
-  Future<T> _run<T>(Future<T> Function() action) {
-    final result = _queue.then((_) => action());
-    // The queue must keep going after a failed action.
-    _queue = result.then<void>((_) {}, onError: (Object _) {});
-    return result;
-  }
 
   File _file(String yyyyMm) {
     // The month ends up in a file name: nothing but a real month may.
@@ -97,7 +84,8 @@ class MealLogStore {
   Future<_Loaded> _load(String yyyyMm) async {
     final file = _file(yyyyMm);
     if (!await file.exists()) return const _Loaded([]);
-    final decoded = decodeMonth(await file.readAsString());
+    final raw = await readUtf8OrNull(file);
+    final decoded = raw == null ? const MealLogCorrupt() : decodeMonth(raw);
     switch (decoded) {
       case MealLogOk(:final entries):
         return _Loaded(_oldestFirst(entries));
@@ -124,34 +112,15 @@ class MealLogStore {
   }
 
   Future<void> _write(String yyyyMm, List<MealEntry> entries) async {
-    final target = _file(yyyyMm);
-    final tmp = File('${target.path}.tmp');
     try {
-      await root.create(recursive: true);
-      await tmp.writeAsString(encodeMonth(entries), flush: true);
-      await _renameWithRetry(tmp, target.path);
+      await writeFileAtomically(
+        _file(yyyyMm),
+        encodeMonth(entries),
+        rename: _rename,
+        retryDelays: _renameRetryDelays,
+      );
     } on Object catch (e) {
-      try {
-        if (await tmp.exists()) await tmp.delete();
-      } on Object {
-        // Best effort: the next write overwrites the temp file anyway.
-      }
-      if (e is MealLogWriteException) rethrow;
       throw MealLogWriteException('could not write $yyyyMm: $e');
-    }
-  }
-
-  /// On Windows, Defender or the indexer can hold the file we just wrote for a
-  /// moment and the rename fails with "access denied"; a short wait clears it.
-  Future<void> _renameWithRetry(File from, String to) async {
-    for (var attempt = 0; ; attempt++) {
-      try {
-        await _rename(from, to);
-        return;
-      } on FileSystemException {
-        if (attempt >= _renameRetryDelays.length) rethrow;
-        await Future<void>.delayed(_renameRetryDelays[attempt]);
-      }
     }
   }
 

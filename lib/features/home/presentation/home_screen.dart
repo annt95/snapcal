@@ -9,6 +9,7 @@ import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/capture/data/photo_prep_service.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
 import 'package:snapcal/features/estimate/presentation/range_format.dart';
+import 'package:snapcal/features/home/presentation/favourites_sheet.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
 import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
 import 'package:snapcal/features/meal_log/presentation/meal_title.dart';
@@ -152,6 +153,13 @@ class HomeScreen extends ConsumerWidget {
             onPressed: () => _snapMeal(context, ref),
             icon: const Icon(Icons.photo_camera_outlined),
             label: Text(l.homeSnapMeal),
+          ),
+          const SizedBox(height: 8),
+          // Quick add: no photo, no AI call, so no scan limit applies.
+          OutlinedButton.icon(
+            onPressed: () => showFavouritesSheet(context),
+            icon: const Icon(Icons.favorite_border),
+            label: Text(l.favouritesTitle),
           ),
           if (!isPro) ...[
             const SizedBox(height: 8),

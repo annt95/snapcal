@@ -533,4 +533,40 @@ class AppLocalizationsVi extends AppLocalizations {
   String historyBarNone(String day) {
     return '$day: chưa có bữa ăn';
   }
+
+  @override
+  String get favouritesTitle => 'Yêu thích';
+
+  @override
+  String get favouriteSave => 'Lưu vào yêu thích';
+
+  @override
+  String get favouriteSaved => 'Đã lưu vào yêu thích';
+
+  @override
+  String get favouriteAddAgain => 'Thêm lại';
+
+  @override
+  String get favouritesEmpty =>
+      'Bạn chưa có món yêu thích nào. Hãy lưu một bữa ăn vào yêu thích từ màn hình của bữa đó.';
+
+  @override
+  String get favouriteRemoveConfirmTitle => 'Xóa mục yêu thích này?';
+
+  @override
+  String get favouriteRemoveConfirmBody =>
+      'Các bữa đã có trong nhật ký của bạn vẫn được giữ nguyên.';
+
+  @override
+  String favouritesFull(int max) {
+    return 'Bạn có thể giữ tối đa $max mục yêu thích. Hãy xóa một mục để thêm mục khác.';
+  }
+
+  @override
+  String get favouritesLoadFailed =>
+      'Không tải được danh sách yêu thích của bạn.';
+
+  @override
+  String get favouritesNewerVersion =>
+      'Danh sách yêu thích của bạn được lưu bằng phiên bản SnapCal mới hơn. Hãy cập nhật ứng dụng để xem.';
 }

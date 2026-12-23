@@ -15,7 +15,9 @@ import 'package:snapcal/features/estimate/presentation/estimate_controller.dart'
 import 'package:snapcal/features/estimate/presentation/estimate_error_text.dart';
 import 'package:snapcal/features/estimate/presentation/meal_edit_controller.dart';
 import 'package:snapcal/features/estimate/presentation/range_format.dart';
+import 'package:snapcal/features/meal_log/domain/favourite.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
+import 'package:snapcal/features/meal_log/presentation/favourites_controller.dart';
 import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/open_paywall.dart';
@@ -108,6 +110,8 @@ class _MealResultScreenState extends ConsumerState<MealResultScreen> {
                   },
                   successText: l.logSaved,
                 ),
+                const SizedBox(height: 8),
+                _FavouriteButton(meal: edit.edited),
               ],
             ),
           },
@@ -349,7 +353,7 @@ class _ItemCard extends StatelessWidget {
                 ),
                 TextButton.icon(
                   onPressed: () async {
-                    final name = await _askName(context, item.name);
+                    final name = await askName(context, item.name);
                     if (name != null) onRename(name);
                   },
                   icon: const Icon(Icons.edit_outlined),
@@ -386,7 +390,8 @@ Future<double?> _askGrams(
   return text == null ? null : double.tryParse(text);
 }
 
-Future<String?> _askName(BuildContext context, String current) =>
+/// The rename dialog, also used for favourites. Null when cancelled.
+Future<String?> askName(BuildContext context, String current) =>
     showDialog<String>(
       context: context,
       builder: (_) => _TextDialog(initial: current, numeric: false),
@@ -524,6 +529,8 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
                           : null,
                     ),
                     const SizedBox(height: 8),
+                    _FavouriteButton(meal: edit.edited),
+                    const SizedBox(height: 8),
                     _ActionButton(
                       label: l.logDelete,
                       icon: Icons.delete_outline,
@@ -612,6 +619,53 @@ class _ActionButtonState extends ConsumerState<_ActionButton> {
             );
     }
     return FilledButton(onPressed: onPressed, child: label);
+  }
+}
+
+/// Keeps the meal as shown (with the user's edits) as a favourite. Unlike the
+/// log buttons it leaves the screen open. It is off while this exact meal is
+/// among the favourites: checked by content, because this button's own state is
+/// lost when it scrolls away or the screen is reopened.
+class _FavouriteButton extends ConsumerStatefulWidget {
+  const _FavouriteButton({required this.meal});
+
+  final MealEstimate meal;
+
+  @override
+  ConsumerState<_FavouriteButton> createState() => _FavouriteButtonState();
+}
+
+class _FavouriteButtonState extends ConsumerState<_FavouriteButton> {
+  bool _busy = false;
+
+  Future<void> _press() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final meal = widget.meal;
+    setState(() => _busy = true);
+    String text;
+    try {
+      await ref.read(favouritesProvider.notifier).add(meal);
+      text = l.favouriteSaved;
+    } on FavouritesFullException {
+      text = l.favouritesFull(kMaxFavourites);
+    } on Object {
+      text = l.logSaveFailed;
+    }
+    messenger.showSnackBar(SnackBar(content: Text(text)));
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final favourites = ref.watch(favouritesProvider).valueOrNull;
+    final saved = favourites?.any((f) => f.holds(widget.meal)) ?? false;
+    return OutlinedButton.icon(
+      onPressed: saved || _busy ? null : _press,
+      icon: Icon(saved ? Icons.favorite : Icons.favorite_border),
+      label: Text(saved ? l.favouriteSaved : l.favouriteSave),
+    );
   }
 }
 

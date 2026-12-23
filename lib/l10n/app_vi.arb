@@ -163,5 +163,17 @@
   "historyBarMeals": "{day}: đã ghi bữa ăn",
   "@historyBarMeals": {"placeholders": {"day": {"type": "String"}}},
   "historyBarNone": "{day}: chưa có bữa ăn",
-  "@historyBarNone": {"placeholders": {"day": {"type": "String"}}}
+  "@historyBarNone": {"placeholders": {"day": {"type": "String"}}},
+  "favouritesTitle": "Yêu thích",
+  "favouriteSave": "Lưu vào yêu thích",
+  "favouriteSaved": "Đã lưu vào yêu thích",
+  "favouriteAddAgain": "Thêm lại",
+  "favouritesEmpty": "Bạn chưa có món yêu thích nào. Hãy lưu một bữa ăn vào yêu thích từ màn hình của bữa đó.",
+  "favouriteRemoveConfirmTitle": "Xóa mục yêu thích này?",
+  "favouriteRemoveConfirmBody": "Các bữa đã có trong nhật ký của bạn vẫn được giữ nguyên.",
+  "favouritesFull": "Bạn có thể giữ tối đa {max} mục yêu thích. Hãy xóa một mục để thêm mục khác.",
+  "favouritesLoadFailed": "Không tải được danh sách yêu thích của bạn.",
+  "favouritesNewerVersion": "Danh sách yêu thích của bạn được lưu bằng phiên bản SnapCal mới hơn. Hãy cập nhật ứng dụng để xem.",
+  "@favouritesFull": {"placeholders": {"max": {"type": "int"}}},
+  "closeLabel": "Đóng"
 }
