@@ -341,3 +341,12 @@ test('no way to authorise anyone, or a weak secret: 500', async () => {
     assert.equal((await scan({}, env)).status, 500);
   }
 });
+
+test('IPv6 session calls are counted per /48', async () => {
+  const { handler } = setup({ env: { ...ENV, SESSION_ATTEMPTS_PER_IP_DAY: '1' } });
+  const from = async (ip: string) =>
+    (await handler(ask(undefined, { 'x-vercel-forwarded-for': ip }))).status;
+  assert.equal(await from('2001:db8:1:1::1'), 200);
+  assert.equal(await from('2001:db8:1:ffff::2'), 429, 'another /64 of the same /48');
+  assert.equal(await from('2001:db8:2:1::1'), 200, 'another /48');
+});

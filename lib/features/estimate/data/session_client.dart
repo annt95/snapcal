@@ -51,17 +51,29 @@ class SessionClient {
   final DateTime Function() _now;
   final Duration _timeout;
   ({String userId, String token, DateTime until})? _cached;
+  final Map<String, Future<String>> _inFlight = {};
 
   /// Forgets the token, after the proxy refused it.
   void invalidate() => _cached = null;
 
-  Future<String> token(String userId) async {
+  /// Callers that ask while a fetch is running get that fetch, so one scan
+  /// costs one Play Integrity request. A failure is not kept. A caller that
+  /// stops waiting does not stop the fetch for the others.
+  Future<String> token(String userId) {
     final cached = _cached;
     if (cached != null &&
         cached.userId == userId &&
         _now().isBefore(cached.until)) {
-      return cached.token;
+      return Future.value(cached.token);
     }
+    // The block body matters: returning the removed future would make
+    // whenComplete wait for itself.
+    return _inFlight[userId] ??= _request(userId).whenComplete(() {
+      _inFlight.remove(userId);
+    });
+  }
+
+  Future<String> _request(String userId) async {
     final client = HttpClient()
       ..connectionTimeout = const Duration(seconds: 10);
     try {
@@ -112,7 +124,6 @@ class SessionClient {
     if (response.statusCode != HttpStatus.ok) {
       throw EstimateFailure(switch (response.statusCode) {
         HttpStatus.forbidden => EstimateFailureKind.integrity,
-        HttpStatus.tooManyRequests => EstimateFailureKind.quota,
         HttpStatus.gatewayTimeout => EstimateFailureKind.timeout,
         _ => EstimateFailureKind.server,
       });

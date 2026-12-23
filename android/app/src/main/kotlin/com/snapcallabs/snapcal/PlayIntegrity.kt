@@ -19,7 +19,11 @@ import java.security.MessageDigest
  * Prepared only when first needed: preparations count against the daily quota.
  */
 class PlayIntegrity(private val context: Context) {
-    private var provider: StandardIntegrityTokenProvider? = null
+    private companion object {
+        // Outlives the activity, so a recreation does not spend another
+        // preparation. It was made with the application context: nothing leaks.
+        var provider: StandardIntegrityTokenProvider? = null
+    }
 
     fun token(call: MethodCall, result: MethodChannel.Result) {
         val project = call.argument<Number>("cloudProjectNumber")?.toLong()

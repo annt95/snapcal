@@ -78,7 +78,9 @@ export function createSessionHandler(deps: SessionDeps): (request: Request) => P
       // Off switch first: nothing is spent while scans are off.
       if (deps.env['ESTIMATE_ENABLED'] !== '1') return fail('disabled');
 
-      const who = readIdentity(request.headers);
+      // Wider than the scan limit's /64: each try here costs Google quota, and
+      // a /48 is cheap to get.
+      const who = readIdentity(request.headers, 3);
       if (!who) return fail('bad_request');
       const type = (request.headers.get('content-type') ?? '').split(';')[0]?.trim().toLowerCase();
       if (type !== 'application/json') return fail('unsupported_media_type');

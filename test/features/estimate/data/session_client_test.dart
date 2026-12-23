@@ -74,18 +74,22 @@ class _Proxy {
         },
   );
 
-  HttpMealEstimator estimator(SessionClient sessions, {Duration? timeout}) =>
-      HttpMealEstimator.forTest(
-        uri,
-        timeout: timeout ?? const Duration(seconds: 30),
-        extraHeaders: () async => {
-          'X-SnapCal-Session': await sessions.token(_user),
-        },
-        onUnauthorized: () {
-          sessions.invalidate();
-          return true;
-        },
-      );
+  HttpMealEstimator estimator(
+    SessionClient sessions, {
+    Duration timeout = const Duration(seconds: 30),
+    Duration headersTimeout = const Duration(seconds: 30),
+  }) => HttpMealEstimator.forTest(
+    uri,
+    timeout: timeout,
+    headersTimeout: headersTimeout,
+    extraHeaders: () async => {
+      'X-SnapCal-Session': await sessions.token(_user),
+    },
+    onUnauthorized: () {
+      sessions.invalidate();
+      return true;
+    },
+  );
 }
 
 final _photo = PreparedPhoto(jpeg: kTinyJpeg, width: 1, height: 1);
@@ -117,7 +121,8 @@ void main() {
   test('session endpoint answers map to failures', () async {
     for (final (status, kind) in [
       (403, EstimateFailureKind.integrity),
-      (429, EstimateFailureKind.quota),
+      // Not `quota`: it would open the paywall or say the scans are used up.
+      (429, EstimateFailureKind.server),
       (504, EstimateFailureKind.timeout),
       (503, EstimateFailureKind.server),
       (302, EstimateFailureKind.server),
@@ -185,17 +190,70 @@ void main() {
     expect(proxy.scans, isEmpty);
   });
 
-  test("a stuck token fetch ends at the scan's deadline", () async {
+  test("a stuck token fetch ends at the headers' own deadline", () async {
     final sessions = proxy.sessions(
       integrity: (_) => Completer<String>().future,
     );
     await expectLater(
       proxy
-          .estimator(sessions, timeout: const Duration(milliseconds: 50))
+          .estimator(sessions, headersTimeout: const Duration(milliseconds: 50))
           .estimate(_photo, locale: 'en'),
       _fails(EstimateFailureKind.timeout),
     );
     expect(proxy.scans, isEmpty);
+  });
+
+  test("a slow token fetch does not eat the scan's deadline", () async {
+    proxy.estimateStatus = (s) => s == 's1' ? 401 : 200;
+    final sessions = proxy.sessions(
+      integrity: (_) async {
+        await Future<void>.delayed(const Duration(milliseconds: 600));
+        return 'integrity';
+      },
+    );
+    // Both fetches (the first and the one after the 401) outlast the deadline.
+    await proxy
+        .estimator(sessions, timeout: const Duration(milliseconds: 500))
+        .estimate(_photo, locale: 'en');
+    expect(proxy.scans, ['s1', 's2']);
+  });
+
+  test('cancelling one caller leaves the shared fetch to the other', () async {
+    final held = Completer<String>();
+    var asked = 0;
+    final sessions = proxy.sessions(
+      integrity: (_) {
+        asked++;
+        return held.future;
+      },
+    );
+    final cancel = CancelToken();
+    final first = proxy
+        .estimator(sessions)
+        .estimate(_photo, locale: 'en', cancel: cancel);
+    final second = proxy.estimator(sessions).estimate(_photo, locale: 'en');
+    final cancelled = expectLater(first, throwsA(isA<CancelledException>()));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    cancel.cancel();
+    await cancelled;
+    held.complete('integrity');
+    expect((await second).items, hasLength(2));
+    expect(asked, 1);
+    expect(proxy.scans, ['s1']);
+  });
+
+  test('a failed shared fetch is not kept', () async {
+    proxy.sessionStatus = 503;
+    final sessions = proxy.sessions();
+    final a = sessions.token(_user);
+    final b = sessions.token(_user);
+    await Future.wait([
+      expectLater(a, _fails(EstimateFailureKind.server)),
+      expectLater(b, _fails(EstimateFailureKind.server)),
+    ]);
+    expect(proxy.integrityTokens, hasLength(1));
+    proxy.sessionStatus = 200;
+    expect(await sessions.token(_user), 's2');
   });
 
   test('two scans in a row share one session token', () async {
@@ -206,14 +264,15 @@ void main() {
     expect(proxy.scans, ['s1', 's1']);
   });
 
-  test('concurrent token fetches both succeed and leave one cached', () async {
+  test('concurrent token fetches share one request', () async {
     final sessions = proxy.sessions();
     final both = await Future.wait([
       sessions.token(_user),
       sessions.token(_user),
     ]);
-    expect(both.toSet().difference({'s1', 's2'}), isEmpty);
-    expect(both, contains(await sessions.token(_user)));
+    expect(both, ['s1', 's1']);
+    expect(await sessions.token(_user), 's1');
+    expect(proxy.integrityTokens, hasLength(1));
   });
 
   test(

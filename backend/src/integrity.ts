@@ -161,9 +161,12 @@ export type Refusal = 'package' | 'hash' | 'stale' | 'app' | 'license' | 'device
  * devices without Play or a signed-in account, rooted or uncertified devices
  * and ordinary emulators. The rest of the app is unaffected.
  *
- * Replays need no store of our own: Google empties the verdicts of a token that
- * is decoded again, which fails the checks below
+ * Replays: Google only says it stops a token "from being reused many times" and
+ * then clears the verdicts, which fails the checks below
  * (https://developer.android.com/google/play/integrity/standard#replay-protection).
+ * It does not promise single use. We keep no list of our own because the most a
+ * replay can get is a session for the same user ID (`requestHash`) while the
+ * token is within [MAX_TOKEN_AGE_MS], and each try counts against the IP limit.
  */
 export function judge(payload: unknown, userId: string, nowMs: number): Refusal | undefined {
   const p = (payload ?? {}) as {

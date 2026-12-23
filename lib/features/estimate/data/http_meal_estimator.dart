@@ -47,15 +47,20 @@ class HttpMealEstimator implements MealEstimator {
   /// and the session (or debug) token; it is asked before every send and can
   /// never override `Content-Type`. [onUnauthorized] is called on a 401: true
   /// means new headers may work, and the photo is sent once more.
+  ///
+  /// Getting the headers (a session fetch can take long) has its own
+  /// [headersTimeout]; [timeout] starts when the photo is sent.
   HttpMealEstimator(
     Uri base, {
     HttpClient Function()? clientFactory,
     Future<Map<String, String>> Function()? extraHeaders,
     bool Function()? onUnauthorized,
     Duration timeout = const Duration(seconds: 55),
+    Duration headersTimeout = const Duration(seconds: 35),
   }) : this._(
          base,
          clientFactory: clientFactory,
+         headersTimeout: headersTimeout,
          extraHeaders: extraHeaders,
          onUnauthorized: onUnauthorized,
          timeout: timeout,
@@ -70,9 +75,11 @@ class HttpMealEstimator implements MealEstimator {
     Future<Map<String, String>> Function()? extraHeaders,
     bool Function()? onUnauthorized,
     Duration timeout = const Duration(seconds: 55),
+    Duration headersTimeout = const Duration(seconds: 35),
   }) : this._(
          base,
          clientFactory: null,
+         headersTimeout: headersTimeout,
          extraHeaders: extraHeaders,
          onUnauthorized: onUnauthorized,
          timeout: timeout,
@@ -85,11 +92,13 @@ class HttpMealEstimator implements MealEstimator {
     required Future<Map<String, String>> Function()? extraHeaders,
     required bool Function()? onUnauthorized,
     required Duration timeout,
+    required Duration headersTimeout,
     required bool requireHttps,
   }) : _clientFactory = clientFactory ?? HttpClient.new,
        _extraHeaders = extraHeaders,
        _onUnauthorized = onUnauthorized,
-       _timeout = timeout {
+       _timeout = timeout,
+       _headersTimeout = headersTimeout {
     if (requireHttps && _base.scheme != 'https') {
       throw ArgumentError.value(_base.scheme, 'base', 'must be https');
     }
@@ -100,6 +109,7 @@ class HttpMealEstimator implements MealEstimator {
   final Future<Map<String, String>> Function()? _extraHeaders;
   final bool Function()? _onUnauthorized;
   final Duration _timeout;
+  final Duration _headersTimeout;
 
   @override
   Future<MealEstimate> estimate(
@@ -119,11 +129,7 @@ class HttpMealEstimator implements MealEstimator {
       cancelled.completeError(const CancelledException());
     });
     try {
-      // One deadline for headers, call and resend together.
-      return await Future.any([
-        _send(client, photo, locale, cancel),
-        cancelled.future,
-      ]).timeout(_timeout);
+      return await _send(client, photo, locale, cancel, cancelled.future);
     } on TimeoutException {
       throw const EstimateFailure(EstimateFailureKind.timeout);
     } on SocketException {
@@ -156,11 +162,22 @@ class HttpMealEstimator implements MealEstimator {
     PreparedPhoto photo,
     String locale,
     CancelToken? cancel,
+    Future<Never> cancelled,
   ) async {
+    Future<T> within<T>(Future<T> work, Duration limit) =>
+        Future.any([work, cancelled]).timeout(limit);
     for (var resent = false; ; resent = true) {
-      final extra = await _extraHeaders?.call() ?? const {};
+      final extra = await within(
+        Future.sync(
+          () async => await _extraHeaders?.call() ?? const <String, String>{},
+        ),
+        _headersTimeout,
+      );
       cancel?.throwIfCancelled();
-      final estimate = await _call(client, photo, locale, extra);
+      final estimate = await within(
+        _call(client, photo, locale, extra),
+        _timeout,
+      );
       if (estimate != null) return estimate;
       // 401: once more with new headers, never in a loop. The proxy refuses
       // before it counts or bills anything.

@@ -32,6 +32,7 @@ dependencies (dev only: `typescript`, `@types/node`).
 | `REVENUECAT_PROJECT_ID` | RevenueCat project ID (`proj…`). |
 | `REVENUECAT_ENTITLEMENT_ID` | RevenueCat's internal ID (`entl…`) of the entitlement whose lookup key is `pro`. Not the word `pro`. |
 | `DAILY_SPEND_CAP_USD` | Optional, default `10`. `0` stops all scans. |
+| `FREE_SPEND_SHARE` | Optional, default `0.7`, from `0` to `1`. Free scans stop once the day's spend would pass this share of the cap; Pro may use all of it. |
 | `PRICE_IN_PER_MTOK` | Optional, default `2` (USD per 1M input tokens). Must be above 0. |
 | `PRICE_OUT_PER_MTOK` | Optional, default `12` (USD per 1M output tokens, thinking included). Must be above 0. |
 
@@ -69,17 +70,30 @@ without Play or without a signed-in account, on rooted or uncertified devices,
 or on ordinary emulators. Manual entry, favourites and the log still work.
 
 **Quota** ([Google](https://developer.android.com/google/play/integrity/setup)):
-by default 10,000 token requests (preparations included) and 10,000 decodes a
-day. One app run that scans prepares once; each session (an hour of scanning)
-takes one token and one decode. When it is used up, `/api/session` answers 503
-`upstream_busy` and new sessions fail until it resets (sessions already issued
-keep working). Ask for more, up to a week ahead, with Google's
-[form](https://support.google.com/googleplay/android-developer/contact/piaqr);
-the app must be on Play and the Cloud project linked.
+by default 10,000 token requests and 10,000 decodes a day. A cold session (new
+app process) costs one provider preparation, one token request and one decode.
+Plan with both preparation and token request counting: a user with 3 cold
+sessions a day makes 6 token requests, so the quota covers about **1,600 daily
+users**. (Google's table names only preparations and decodes; read the real
+number in the Cloud console.) **Ask for a higher quota well before that**, with
+Google's
+[form](https://support.google.com/googleplay/android-developer/contact/piaqr)
+(up to a week; the app must be on Play and the Cloud project linked), and set a
+quota alert. When it is used up, `/api/session` answers 503 `upstream_busy` and
+new sessions fail until it resets; sessions already issued keep working.
 
 **Abuse bound:** `SESSION_ATTEMPTS_PER_IP_DAY` is checked atomically before
-Google is called, so one address costs at most 60 decodes a day. About 170
-addresses could still use up the default quota.
+Google is called, so one address (IPv6: one /48) costs at most 60 decodes a
+day; assume a junk token costs one too. About 170 addresses could still use up
+the default quota. If that happens (many `"route":"session"` lines with
+`"google":"rejected"` or `"quota"`), add a rule in Vercel > the project >
+Firewall on the path `/api/session`: rate limit by IP, or deny the offending
+addresses or networks (they are in Vercel's request logs). Do not turn on a
+browser challenge: the app cannot answer it.
+
+**Replay:** Google does not promise that a token decodes only once. A replayed
+token can at most give a session for the same user ID, within 5 minutes of the
+request.
 
 Time budget: store 2 s + Google sign-in 4 s + decode 5 s, under `maxDuration`
 15 s.
@@ -177,7 +191,7 @@ requests cannot all take the last slot. Days and months are **UTC**.
 | user, per day | free 2, Pro 8 | 429 `quota_exceeded` | 48 h after the last scan |
 | user, per month (Pro only) | 150 | 429 `quota_exceeded` | 35 days after the last scan |
 | IP (IPv6: its /64), per day | 60 attempts | 429 `quota_exceeded` | 48 h |
-| whole proxy, spend per day | 10 USD | 503 `disabled` | 48 h |
+| whole proxy, spend per day | 10 USD; free scans only up to 70% (7 USD) | 503 `disabled` | 48 h |
 
 The IP limit is loose on purpose: mobile carriers and offices put many people
 behind one address, and 60 covers 30 free users using both scans. It still
@@ -204,7 +218,7 @@ Money is counted in micro-USD, and USD per 1M tokens is micro-USD per token.
   **65,152 micro-USD (0.065 USD)**.
 - Settled afterwards: `promptTokens` x 2 + (`outputTokens` + `thoughtsTokens`) x 12.
   For example 1,200 / 300 / 50 is 6,600 micro-USD.
-- With a 10 USD cap at most 153 calls can be in flight at once, and new scans
+- With a 10 USD cap at most 153 calls (107 of them free) can be in flight at once, and new scans
   stop once less than 0.065 USD is left.
 
 These prices are not verified. Read real token counts from the logs. At the
@@ -267,8 +281,13 @@ Cost arithmetic above).
    | cached plan | 15 | 18 |
    | cache miss | 21 | 24 |
 
-   So the free 500K commands a month are about 21K scans (all Pro misses) to 33K
-   (all free, cached); refused scans use commands too. Running out
+   A new session (`/api/session`, about one per hour of scanning) adds 4 (the
+   script, `GET`, `INCR`, `EXPIRE`); a refused one uses 2. With a new session
+   for every scan the table becomes 17 / 20, 19 / 22 and 25 / 28.
+
+   So the free 500K commands a month are about 18K scans (all Pro misses, each
+   with a new session) to 33K (all free, cached, sessions aside); refused scans
+   use commands too. Running out
    fails closed (503 `disabled`): switch to pay-as-you-go before launch.
 3. Add `QUOTA_HASH_SECRET` and the other env vars above (Production). Redeploy
    after changing them.

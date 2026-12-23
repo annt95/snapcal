@@ -62,12 +62,14 @@ gets a new one and resends once.
 | code | HTTP | App failure |
 |---|---|---|
 | `integrity_refused` | 403 | integrity |
-| `quota_exceeded` | 429 | quota |
+| `quota_exceeded` | 429 | server |
 | `disabled`, `upstream_busy` | 503 | server |
 | `upstream_timeout` | 504 | timeout |
 | any other | | server |
 
 `upstream_busy` here means Google's daily Play Integrity quota is used up.
+`quota_exceeded` here is only the per-address limit on this endpoint (IPv6: per
+/48), so the app shows "try again later", never the used-up-scans message.
 
 ## 200 responses
 

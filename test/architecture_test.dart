@@ -279,6 +279,27 @@ void main() {
     expect(offenders, isEmpty);
   });
 
+  test('the dev token define is read by debug builds only', () {
+    final reads = [
+      for (final e in sources.entries)
+        if (e.value.any((l) => l.contains("'SNAPCAL_PROXY_TOKEN'"))) e.key,
+    ];
+    expect(reads, [
+      'lib/features/estimate/presentation/estimate_providers.dart',
+    ]);
+    final code = sources[reads.single]!.join('\n');
+    expect("'SNAPCAL_PROXY_TOKEN'".allMatches(code), hasLength(1));
+    expect(
+      code,
+      matches(
+        RegExp(
+          r"const kProxyToken = kDebugMode\s*\?\s*"
+          r"String\.fromEnvironment\('SNAPCAL_PROXY_TOKEN'\)\s*:\s*'';",
+        ),
+      ),
+    );
+  });
+
   test('no proxy URL or token default in lib', () {
     final offenders = [
       for (final e in sources.entries)

@@ -59,8 +59,8 @@ to no environment details.
 
 - Our request hash is a SHA-256 of the App User ID with a fixed prefix.
 - Our proxy receives the token, has Google decode it and keeps none of it. It
-  logs only which check failed. It counts these calls per hashed IP address for
-  48 hours.
+  logs only which check failed. It counts these calls per hashed IP address
+  (IPv6: its /48 prefix) for 48 hours.
 - **Device or other IDs:** already declared above. Add the purpose "Fraud
   prevention, security and compliance".
 - TODO (An): decide with the current Play form whether the licence status and
@@ -102,7 +102,7 @@ never logs the photo or the response body.
 
 ### Scan-limit counters
 - The proxy stores, in Upstash Redis (our service provider), **HMAC-SHA256 hashes** of the
-  RevenueCat App User ID and of the IP address (IPv6: its /64 prefix) with a scan count. Never the raw values and
+  RevenueCat App User ID and of the IP address (IPv6: its /64 prefix; /48 for the session check) with a scan count. Never the raw values and
   never the photo.
 - Kept: daily counters 48 hours after the last scan; the monthly Pro counter 35 days after
   the last scan.

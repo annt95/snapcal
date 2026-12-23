@@ -14,9 +14,12 @@ import 'package:snapcal/features/pro/data/revenuecat_service.dart';
 const kProxyUrl = String.fromEnvironment('SNAPCAL_PROXY_URL');
 
 /// Dev token for debug builds only, from
-/// `--dart-define=SNAPCAL_PROXY_TOKEN=…`. It ships in the APK, so it is not a
-/// secret (see `contract/estimate/README.md`); never defaulted.
-const kProxyToken = String.fromEnvironment('SNAPCAL_PROXY_TOKEN');
+/// `--dart-define=SNAPCAL_PROXY_TOKEN=…`. It ships in a debug APK, so it is not a
+/// secret (see `contract/estimate/README.md`); never defaulted. Empty in every
+/// other build, so a define passed by mistake is not embedded.
+const kProxyToken = kDebugMode
+    ? String.fromEnvironment('SNAPCAL_PROXY_TOKEN')
+    : '';
 
 /// Google Cloud project number linked for Play Integrity, from
 /// `--dart-define=SNAPCAL_CLOUD_PROJECT_NUMBER=…`. Not a secret.
