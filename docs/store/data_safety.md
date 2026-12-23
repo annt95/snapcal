@@ -17,9 +17,11 @@ Because SnapCal ships **RevenueCat (`purchases_flutter`)**, the form can **never
 - **Purposes:** App functionality (unlocking SnapCal Pro)
 
 ### Device or other IDs
-- **Collected:** Yes (anonymous RevenueCat App User ID)
-- **Shared:** No · **Required:** Required for RevenueCat
-- **Purposes:** App functionality (entitlement check)
+- **Collected:** Yes (anonymous RevenueCat App User ID; also sent to our proxy with each scan)
+- **Shared:** No · **Required:** Required for RevenueCat and for scanning
+- **Processed ephemerally:** No (the proxy keeps a keyed hash for the scan limits, see below)
+- **Purposes:** App functionality (entitlement check, scan limits); Fraud prevention,
+  security and compliance (limiting abuse of the paid AI service)
 
 ### Meal log, targets, age gate answer
 - Stored **only on the device**. Not sent anywhere, so **not declared**.
@@ -62,9 +64,17 @@ never logs the photo or the response body.
   photo. Mention this in the privacy policy and check it against the form before
   submission (App activity / Device or other IDs: not collected by us beyond this).
 
-### Extra for the entitlement check (Phase 3)
-- The proxy will receive the anonymous RevenueCat App User ID to check Pro and the scan
-  limit (already declared under Device or other IDs; add the proxy to the description).
+### Scan-limit counters
+- The proxy stores, in Upstash Redis (our service provider), **HMAC-SHA256 hashes** of the
+  RevenueCat App User ID and of the IP address with a scan count. Never the raw values and
+  never the photo.
+- Kept: daily counters 48 hours after the last scan; the monthly Pro counter 35 days after
+  the last scan.
+- The App User ID is declared under Device or other IDs. TODO (An): confirm whether Play
+  treats the hashed IP address as data to declare, and pick the Upstash region.
+
+### Extra for the entitlement check (not built yet)
+- The proxy will ask RevenueCat whether the App User ID is Pro.
 
 ### Permissions
 | Permission | Purpose |

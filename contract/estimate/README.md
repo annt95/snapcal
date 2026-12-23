@@ -12,7 +12,8 @@ cannot share code. Change a rule here and in both places in the same PR.
 POST {base}/api/estimate?locale=vi
 Content-Type: image/jpeg
 X-SnapCal-Client: android/{appVersion}
-X-SnapCal-Dev-Token: {token}        (Phase 1 only, see below)
+X-SnapCal-Dev-Token: {token}        (until entitlement lands, see below)
+X-SnapCal-User: {appUserId}         (required, see below)
 
 <JPEG bytes, at most 1,048,576>
 ```
@@ -21,8 +22,16 @@ X-SnapCal-Dev-Token: {token}        (Phase 1 only, see below)
 anything else is treated as `en`. Item names come back in that language.
 
 `X-SnapCal-Dev-Token` ships in the debug APK, so anyone who unpacks the app can
-read it: it is only a guard against a leaked URL until Phase 3 replaces it with
-the user's entitlement and Play Integrity. It is not a secret.
+read it: it is only a guard against a leaked URL until the user's entitlement
+and Play Integrity replace it. It is not a secret.
+
+`X-SnapCal-User` is the RevenueCat app user ID: 8 to 100 characters from
+`A-Z a-z 0-9 $ : . _ -`. Missing or anything else is `bad_request`. The proxy
+counts scans against it and stores only a keyed hash.
+
+Free users get 2 estimates per UTC day (Pro, once the proxy can verify it: 8 a
+day and 150 a month). Only a returned estimate counts; `not_food` and errors do
+not. There is also a daily attempt limit per IP address that counts every try.
 
 The app reads at most 64 KiB of any response body (SNC-07c) and treats a longer
 one as a `server` failure; the proxy never sends more than that.
@@ -75,13 +84,17 @@ Non-2xx with `{"error":{"code":"<code>"}}`:
 | `payload_too_large` | 413 | server |
 | `unsupported_media_type` | 415 | server |
 | `unrecognised` | 422 | notFood |
-| `quota_exceeded` | 429 | quota (Phase 3) |
+| `quota_exceeded` | 429 | quota |
 | `misconfigured` | 500 | server |
 | `upstream_error` | 502 | server |
 | `bad_model_output` | 502 | server |
 | `disabled` | 503 | server |
 | `upstream_busy` | 503 | server |
 | `upstream_timeout` | 504 | timeout |
+
+`quota_exceeded` means this user or IP address is over a limit. `disabled` means
+scanning is off for everyone: switched off, the daily spend cap is reached, or
+the counter store cannot be reached.
 
 No connection at all is a `network` failure. Anything non-2xx that is not this
 shape, or a 2xx that does not parse, is `server`.

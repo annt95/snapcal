@@ -1,6 +1,10 @@
 export interface LogEvent {
   outcome: 'ok' | 'not_food' | 'error';
   code?: string;
+  /** Which limit refused the scan; tells a store outage from the spend cap. */
+  limit?: 'day' | 'month' | 'ip' | 'spend' | 'store';
+  /** The refund or settle call failed, so the counters are now too high. */
+  settleFailed?: true;
   ms: number;
   bytes: number;
   model?: string;

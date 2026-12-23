@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readConfig, DEFAULT_TIMEOUT_MS } from '../src/config.js';
 import { createEstimateHandler } from '../src/handler.js';
-import { GOOD_ENV, TOKEN, item, jpeg, makeDeps, okResponse, post } from './helpers.js';
+import { GOOD_ENV, IP, TOKEN, USER, item, jpeg, makeDeps, okResponse, post } from './helpers.js';
 
 const OUT = { is_food: true, confidence: 'high', items: [item('Rice')] };
 const code = async (r: Response): Promise<string> =>
@@ -18,7 +18,13 @@ function streamed(chunks: Uint8Array[], headers: Record<string, string> = {}): R
   });
   return new Request('https://proxy.test/api/estimate', {
     method: 'POST',
-    headers: { 'content-type': 'image/jpeg', 'x-snapcal-dev-token': TOKEN, ...headers },
+    headers: {
+      'content-type': 'image/jpeg',
+      'x-snapcal-dev-token': TOKEN,
+      'x-snapcal-user': USER,
+      'x-vercel-forwarded-for': IP,
+      ...headers,
+    },
     body,
     duplex: 'half',
   });
@@ -117,7 +123,7 @@ test('config: invalid or non-positive GEMINI_TIMEOUT_MS falls back to the defaul
   if (ok.ok) assert.equal(ok.config.timeoutMs, 1500);
 });
 
-test('config: timeout defaults to 30 s and is clamped to 1000..55000', () => {
+test('config: timeout defaults to 30 s and is clamped to 1000..50000', () => {
   assert.equal(DEFAULT_TIMEOUT_MS, 30_000);
   const t = (v: string) => {
     const r = readConfig({ ...GOOD_ENV, GEMINI_TIMEOUT_MS: v });
@@ -125,7 +131,7 @@ test('config: timeout defaults to 30 s and is clamped to 1000..55000', () => {
     return r.ok ? r.config.timeoutMs : -1;
   };
   assert.equal(t('5'), 1000);
-  assert.equal(t('999999'), 55_000);
+  assert.equal(t('999999'), 50_000);
   assert.equal(t('20000'), 20_000);
 });
 

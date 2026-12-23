@@ -3,15 +3,18 @@ import { BodyTooLargeError, isJpeg, readCappedBody } from './body.js';
 import { readConfig, type Config, type Env } from './config.js';
 import { errorResponse, jsonResponse, type ErrorCode } from './errors.js';
 import { callGemini, type Usage } from './gemini.js';
-import { logEvent, type Logger } from './log.js';
-import { parseLocale } from './prompt.js';
-import { validateModelOutput } from './validate.js';
+import { logEvent, type LogEvent, type Logger } from './log.js';
+import { parseLocale, type Locale } from './prompt.js';
+import { finish, readIdentity, reserve, type Plan } from './quota.js';
+import { createUpstashStore, type Store } from './store.js';
+import { validateModelOutput, type Wire } from './validate.js';
 
 export type AuthResult =
-  | { ok: true; subject?: string }
+  // `plan` is only ever set from a server-side check, never from a client claim.
+  | { ok: true; plan?: Plan }
   | { ok: false; code: 'unauthorized' | 'quota_exceeded' | 'bad_request' };
 
-/** Phase 3 seam: entitlement, Play Integrity and quotas replace the dev token here. */
+/** Phase 3 seam: entitlement and Play Integrity replace the dev token here. */
 export type Authorize = (request: Request, cfg: Config) => Promise<AuthResult>;
 
 export interface Deps {
@@ -20,6 +23,8 @@ export interface Deps {
   log: Logger;
   now: () => number;
   authorize: Authorize;
+  /** Tests only; production builds the Upstash store from env and `fetch`. */
+  store?: Store;
 }
 
 function digest(s: string): Buffer {
@@ -44,14 +49,35 @@ export function defaultDeps(): Deps {
   };
 }
 
+type Outcome = { usage: Usage } & ({ wire: Wire } | { code: ErrorCode });
+
+/** Never throws, so the caller always reaches its refund / settle step. */
+async function estimate(
+  deps: Deps,
+  cfg: Config,
+  image: Uint8Array,
+  locale: Locale,
+): Promise<Outcome> {
+  let usage: Usage = {};
+  try {
+    const result = await callGemini({ fetch: deps.fetch }, cfg, image, locale);
+    usage = result.usage;
+    if (!result.ok) return { usage, code: result.code };
+    const wire = validateModelOutput(result.json);
+    return 'code' in wire ? { usage, code: wire.code } : { usage, wire };
+  } catch {
+    return { usage, code: 'upstream_error' };
+  }
+}
+
 export function createEstimateHandler(deps: Deps): (request: Request) => Promise<Response> {
   return async (request) => {
     const started = deps.now();
     let bytes = 0;
     let model: string | undefined;
     let usage: Usage = {};
-    const fail = (code: ErrorCode): Response => {
-      deps.log({ outcome: 'error', code, ms: deps.now() - started, bytes, model, ...usage });
+    const fail = (code: ErrorCode, extra: Partial<LogEvent> = {}): Response => {
+      deps.log({ outcome: 'error', code, ms: deps.now() - started, bytes, model, ...usage, ...extra });
       return errorResponse(code);
     };
 
@@ -65,6 +91,9 @@ export function createEstimateHandler(deps: Deps): (request: Request) => Promise
       if (!auth.ok) return fail(auth.code);
       // After auth so an unauthenticated caller cannot learn whether the proxy is on.
       if (!cfg.enabled) return fail('disabled');
+
+      const who = readIdentity(request.headers);
+      if (!who) return fail('bad_request');
 
       const type = (request.headers.get('content-type') ?? '').split(';')[0]?.trim().toLowerCase();
       if (type !== 'image/jpeg') return fail('unsupported_media_type');
@@ -80,21 +109,31 @@ export function createEstimateHandler(deps: Deps): (request: Request) => Promise
       if (!isJpeg(image)) return fail('unsupported_media_type');
 
       const locale = parseLocale(new URL(request.url).searchParams.get('locale'));
-      const result = await callGemini({ fetch: deps.fetch }, cfg, image, locale);
-      usage = result.usage;
-      if (!result.ok) return fail(result.code);
+      // Reserved only now, after every check, so junk does not use up a scan.
+      const q = cfg.quota;
+      const store = deps.store ?? createUpstashStore(deps.fetch, q.storeUrl, q.storeToken);
+      const slot = await reserve(store, q, who, auth.plan ?? 'free', deps.now());
+      if (!slot.ok) {
+        const overBudget = slot.limit === 'spend' || slot.limit === 'store';
+        return fail(overBudget ? 'disabled' : 'quota_exceeded', { limit: slot.limit });
+      }
 
-      const wire = validateModelOutput(result.json);
-      if ('code' in wire) return fail(wire.code);
+      const out = await estimate(deps, cfg, image, locale);
+      usage = out.usage;
+      const delivered = 'wire' in out && out.wire.status === 'ok';
+      const settled = await finish(store, q, slot.reservation, delivered, usage);
+      const extra: Partial<LogEvent> = settled ? {} : { settleFailed: true };
+      if ('code' in out) return fail(out.code, extra);
 
       deps.log({
-        outcome: wire.status === 'ok' ? 'ok' : 'not_food',
+        outcome: out.wire.status === 'ok' ? 'ok' : 'not_food',
         ms: deps.now() - started,
         bytes,
         model,
         ...usage,
+        ...extra,
       });
-      return jsonResponse(wire);
+      return jsonResponse(out.wire);
     } catch {
       // Never log the caught error: its message may carry request data.
       return fail('upstream_error');

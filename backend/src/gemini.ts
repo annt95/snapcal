@@ -30,7 +30,8 @@ const BLOCKED_FINISH = new Set([
   'IMAGE_PROHIBITED_CONTENT',
 ]);
 
-const MAX_OUTPUT_TOKENS = 4096;
+/** Thinking counts against this too; quota.ts prices its reservation from it. */
+export const MAX_OUTPUT_TOKENS = 4096;
 
 export function geminiUrl(model: string): string {
   return `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
