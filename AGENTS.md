@@ -1,6 +1,6 @@
 # AGENTS.md — rules for every AI agent working on SnapCal
 
-The app is **SnapCal** (proposed applicationId `com.snapcallabs.snapcal`, see
+The app is **SnapCal** (applicationId `com.snapcallabs.snapcal`, see
 "Decisions An needs to make"); the repository is `annt95/snapcal`.
 
 This repo is worked on by several agents: the Claude feature swarm (lead session),
@@ -39,13 +39,10 @@ Decided by An on 2026-12-20 (chat), recorded in `docs/pipeline/00-brief.md`:
   `GEMINI_API_KEY` (Sensitive), added by An on Vercel. The key is never in the app, the
   repo, a log or a PR.
 
-Still open (agents never pick these; they ask An in the PR that needs the answer):
+Decided by An on 2026-12-23 (chat); monetisation details in `docs/pipeline/03-monetisation-decisions.md`:
 
-- **applicationId** (SNC-04). Proposed `com.snapcallabs.snapcal`. It can never change
+- **applicationId** (SNC-04): `com.snapcallabs.snapcal`. Never change it: it is permanent
   after the first Play upload.
-
-Decided by An on 2026-12-23 (chat), details in `docs/pipeline/03-monetisation-decisions.md`:
-
 - **Lifetime plan:** dropped at launch.
 - **Scan limits (starting values, env on the proxy):** free 2 / day; Pro 8 / day and
   150 / month.

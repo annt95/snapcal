@@ -210,7 +210,7 @@ than the brief's 20/day, the free tier is very small, or the proxy keeps thinkin
 
 Still open after 2026-12-20; agents ask in the PR that needs the answer and do not pick.
 
-1. **applicationId?** (SNC-04) Recommended: `com.snapcallabs.snapcal` (can never change).
+1. applicationId (SNC-04): decided on 2026-12-23, `com.snapcallabs.snapcal`.
 2. to 6. Decided on 2026-12-23: see `03-monetisation-decisions.md` (lifetime, free and Pro
    limits, daily spend cap, counter store).
 7. **Vercel plan?** Hobby is non-commercial only; a paid app likely needs Vercel Pro
