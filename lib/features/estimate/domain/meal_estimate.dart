@@ -25,6 +25,9 @@ NutrientRange _storedRange(Object? pair, double max) {
 
 enum EstimateConfidence { low, medium, high }
 
+/// Where the numbers came from, so the screen can label them honestly.
+enum MealSource { photo, manual }
+
 /// One dish in a photo. Every amount is a range; [portion] is the user's
 /// scale on top of the model's guess (1.0 = as estimated).
 class EstimatedItem {
@@ -116,7 +119,11 @@ class NutrientTotals {
 }
 
 class MealEstimate {
-  const MealEstimate({required this.items, required this.confidence});
+  const MealEstimate({
+    required this.items,
+    required this.confidence,
+    this.source = MealSource.photo,
+  });
 
   /// Throws [FormatException] on anything off-type or out of bounds.
   factory MealEstimate.fromJson(Map<String, dynamic> json) {
@@ -127,6 +134,9 @@ class MealEstimate {
     final confidence = EstimateConfidence.values
         .asNameMap()[json['confidence']];
     if (confidence == null) throw const FormatException('bad confidence');
+    // Absent in everything saved before manual entry existed.
+    final source = MealSource.values.asNameMap()[json['source'] ?? 'photo'];
+    if (source == null) throw const FormatException('bad source');
     return MealEstimate(
       items: [
         for (final item in raw)
@@ -136,11 +146,19 @@ class MealEstimate {
             throw const FormatException('item must be an object'),
       ],
       confidence: confidence,
+      source: source,
     );
   }
 
   final List<EstimatedItem> items;
   final EstimateConfidence confidence;
+  final MealSource source;
+
+  bool get isManual => source == MealSource.manual;
+
+  /// The same meal with other items: edits must not lose [source].
+  MealEstimate withItems(List<EstimatedItem> items) =>
+      MealEstimate(items: items, confidence: confidence, source: source);
 
   NutrientTotals get totals {
     var kcal = NutrientRange.zero;
@@ -158,6 +176,7 @@ class MealEstimate {
 
   Map<String, dynamic> toJson() => {
     'confidence': confidence.name,
+    if (isManual) 'source': source.name,
     'items': [for (final item in items) item.toJson()],
   };
 }

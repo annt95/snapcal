@@ -175,5 +175,21 @@
   "favouritesLoadFailed": "Não foi possível carregar seus favoritos.",
   "favouritesNewerVersion": "Seus favoritos foram salvos com uma versão mais recente do SnapCal. Atualize o app para vê-los.",
   "@favouritesFull": {"placeholders": {"max": {"type": "int"}}},
-  "closeLabel": "Fechar"
+  "closeLabel": "Fechar",
+  "manualAdd": "Adicionar manualmente",
+  "manualTitle": "Adicionar uma refeição",
+  "manualLabel": "Seu registro",
+  "manualName": "Nome da refeição ou do item",
+  "manualCalories": "Calorias (kcal)",
+  "manualProtein": "Proteína (g, opcional)",
+  "manualCarbs": "Carboidratos (g, opcional)",
+  "manualFat": "Gordura (g, opcional)",
+  "manualValue": "Valor ou mínimo",
+  "manualHigh": "Máximo (opcional)",
+  "manualHint": "Digite um número, ou um mínimo e um máximo. Ele é salvo como um intervalo.",
+  "manualNameRequired": "Digite um nome.",
+  "manualCaloriesRequired": "Digite as calorias.",
+  "manualNotNumber": "Use apenas números, com no máximo duas casas decimais e sem separador de milhar.",
+  "manualOutOfRange": "Digite um número de 0 a {max}.",
+  "@manualOutOfRange": {"placeholders": {"max": {"type": "int", "format": "decimalPattern"}}}
 }

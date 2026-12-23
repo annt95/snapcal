@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:snapcal/core/prefs.dart';
+import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
 import 'package:snapcal/features/estimate/presentation/range_format.dart';
 import 'package:snapcal/features/summary/domain/daily_summary.dart';
 import 'package:snapcal/l10n/app_localizations.dart';
@@ -31,14 +32,19 @@ class TodayCard extends ConsumerWidget {
     final empty = summary.mealCount == 0;
     final kcal = empty ? null : fmt.kcal(totals.kcal);
     final target = targetKcal == null ? null : fmt.number(targetKcal!);
-    String? macro(String label, String? range) =>
-        range == null ? null : '$label $range';
+    // A zero total is not shown: meals typed in without macros add nothing, and
+    // "0 g" would claim something nobody measured.
+    String? macro(String label, NutrientRange range) {
+      final text = range.high == 0 ? null : fmt.grams(range);
+      return text == null ? null : '$label $text';
+    }
+
     final macros = empty
         ? <String>[]
         : [
-            macro(l.estimateProtein, fmt.grams(totals.protein)),
-            macro(l.estimateCarbs, fmt.grams(totals.carbs)),
-            macro(l.estimateFat, fmt.grams(totals.fat)),
+            macro(l.estimateProtein, totals.protein),
+            macro(l.estimateCarbs, totals.carbs),
+            macro(l.estimateFat, totals.fat),
           ].whereType<String>().toList();
     return Card(
       child: Padding(

@@ -576,4 +576,58 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get favouritesNewerVersion =>
       'Seus favoritos foram salvos com uma versão mais recente do SnapCal. Atualize o app para vê-los.';
+
+  @override
+  String get manualAdd => 'Adicionar manualmente';
+
+  @override
+  String get manualTitle => 'Adicionar uma refeição';
+
+  @override
+  String get manualLabel => 'Seu registro';
+
+  @override
+  String get manualName => 'Nome da refeição ou do item';
+
+  @override
+  String get manualCalories => 'Calorias (kcal)';
+
+  @override
+  String get manualProtein => 'Proteína (g, opcional)';
+
+  @override
+  String get manualCarbs => 'Carboidratos (g, opcional)';
+
+  @override
+  String get manualFat => 'Gordura (g, opcional)';
+
+  @override
+  String get manualValue => 'Valor ou mínimo';
+
+  @override
+  String get manualHigh => 'Máximo (opcional)';
+
+  @override
+  String get manualHint =>
+      'Digite um número, ou um mínimo e um máximo. Ele é salvo como um intervalo.';
+
+  @override
+  String get manualNameRequired => 'Digite um nome.';
+
+  @override
+  String get manualCaloriesRequired => 'Digite as calorias.';
+
+  @override
+  String get manualNotNumber =>
+      'Use apenas números, com no máximo duas casas decimais e sem separador de milhar.';
+
+  @override
+  String manualOutOfRange(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Digite um número de 0 a $maxString.';
+  }
 }

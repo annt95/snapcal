@@ -175,5 +175,21 @@
   "favouritesLoadFailed": "Không tải được danh sách yêu thích của bạn.",
   "favouritesNewerVersion": "Danh sách yêu thích của bạn được lưu bằng phiên bản SnapCal mới hơn. Hãy cập nhật ứng dụng để xem.",
   "@favouritesFull": {"placeholders": {"max": {"type": "int"}}},
-  "closeLabel": "Đóng"
+  "closeLabel": "Đóng",
+  "manualAdd": "Nhập thủ công",
+  "manualTitle": "Thêm bữa ăn",
+  "manualLabel": "Bạn tự nhập",
+  "manualName": "Tên bữa ăn hoặc món",
+  "manualCalories": "Năng lượng (kcal)",
+  "manualProtein": "Đạm (g, không bắt buộc)",
+  "manualCarbs": "Tinh bột (g, không bắt buộc)",
+  "manualFat": "Chất béo (g, không bắt buộc)",
+  "manualValue": "Giá trị hoặc mức thấp",
+  "manualHigh": "Mức cao (không bắt buộc)",
+  "manualHint": "Bạn nhập một số, hoặc một mức thấp và một mức cao. Kết quả được lưu dưới dạng khoảng.",
+  "manualNameRequired": "Bạn hãy nhập tên.",
+  "manualCaloriesRequired": "Bạn hãy nhập lượng calo.",
+  "manualNotNumber": "Chỉ dùng chữ số, tối đa hai chữ số thập phân, không dùng dấu phân cách hàng nghìn.",
+  "manualOutOfRange": "Bạn hãy nhập số từ 0 đến {max}.",
+  "@manualOutOfRange": {"placeholders": {"max": {"type": "int", "format": "decimalPattern"}}}
 }

@@ -221,6 +221,19 @@ void main() {
     }
   });
 
+  test('manual entry: no alarm colour, and no red error decoration', () {
+    final text = File(
+      'lib/features/meal_log/presentation/manual_entry_screen.dart',
+    ).readAsStringSync();
+    // `errorText` paints the field and message in the theme's error red.
+    expect(
+      RegExp(
+        r'Colors\.|colorScheme\.error|errorContainer|errorText:',
+      ).hasMatch(text),
+      isFalse,
+    );
+  });
+
   test('history strings use no praise, shame or streak words', () {
     final arb =
         jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())

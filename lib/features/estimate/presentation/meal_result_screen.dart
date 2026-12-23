@@ -19,6 +19,7 @@ import 'package:snapcal/features/meal_log/domain/favourite.dart';
 import 'package:snapcal/features/meal_log/domain/meal_entry.dart';
 import 'package:snapcal/features/meal_log/presentation/favourites_controller.dart';
 import 'package:snapcal/features/meal_log/presentation/meal_log_controller.dart';
+import 'package:snapcal/features/meal_log/presentation/meal_title.dart';
 import 'package:snapcal/features/pro/domain/paywall_source.dart';
 import 'package:snapcal/features/pro/presentation/open_paywall.dart';
 import 'package:snapcal/l10n/app_localizations.dart';
@@ -195,7 +196,9 @@ class _Result extends ConsumerWidget {
         (l.estimateCarbs, totals.carbs),
         (l.estimateFat, totals.fat),
       ])
-        if (fmt.grams(range) case final text?) '$label $text',
+        // A manual meal stores a macro the user skipped as zero.
+        if (!meal.isManual || range.high > 0)
+          if (fmt.grams(range) case final text?) '$label $text',
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -208,16 +211,12 @@ class _Result extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                Wrap(
+                  spacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Chip(label: Text(l.estimateLabel)),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l.estimateTotal,
-                        style: theme.textTheme.labelLarge,
-                      ),
-                    ),
+                    Chip(label: Text(sourceLabel(l, meal))),
+                    Text(l.estimateTotal, style: theme.textTheme.labelLarge),
                   ],
                 ),
                 if (kcal != null) ...[
@@ -249,6 +248,7 @@ class _Result extends ConsumerWidget {
           _ItemCard(
             item: meal.items[i],
             hidden: fmt.hidden,
+            manual: meal.isManual,
             canRemove: meal.items.length > 1,
             onPortion: (size) => controller.setPortion(i, size),
             onGrams: (grams) => controller.setGrams(i, grams),
@@ -277,6 +277,7 @@ class _ItemCard extends StatelessWidget {
   const _ItemCard({
     required this.item,
     required this.hidden,
+    required this.manual,
     required this.canRemove,
     required this.onPortion,
     required this.onGrams,
@@ -286,6 +287,9 @@ class _ItemCard extends StatelessWidget {
 
   final EstimatedItem item;
   final bool hidden;
+
+  /// Typed in by the user: there is no weight to show or set.
+  final bool manual;
   final bool canRemove;
   final ValueChanged<PortionSize> onPortion;
   final ValueChanged<double> onGrams;
@@ -302,7 +306,7 @@ class _ItemCard extends StatelessWidget {
       hidden: hidden,
     );
     final kcal = fmt.kcal(item.kcal);
-    final grams = fmt.grams(item.grams);
+    final grams = manual ? null : fmt.grams(item.grams);
     // No segment is selected once the user has typed their own grams.
     final selected = PortionSize.values
         .where((s) => s.factor == item.portion)
@@ -339,18 +343,19 @@ class _ItemCard extends StatelessWidget {
             ),
             Wrap(
               children: [
-                TextButton.icon(
-                  onPressed: () async {
-                    final grams = await _askGrams(
-                      context,
-                      item,
-                      hidden: hidden,
-                    );
-                    if (grams != null) onGrams(grams);
-                  },
-                  icon: const Icon(Icons.scale_outlined),
-                  label: Text(l.portionGrams),
-                ),
+                if (!manual)
+                  TextButton.icon(
+                    onPressed: () async {
+                      final grams = await _askGrams(
+                        context,
+                        item,
+                        hidden: hidden,
+                      );
+                      if (grams != null) onGrams(grams);
+                    },
+                    icon: const Icon(Icons.scale_outlined),
+                    label: Text(l.portionGrams),
+                  ),
                 TextButton.icon(
                   onPressed: () async {
                     final name = await askName(context, item.name);
@@ -493,10 +498,9 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
         _entry = found;
         // Portion choices are relative to the meal as saved ("Regular" = as
         // saved): the original, un-scaled amounts are not stored.
-        _base = MealEstimate(
-          items: [for (final i in found.meal.items) i.copyWith(portion: 1.0)],
-          confidence: found.meal.confidence,
-        );
+        _base = found.meal.withItems([
+          for (final i in found.meal.items) i.copyWith(portion: 1.0),
+        ]);
       } else if (!entries.isLoading) {
         // Deleted, or not from the day it says: nothing to edit.
         WidgetsBinding.instance.addPostFrameCallback((_) {

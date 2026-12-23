@@ -573,4 +573,58 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get favouritesNewerVersion =>
       'Favorit Anda disimpan dengan versi SnapCal yang lebih baru. Perbarui aplikasi untuk melihatnya.';
+
+  @override
+  String get manualAdd => 'Tambah manual';
+
+  @override
+  String get manualTitle => 'Tambah makanan';
+
+  @override
+  String get manualLabel => 'Isian Anda';
+
+  @override
+  String get manualName => 'Nama makanan atau item';
+
+  @override
+  String get manualCalories => 'Kalori (kkal)';
+
+  @override
+  String get manualProtein => 'Protein (g, opsional)';
+
+  @override
+  String get manualCarbs => 'Karbohidrat (g, opsional)';
+
+  @override
+  String get manualFat => 'Lemak (g, opsional)';
+
+  @override
+  String get manualValue => 'Nilai atau batas bawah';
+
+  @override
+  String get manualHigh => 'Batas atas (opsional)';
+
+  @override
+  String get manualHint =>
+      'Ketik satu angka, atau batas bawah dan batas atas. Hasilnya disimpan sebagai rentang.';
+
+  @override
+  String get manualNameRequired => 'Masukkan nama.';
+
+  @override
+  String get manualCaloriesRequired => 'Masukkan jumlah kalori.';
+
+  @override
+  String get manualNotNumber =>
+      'Gunakan angka, paling banyak dua desimal dan tanpa pemisah ribuan.';
+
+  @override
+  String manualOutOfRange(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Masukkan angka dari 0 sampai $maxString.';
+  }
 }
