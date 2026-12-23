@@ -29,6 +29,8 @@ Integrity" > "Setup"):
   app has a bundle, upload one to internal testing first, then link it.
 - A service account in that project; its key on Vercel as `GOOGLE_SERVICE_ACCOUNT_JSON`,
   plus `PROXY_TOKEN_SECRET`. The proxy is deployed from a `main` that has `/api/session`.
+- Upstash Redis added to the Vercel project (the proxy refuses scans without it), the other
+  env values from `backend/README.md`, and `ESTIMATE_ENABLED=1`.
 - The privacy policy is at a public URL and entered in Play Console. The app asks for
   `CAMERA`, and Play may refuse a bundle with that permission when the URL is missing.
 

@@ -294,6 +294,50 @@ void main() {
     },
   );
 
+  test(
+    'every caller cancelled, then the fetch fails: nothing unhandled',
+    () async {
+      final held = Completer<String>();
+      final sessions = proxy.sessions(integrity: (_) => held.future);
+      final cancels = [CancelToken(), CancelToken()];
+      final calls = [
+        for (final cancel in cancels)
+          expectLater(
+            proxy
+                .estimator(sessions)
+                .estimate(_photo, locale: 'en', cancel: cancel),
+            throwsA(isA<CancelledException>()),
+          ),
+      ];
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      for (final cancel in cancels) {
+        cancel.cancel();
+      }
+      await Future.wait(calls);
+      held.completeError(const IntegrityException(IntegrityError.network));
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(proxy.scans, isEmpty);
+    },
+  );
+
+  test('invalidate during a fetch keeps that fetch and its token', () async {
+    final held = Completer<String>();
+    var asked = 0;
+    final sessions = proxy.sessions(
+      integrity: (_) {
+        asked++;
+        return held.future;
+      },
+    );
+    final first = sessions.token(_user);
+    sessions.invalidate();
+    final second = sessions.token(_user);
+    held.complete('integrity');
+    expect(await Future.wait([first, second]), ['s1', 's1']);
+    expect(await sessions.token(_user), 's1');
+    expect(asked, 1);
+  });
+
   test('requestIntegrityToken maps the channel', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final messenger =
