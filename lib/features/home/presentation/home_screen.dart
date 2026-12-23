@@ -35,6 +35,9 @@ class HomeScreen extends ConsumerWidget {
     }
     final source = await showModalBottomSheet<MealPhotoSource>(
       context: context,
+      // The notice is long: let the sheet grow and scroll at large text sizes.
+      isScrollControlled: true,
+      useSafeArea: true,
       builder: (context) => const _PhotoSourceSheet(),
     );
     if (source == null || !context.mounted) return;
@@ -190,27 +193,29 @@ class _PhotoSourceSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ListTile(
-            leading: const Icon(Icons.photo_camera_outlined),
-            title: Text(l.homeTakePhoto),
-            onTap: () => Navigator.of(context).pop(MealPhotoSource.camera),
-          ),
-          ListTile(
-            leading: const Icon(Icons.photo_library_outlined),
-            title: Text(l.homeChooseFromGallery),
-            onTap: () => Navigator.of(context).pop(MealPhotoSource.gallery),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
-            child: Text(
-              l.photoUploadNotice,
-              style: Theme.of(context).textTheme.bodySmall,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(l.homeTakePhoto),
+              onTap: () => Navigator.of(context).pop(MealPhotoSource.camera),
             ),
-          ),
-        ],
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l.homeChooseFromGallery),
+              onTap: () => Navigator.of(context).pop(MealPhotoSource.gallery),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
+              child: Text(
+                l.photoUploadNotice,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

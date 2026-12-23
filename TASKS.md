@@ -49,8 +49,9 @@ Untagged items are open to the nightly task.
 
 - [x] [swarm] Icon, adaptive icon, splash (PR #27)
 - [x] [swarm] Signing config + R8 rules (placeholders only; guide in `docs/release.md`) (PR #29)
-- [ ] [swarm] Privacy policy
-- [ ] [swarm] Data Safety sheet final (`docs/store/data_safety.md`, pick the variant)
+- [x] [swarm] Privacy policy (PR #30)
+- [ ] [manual] Review the privacy policy, remove its DRAFT line, host it at a public URL, set the support email in Play Console
+- [x] [swarm] Data Safety sheet final (`docs/store/data_safety.md`) (PR #30)
 - [x] [swarm] Store listing + screenshot captions in en / vi / id / es / pt (with disclaimer) (PR #23)
 - [ ] [manual] Create upload keystore and `key.properties` (never committed)
 - [ ] [manual] Play Console health apps declaration

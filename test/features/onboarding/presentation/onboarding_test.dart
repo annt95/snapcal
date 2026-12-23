@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:snapcal/l10n/app_localizations.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/core/router.dart';
 import 'package:snapcal/features/home/presentation/home_screen.dart';
@@ -283,6 +284,26 @@ void main() {
       );
       expect(tester.takeException(), isNull);
     });
+
+    for (final code in ['en', 'vi', 'id', 'es', 'pt']) {
+      testWidgets('$code disclaimer page fits at 320 px', (tester) async {
+        await pumpApp(
+          tester,
+          onboarded: false,
+          textScale: 2.0,
+          locale: Locale(code),
+        );
+        tester.view.physicalSize = const Size(320, 640);
+        await tester.pumpAndSettle();
+        final l = lookupAppLocalizations(Locale(code));
+        await tester.scrollUntilVisible(find.text(l.onboardingYes), 100);
+        await tester.tap(find.text(l.onboardingYes));
+        await tester.pumpAndSettle();
+        expect(find.text(l.photoUploadNotice), findsOneWidget);
+        await tester.scrollUntilVisible(find.text(l.onboardingUnderstand), 100);
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     testWidgets('blocked screen does not overflow', (tester) async {
       final prefs = await freshPrefs({kAgeGateKey: kAgeGateUnder18});

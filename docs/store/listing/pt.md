@@ -39,7 +39,7 @@ SOBRE AS ESTIMATIVAS DA IA
 Os resultados das fotos são gerados por um modelo de IA e podem estar errados. Ingredientes escondidos, molhos, óleo e pratos misturados são difíceis de avaliar em uma imagem. Confira cada análise e edite o resultado.
 
 SUAS FOTOS
-Para fazer a estimativa, sua foto é enviada ao nosso servidor e ao Google Gemini. Não armazenamos sua foto nem a gravamos em logs. Seu registro de refeições fica no seu celular. Não é preciso criar conta. As estimativas por foto precisam de conexão com a internet.
+Para fazer a estimativa, sua foto é enviada ao nosso servidor e ao Google Gemini. Não armazenamos sua foto nem a gravamos em logs. O Google pode mantê-la por até 55 dias para verificar uso indevido e não a usa para melhorar seus produtos. Seu registro de refeições fica no seu celular. Não é preciso criar conta. As estimativas por foto precisam de conexão com a internet.
 
 GRÁTIS E PRO
 As análises de fotos grátis têm limite diário. O SnapCal Pro, uma assinatura opcional, oferece mais análises por dia (uso justo).

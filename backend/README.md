@@ -10,7 +10,7 @@ dependencies (dev only: `typescript`, `@types/node`).
 
 | Name | Value |
 |---|---|
-| `GEMINI_API_KEY` | Your Gemini key. Mark it **Sensitive**. Only sent in the `x-goog-api-key` header. |
+| `GEMINI_API_KEY` | Your Gemini key, from a project on the **paid tier** (the privacy policy depends on it). Mark it **Sensitive**. Only sent in the `x-goog-api-key` header. |
 | `GEMINI_MODEL` | Model ID, e.g. `gemini-3.1-pro-preview`. No default in code; check the ID in Google's docs (preview IDs get renamed). |
 | `ESTIMATE_ENABLED` | `1` to switch on. Anything else answers 503 `disabled`, so a fresh deploy costs nothing. |
 | `PROXY_DEV_TOKEN` | Any long random string. Missing = 500 `misconfigured`. |

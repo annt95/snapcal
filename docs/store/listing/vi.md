@@ -39,7 +39,7 @@ VỀ ƯỚC TÍNH CỦA AI
 Kết quả từ ảnh do mô hình AI tạo ra và có thể sai. Nguyên liệu bị che khuất, nước sốt, dầu ăn và món trộn lẫn rất khó đánh giá qua ảnh. Hãy kiểm tra và chỉnh sửa từng kết quả.
 
 ẢNH CỦA BẠN
-Để ước tính, ảnh của bạn được gửi tới máy chủ của chúng tôi và Google Gemini. Chúng tôi không lưu và không ghi log ảnh của bạn. Nhật ký bữa ăn nằm trên điện thoại của bạn. Không cần tài khoản. Ước tính từ ảnh cần có kết nối Internet.
+Để ước tính, ảnh của bạn được gửi tới máy chủ của chúng tôi và Google Gemini. Chúng tôi không lưu và không ghi log ảnh của bạn. Google có thể giữ ảnh tối đa 55 ngày để kiểm tra việc lạm dụng và không dùng ảnh để cải thiện sản phẩm của họ. Nhật ký bữa ăn nằm trên điện thoại của bạn. Không cần tài khoản. Ước tính từ ảnh cần có kết nối Internet.
 
 MIỄN PHÍ VÀ PRO
 Số lượt quét ảnh miễn phí mỗi ngày có giới hạn. Gói đăng ký SnapCal Pro (không bắt buộc) cho bạn thêm lượt quét mỗi ngày (sử dụng hợp lý).

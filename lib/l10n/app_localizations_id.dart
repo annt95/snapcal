@@ -50,7 +50,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get photoUploadNotice =>
-      'Foto Anda dikirim ke server kami dan Google Gemini untuk memperkirakan makanan. Foto tidak disimpan.';
+      'Foto Anda dikirim ke server kami dan Google Gemini untuk memperkirakan makanan. Kami tidak menyimpannya. Google dapat menyimpannya hingga 55 hari untuk memeriksa penyalahgunaan.';
 
   @override
   String get mealPreviewTitle => 'Makanan Anda';
