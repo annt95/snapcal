@@ -68,7 +68,9 @@ That is the core decision, before the caps.
 | Lifetime (if kept) | 5 / day, 100 / month | 10 / day, 200 / month |
 
 The app today has `kFreeScansPerDay = 3` as a placeholder; it becomes the server value.
-At 0.02 USD, 150 scans is 3.00 USD a month: covered by weekly, **not** by yearly.
+At 0.02 USD, 150 scans is 3.00 USD a month: covered by an average weekly subscriber over a month (3.64 net), **not** by
+yearly. A weekly user who scans the full 8 every day costs 1.12 USD that week against
+0.84 net.
 
 ## D4: maximum AI spend per day (global kill switch)
 
@@ -92,10 +94,10 @@ day, global spend per day. They must be atomic (two scans at once).
 Without a store the proxy cannot enforce any limit: an app-side counter is reset by
 clearing app data.
 
-## What happens after An answers
+## What happens next
 
-One PR per item, each stacked on the backend PR (#10, still waiting for An's approval of
-its devDependencies and `backend.yml`):
+One PR per item, each stacked on the backend PR (#10, approved by An on
+2026-12-23):
 1. Counters + limits + kill switch on the proxy (needs D3, D4, D5).
 2. RevenueCat entitlement check on the proxy (`REVENUECAT_SECRET_KEY`, Sensitive, added
    by An on Vercel; cached in the D5 store for 10 minutes).

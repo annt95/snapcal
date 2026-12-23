@@ -43,11 +43,6 @@ Still open (agents never pick these; they ask An in the PR that needs the answer
 
 - **applicationId** (SNC-04). Proposed `com.snapcallabs.snapcal`. It can never change
   after the first Play upload.
-- **Cost warning (re-check with measured numbers before production).** Gemini 3.1 Pro costs about
-  **0.01–0.03 USD per scan** (estimate, not measured: 2 USD in / 12 USD out per 1M
-  tokens, thinking tokens billed as output), 7–20 times the Flash-Lite figure in the
-  brief. At that cost the yearly plan (about 0.71 USD net a month) can lose money for a
-  user who scans a few times a day. The PR that adds the limits restates this.
 
 Decided by An on 2026-12-23 (chat), details in `docs/pipeline/03-monetisation-decisions.md`:
 
@@ -56,6 +51,11 @@ Decided by An on 2026-12-23 (chat), details in `docs/pipeline/03-monetisation-de
   150 / month.
 - **AI spend cap:** 10 USD / day for the whole proxy.
 - **Counter store:** Upstash Redis through the Vercel Marketplace, over REST (`fetch`).
+- **Cost warning (re-check with measured numbers before production).** Gemini 3.1 Pro costs about
+  **0.01–0.03 USD per scan** (estimate, not measured: 2 USD in / 12 USD out per 1M
+  tokens, thinking tokens billed as output), 7–20 times the Flash-Lite figure in the
+  brief. At that cost the yearly plan (about 0.71 USD net a month) can lose money for a
+  user who scans a few times a day. The PR that adds the limits restates this.
 
 ## Who does what
 

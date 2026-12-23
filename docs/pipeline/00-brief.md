@@ -68,7 +68,7 @@ on the free tier, prompts and responses can be used to improve Google's products
 
 ## Cost model & limits
 
-> **Superseded on 2026-12-20:** these figures assume Flash-Lite. For Gemini 3.1 Pro see "Cost warning" below; the caps here are open questions, not decisions.
+> **Superseded on 2026-12-20:** these figures assume Flash-Lite. For Gemini 3.1 Pro see "Cost warning" below; the caps here were replaced on 2026-12-23 by `03-monetisation-decisions.md`.
 
 Per-scan cost assumed **$0.0015** (Gemini 3.1 Flash-Lite upper estimate) and **$0.0085**
 (Flash, stress case). Play service fee on subscriptions assumed 15% *unverified here*.
@@ -203,8 +203,8 @@ used in the cost model above.
 
 At this price the yearly and lifetime plans lose money unless Pro limits are much lower
 than the brief's 20/day, the free tier is very small, or the proxy keeps thinking low
-(`thinking_level: low`) and the output short. The PR that adds the limits restates this
-for An to settle.
+(`thinking_level: low`) and the output short. An set the starting limits on
+2026-12-23 (`03-monetisation-decisions.md`); the PR that adds them restates this cost.
 
 ## Open questions for An
 
