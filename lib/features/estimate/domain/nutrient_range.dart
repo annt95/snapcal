@@ -41,6 +41,17 @@ class NutrientRange {
     return this;
   }
 
+  /// A range whose high end is above [max] is scaled down so that high is
+  /// exactly [max]. Scaling keeps the low/high ratio, so a range that
+  /// [widened] made +-20% stays +-20%. Used after widening, because widening
+  /// a value near a bound can push the high end past what the meal log
+  /// accepts on reload.
+  NutrientRange cappedAt(double max) {
+    assert(max > 0, 'max must be positive');
+    if (high <= max) return this;
+    return scaled(max / high);
+  }
+
   NutrientRange scaled(double factor) {
     assert(factor >= 0, 'factor must not be negative');
     return NutrientRange(low * factor, high * factor);

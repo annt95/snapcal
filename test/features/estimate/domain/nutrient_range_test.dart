@@ -96,4 +96,22 @@ void main() {
     expect(const NutrientRange(1, 2), const NutrientRange(1, 2));
     expect(const NutrientRange(1, 2).toJson(), [1, 2]);
   });
+
+  group('cappedAt', () {
+    test('leaves a range at or under the cap unchanged', () {
+      expect(
+        const NutrientRange(400, 600).cappedAt(600),
+        const NutrientRange(400, 600),
+      );
+    });
+    test('scales a range above the cap so high equals the cap', () {
+      final r = const NutrientRange(4000, 6000).cappedAt(5000);
+      expect(r.high, 5000);
+      expect(r.low, closeTo(3333.33, 0.01));
+    });
+    test('keeps a widened range at least +-20% after capping', () {
+      final r = const NutrientRange(5000, 5000).widened().cappedAt(5000);
+      expect((r.high - r.low) / 2, greaterThanOrEqualTo(0.2 * r.mid - 1e-9));
+    });
+  });
 }
