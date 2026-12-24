@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image/image.dart' as img;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
@@ -29,10 +30,11 @@ Future<void> pumpResult(
   SharedPreferences? prefs,
   Locale locale = const Locale('en'),
   double textScale = 1.0,
+  PreparedPhoto? photo,
 }) async {
   await pumpScreen(
     tester,
-    MealResultScreen(photo: newPhoto()),
+    MealResultScreen(photo: photo ?? newPhoto()),
     estimator: estimator,
     overrides: overrides,
     prefs: prefs,
@@ -58,6 +60,27 @@ void main() {
     expect(find.textContaining('Fat'), findsOneWidget);
     expect(find.text('Estimates only. Not medical advice.'), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
+
+  testWidgets('a tall photo leaves room for the result', (tester) async {
+    final tall = PreparedPhoto(
+      jpeg: img.encodeJpg(img.Image(width: 30, height: 90)),
+      width: 30,
+      height: 90,
+    );
+    await pumpResult(tester, photo: tall);
+    // Zero high, so "offstage", until it is decoded, which needs real time.
+    final photo = find.byType(Image, skipOffstage: false);
+    await tester.runAsync(
+      () => precacheImage(
+        tester.widget<Image>(photo).image,
+        tester.element(photo),
+      ),
+    );
+    await tester.pump();
+    final screen = tester.getSize(find.byType(MealResultScreen));
+    expect(tester.getSize(photo).height, screen.height * 0.4);
+    expect(find.text('540–820 kcal').hitTestable(), findsOneWidget);
   });
 
   // The edit cards make the result taller than the default test screen.

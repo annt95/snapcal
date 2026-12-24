@@ -614,10 +614,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get manualCalories => 'Năng lượng (kcal)';
 
   @override
-  String get manualProtein => 'Đạm (g, không bắt buộc)';
+  String get manualProtein => 'Chất đạm (g, không bắt buộc)';
 
   @override
-  String get manualCarbs => 'Tinh bột (g, không bắt buộc)';
+  String get manualCarbs => 'Carb (g, không bắt buộc)';
 
   @override
   String get manualFat => 'Chất béo (g, không bắt buộc)';

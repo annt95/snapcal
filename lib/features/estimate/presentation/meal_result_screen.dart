@@ -81,14 +81,18 @@ class _MealResultScreenState extends ConsumerState<MealResultScreen> {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.memory(
-              widget.photo.jpeg,
-              cacheWidth: cacheWidth,
-              fit: BoxFit.cover,
-              semanticLabel: l.mealPhotoSemantics,
-              errorBuilder: (_, _, _) => const SizedBox(
-                height: 200,
-                child: Center(child: Icon(Icons.broken_image_outlined)),
+            // A tall photo must not push the result off the screen.
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: media.size.height * 0.4),
+              child: Image.memory(
+                widget.photo.jpeg,
+                cacheWidth: cacheWidth,
+                fit: BoxFit.cover,
+                semanticLabel: l.mealPhotoSemantics,
+                errorBuilder: (_, _, _) => const SizedBox(
+                  height: 200,
+                  child: Center(child: Icon(Icons.broken_image_outlined)),
+                ),
               ),
             ),
           ),
