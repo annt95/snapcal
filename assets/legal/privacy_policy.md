@@ -57,4 +57,4 @@ SnapCal is for adults aged 18 and over.
 
 ## Contact
 
-For privacy questions, contact SnapCal Labs, the developer of SnapCal, via the support email listed on the Google Play Store page.
+For privacy questions, contact AnNgo Labs, the developer of SnapCal, via the support email listed on the Google Play Store page.
