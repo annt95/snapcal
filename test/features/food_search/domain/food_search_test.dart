@@ -5,6 +5,8 @@ import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
 import 'package:snapcal/features/food_search/domain/food_row.dart';
 import 'package:snapcal/features/food_search/domain/food_search.dart';
 
+import '../../../tool/foods/committed_dishes.dart';
+
 IndexedFood food(String id, String en, {String? vi, String? pt}) => IndexedFood(
   FoodRow(
     id: id,
@@ -168,6 +170,106 @@ void main() {
     expect(ids(foods, 'pea'), ['u2', 'u1']);
   });
 
+  test('a table food ties before a dish, unless the dish is named in full', () {
+    final foods = [
+      food('c001', 'x', vi: 'Cơm gà (đĩa)'),
+      food('u1', 'y', vi: 'Cơm trắng'),
+      food('u2', 'z', vi: 'Bún chả cá'),
+      food('c002', 'w', vi: 'Bún chả'),
+    ];
+    expect(ids(foods, 'cơm', 'vi'), ['u1', 'c001']);
+    expect(ids(foods, 'com ga', 'vi'), ['c001']);
+    expect(ids(foods, 'bun cha', 'vi'), ['c002', 'u2']);
+  });
+
+  test('a name opening with the words beats one with them scattered', () {
+    final foods = [
+      food('u1', 'x', vi: 'Nước cốt dừa'),
+      food('u2', 'y', vi: 'Nước dừa không đường'),
+    ];
+    expect(ids(foods, 'nước dừa', 'vi'), ['u2', 'u1']);
+  });
+
+  test('a table food can be asked in full with or without parentheses', () {
+    final foods = [
+      food('u1', 'x', vi: 'Cá thu'),
+      food('u2', 'y', vi: 'Cá (nướng)'),
+    ];
+    expect(ids(foods, 'cá', 'vi'), ['u2', 'u1']);
+    final chicken = [
+      food('u1', 'x', vi: 'Thịt gà xay'),
+      food('u2', 'y', vi: 'Gà (thịt gà)'),
+    ];
+    expect(ids(chicken, 'thịt gà', 'vi'), ['u2', 'u1']);
+    expect(ids([food('u1', 'x', vi: 'Bắp (ngô)')], 'ngô', 'vi'), ['u1']);
+  });
+
+  test('a dish is found by its name with the left-out wording', () {
+    final foods = [
+      food('c001', 'x', vi: 'Cá kho (chưa gồm cơm)'),
+      food('c002', 'Sayur (tanpa nasi)'),
+    ];
+    for (final query in [
+      'Cá kho (chưa gồm cơm)',
+      'cá kho chưa gồm cơm',
+      'ca kho chua gom com',
+    ]) {
+      expect(ids(foods, query, 'vi'), ['c001'], reason: query);
+    }
+    expect(ids(foods, 'sayur tanpa nasi'), ['c002']);
+    // Not what this dish leaves out, and nothing but the wording.
+    for (final query in [
+      'sayur tanpa santan',
+      'tanpa nasi',
+      'tanpa',
+      '(tanpa nasi)',
+      'a tanpa nasi',
+    ]) {
+      expect(ids(foods, query), isEmpty, reason: query);
+    }
+  });
+
+  test('one letter before the left-out wording is not a search', () {
+    final foods = [food('c001', 'Ayam (tanpa nasi)')];
+    expect(ids(foods, 'a tanpa nasi'), isEmpty);
+    expect(ids(foods, 'ay tanpa nasi'), ['c001']);
+  });
+
+  test('what a dish leaves out does not find it', () {
+    const names = {
+      'vi': 'Cá kho (chưa gồm cơm)',
+      'en': 'Braised fish, without rice',
+      'pt': 'Peixe (sem arroz)',
+    };
+    final dish = [
+      food('c001', names['en']!, vi: names['vi'], pt: names['pt']),
+      food('c002', 'Soup (without rice)'),
+    ];
+    for (final query in ['cơm', 'rice', 'arroz', 'without', 'gồm']) {
+      expect(ids(dish, query, 'vi'), isEmpty, reason: query);
+    }
+    expect(ids(dish, 'cá kho', 'vi'), ['c001']);
+    // A table food's words are all searchable.
+    expect(ids([food('u1', 'Beans without salt')], 'salt'), ['u1']);
+  });
+
+  test('left-out wording is cut from dish names only', () {
+    final foods = [
+      food('u1', 'Milk, without lactose'),
+      food('u2', 'x', vi: 'Kopi (tanpa gula)'),
+    ];
+    expect(ids(foods, 'lactose'), ['u1']);
+    expect(ids(foods, 'gula', 'vi'), ['u2']);
+  });
+
+  test('parentheses do not name a dish in full', () {
+    final foods = [
+      food('c001', 'x', vi: 'Cơm gà (cơm)'),
+      food('u1', 'y', vi: 'Cơm trắng'),
+    ];
+    expect(ids(foods, 'cơm', 'vi'), ['u1', 'c001']);
+  });
+
   group('the bundled table puts the plain food in the first five', () {
     late final List<IndexedFood> table;
     setUpAll(() {
@@ -203,6 +305,7 @@ void main() {
       'smoothie smoothies': 'Fruit smoothie',
       'hummus': 'Hummus, plain',
       'molasses': 'Molasses',
+      'chicken': 'Chicken',
       'swiss': 'Cheese, Swiss',
       'asparagus': 'Asparagus, raw',
       'couscous': 'Couscous, plain, cooked',
@@ -251,13 +354,21 @@ void main() {
     });
 
     const first = {
+      'en': {'rice': 'Rice, fried'},
       'vi': {
         'cơm trắng': 'Cơm trắng',
         'com trang': 'Cơm trắng',
         'trứng': 'Trứng luộc',
         'chuối': 'Chuối',
-        'gà': 'Gà viên chiên',
-        'thịt gà': 'Thịt gà xay',
+        'gà': 'Gà (thịt gà)',
+        'thịt gà': 'Gà (thịt gà)',
+        'cơm': 'Cơm trắng',
+        'com': 'Cơm trắng',
+        'nước dừa': 'Nước dừa không đường',
+        'tôm': 'Tôm (luộc hoặc hấp)',
+        'cá': 'Cá (nướng)',
+        'bún': 'Bún, bánh phở (đã nấu chín)',
+        'bánh mì': 'Bánh mì Pháp',
         'nước cốt dừa': 'Nước cốt dừa',
         'phở': 'Phở',
         'pho': 'Phở',
@@ -269,8 +380,14 @@ void main() {
         'nasi putih': 'Nasi putih',
         'telur': 'Telur rebus',
         'pisang': 'Pisang',
-        'ayam': 'Kari ayam',
-        'daging ayam': 'Daging ayam giling',
+        'ayam': 'Ayam (daging ayam)',
+        'daging ayam': 'Ayam (daging ayam)',
+        'nasi': 'Nasi putih',
+        'babi': 'Daging babi',
+        'roti': 'Roti bulat',
+        'nasi goreng': 'Nasi goreng',
+        'udang': 'Udang (rebus atau kukus)',
+        'ikan': 'Ikan (panggang)',
         'santan': 'Santan',
         'mie': 'Mie rebus matang',
       },
@@ -280,14 +397,15 @@ void main() {
         'plátano': 'Plátano (banana)',
         'platano': 'Plátano (banana)',
         'banana': 'Plátano (banana)',
-        'pollo': 'Pollo molido',
+        'pollo': 'Pollo',
         'manzana': 'Manzana',
       },
       'pt': {
         'arroz': 'Arroz branco',
         'ovo': 'Ovo frito',
         'feijoada': 'Feijoada',
-        'frango': 'Frango moído',
+        'frango': 'Frango',
+        'café': 'Café, infusão 10%',
         'maçã': 'Maçã',
         'maca': 'Maçã',
         'feijao': 'Feijão',
@@ -304,6 +422,75 @@ void main() {
         });
       }
     }
+
+    group('and still with all 50 dishes approved', () {
+      late final List<IndexedFood> all;
+      setUpAll(() {
+        all = [...table, for (final r in allApprovedDishes()) IndexedFood(r)];
+      });
+
+      // "bò" is left to the dishes: their names open with it, "Thịt bò" not.
+      for (final language in first.entries) {
+        for (final e in language.value.entries) {
+          if (e.key == 'bò' || e.key == 'nasi goreng') continue;
+          test('${language.key} "${e.key}" finds ${e.value}', () {
+            final food = searchFoods(all, e.key, language.key).foods.first;
+            expect(foodName(food, language.key).name, e.value);
+          });
+        }
+      }
+
+      test('"chá" finds an infusion first', () {
+        for (final foods in [table, all]) {
+          final first = searchFoods(foods, 'chá', 'pt').foods.first;
+          expect(foodName(first, 'pt').name, startsWith('Chá, '));
+          expect(foodName(first, 'pt').name, contains('infusão'));
+        }
+      });
+
+      test('every dish is first for its displayed name, typed with or '
+          'without parentheses', () {
+        final dishes = allApprovedDishes();
+        for (final dish in dishes) {
+          for (final language in kFoodLanguages) {
+            final name = dish.names[language]!;
+            for (final query in {name, name.replaceAll(RegExp('[(),]'), '')}) {
+              expect(
+                searchFoods(all, query, language).foods.firstOrNull?.id,
+                dish.id,
+                reason: '$language $query',
+              );
+            }
+          }
+        }
+      });
+
+      test('a dish asked for by its full name comes first', () {
+        for (final (query, language, id) in [
+          ('nasi goreng', 'id', 'c028'),
+          ('bún chả', 'vi', 'c003'),
+          ('bánh mì thịt', 'vi', 'c001'),
+        ]) {
+          expect(
+            searchFoods(all, query, language).foods.first.id,
+            id,
+            reason: query,
+          );
+        }
+      });
+
+      test('"cơm", "nasi" and "rice" find no dish for what it lacks', () {
+        for (final (query, language) in [
+          ('cơm', 'vi'),
+          ('nasi', 'id'),
+          ('rice', 'en'),
+        ]) {
+          final found = searchFoods(all, query, language).foods;
+          // Rendang: "without rice" in every language.
+          expect(found.map((f) => f.id), isNot(contains('c032')));
+        }
+      });
+    });
   });
 
   test('the best 50 are returned, and it says when there are more', () {

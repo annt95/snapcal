@@ -10,21 +10,7 @@ import 'package:snapcal/features/food_search/domain/food_source.dart';
 
 import '../../../tool/foods/dish_compiler.dart';
 import '../../../tool/foods/usda_source.dart';
-
-String _read(String path) => File(path).readAsStringSync();
-
-({String asset, String sheet, String ingredients}) _committed([
-  String Function(String dishes)? edit,
-  String Function(String recipes)? editRecipes,
-]) {
-  final dishes = _read('tool/foods/dishes.tsv');
-  final recipes = _read('tool/foods/recipes.tsv');
-  return compileDishes(
-    dishes: edit?.call(dishes) ?? dishes,
-    recipes: editRecipes?.call(recipes) ?? recipes,
-    ingredients: _read('tool/foods/ingredients.tsv'),
-  );
-}
+import 'committed_dishes.dart';
 
 const _ingredients =
     'u1\tFlour food\t200.0\t10.0\t0.0\t40.0\n'
@@ -46,24 +32,6 @@ const _recipes = 'c001\tu1\t100\t200\tbase\nc001\tu2\t0\t10\toil\n';
 /// The approval a reviewer would write for what the sheet shows now.
 String _approve(String sheet) =>
     'An 2026-12-24 ${RegExp('`([0-9a-f]{8})`').firstMatch(sheet)![1]}';
-
-/// Every dish approved as it stands, to check the rows that could ship.
-List<FoodRow> _allApproved() {
-  final codes = [
-    for (final m in RegExp('`([0-9a-f]{8})`').allMatches(_committed().sheet))
-      m[1]!,
-  ];
-  var next = 0;
-  // The approval column of every dish, whether or not it already holds one, so
-  // this stays true once real approvals are committed.
-  final built = _committed(
-    (d) => d.replaceAllMapped(
-      RegExp(r'^(c\d{3}\t.*\t)[^\t\r\n]+', multiLine: true),
-      (m) => '${m[1]}An 2026-12-24 ${codes[next++]}',
-    ),
-  );
-  return parseFoodTable(built.asset).rows;
-}
 
 Matcher _fails(String text) => throwsA(
   isA<BuildException>().having((e) => e.message, 'message', contains(text)),
@@ -151,11 +119,11 @@ void main() {
 
     test('the asset holds only approved ids', () {
       final approved = {
-        for (final d in parseDishes(_read('tool/foods/dishes.tsv')))
+        for (final d in parseDishes(readRepoFile('tool/foods/dishes.tsv')))
           if (d.approval != kPending) d.id,
       };
       final shipped = parseFoodTable(
-        _read('assets/foods/${kDishSource.file}'),
+        readRepoFile('assets/foods/${kDishSource.file}'),
       ).rows.map((r) => r.id);
       expect(approved.containsAll(shipped), isTrue);
     });
@@ -164,7 +132,7 @@ void main() {
   group('the committed files', () {
     test('rebuilding gives the same asset, sheet and ingredient snapshot, '
         'byte for byte', () {
-      final built = _committed();
+      final built = committedDishes();
       for (final (path, text) in [
         ('assets/foods/${kDishSource.file}', built.asset),
         ('docs/foods/dish-review.md', built.sheet),
@@ -177,12 +145,12 @@ void main() {
     test('the USDA ingredient values are the ones of the USDA table', () {
       final usda = {
         for (final r in parseFoodTable(
-          _read('assets/foods/${kUsdaSource.file}'),
+          readRepoFile('assets/foods/${kUsdaSource.file}'),
         ).rows)
           r.id: r,
       };
       for (final i in parseIngredients(
-        _read('tool/foods/ingredients.tsv'),
+        readRepoFile('tool/foods/ingredients.tsv'),
       ).values) {
         if (!i.id.startsWith('u')) continue;
         final r = usda[i.id]!;
@@ -195,7 +163,7 @@ void main() {
     });
 
     test('all 50 dishes, approved, are at least +-20% wide and storable', () {
-      final rows = _allApproved();
+      final rows = allApprovedDishes();
       expect(rows.map((r) => r.id), [
         for (var i = 1; i <= 50; i++) 'c${'$i'.padLeft(3, '0')}',
       ]);
@@ -218,9 +186,11 @@ void main() {
   // The words a reader relies on in the names. Both are about the committed
   // files, so a recipe edit that adds pork or rice has to touch the name too.
   group('the dish names', () {
-    final dishes = parseDishes(_read('tool/foods/dishes.tsv'));
-    final ingredients = parseIngredients(_read('tool/foods/ingredients.tsv'));
-    final recipes = parseRecipes(_read('tool/foods/recipes.tsv'));
+    final dishes = parseDishes(readRepoFile('tool/foods/dishes.tsv'));
+    final ingredients = parseIngredients(
+      readRepoFile('tool/foods/ingredients.tsv'),
+    );
+    final recipes = parseRecipes(readRepoFile('tool/foods/recipes.tsv'));
     bool uses(Dish dish, RegExp ingredient) => recipes.any(
       (l) =>
           l.dish == dish.id &&
@@ -228,11 +198,59 @@ void main() {
     );
 
     test('say "babi" in Indonesian when the recipe has pork', () {
-      final pork = RegExp(r'\b(pork|ham|pate)\b', caseSensitive: false);
+      final pork = RegExp(
+        r'\b(pork|ham|pate|bacon|lard|sausage|chorizo|pig)\b',
+        caseSensitive: false,
+      );
       final withPork = dishes.where((d) => uses(d, pork)).toList();
       expect(withPork, isNotEmpty);
       for (final d in withPork) {
         expect(d.names['id']!.toLowerCase(), contains('babi'), reason: d.id);
+      }
+    });
+
+    // Shrimp chips and oyster sauce are left out on purpose: a cracker on the
+    // side or a seasoning is not the shellfish the dish is made with.
+    test('name the shrimp or crab in id, es and pt', () {
+      for (final (ingredient, words) in [
+        (
+          RegExp(r'^Shrimp(?! chips)'),
+          {'id': 'udang', 'es': 'camarón', 'pt': 'camarão'},
+        ),
+        (
+          RegExp(r'^Crab'),
+          {'id': 'kepiting', 'es': 'cangrejo', 'pt': 'caranguejo'},
+        ),
+      ]) {
+        final found = dishes.where((d) => uses(d, ingredient)).toList();
+        expect(found, isNotEmpty);
+        for (final d in found) {
+          for (final e in words.entries) {
+            expect(d.names[e.key], contains(e.value), reason: d.id);
+          }
+        }
+      }
+    });
+
+    // Shrimp paste has no row, so a fish sauce line stands in for it and the
+    // note is the only trace.
+    test('name the shrimp where the paste has a stand-in', () {
+      final marked = {
+        for (final l in recipes)
+          if (l.note.contains('(có tôm)')) l.dish,
+      };
+      expect(marked, ['c004', 'c005', 'c007']);
+      for (final d in dishes.where((d) => marked.contains(d.id))) {
+        for (final (language, word) in [
+          // "mắm ruốc", "mắm tôm": the paste, not whole shrimp in the bowl.
+          ('vi', 'mắm'),
+          ('en', 'shrimp'),
+          ('id', 'udang'),
+          ('es', 'camarón'),
+          ('pt', 'camarão'),
+        ]) {
+          expect(d.names[language], contains(word), reason: d.id);
+        }
       }
     });
 
@@ -255,6 +273,34 @@ void main() {
       }
     });
 
+    // The test above only compares the languages with each other: a name that
+    // lost the words in all five would still pass it.
+    test('keep saying what these dishes leave out', () {
+      final said = [
+        for (final d in dishes)
+          if (d.names['en']!.contains('without')) d.id,
+      ];
+      expect(said, [
+        for (var i = 19; i <= 25; i++) 'c0$i',
+        'c032',
+        'c033',
+        'c035',
+        for (var i = 38; i <= 44; i++) 'c0$i',
+      ]);
+    });
+
+    test(
+      'leave out the bread and noodles that the beef stew name excludes',
+      () {
+        final stew = dishes.singleWhere((d) => d.id == 'c024');
+        expect(stew.names['en'], contains('without bread or noodles'));
+        expect(
+          uses(stew, RegExp(r'^Bread\b|noodles', caseSensitive: false)),
+          isFalse,
+        );
+      },
+    );
+
     test('fit the meal log without being cut', () {
       for (final d in dishes) {
         for (final name in d.names.values) {
@@ -268,7 +314,7 @@ void main() {
   // edit of these values. Compare new rows with the download before adding them.
   test('golden SR Legacy rows', () {
     final rows = [
-      for (final line in _read('tool/foods/ingredients.tsv').split('\n'))
+      for (final line in readRepoFile('tool/foods/ingredients.tsv').split('\n'))
         if (line.startsWith('s')) line,
     ];
     expect(rows, _goldenSr);
@@ -326,6 +372,49 @@ void main() {
         () => _one(recipes: 'c001\tu1\t2000\t3000\tx\n'),
         _fails('too large'),
       );
+    });
+
+    test('a negative amount of anything but water, or no weight left', () {
+      const water = 'u94000100\tWater\t0.0\t0.0\t0.0\t0.0\n';
+      expect(
+        _one(
+          recipes: '${_recipes}c001\tu94000100\t-30\t-10\tdried\n',
+          ingredients: '$_ingredients$water',
+        ).asset,
+        isNotEmpty,
+      );
+      expect(
+        () => _one(
+          recipes: 'c001\tu1\t1\t2\tx\nc001\tu94000100\t-9\t-9\tdried\n',
+          ingredients: '$_ingredients$water',
+        ),
+        _fails('no weight left'),
+      );
+    });
+
+    test('a water line that is negative at one end only', () {
+      const water = 'u94000100\tWater\t0.0\t0.0\t0.0\t0.0\n';
+      expect(
+        () => _one(
+          recipes: '${_recipes}c001\tu94000100\t-10\t10\tx\n',
+          ingredients: '$_ingredients$water',
+        ),
+        _fails('bad amount'),
+      );
+    });
+
+    test('a water row that holds something', () {
+      for (final values in [
+        '1.0\t0.0\t0.0\t0.0',
+        '0.0\t0.1\t0.0\t0.0',
+        '0.0\t0.0\t0.0\t0.1',
+      ]) {
+        expect(
+          () => _one(ingredients: '${_ingredients}u94000100\tWater\t$values\n'),
+          _fails('water with a value'),
+          reason: values,
+        );
+      }
     });
 
     test('an unknown or repeated ingredient', () {

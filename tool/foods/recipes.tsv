@@ -38,7 +38,7 @@ c004	u82101000	6	12	mỡ nổi và sa tế
 c004	u91101010	3	8	đường nêm nước dùng
 c004	u75101000	20	50	giá ăn kèm
 c004	u75109550	15	30	rau thơm
-c004	u27150210	5	10	mắm ruốc và nước mắm nêm nước dùng; USDA không có mắm ruốc, dùng nước mắm
+c004	u27150210	5	10	mắm ruốc (có tôm) và nước mắm nêm nước dùng; USDA không có mắm ruốc, dùng nước mắm
 c005	u56117090	160	240	bún tươi
 c005	u26305160	20	45	riêu cua, dùng thịt cua làm giá trị thay thế
 c005	u31105010	15	35	trứng trong riêu
@@ -48,7 +48,7 @@ c005	u82101000	5	10	dầu xào cà chua, màu điều
 c005	u74101000	40	80	cà chua
 c005	s6172	200	400	nước dùng: uống nửa đến hết
 c005	u75113000	20	50	rau ghém
-c005	u27150210	8	15	mắm tôm và nước mắm
+c005	u27150210	8	15	mắm tôm (có tôm) và nước mắm
 c006	u56117090	180	260	bún tươi
 c006	u22101000	70	110	thịt heo nướng
 c006	u82101000	4	10	dầu ướp nướng và mỡ hành
@@ -63,7 +63,7 @@ c007	u56117090	130	220	bún lá
 c007	u41421010	100	170	đậu hũ chiên, đã gồm dầu chiên
 c007	s10173	0	50	thịt chân giò luộc, có suất không có
 c007	u22708020	20	50	thịt luộc
-c007	u27150210	8	20	CHƯA CHẮC: mắm tôm không có trong USDA, dùng nước mắm thay; chấm ít đến hết
+c007	u27150210	8	20	CHƯA CHẮC: mắm tôm (có tôm) không có trong USDA, dùng nước mắm thay; chấm ít đến hết
 c007	u91101010	5	12	đường pha mắm
 c007	u82101000	3	8	dầu nóng rưới vào mắm
 c007	u75113000	40	80	rau sống
@@ -256,6 +256,7 @@ c031	u42111210	3	10	đậu nành hoặc đậu phộng rang
 c031	u54406200	5	10	kerupuk
 c032	u21417100	70	100	một đến hai miếng bò, không gồm cơm
 c032	s12115	50	100	nước cốt dừa đã cạn thành sốt: nước bay hơi nhưng chất béo còn lại, nên dùng kem dừa
+c032	u94000100	-60	-30	nước bay hơi khi rim cạn: chỉ trừ khối lượng, không trừ chất dinh dưỡng
 c032	s12104	5	15	dừa nạo rang (kerisik)
 c032	u82101000	0	5	dầu xào gia vị
 c032	s11677	10	20	hành, tỏi, gừng
@@ -332,7 +333,7 @@ c040	u24133210	30	70	một miếng gà, không gồm cơm
 c040	u41421010	20	50	đậu hũ hoặc tempe
 c040	u82101000	0	5	dầu xào gia vị
 c041	u24133210	100	150	một miếng đùi hoặc ức còn da, chỉ phần thịt
-c041	u42401010	70	130	nước cốt dừa nấu cạn bớt, chất béo còn lại trong sốt
+c041	u42401010	70	130	nước cốt dừa trong món nhiều nước, không nấu cạn
 c041	u94000100	20	60	nước còn lại trong sốt
 c041	u82101000	4	10	dầu xào gia vị
 c041	s11677	8	15	hành, tỏi
