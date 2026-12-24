@@ -1316,6 +1316,12 @@ abstract class AppLocalizations {
   /// **'Your log was saved as a file.'**
   String get exportLogDone;
 
+  /// No description provided for @exportLogIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Your log was saved as a file, but some meals couldn\'t be read and are missing from it.'**
+  String get exportLogIncomplete;
+
   /// No description provided for @exportLogNotSaved.
   ///
   /// In en, this message translates to:
@@ -1361,7 +1367,7 @@ abstract class AppLocalizations {
   /// No description provided for @csvPortion.
   ///
   /// In en, this message translates to:
-  /// **'Portion (1 = as estimated)'**
+  /// **'Portion (1 = as estimated, amounts already include it)'**
   String get csvPortion;
 
   /// No description provided for @csvWeight.
@@ -1382,7 +1388,7 @@ abstract class AppLocalizations {
   /// **'{name}: low estimate ({unit})'**
   String csvLowEstimate(String name, String unit);
 
-  /// CSV column header, e.g. Protein: low estimate (g).
+  /// CSV column header, e.g. Protein: high estimate (g).
   ///
   /// In en, this message translates to:
   /// **'{name}: high estimate ({unit})'**

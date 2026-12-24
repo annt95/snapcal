@@ -755,6 +755,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportLogDone => 'Tu registro se guardó en un archivo.';
 
   @override
+  String get exportLogIncomplete =>
+      'Tu registro se guardó en un archivo, pero algunas comidas no se pudieron leer y no están incluidas.';
+
+  @override
   String get exportLogNotSaved =>
       'No se pudo guardar el archivo o está incompleto. Inténtalo de nuevo.';
 
@@ -777,7 +781,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get csvFood => 'Alimento';
 
   @override
-  String get csvPortion => 'Porción (1 = según la estimación)';
+  String get csvPortion =>
+      'Porción (1 = según la estimación, las cantidades ya la incluyen)';
 
   @override
   String get csvWeight => 'Peso';

@@ -184,7 +184,9 @@ void main() {
 
   group('all', () {
     test('a log that was never written is empty and stays absent', () async {
-      expect(await MealLogStore(root).all(), isEmpty);
+      final log = await MealLogStore(root).all();
+      expect(log.entries, isEmpty);
+      expect(log.complete, isTrue);
       expect(root.existsSync(), isFalse);
     });
 
@@ -199,21 +201,64 @@ void main() {
       }
       for (final name in [
         'favourites.json',
-        '2026-10.corrupt-1.json',
         '2026-10.json.tmp',
       ]) {
         File('${root.path}/$name').writeAsStringSync('not a month');
       }
-      expect([for (final e in await store.all()) e.id], ['a', 'b', 'c']);
+      final log = await store.all();
+      expect([for (final e in log.entries) e.id], ['a', 'b', 'c']);
+      expect(log.complete, isTrue);
     });
 
-    test('a month from a newer app is an error, not a silent gap', () async {
+    test('a month from a newer app is reported as missing', () async {
       final store = MealLogStore(root);
       await store.upsert(entry('a'));
       const body = '{"v":2,"meals":[]}';
       final newer = File('${root.path}/2027-01.json')..writeAsStringSync(body);
-      await expectLater(store.all(), throwsA(isA<FileSystemException>()));
+      final log = await store.all();
+      expect([for (final e in log.entries) e.id], ['a']);
+      expect(log.complete, isFalse);
       expect(newer.readAsStringSync(), body);
+    });
+
+    test('a corrupt month is reported as missing, now and later', () async {
+      final store = MealLogStore(root);
+      await store.upsert(entry('a'));
+      File('${root.path}/2026-11.json').writeAsStringSync('garbage');
+      // The first read sets the file aside; the second only sees it there.
+      for (var i = 0; i < 2; i++) {
+        final log = await store.all();
+        expect([for (final e in log.entries) e.id], ['a']);
+        expect(log.complete, isFalse);
+      }
+      expect(names().where((n) => n.contains('corrupt')), hasLength(1));
+    });
+
+    test('a corrupt month that cannot be set aside costs no other', () async {
+      await MealLogStore(root).upsert(entry('a'));
+      File('${root.path}/2026-11.json').writeAsStringSync('garbage');
+      final store = MealLogStore(
+        root,
+        rename: (from, to) async => throw const FileSystemException('no'),
+      );
+      final log = await store.all();
+      expect([for (final e in log.entries) e.id], ['a']);
+      expect(log.complete, isFalse);
+    });
+
+    test('a damaged entry is reported as missing', () async {
+      final store = MealLogStore(root);
+      await store.upsert(entry('a'));
+      final file = File('${root.path}/2026-12.json');
+      final whole = file.readAsStringSync();
+      for (final junk in ['{"id":"junk"}', '7']) {
+        file.writeAsStringSync(
+          whole.replaceFirst('"meals":[', '"meals":[$junk,'),
+        );
+        final log = await store.all();
+        expect([for (final e in log.entries) e.id], ['a']);
+        expect(log.complete, isFalse);
+      }
     });
   });
 

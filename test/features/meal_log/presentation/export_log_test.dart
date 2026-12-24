@@ -125,6 +125,45 @@ void main() {
     expect(saver.saved, isEmpty);
   });
 
+  testWidgets('a log with unreadable parts is saved and called incomplete', (
+    tester,
+  ) async {
+    final saver = FakeDocumentSaver();
+    final log = FakeMealLogStore()
+      ..complete = false
+      ..entries.add(entry('a', '2026-12-20'));
+    await export(tester, saver: saver, log: log);
+    await tester.pumpAndSettle();
+    expect(saver.saved, hasLength(1));
+    expect(find.textContaining("some meals couldn't be read"), findsOneWidget);
+    expect(find.text('Your log was saved as a file.'), findsNothing);
+  });
+
+  testWidgets('a log with nothing readable is not called empty', (
+    tester,
+  ) async {
+    final saver = FakeDocumentSaver();
+    final log = FakeMealLogStore()..complete = false;
+    await export(tester, saver: saver, log: log);
+    await tester.pumpAndSettle();
+    expect(find.text("Couldn't load your log."), findsOneWidget);
+    expect(saver.saved, isEmpty);
+  });
+
+  testWidgets('leaving Settings before the file is written still tells the '
+      'result', (tester) async {
+    final saver = FakeDocumentSaver()..gate = Completer<void>();
+    final log = FakeMealLogStore()..entries.add(entry('a', '2026-12-20'));
+    await export(tester, saver: saver, log: log);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(ExportLogTile), findsNothing);
+
+    saver.gate!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Your log was saved as a file.'), findsOneWidget);
+  });
+
   testWidgets('a second tap while the system screen is open does nothing', (
     tester,
   ) async {
@@ -140,7 +179,36 @@ void main() {
     expect(find.text('Your log was saved as a file.'), findsOneWidget);
   });
 
-  test('every language has a full, distinct header', () {
+  test('the English header, column by column', () {
+    expect(mealLogCsvHeader(lookupAppLocalizations(const Locale('en'))), [
+      'Date',
+      'Time eaten (UTC)',
+      'Meal ID',
+      'Confidence',
+      'Estimated from',
+      'Food',
+      'Portion (1 = as estimated, amounts already include it)',
+      'Weight: low estimate (g)',
+      'Weight: high estimate (g)',
+      'Calories: low estimate (kcal)',
+      'Calories: high estimate (kcal)',
+      'Protein: low estimate (g)',
+      'Protein: high estimate (g)',
+      'Carbs: low estimate (g)',
+      'Carbs: high estimate (g)',
+      'Fat: low estimate (g)',
+      'Fat: high estimate (g)',
+    ]);
+  });
+
+  test('every language has a full header with low before high', () {
+    const lowHigh = {
+      'en': ('low', 'high'),
+      'vi': ('thấp', 'cao'),
+      'id': ('rendah', 'tinggi'),
+      'es': ('baja', 'alta'),
+      'pt': ('baixa', 'alta'),
+    };
     for (final locale in AppLocalizations.supportedLocales) {
       final l = lookupAppLocalizations(locale);
       final header = mealLogCsvHeader(l);
@@ -150,12 +218,24 @@ void main() {
         mealLogCsvHeader(l, withAmounts: false),
         header.take(kMealLogCsvTextColumns.length),
       );
-      // Units follow the column keys, so no two pairs are swapped.
+      final names = {
+        'grams': l.csvWeight,
+        'kcal': l.csvCalories,
+        'protein': l.estimateProtein,
+        'carbs': l.estimateCarbs,
+        'fat': l.estimateFat,
+      };
+      final (low, high) = lowHigh[locale.languageCode]!;
       for (final (i, key) in kMealLogCsvColumns.indexed) {
         if (!key.contains('_est_')) continue;
+        final nutrient = key.split('_').first;
         expect(
           header[i],
-          endsWith(key.startsWith('kcal') ? '(kcal)' : '(g)'),
+          allOf(
+            startsWith('${names[nutrient]}:'),
+            contains(key.endsWith('_low') ? low : high),
+            endsWith(nutrient == 'kcal' ? '(kcal)' : '(g)'),
+          ),
           reason: '$locale $key',
         );
       }
@@ -165,5 +245,6 @@ void main() {
 
 class _UnreadableLog extends FakeMealLogStore {
   @override
-  Future<List<MealEntry>> all() async => throw const FormatException('broken');
+  Future<({List<MealEntry> entries, bool complete})> all() async =>
+      throw const FormatException('broken');
 }

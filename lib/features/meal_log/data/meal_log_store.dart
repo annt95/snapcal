@@ -7,6 +7,7 @@ import 'package:snapcal/features/meal_log/domain/meal_log_file.dart';
 
 final _monthPattern = RegExp(r'^\d{4}-(0[1-9]|1[0-2])$');
 final _monthFilePattern = RegExp(r'^(\d{4}-(?:0[1-9]|1[0-2]))\.json$');
+final _corruptFilePattern = RegExp(r'^\d{4}-\d{2}\.corrupt-');
 
 /// A write that could not be made (month written by a newer app, or the disk
 /// refused). The log on disk is unchanged.
@@ -47,31 +48,36 @@ class MealLogStore {
   Future<List<MealEntry>> month(String yyyyMm) =>
       _queue.run(() async => (await _load(yyyyMm)).entries);
 
-  /// Every entry in the log, oldest month first. Throws when a month was
-  /// written by a newer app: leaving it out without a word would pass an
-  /// incomplete list off as the whole log.
-  Future<List<MealEntry>> all() => _queue.run(() async {
-    if (!await root.exists()) return const [];
-    final months = <String>[];
-    await for (final file in root.list()) {
-      final name = file.uri.pathSegments.last;
-      final month = _monthFilePattern.firstMatch(name)?.group(1);
-      if (file is File && month != null) months.add(month);
-    }
-    months.sort();
-    final entries = <MealEntry>[];
-    for (final month in months) {
-      final loaded = await _load(month);
-      if (loaded.readOnly) {
-        throw FileSystemException(
-          'written by a newer version of the app',
-          _file(month).path,
-        );
+  /// Every entry that can be read, oldest month first. `complete` is false when
+  /// some of the log is missing from it: a month or entry that is damaged (now,
+  /// or set aside earlier) or was written by a newer app.
+  Future<({List<MealEntry> entries, bool complete})> all() {
+    return _queue.run(() async {
+      final months = <String>[];
+      var complete = true;
+      if (await root.exists()) {
+        await for (final file in root.list()) {
+          final name = file.uri.pathSegments.last;
+          if (_corruptFilePattern.hasMatch(name)) complete = false;
+          final month = _monthFilePattern.firstMatch(name)?.group(1);
+          if (file is File && month != null) months.add(month);
+        }
       }
-      entries.addAll(loaded.entries);
-    }
-    return entries;
-  });
+      months.sort();
+      final entries = <MealEntry>[];
+      for (final month in months) {
+        try {
+          final loaded = await _load(month);
+          entries.addAll(loaded.entries);
+          if (!loaded.complete) complete = false;
+        } on FileSystemException {
+          // One unreadable month must not cost the user the others.
+          complete = false;
+        }
+      }
+      return (entries: entries, complete: complete);
+    });
+  }
 
   /// Adds the entry, or replaces the one with the same id. It goes into the
   /// month of its [MealEntry.dateKey].
@@ -114,10 +120,10 @@ class MealLogStore {
     final raw = await readUtf8OrNull(file);
     final decoded = raw == null ? const MealLogCorrupt() : decodeMonth(raw);
     switch (decoded) {
-      case MealLogOk(:final entries):
-        return _Loaded(_oldestFirst(entries));
+      case MealLogOk(:final entries, :final complete):
+        return _Loaded(_oldestFirst(entries), complete: complete);
       case MealLogNewerVersion():
-        return const _Loaded([], readOnly: true);
+        return const _Loaded([], readOnly: true, complete: false);
       case MealLogCorrupt():
         final stamp = DateTime.now().millisecondsSinceEpoch;
         // If this rename fails the error propagates: overwriting the file
@@ -126,7 +132,7 @@ class MealLogStore {
           file,
           '${root.path}${Platform.pathSeparator}$yyyyMm.corrupt-$stamp.json',
         );
-        return const _Loaded([]);
+        return const _Loaded([], complete: false);
     }
   }
 
@@ -156,8 +162,11 @@ class MealLogStore {
 }
 
 class _Loaded {
-  const _Loaded(this.entries, {this.readOnly = false});
+  const _Loaded(this.entries, {this.readOnly = false, this.complete = true});
 
   final List<MealEntry> entries;
   final bool readOnly;
+
+  /// False when [entries] is not everything the month file held.
+  final bool complete;
 }

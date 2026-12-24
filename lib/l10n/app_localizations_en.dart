@@ -752,6 +752,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportLogDone => 'Your log was saved as a file.';
 
   @override
+  String get exportLogIncomplete =>
+      'Your log was saved as a file, but some meals couldn\'t be read and are missing from it.';
+
+  @override
   String get exportLogNotSaved =>
       'The file couldn\'t be saved, or is incomplete. Try again.';
 
@@ -774,7 +778,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get csvFood => 'Food';
 
   @override
-  String get csvPortion => 'Portion (1 = as estimated)';
+  String get csvPortion =>
+      'Portion (1 = as estimated, amounts already include it)';
 
   @override
   String get csvWeight => 'Weight';

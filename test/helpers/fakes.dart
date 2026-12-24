@@ -128,6 +128,9 @@ class FakeMealLogStore implements MealLogStore {
   /// Thrown by writes when set.
   Object? writeError;
 
+  /// What [all] says about the log being whole.
+  bool complete = true;
+
   /// Makes the next [month] or [all] call throw, once.
   bool failNextRead = false;
 
@@ -144,12 +147,12 @@ class FakeMealLogStore implements MealLogStore {
   }
 
   @override
-  Future<List<MealEntry>> all() async {
+  Future<({List<MealEntry> entries, bool complete})> all() async {
     if (failNextRead) {
       failNextRead = false;
       throw const FileSystemException('read failed');
     }
-    return [...entries];
+    return (entries: [...entries], complete: complete);
   }
 
   List<MealEntry> _month(String yyyyMm) => [

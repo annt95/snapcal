@@ -751,6 +751,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get exportLogDone => 'Đã lưu nhật ký của bạn thành tệp.';
 
   @override
+  String get exportLogIncomplete =>
+      'Đã lưu nhật ký thành tệp, nhưng một số bữa ăn không đọc được nên không có trong tệp.';
+
+  @override
   String get exportLogNotSaved =>
       'Không lưu được tệp, hoặc tệp chưa đầy đủ. Hãy thử lại.';
 
@@ -773,7 +777,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get csvFood => 'Món ăn';
 
   @override
-  String get csvPortion => 'Khẩu phần (1 = như ước tính)';
+  String get csvPortion =>
+      'Khẩu phần (1 = như ước tính, các lượng đã tính theo khẩu phần này)';
 
   @override
   String get csvWeight => 'Khối lượng';

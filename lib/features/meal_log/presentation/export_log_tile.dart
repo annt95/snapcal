@@ -47,11 +47,12 @@ class _ExportLogTileState extends ConsumerState<ExportLogTile> {
   Future<void> _export() async {
     if (_exporting) return;
     setState(() => _exporting = true);
-    final message = await _save(AppLocalizations.of(context));
-    if (!mounted) return;
-    setState(() => _exporting = false);
-    if (message == null) return;
+    // Taken now: the user may leave Settings before the file is written, and
+    // must still hear how it went.
     final messenger = ScaffoldMessenger.of(context);
+    final message = await _save(AppLocalizations.of(context));
+    if (mounted) setState(() => _exporting = false);
+    if (message == null || !messenger.mounted) return;
     messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 
@@ -61,11 +62,15 @@ class _ExportLogTileState extends ConsumerState<ExportLogTile> {
     final today = localDateKey(ref.read(mealLogClockProvider)());
     final saver = ref.read(documentSaverProvider);
     final String csv;
+    final bool complete;
     try {
-      final entries = await ref.read(mealLogStoreProvider).all();
-      if (entries.isEmpty) return l.exportLogEmpty;
+      final log = await ref.read(mealLogStoreProvider).all();
+      complete = log.complete;
+      if (log.entries.isEmpty) {
+        return complete ? l.exportLogEmpty : l.logLoadFailed;
+      }
       csv = encodeMealLogCsv(
-        entries,
+        log.entries,
         header: mealLogCsvHeader(l, withAmounts: withAmounts),
         withAmounts: withAmounts,
       );
@@ -78,7 +83,8 @@ class _ExportLogTileState extends ConsumerState<ExportLogTile> {
       text: csv,
     );
     return switch (result) {
-      SaveDocumentResult.saved => l.exportLogDone,
+      SaveDocumentResult.saved =>
+        complete ? l.exportLogDone : l.exportLogIncomplete,
       SaveDocumentResult.cancelled => null,
       SaveDocumentResult.failed => l.exportLogNotSaved,
     };

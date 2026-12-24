@@ -47,8 +47,9 @@ const String kUtf8Bom = '\uFEFF';
 /// [kMealLogCsvTextColumns], for a user who hides calorie numbers. [withBom]
 /// adds [kUtf8Bom] in front.
 ///
-/// An amount the user never gave is an empty cell, not a zero: a manual meal
-/// has no weight or confidence, and stores a macro left out as zero.
+/// What nobody estimated is an empty cell: a manual meal has no weight and
+/// stores a macro left out as zero, and only a scan has a real confidence (the
+/// other meals store a placeholder).
 ///
 /// Pure Dart: the caller hands the text to the system "save as" screen.
 String encodeMealLogCsv(
@@ -79,6 +80,7 @@ String encodeMealLogCsv(
   _writeRow(out, head);
   for (final entry in selected) {
     final manual = entry.meal.isManual;
+    final scanned = entry.meal.source == MealSource.photo;
     // As on the meal screen: a manual meal shows no zero weight or macro.
     List<String> optional(NutrientRange r) =>
         manual && r.high == 0 ? const ['', ''] : _pair(r);
@@ -87,7 +89,7 @@ String encodeMealLogCsv(
         entry.dateKey,
         entry.eatenAt.toUtc().toIso8601String(),
         entry.id,
-        manual ? '' : entry.meal.confidence.name,
+        scanned ? entry.meal.confidence.name : '',
         _sourceCode(entry.meal.source),
         item.name,
         if (withAmounts) ...[
@@ -134,8 +136,26 @@ String csvNumber(double value) {
   return s.endsWith('.') ? s.substring(0, s.length - 1) : s;
 }
 
-/// Characters that make a spreadsheet read a cell as a formula.
-const _formulaStarts = {'=', '+', '-', '@', '\t', '\r'};
+/// Characters that make a spreadsheet read a cell as a formula, with the
+/// full-width forms some of them accept too.
+const _formulaStarts = {
+  '=',
+  '+',
+  '-',
+  '@',
+  '\t',
+  '\r',
+  '\uFF1D',
+  '\uFF0B',
+  '\uFF0D',
+  '\uFF20',
+};
+
+/// Excel splits on `;` in many regions, so what follows one can become a cell
+/// of its own.
+final _formulaAfterSemicolon = RegExp(
+  ';(?=\\s*[=+\\-@\uFF1D\uFF0B\uFF0D\uFF20])',
+);
 
 /// One CSV cell. A cell that starts like a formula gets a leading `'`, so a
 /// dish named `=HYPERLINK(...)` stays text in Excel / Sheets (CSV injection).
@@ -143,6 +163,7 @@ const _formulaStarts = {'=', '+', '-', '@', '\t', '\r'};
 String csvCell(String value) {
   var v = value;
   if (v.isNotEmpty && _formulaStarts.contains(v[0])) v = "'$v";
+  v = v.replaceAll(_formulaAfterSemicolon, ";'");
   if (v.contains(RegExp('[",\r\n]'))) {
     v = '"${v.replaceAll('"', '""')}"';
   }

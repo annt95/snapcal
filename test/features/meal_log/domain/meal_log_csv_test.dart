@@ -132,6 +132,13 @@ void main() {
     expect(csvCell('-2'), "'-2");
     expect(csvCell('@cmd'), "'@cmd");
     expect(csvCell('=HYPERLINK("x")'), '"\'=HYPERLINK(""x"")"');
+    for (final c in ['\uFF1D', '\uFF0B', '\uFF0D', '\uFF20']) {
+      expect(csvCell('${c}1'), "'${c}1");
+    }
+    // Excel splits on `;` in many regions.
+    expect(csvCell('Phở;=1+1'), "Phở;'=1+1");
+    expect(csvCell('Phở; @x;-2'), "Phở;' @x;'-2");
+    expect(csvCell('Phở; bún'), 'Phở; bún');
     expect(csvCell('Bánh mì'), 'Bánh mì');
   });
 
@@ -178,9 +185,10 @@ void main() {
   });
 
   test('a real zero in a scanned or food-table meal stays a zero', () {
-    for (final (source, code) in [
-      (MealSource.photo, 'scan'),
-      (MealSource.foodTable, 'food_table'),
+    // Only a scan has a confidence anybody assessed.
+    for (final (source, cells) in [
+      (MealSource.photo, 'high,scan'),
+      (MealSource.foodTable, ',food_table'),
     ]) {
       final water = MealEstimate(
         items: const [
@@ -198,7 +206,7 @@ void main() {
       );
       expect(
         rows(encodeMealLogCsv([entryOf(water)])).last,
-        endsWith(',high,$code,Water,1,200,300,0,0,0,0,0,0,0,0'),
+        endsWith(',a,$cells,Water,1,200,300,0,0,0,0,0,0,0,0'),
       );
     }
   });
@@ -220,6 +228,26 @@ void main() {
   });
 
   test('the export holds no photo data', () {
+    // The whole list on purpose: a new column has to be added here by hand.
+    expect(kMealLogCsvColumns, [
+      'date',
+      'eaten_at_utc',
+      'meal_id',
+      'confidence',
+      'estimated_from',
+      'item',
+      'portion',
+      'grams_est_low',
+      'grams_est_high',
+      'kcal_est_low',
+      'kcal_est_high',
+      'protein_g_est_low',
+      'protein_g_est_high',
+      'carbs_g_est_low',
+      'carbs_g_est_high',
+      'fat_g_est_low',
+      'fat_g_est_high',
+    ]);
     final text = encodeMealLogCsv([entry('a')]).toLowerCase();
     for (final word in ['photo', 'image', 'base64', 'thumbnail']) {
       expect(text, isNot(contains(word)));

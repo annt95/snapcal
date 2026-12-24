@@ -265,6 +265,7 @@
   "exportLogSubtitleHidden": "Save your meals as a file, without calories or macros. You choose where it goes.",
   "exportLogEmpty": "There are no meals to export yet.",
   "exportLogDone": "Your log was saved as a file.",
+  "exportLogIncomplete": "Your log was saved as a file, but some meals couldn't be read and are missing from it.",
   "exportLogNotSaved": "The file couldn't be saved, or is incomplete. Try again.",
   "csvDate": "Date",
   "csvTimeUtc": "Time eaten (UTC)",
@@ -272,7 +273,7 @@
   "csvConfidence": "Confidence",
   "csvEstimatedFrom": "Estimated from",
   "csvFood": "Food",
-  "csvPortion": "Portion (1 = as estimated)",
+  "csvPortion": "Portion (1 = as estimated, amounts already include it)",
   "csvWeight": "Weight",
   "csvCalories": "Calories",
   "csvLowEstimate": "{name}: low estimate ({unit})",
@@ -282,7 +283,7 @@
   },
   "csvHighEstimate": "{name}: high estimate ({unit})",
   "@csvHighEstimate": {
-    "description": "CSV column header, e.g. Protein: low estimate (g).",
+    "description": "CSV column header, e.g. Protein: high estimate (g).",
     "placeholders": {"name": {"type": "String"}, "unit": {"type": "String"}}
   }
 }

@@ -755,6 +755,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get exportLogDone => 'Catatan Anda telah disimpan sebagai file.';
 
   @override
+  String get exportLogIncomplete =>
+      'Catatan Anda telah disimpan sebagai file, tetapi sebagian makanan tidak dapat dibaca dan tidak ada di dalamnya.';
+
+  @override
   String get exportLogNotSaved =>
       'File tidak dapat disimpan, atau tidak lengkap. Coba lagi.';
 
@@ -777,7 +781,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get csvFood => 'Makanan';
 
   @override
-  String get csvPortion => 'Porsi (1 = sesuai estimasi)';
+  String get csvPortion =>
+      'Porsi (1 = sesuai estimasi, jumlah sudah memperhitungkan porsi ini)';
 
   @override
   String get csvWeight => 'Berat';
