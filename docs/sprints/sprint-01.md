@@ -43,7 +43,7 @@ iOS, paywall và giới hạn lượt quét (sprint-03), lịch sử / biểu đ
   Nghiệm thu: `flutter analyze` / `flutter test` xanh; app mở được trên máy.
 - [x] **SNC-03** [swarm] CI: `ci.yml` (quyền `contents: read`) chạy format, kiểm l10n,
   analyze, test, manifest allow-list, build release AAB với R8. Kết quả: PR #2.
-- [x] **SNC-04** [owner] Chốt applicationId: `com.snapcallabs.snapcal` (An, 2026-12-23; không
+- [x] **SNC-04** [owner] Chốt applicationId: `com.anngolabs.snapcal` (An, 2026-12-23; không
   đổi được sau lần upload đầu).
 - [ ] **SNC-05** [owner] Nếu brief chọn cloud AI: tạo project backend + API key của nhà
   cung cấp AI, chốt backend nằm ở `backend/` hay repo riêng. Đã chốt 2026-12-20: Gemini

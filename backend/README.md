@@ -61,7 +61,7 @@ and sends the token to `/api/session`. The proxy has Google decode it, applies
 the accept policy (`judge` in `src/integrity.ts`, the only copy) and returns an
 HMAC token that `/api/estimate` accepts for one hour for that user ID.
 
-**Accept policy** (all must hold): package name `com.snapcallabs.snapcal`;
+**Accept policy** (all must hold): package name `com.anngolabs.snapcal`;
 `requestHash` of this user ID; requested at most 5 minutes ago;
 `PLAY_RECOGNIZED`; `LICENSED`; `MEETS_DEVICE_INTEGRITY`
 ([fields](https://developer.android.com/google/play/integrity/verdicts)). So
