@@ -34,9 +34,9 @@ Untagged items are open to the nightly task.
 - [x] [swarm] Food search, PR 2 of 4: TACO table and food names in vi / id / es / pt; restore "Common foods also have a name in your language" in `foodSearchLanguageNote`
 - [x] [swarm] Food search, PR 3 of 4: recipe pipeline and 50 VN / ID dishes, all pending review
 - [x] [swarm] Food search follow-up: plain table foods rank before calculated dishes, plain chicken, shrimp and crab named in dish names
-- [ ] [swarm] Food search, PR 4 of 4: switch on the approved dishes
-- [ ] [manual] Review the 50 calculated dishes (`docs/foods/dish-review.md`), best by someone who knows nutrition and cooks them; check the dish names in vi / id / es / pt too. PR 4 switches on the approved ones
-- [ ] [manual] Native-speaker review of the food names in `tool/foods/names.tsv` (vi / id / es / pt, machine-drafted), before production
+- [x] [swarm] Food search, PR 4 of 4: switch on the approved dishes (all 50, An, 2026-12-24)
+- [x] [manual] Review the 50 calculated dishes (`docs/foods/dish-review.md`), best by someone who knows nutrition and cooks them; check the dish names in vi / id / es / pt too. PR 4 switches on the approved ones
+- [ ] [manual] Native-speaker review of the food names in `tool/foods/names.tsv` and `tool/foods/dishes.tsv` (vi / id / es / pt, machine-drafted), before production
 - [ ] [manual] Ask NEPA (taco@unicamp.br) for written confirmation of commercial use of TACO; if refused, remove its `kFoodSources` entry and `assets/foods/taco.tsv`
 - [x] Export meal log as CSV (split 2026-12-23)
   - [x] CSV encoder in `lib/features/meal_log/domain/meal_log_csv.dart` (pure Dart: one row per item, low / high estimate pairs, RFC 4180 quoting, CSV-injection guard, UTF-8 BOM, date range) + unit tests (PR #21)

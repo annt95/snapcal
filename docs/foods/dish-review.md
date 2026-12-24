@@ -2,7 +2,7 @@
 
 <!-- File này do tool/foods/build.dart tạo ra. Đừng sửa tay. -->
 
-Đã duyệt: 0 / 50 món.
+Đã duyệt: 50 / 50 món.
 
 **Đây là số ước tính, được tính từ công thức thông thường.**
 Không phải số đo trong phòng thí nghiệm.
@@ -60,7 +60,7 @@ Tên trong app:
 - es: Banh mi de cerdo
 - pt: Banh mi de porco
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 882e55ea)
 
 - Một suất: 278 g
 - Năng lượng: **430–720 kcal**
@@ -92,7 +92,7 @@ Tên trong app:
 - es: Banh mi de huevo
 - pt: Banh mi com ovo
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 17a35e45)
 
 - Một suất: 281 g
 - Năng lượng: **430–690 kcal**
@@ -122,7 +122,7 @@ Tên trong app:
 - es: Bun cha (cerdo asado con fideos)
 - pt: Bun cha (porco grelhado com macarrão de arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 31c1b8f7)
 
 - Một suất: 587 g
 - Năng lượng: **570–960 kcal**
@@ -154,7 +154,7 @@ Tên trong app:
 - es: Bun bo Hue (sopa picante de res, cerdo, pasta de camarón y fideos)
 - pt: Bun bo Hue (sopa de carne, porco e pasta de camarão com macarrão)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 f15d9930)
 
 - Một suất: 765 g
 - Năng lượng: **530–940 kcal**
@@ -186,7 +186,7 @@ Tên trong app:
 - es: Bun rieu (sopa de cangrejo, cerdo, pasta de camarón y fideos)
 - pt: Bun rieu (sopa de caranguejo, porco e pasta de camarão)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 ab2f30be)
 
 - Một suất: 732 g
 - Năng lượng: **430–850 kcal**
@@ -218,7 +218,7 @@ Tên trong app:
 - es: Bun thit nuong (fideos con cerdo a la brasa)
 - pt: Bun thit nuong (macarrão com porco grelhado)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 b547a4a5)
 
 - Một suất: 550 g
 - Năng lượng: **470–810 kcal**
@@ -250,7 +250,7 @@ Tên trong app:
 - es: Bun dau mam tom (fideos, tofu frito, cerdo y pasta de camarón)
 - pt: Bun dau mam tom (macarrão, tofu, porco e pasta de camarão)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 c5046b0c)
 
 - Một suất: 503 g
 - Năng lượng: **550–1.170 kcal**
@@ -281,7 +281,7 @@ Tên trong app:
 - es: Fideos Mi Quang con cerdo y camarón
 - pt: Macarrão Mi Quang com porco e camarão
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 f1eb171a)
 
 - Một suất: 537 g
 - Năng lượng: **460–890 kcal**
@@ -313,7 +313,7 @@ Tên trong app:
 - es: Sopa de fideos Hu tieu con cerdo y camarón
 - pt: Sopa de macarrão Hu tieu com porco e camarão
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 e3600d5a)
 
 - Một suất: 670 g
 - Năng lượng: **420–790 kcal**
@@ -345,7 +345,7 @@ Tên trong app:
 - es: Banh canh cua (sopa espesa de cangrejo, camarón y cerdo)
 - pt: Banh canh cua (sopa grossa de caranguejo, camarão e porco)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 f058a381)
 
 - Một suất: 679 g
 - Năng lượng: **460–790 kcal**
@@ -379,7 +379,7 @@ Tên trong app:
 - es: Com tam (arroz partido con chuleta de cerdo)
 - pt: Com tam (arroz quebrado com bisteca de porco)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 070a185a)
 
 - Một suất: 566 g
 - Năng lượng: **670–1.120 kcal**
@@ -411,7 +411,7 @@ Tên trong app:
 - es: Com ga (arroz con pollo)
 - pt: Com ga (arroz com frango)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 72ceac42)
 
 - Một suất: 488 g
 - Năng lượng: **570–900 kcal**
@@ -440,7 +440,7 @@ Tên trong app:
 - es: Xoi xeo (arroz glutinoso con soja verde)
 - pt: Xoi xeo (arroz glutinoso com feijão-mungo)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 d1b1c02e)
 
 - Một suất: 242 g
 - Năng lượng: **370–610 kcal**
@@ -468,7 +468,7 @@ Tên trong app:
 - es: Goi cuon (rollos frescos de cerdo y camarón)
 - pt: Goi cuon (rolinhos frescos de porco e camarão)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 4df28f34)
 
 - Một suất: 287 g
 - Năng lượng: **250–520 kcal**
@@ -499,7 +499,7 @@ Tên trong app:
 - es: Cha gio (rollos fritos de cerdo)
 - pt: Cha gio (rolinhos fritos de porco)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 8a6d0fee)
 
 - Một suất: 248 g
 - Năng lượng: **400–710 kcal**
@@ -531,7 +531,7 @@ Tên trong app:
 - es: Banh xeo (crepe salada con cerdo y camarón)
 - pt: Banh xeo (crepe salgado com porco e camarão)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 4854bedf)
 
 - Một suất: 481 g
 - Năng lượng: **530–930 kcal**
@@ -563,7 +563,7 @@ Tên trong app:
 - es: Banh cuon (rollitos de arroz al vapor con cerdo)
 - pt: Banh cuon (rolinhos de arroz no vapor com porco)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 d9ee92cd)
 
 - Một suất: 451 g
 - Năng lượng: **430–750 kcal**
@@ -595,7 +595,7 @@ Tên trong app:
 - es: Banh chung (pastel de arroz glutinoso con cerdo)
 - pt: Banh chung (bolo de arroz glutinoso com porco)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 a6b70372)
 
 - Một suất: 223 g
 - Năng lượng: **340–590 kcal**
@@ -622,7 +622,7 @@ Tên trong app:
 - es: Canh chua (sopa agria de pescado) (sin arroz)
 - pt: Canh chua (sopa azeda de peixe) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 f3677580)
 
 - Một suất: 519 g
 - Năng lượng: **180–370 kcal**
@@ -654,7 +654,7 @@ Tên trong app:
 - es: Ca kho to (pescado caramelizado) (sin arroz)
 - pt: Ca kho to (peixe caramelizado) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 8b1cfcb0)
 
 - Một suất: 205 g
 - Năng lượng: **220–400 kcal**
@@ -684,7 +684,7 @@ Tên trong app:
 - es: Thit kho trung (cerdo estofado con huevo) (sin arroz)
 - pt: Thit kho trung (porco cozido com ovos) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 ac544290)
 
 - Một suất: 237 g
 - Năng lượng: **430–690 kcal**
@@ -711,7 +711,7 @@ Tên trong app:
 - es: Espinaca de agua salteada con ajo (sin arroz)
 - pt: Espinafre-d’água refogado com alho (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 472d3aea)
 
 - Một suất: 213 g
 - Năng lượng: **110–220 kcal**
@@ -738,7 +738,7 @@ Tên trong app:
 - es: Tofu en salsa de tomate (sin arroz)
 - pt: Tofu ao molho de tomate (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 0b9715d6)
 
 - Một suất: 252 g
 - Năng lượng: **270–520 kcal**
@@ -766,7 +766,7 @@ Tên trong app:
 - es: Bo kho (estofado de res vietnamita) (sin pan ni fideos)
 - pt: Bo kho (ensopado de carne vietnamita) (sem pão nem macarrão)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 68ffb0ff)
 
 - Một suất: 385 g
 - Năng lượng: **310–560 kcal**
@@ -795,7 +795,7 @@ Tên trong app:
 - es: Bo luc lac (lomo salteado vietnamita) (sin arroz)
 - pt: Bo luc lac (carne em cubos salteada) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 c47ab151)
 
 - Một suất: 275 g
 - Năng lượng: **320–550 kcal**
@@ -824,7 +824,7 @@ Tên trong app:
 - es: Che dau xanh (sopa dulce de soja verde)
 - pt: Che dau xanh (sopa doce de feijão-mungo)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 0776fbfe)
 
 - Một suất: 275 g
 - Năng lượng: **170–340 kcal**
@@ -850,7 +850,7 @@ Tên trong app:
 - es: Café vietnamita con leche condensada
 - pt: Café vietnamita gelado com leite condensado
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 094c1c9b)
 
 - Một suất: 205 g
 - Năng lượng: **90–170 kcal**
@@ -875,7 +875,7 @@ Tên trong app:
 - es: Nasi goreng (arroz frito indonesio)
 - pt: Nasi goreng (arroz frito indonésio)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 799ec09c)
 
 - Một suất: 453 g
 - Năng lượng: **570–910 kcal**
@@ -906,7 +906,7 @@ Tên trong app:
 - es: Mie goreng (fideos fritos indonesios)
 - pt: Mie goreng (macarrão frito indonésio)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 0dd6592a)
 
 - Một suất: 439 g
 - Năng lượng: **510–850 kcal**
@@ -936,7 +936,7 @@ Tên trong app:
 - es: Nasi uduk (arroz con coco)
 - pt: Nasi uduk (arroz de coco)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 0bc88ccc)
 
 - Một suất: 416 g
 - Năng lượng: **540–930 kcal**
@@ -969,7 +969,7 @@ Tên trong app:
 - es: Bubur ayam (gachas de arroz con pollo)
 - pt: Bubur ayam (mingau de arroz com frango)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 3b30a1aa)
 
 - Một suất: 576 g
 - Năng lượng: **310–620 kcal**
@@ -1001,7 +1001,7 @@ Tên trong app:
 - es: Rendang de res (sin arroz)
 - pt: Rendang de carne (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 cccd5b53)
 
 - Một suất: 157 g
 - Năng lượng: **360–710 kcal**
@@ -1031,7 +1031,7 @@ Tên trong app:
 - es: Sate ayam (brochetas de pollo) (sin pastel de arroz)
 - pt: Sate ayam (espetinhos de frango) (sem bolo de arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 aa03b095)
 
 - Một suất: 280 g
 - Năng lượng: **390–730 kcal**
@@ -1061,7 +1061,7 @@ Tên trong app:
 - es: Gado-gado (ensalada con salsa de maní)
 - pt: Gado-gado (salada com molho de amendoim)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 060e69d3)
 
 - Một suất: 485 g
 - Năng lượng: **480–1.170 kcal**
@@ -1096,7 +1096,7 @@ Tên trong app:
 - es: Pecel (verduras con salsa de maní) (sin arroz)
 - pt: Pecel (legumes com molho de amendoim) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 99373d93)
 
 - Một suất: 326 g
 - Năng lượng: **320–600 kcal**
@@ -1127,7 +1127,7 @@ Tên trong app:
 - es: Ketoprak (arroz prensado y tofu)
 - pt: Ketoprak (bolinho de arroz e tofu)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 4288517e)
 
 - Một suất: 420 g
 - Năng lượng: **520–940 kcal**
@@ -1158,7 +1158,7 @@ Tên trong app:
 - es: Bakso (sopa de albóndigas)
 - pt: Bakso (sopa de almôndegas)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 7cce6a3a)
 
 - Một suất: 515 g
 - Năng lượng: **290–680 kcal**
@@ -1188,7 +1188,7 @@ Tên trong app:
 - es: Soto ayam (sopa de pollo con cúrcuma) (sin arroz)
 - pt: Soto ayam (sopa de frango com cúrcuma) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 623c869b)
 
 - Một suất: 540 g
 - Năng lượng: **270–600 kcal**
@@ -1219,7 +1219,7 @@ Tên trong app:
 - es: Rawon (sopa negra de res) (sin arroz)
 - pt: Rawon (sopa preta de carne) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 ec75f136)
 
 - Một suất: 360 g
 - Năng lượng: **230–460 kcal**
@@ -1248,7 +1248,7 @@ Tên trong app:
 - es: Gudeg (estofado de jaca joven) (sin arroz)
 - pt: Gudeg (ensopado de jaca verde) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 587ca31c)
 
 - Một suất: 330 g
 - Năng lượng: **370–770 kcal**
@@ -1279,7 +1279,7 @@ Tên trong app:
 - es: Opor ayam (pollo en leche de coco) (sin arroz)
 - pt: Opor ayam (frango no leite de coco) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 1c764975)
 
 - Một suất: 293 g
 - Năng lượng: **440–800 kcal**
@@ -1308,7 +1308,7 @@ Tên trong app:
 - es: Ayam goreng (pollo frito) (sin arroz)
 - pt: Ayam goreng (frango frito) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 e1bb1250)
 
 - Một suất: 180 g
 - Năng lượng: **300–550 kcal**
@@ -1335,7 +1335,7 @@ Tên trong app:
 - es: Ayam geprek (pollo frito aplastado) (sin arroz)
 - pt: Ayam geprek (frango frito amassado) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 30aa19d9)
 
 - Một suất: 237 g
 - Năng lượng: **430–730 kcal**
@@ -1363,7 +1363,7 @@ Tên trong app:
 - es: Sayur lodeh (verduras en leche de coco) (sin arroz)
 - pt: Sayur lodeh (legumes no leite de coco) (sem arroz)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 771b21bb)
 
 - Một suất: 420 g
 - Năng lượng: **220–440 kcal**
@@ -1395,7 +1395,7 @@ Tên trong app:
 - es: Tempe goreng (tempeh frito)
 - pt: Tempe goreng (tempeh frito)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 39c456a0)
 
 - Một suất: 113 g
 - Năng lượng: **220–390 kcal**
@@ -1420,7 +1420,7 @@ Tên trong app:
 - es: Tahu goreng (tofu frito)
 - pt: Tahu goreng (tofu frito)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 a9806ef2)
 
 - Một suất: 136 g
 - Năng lượng: **240–440 kcal**
@@ -1446,7 +1446,7 @@ Tên trong app:
 - es: Perkedel (croquetas de papa)
 - pt: Perkedel (bolinhos de batata)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 ea9e458e)
 
 - Một suất: 154 g
 - Năng lượng: **160–300 kcal**
@@ -1473,7 +1473,7 @@ Tên trong app:
 - es: Bakwan (buñuelos de verduras)
 - pt: Bakwan (bolinhos de legumes)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 0ba2fae7)
 
 - Một suất: 209 g
 - Năng lượng: **230–450 kcal**
@@ -1502,7 +1502,7 @@ Tên trong app:
 - es: Martabak (tortilla rellena de huevo)
 - pt: Martabak (massa recheada com ovo)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 3e36c49f)
 
 - Một suất: 254 g
 - Năng lượng: **420–770 kcal**
@@ -1530,7 +1530,7 @@ Tên trong app:
 - es: Siomay (dumplings de pescado)
 - pt: Siomay (dumplings de peixe)
 
-Trạng thái: chờ duyệt
+Trạng thái: ĐÃ DUYỆT (An 2026-12-24 018ecb66)
 
 - Một suất: 307 g
 - Năng lượng: **370–760 kcal**
