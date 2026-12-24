@@ -16,6 +16,11 @@ Sửa công thức sau khi duyệt thì món đó phải duyệt lại.
 ## Cách đọc
 
 - Khối lượng là khối lượng lúc ăn (đã nấu chín).
+- Ngoại lệ, tính khi còn sống hoặc khô: nếp, bột gạo, bột mì, bột năng,
+  bột bắp, bánh tráng khô và vỏ hoành thánh. Nước chúng hút vào, nếu có,
+  ghi ở dòng nước.
+- Tên món ghi "chưa gồm cơm" (hoặc bánh mì, bún, cơm nén) thì những thứ
+  đó không được tính.
 - Nước dùng: số thấp là uống một nửa, số cao là uống hết.
 - Nước chấm: từ chấm rất ít đến hết chén.
 - Các khoảng kcal, đạm, béo, bột đường giống hệt trên app.
@@ -27,30 +32,40 @@ Sửa công thức sau khi duyệt thì món đó phải duyệt lại.
 2. Có thiếu nguyên liệu nào không?
 3. Lượng dầu mỡ và đường có hợp lý không?
 
-Trả lời ngắn trong PR hoặc trong chat là được.
+Bạn chỉ cần trả lời ngắn trong tin nhắn.
 Ví dụ: "c001-c010 ok; c004 thêm dầu".
+
+"Mã duyệt" dưới mỗi món bạn không cần gửi lại. Nó chỉ dùng để: nếu món
+bị sửa sau khi bạn đồng ý, lần duyệt đó tự mất hiệu lực.
 
 ## Các món tôi ít chắc nhất
 
-- c007 Bún đậu mắm tôm / Bun dau mam tom, noodles with fried tofu
-- c010 Bánh canh cua / Banh canh cua, thick noodle crab soup
+- c007 Bún đậu mắm tôm / Bun dau mam tom, noodles with fried tofu and pork
+- c010 Bánh canh cua / Banh canh cua, thick noodle soup with crab and pork
 - c013 Xôi xéo / Xoi xeo, sticky rice with mung bean
-- c017 Bánh cuốn / Banh cuon, steamed rice rolls
+- c017 Bánh cuốn / Banh cuon, steamed pork rice rolls
 - c037 Bakso / Bò viên nước Indonesia / Bakso, meatball soup
-- c040 Gudeg / Mít non hầm Yogyakarta / Gudeg, young jackfruit stew
+- c040 Gudeg (tanpa nasi) / Mít non hầm Yogyakarta (chưa gồm cơm) / Gudeg, young jackfruit stew (without rice)
 - c049 Martabak telur / Bánh martabak trứng thịt / Martabak with egg and meat
 
 ## Nhóm 1: c001 đến c010
 
 ### c001 Bánh mì thịt / Banh mi with pork
 
+Tên trong app:
+
+- vi: Bánh mì thịt
+- id: Banh mi daging babi
+- es: Banh mi de cerdo
+- pt: Banh mi de porco
+
 Trạng thái: chờ duyệt
 
 - Một suất: 278 g
-- Năng lượng: **420–700 kcal**
+- Năng lượng: **430–720 kcal**
 - Đạm: 23–40 g
-- Bột đường: 50–76 g
-- Chất béo: 13–26 g
+- Bột đường: 51–77 g
+- Chất béo: 14–28 g
 
 Nguyên liệu:
 
@@ -58,16 +73,23 @@ Nguyên liệu:
 - Liver, paste or pate: 15–30 g (một lớp pate phết mỏng)
 - Mayonnaise, regular: 8–18 g (bơ trứng hoặc mayonnaise)
 - Pork, chop: 30–55 g (thịt nướng hoặc xá xíu)
-- Ham, prepackaged or deli, luncheon meat: 20–35 g (vài lát chả lụa, dùng ham luộc làm giá trị thay thế)
+- Ham, sliced, regular (approximately 11% fat): 20–35 g (vài lát chả lụa, dùng giăm bông thường (khoảng 11% mỡ) thay thế)
 - Cucumber, raw: 20–40 g (dưa leo)
 - Carrots, raw: 15–30 g (đồ chua cà rốt, củ cải)
 - Sugar, white, granulated or lump: 2–5 g (đường trong đồ chua và ướp thịt)
 - Cilantro, raw: 3–8 g (rau mùi)
 - Soy sauce: 3–8 g (nước tương hoặc nước sốt)
 
-Mã duyệt: `9f5197ca`
+Mã duyệt: `882e55ea`
 
 ### c002 Bánh mì trứng / Banh mi with egg
+
+Tên trong app:
+
+- vi: Bánh mì trứng
+- id: Banh mi telur
+- es: Banh mi de huevo
+- pt: Banh mi com ovo
 
 Trạng thái: chờ duyệt
 
@@ -88,9 +110,16 @@ Nguyên liệu:
 - Cilantro, raw: 3–8 g (rau mùi)
 - Soy sauce: 5–12 g (nước tương)
 
-Mã duyệt: `00174400`
+Mã duyệt: `17a35e45`
 
 ### c003 Bún chả / Bun cha, grilled pork with rice vermicelli
+
+Tên trong app:
+
+- vi: Bún chả
+- id: Bun cha (babi panggang dan bihun)
+- es: Bun cha (cerdo asado con fideos)
+- pt: Bun cha (porco grelhado com macarrão de arroz)
 
 Trạng thái: chờ duyệt
 
@@ -113,34 +142,48 @@ Nguyên liệu:
 - Lettuce, raw: 30–60 g (xà lách ăn kèm)
 - Cilantro, raw: 15–30 g (rau thơm)
 
-Mã duyệt: `0592b74a`
+Mã duyệt: `31c1b8f7`
 
-### c004 Bún bò Huế / Bun bo Hue, spicy beef noodle soup
+### c004 Bún bò Huế / Bun bo Hue, spicy beef and pork noodle soup
+
+Tên trong app:
+
+- vi: Bún bò Huế
+- id: Bun bo Hue (sup mi sapi dan babi pedas)
+- es: Bun bo Hue (sopa picante de res, cerdo y fideos)
+- pt: Bun bo Hue (sopa picante de carne e porco com macarrão)
 
 Trạng thái: chờ duyệt
 
 - Một suất: 765 g
-- Năng lượng: **520–910 kcal**
+- Năng lượng: **530–940 kcal**
 - Đạm: 32–61 g
-- Bột đường: 55–85 g
-- Chất béo: 18–36 g
+- Bột đường: 55–86 g
+- Chất béo: 19–39 g
 
 Nguyên liệu:
 
 - Rice noodles, cooked: 200–280 g (sợi bún to, một tô)
 - Beef, brisket: 40–70 g (bắp, nạm bò)
 - Pork, fresh, variety meats and by-products, feet, cooked, simmered: 40–80 g (khoanh giò heo, chỉ tính phần ăn được)
-- Ham, prepackaged or deli, luncheon meat: 20–40 g (chả Huế, dùng ham làm giá trị thay thế)
+- Ham, sliced, regular (approximately 11% fat): 20–40 g (chả Huế, dùng giăm bông thường thay thế)
 - Soup, stock, beef, home-prepared: 200–400 g (nước dùng: ít nhất uống nửa, nhiều nhất hết)
 - Vegetable oil: 6–12 g (mỡ nổi và sa tế)
 - Sugar, white, granulated or lump: 3–8 g (đường nêm nước dùng)
 - Bean sprouts, raw: 20–50 g (giá ăn kèm)
 - Cilantro, raw: 15–30 g (rau thơm)
-- Fish sauce: 5–10 g (mắm nêm nước dùng)
+- Fish sauce: 5–10 g (mắm ruốc và nước mắm nêm nước dùng; USDA không có mắm ruốc, dùng nước mắm)
 
-Mã duyệt: `f1fdbba4`
+Mã duyệt: `2731e892`
 
-### c005 Bún riêu / Bun rieu, crab noodle soup
+### c005 Bún riêu / Bun rieu, crab and pork noodle soup
+
+Tên trong app:
+
+- vi: Bún riêu
+- id: Bun rieu (sup mi kepiting dan babi)
+- es: Bun rieu (sopa de cangrejo, cerdo y fideos)
+- pt: Bun rieu (sopa de caranguejo e porco com macarrão)
 
 Trạng thái: chờ duyệt
 
@@ -163,9 +206,16 @@ Nguyên liệu:
 - Lettuce, raw: 20–50 g (rau ghém)
 - Fish sauce: 8–15 g (mắm tôm và nước mắm)
 
-Mã duyệt: `2d3c3ac5`
+Mã duyệt: `9c8fd706`
 
 ### c006 Bún thịt nướng / Bun thit nuong, grilled pork noodle bowl
+
+Tên trong app:
+
+- vi: Bún thịt nướng
+- id: Bun thit nuong (mangkuk bihun babi panggang)
+- es: Bun thit nuong (fideos con cerdo a la brasa)
+- pt: Bun thit nuong (macarrão com porco grelhado)
 
 Trạng thái: chờ duyệt
 
@@ -188,9 +238,16 @@ Nguyên liệu:
 - Lettuce, raw: 30–60 g (xà lách, rau thơm)
 - Bean sprouts, raw: 20–40 g (giá)
 
-Mã duyệt: `70c17219`
+Mã duyệt: `b547a4a5`
 
-### c007 Bún đậu mắm tôm / Bun dau mam tom, noodles with fried tofu
+### c007 Bún đậu mắm tôm / Bun dau mam tom, noodles with fried tofu and pork
+
+Tên trong app:
+
+- vi: Bún đậu mắm tôm
+- id: Bun dau mam tom (bihun, tahu goreng dan babi)
+- es: Bun dau mam tom (fideos con tofu frito y cerdo)
+- pt: Bun dau mam tom (macarrão com tofu frito e porco)
 
 Trạng thái: chờ duyệt
 
@@ -212,9 +269,16 @@ Nguyên liệu:
 - Lettuce, raw: 40–80 g (rau sống)
 - Cucumber, raw: 30–60 g (dưa leo)
 
-Mã duyệt: `01fef269`
+Mã duyệt: `68032fb2`
 
-### c008 Mì Quảng / Mi Quang noodles
+### c008 Mì Quảng / Mi Quang noodles with pork and shrimp
+
+Tên trong app:
+
+- vi: Mì Quảng
+- id: Mi Quang (mi kuning khas Quang isi babi)
+- es: Fideos Mi Quang con cerdo y camarón
+- pt: Macarrão Mi Quang com porco e camarão
 
 Trạng thái: chờ duyệt
 
@@ -237,9 +301,16 @@ Nguyên liệu:
 - Sugar, white, granulated or lump: 3–7 g (đường nêm)
 - Lettuce, raw: 30–60 g (rau sống)
 
-Mã duyệt: `dcc26fb7`
+Mã duyệt: `d27aebae`
 
-### c009 Hủ tiếu / Hu tieu noodle soup
+### c009 Hủ tiếu / Hu tieu, pork and shrimp noodle soup
+
+Tên trong app:
+
+- vi: Hủ tiếu
+- id: Hu tieu (sup mi beras isi babi)
+- es: Sopa de fideos Hu tieu con cerdo
+- pt: Sopa de macarrão Hu tieu com porco
 
 Trạng thái: chờ duyệt
 
@@ -262,24 +333,31 @@ Nguyên liệu:
 - Lettuce, raw: 10–30 g (rau ăn kèm)
 - Fish sauce: 3–8 g (nước mắm)
 
-Mã duyệt: `c8d250bd`
+Mã duyệt: `0d9685aa`
 
-### c010 Bánh canh cua / Banh canh cua, thick noodle crab soup
+### c010 Bánh canh cua / Banh canh cua, thick noodle soup with crab and pork
+
+Tên trong app:
+
+- vi: Bánh canh cua
+- id: Banh canh cua (sup mi tebal kepiting isi babi)
+- es: Banh canh cua (sopa espesa de cangrejo con cerdo)
+- pt: Banh canh cua (sopa grossa de caranguejo com porco)
 
 Trạng thái: chờ duyệt
 
 - Một suất: 679 g
-- Năng lượng: **440–760 kcal**
+- Năng lượng: **460–790 kcal**
 - Đạm: 23–44 g
-- Bột đường: 65–103 g
-- Chất béo: 8–18 g
+- Bột đường: 66–104 g
+- Chất béo: 10–20 g
 
 Nguyên liệu:
 
 - Rice noodles, cooked: 200–280 g (CHƯA CHẮC: sợi bánh canh dày, dùng bún gạo làm giá trị thay thế)
 - Crab: 40–80 g (thịt cua)
 - Shrimp, steamed or boiled: 20–45 g (tôm)
-- Ham, prepackaged or deli, luncheon meat: 20–40 g (chả)
+- Ham, sliced, regular (approximately 11% fat): 20–40 g (chả, dùng giăm bông thường thay thế)
 - Cornstarch: 8–16 g (bột làm nước sệt)
 - Vegetable oil: 5–10 g (dầu màu điều)
 - Soup, stock, chicken, home-prepared: 200–350 g (nước dùng: uống nửa đến hết)
@@ -287,11 +365,18 @@ Nguyên liệu:
 - Cilantro, raw: 5–15 g (hành ngò)
 - Fish sauce: 4–9 g (nước mắm)
 
-Mã duyệt: `3e51f90f`
+Mã duyệt: `b95eb8c5`
 
 ## Nhóm 2: c011 đến c020
 
 ### c011 Cơm tấm sườn bì chả / Broken rice with pork chop
+
+Tên trong app:
+
+- vi: Cơm tấm sườn bì chả
+- id: Com tam (nasi pecah dengan iga babi)
+- es: Com tam (arroz partido con chuleta de cerdo)
+- pt: Com tam (arroz quebrado com bisteca de porco)
 
 Trạng thái: chờ duyệt
 
@@ -314,9 +399,16 @@ Nguyên liệu:
 - Cucumber, raw: 30–60 g (dưa leo)
 - Tomatoes, raw: 20–40 g (cà chua và đồ chua)
 
-Mã duyệt: `789008fe`
+Mã duyệt: `cee9ee1e`
 
 ### c012 Cơm gà / Chicken rice
+
+Tên trong app:
+
+- vi: Cơm gà
+- id: Com ga (nasi ayam)
+- es: Com ga (arroz con pollo)
+- pt: Com ga (arroz com frango)
 
 Trạng thái: chờ duyệt
 
@@ -336,9 +428,16 @@ Nguyên liệu:
 - Sugar, white, granulated or lump: 3–8 g (nước chấm gừng)
 - Fish sauce: 8–18 g (nước mắm gừng)
 
-Mã duyệt: `030e1ab4`
+Mã duyệt: `72ceac42`
 
 ### c013 Xôi xéo / Xoi xeo, sticky rice with mung bean
+
+Tên trong app:
+
+- vi: Xôi xéo
+- id: Xoi xeo (ketan dengan kacang hijau)
+- es: Xoi xeo (arroz glutinoso con soja verde)
+- pt: Xoi xeo (arroz glutinoso com feijão-mungo)
 
 Trạng thái: chờ duyệt
 
@@ -357,9 +456,16 @@ Nguyên liệu:
 - Vegetable oil: 8–15 g (mỡ hoặc dầu rưới lên xôi)
 - Sugar, white, granulated or lump: 0–5 g (ít đường trong đậu)
 
-Mã duyệt: `33cbfd24`
+Mã duyệt: `d1b1c02e`
 
-### c014 Gỏi cuốn / Fresh spring rolls
+### c014 Gỏi cuốn / Fresh spring rolls with pork and shrimp
+
+Tên trong app:
+
+- vi: Gỏi cuốn
+- id: Goi cuon (lumpia segar isi babi dan udang)
+- es: Goi cuon (rollos frescos de cerdo y camarón)
+- pt: Goi cuon (rolinhos frescos de porco e camarão)
 
 Trạng thái: chờ duyệt
 
@@ -381,9 +487,16 @@ Nguyên liệu:
 - Hoisin sauce: 10–30 g (tương chấm, chấm ít đến hết)
 - Peanuts, dry roasted, unsalted: 5–12 g (đậu phộng trong tương chấm)
 
-Mã duyệt: `6b185cc1`
+Mã duyệt: `4df28f34`
 
-### c015 Chả giò / nem rán / Fried spring rolls
+### c015 Chả giò / nem rán / Fried pork spring rolls
+
+Tên trong app:
+
+- vi: Chả giò / nem rán
+- id: Cha gio (lumpia goreng isi babi)
+- es: Cha gio (rollos fritos de cerdo)
+- pt: Cha gio (rolinhos fritos de porco)
 
 Trạng thái: chờ duyệt
 
@@ -406,9 +519,16 @@ Nguyên liệu:
 - Fish sauce: 5–12 g (nước mắm chấm, ít đến hết)
 - Lettuce, raw: 20–50 g (rau sống gói kèm)
 
-Mã duyệt: `2f77c9c1`
+Mã duyệt: `8a6d0fee`
 
-### c016 Bánh xèo / Banh xeo, savory crepe
+### c016 Bánh xèo / Banh xeo, savory crepe with pork and shrimp
+
+Tên trong app:
+
+- vi: Bánh xèo
+- id: Banh xeo (dadar tepung beras isi babi)
+- es: Banh xeo (crepe salada con cerdo)
+- pt: Banh xeo (crepe salgado com porco)
 
 Trạng thái: chờ duyệt
 
@@ -431,24 +551,31 @@ Nguyên liệu:
 - Sugar, white, granulated or lump: 5–12 g (đường trong nước chấm)
 - Fish sauce: 8–18 g (nước mắm chấm, ít đến hết)
 
-Mã duyệt: `391c844c`
+Mã duyệt: `d2a79f01`
 
-### c017 Bánh cuốn / Banh cuon, steamed rice rolls
+### c017 Bánh cuốn / Banh cuon, steamed pork rice rolls
+
+Tên trong app:
+
+- vi: Bánh cuốn
+- id: Banh cuon (gulungan beras kukus isi babi)
+- es: Banh cuon (rollitos de arroz al vapor con cerdo)
+- pt: Banh cuon (rolinhos de arroz no vapor com porco)
 
 Trạng thái: chờ duyệt
 
 - Một suất: 451 g
-- Năng lượng: **420–730 kcal**
+- Năng lượng: **430–750 kcal**
 - Đạm: 17–33 g
-- Bột đường: 51–83 g
-- Chất béo: 15–30 g
+- Bột đường: 52–84 g
+- Chất béo: 16–32 g
 
 Nguyên liệu:
 
 - Rice noodles, cooked: 180–260 g (CHƯA CHẮC: bánh ướt, dùng bún gạo chín làm giá trị thay thế)
 - Pork, ground: 35–60 g (thịt xay trong nhân)
 - Mushrooms, fresh, cooked, no added fat: 15–30 g (mộc nhĩ)
-- Ham, prepackaged or deli, luncheon meat: 20–45 g (chả lụa ăn kèm)
+- Ham, sliced, regular (approximately 11% fat): 20–45 g (chả lụa ăn kèm, dùng giăm bông thường thay thế)
 - Shallots, raw: 8–15 g (hành phi)
 - Vegetable oil: 7–14 g (dầu phết bánh và phi hành)
 - Bean sprouts, raw: 20–50 g (giá, rau thơm)
@@ -456,9 +583,16 @@ Nguyên liệu:
 - Fish sauce: 8–18 g (nước mắm chấm, ít đến hết)
 - Water, tap: 30–70 g (nước pha nước chấm)
 
-Mã duyệt: `b4731b18`
+Mã duyệt: `d9ee92cd`
 
-### c018 Bánh chưng / Banh chung, square sticky rice cake
+### c018 Bánh chưng / Banh chung, square sticky rice cake with pork
+
+Tên trong app:
+
+- vi: Bánh chưng
+- id: Banh chung (lontong ketan persegi isi babi)
+- es: Banh chung (pastel de arroz glutinoso con cerdo)
+- pt: Banh chung (bolo de arroz glutinoso com porco)
 
 Trạng thái: chờ duyệt
 
@@ -476,16 +610,23 @@ Nguyên liệu:
 - Pork, belly: 25–50 g (thịt ba chỉ, mỡ đã có trong thịt)
 - Onions, green, raw: 0–5 g (hành nêm nhân)
 
-Mã duyệt: `a53495b5`
+Mã duyệt: `a6b70372`
 
-### c019 Canh chua cá / Sour fish soup
+### c019 Canh chua cá (chưa gồm cơm) / Sour fish soup, without rice
+
+Tên trong app:
+
+- vi: Canh chua cá (chưa gồm cơm)
+- id: Canh chua (sup ikan asam) (tanpa nasi)
+- es: Canh chua (sopa agria de pescado) (sin arroz)
+- pt: Canh chua (sopa azeda de peixe) (sem arroz)
 
 Trạng thái: chờ duyệt
 
-- Một suất: 489 g
-- Năng lượng: **170–350 kcal**
-- Đạm: 14–26 g
-- Bột đường: 12–26 g
+- Một suất: 519 g
+- Năng lượng: **180–370 kcal**
+- Đạm: 15–26 g
+- Bột đường: 13–30 g
 - Chất béo: 7–17 g
 
 Nguyên liệu:
@@ -495,14 +636,22 @@ Nguyên liệu:
 - Pineapple, raw: 30–60 g (thơm)
 - Bean sprouts, raw: 20–40 g (giá)
 - Bamboo shoots, cooked: 20–50 g (bạc hà, dùng măng làm giá trị thay thế)
+- Okra, fresh, cooked, no added fat: 20–40 g (đậu bắp)
 - Sugar, white, granulated or lump: 4–10 g (đường nêm)
 - Vegetable oil: 2–6 g (dầu phi tỏi)
 - Soup, broth: 150–300 g (nước canh: uống nửa đến hết)
 - Fish sauce: 5–10 g (nước mắm)
 
-Mã duyệt: `8cd7ecf3`
+Mã duyệt: `f3677580`
 
-### c020 Cá kho tộ / Caramelized fish in clay pot
+### c020 Cá kho tộ (chưa gồm cơm) / Caramelized fish in clay pot, without rice
+
+Tên trong app:
+
+- vi: Cá kho tộ (chưa gồm cơm)
+- id: Ca kho to (ikan bumbu karamel) (tanpa nasi)
+- es: Ca kho to (pescado caramelizado) (sin arroz)
+- pt: Ca kho to (peixe caramelizado) (sem arroz)
 
 Trạng thái: chờ duyệt
 
@@ -521,11 +670,18 @@ Nguyên liệu:
 - Shallots, raw: 8–15 g (hành, ớt)
 - Water, tap: 20–50 g (nước kho còn lại)
 
-Mã duyệt: `7c7800a9`
+Mã duyệt: `8b1cfcb0`
 
 ## Nhóm 3: c021 đến c030
 
-### c021 Thịt kho trứng / Braised pork belly with eggs
+### c021 Thịt kho trứng (chưa gồm cơm) / Braised pork belly with eggs, without rice
+
+Tên trong app:
+
+- vi: Thịt kho trứng (chưa gồm cơm)
+- id: Thit kho trung (babi kecap telur) (tanpa nasi)
+- es: Thit kho trung (cerdo estofado con huevo) (sin arroz)
+- pt: Thit kho trung (porco cozido com ovos) (sem arroz)
 
 Trạng thái: chờ duyệt
 
@@ -543,9 +699,16 @@ Nguyên liệu:
 - Fish sauce: 8–18 g (nước mắm)
 - Coconut water, unsweetened: 30–80 g (nước dừa trong nước kho, ăn ít đến nhiều)
 
-Mã duyệt: `9bc87b87`
+Mã duyệt: `ac544290`
 
-### c022 Rau muống xào tỏi / Stir-fried water spinach with garlic
+### c022 Rau muống xào tỏi (chưa gồm cơm) / Stir-fried water spinach with garlic, without rice
+
+Tên trong app:
+
+- vi: Rau muống xào tỏi (chưa gồm cơm)
+- id: Kangkung tumis bawang putih (ala Vietnam) (tanpa nasi)
+- es: Espinaca de agua salteada con ajo (sin arroz)
+- pt: Espinafre-d’água refogado com alho (sem arroz)
 
 Trạng thái: chờ duyệt
 
@@ -563,9 +726,16 @@ Nguyên liệu:
 - Fish sauce: 3–8 g (nước mắm)
 - Sugar, white, granulated or lump: 0–4 g (ít đường)
 
-Mã duyệt: `a1e0c948`
+Mã duyệt: `472d3aea`
 
-### c023 Đậu hũ sốt cà chua / Tofu in tomato sauce
+### c023 Đậu hũ sốt cà chua (chưa gồm cơm) / Tofu in tomato sauce, without rice
+
+Tên trong app:
+
+- vi: Đậu hũ sốt cà chua (chưa gồm cơm)
+- id: Tahu saus tomat (tanpa nasi)
+- es: Tofu en salsa de tomate (sin arroz)
+- pt: Tofu ao molho de tomate (sem arroz)
 
 Trạng thái: chờ duyệt
 
@@ -584,9 +754,16 @@ Nguyên liệu:
 - Onions, green, raw: 5–12 g (hành lá)
 - Fish sauce: 4–10 g (nước mắm)
 
-Mã duyệt: `b1e02650`
+Mã duyệt: `0b9715d6`
 
-### c024 Bò kho / Vietnamese beef stew
+### c024 Bò kho (chưa gồm bánh mì hay bún) / Vietnamese beef stew, without bread or noodles
+
+Tên trong app:
+
+- vi: Bò kho (chưa gồm bánh mì hay bún)
+- id: Bo kho (semur sapi Vietnam) (tanpa roti atau mi)
+- es: Bo kho (estofado de res vietnamita) (sin pan ni fideos)
+- pt: Bo kho (ensopado de carne vietnamita) (sem pão nem macarrão)
 
 Trạng thái: chờ duyệt
 
@@ -606,9 +783,16 @@ Nguyên liệu:
 - Soup, stock, beef, home-prepared: 100–200 g (nước sốt, ăn hết hoặc còn nửa)
 - Fish sauce: 4–9 g (nước mắm)
 
-Mã duyệt: `fee55a1e`
+Mã duyệt: `68ffb0ff`
 
-### c025 Bò lúc lắc / Shaking beef
+### c025 Bò lúc lắc (chưa gồm cơm) / Shaking beef, without rice
+
+Tên trong app:
+
+- vi: Bò lúc lắc (chưa gồm cơm)
+- id: Bo luc lac (daging sapi dadu tumis) (tanpa nasi)
+- es: Bo luc lac (lomo salteado vietnamita) (sin arroz)
+- pt: Bo luc lac (carne em cubos salteada) (sem arroz)
 
 Trạng thái: chờ duyệt
 
@@ -628,9 +812,16 @@ Nguyên liệu:
 - Tomatoes, raw: 30–60 g (cà chua, xà lách)
 - Lettuce, raw: 20–40 g (rau lót đĩa)
 
-Mã duyệt: `78b265e8`
+Mã duyệt: `c47ab151`
 
 ### c026 Chè đậu xanh / Mung bean sweet soup
+
+Tên trong app:
+
+- vi: Chè đậu xanh
+- id: Che dau xanh (bubur kacang hijau manis)
+- es: Che dau xanh (sopa dulce de soja verde)
+- pt: Che dau xanh (sopa doce de feijão-mungo)
 
 Trạng thái: chờ duyệt
 
@@ -647,9 +838,16 @@ Nguyên liệu:
 - Coconut milk, used in cooking: 15–40 g (nước cốt dừa rưới)
 - Water, tap: 100–180 g (nước chè)
 
-Mã duyệt: `0b1a25e0`
+Mã duyệt: `0776fbfe`
 
 ### c027 Cà phê sữa đá / Vietnamese iced milk coffee
+
+Tên trong app:
+
+- vi: Cà phê sữa đá
+- id: Es kopi susu Vietnam
+- es: Café vietnamita con leche condensada
+- pt: Café vietnamita gelado com leite condensado
 
 Trạng thái: chờ duyệt
 
@@ -665,9 +863,16 @@ Nguyên liệu:
 - Milk, condensed, sweetened: 30–50 g (sữa đặc khoảng 1,5 đến 2,5 muỗng)
 - Water, tap: 80–150 g (đá tan)
 
-Mã duyệt: `44bc2ab4`
+Mã duyệt: `094c1c9b`
 
 ### c028 Nasi goreng / Cơm chiên Indonesia / Indonesian fried rice
+
+Tên trong app:
+
+- vi: Cơm chiên Indonesia
+- id: Nasi goreng
+- es: Nasi goreng (arroz frito indonesio)
+- pt: Nasi goreng (arroz frito indonésio)
 
 Trạng thái: chờ duyệt
 
@@ -689,9 +894,16 @@ Nguyên liệu:
 - Shrimp chips: 8–15 g (kerupuk (bánh phồng tôm) ăn kèm)
 - Cucumber, raw: 20–40 g (dưa leo, cà chua)
 
-Mã duyệt: `76fce839`
+Mã duyệt: `799ec09c`
 
 ### c029 Mie goreng / Mì xào Indonesia / Indonesian fried noodles
+
+Tên trong app:
+
+- vi: Mì xào Indonesia
+- id: Mie goreng
+- es: Mie goreng (fideos fritos indonesios)
+- pt: Mie goreng (macarrão frito indonésio)
 
 Trạng thái: chờ duyệt
 
@@ -712,9 +924,16 @@ Nguyên liệu:
 - Sugar, brown: 5–10 g (đường trong kecap manis)
 - Shallots, raw: 8–15 g (hành, tỏi)
 
-Mã duyệt: `d1da195a`
+Mã duyệt: `0dd6592a`
 
 ### c030 Nasi uduk / Cơm nước cốt dừa Indonesia / Coconut rice with side dishes
+
+Tên trong app:
+
+- vi: Cơm nước cốt dừa Indonesia
+- id: Nasi uduk
+- es: Nasi uduk (arroz con coco)
+- pt: Nasi uduk (arroz de coco)
 
 Trạng thái: chờ duyệt
 
@@ -736,11 +955,18 @@ Nguyên liệu:
 - Shrimp chips: 5–10 g (kerupuk)
 - Cucumber, raw: 20–40 g (dưa leo)
 
-Mã duyệt: `990cbe9a`
+Mã duyệt: `0bc88ccc`
 
 ## Nhóm 4: c031 đến c040
 
 ### c031 Bubur ayam / Cháo gà Indonesia / Indonesian chicken porridge
+
+Tên trong app:
+
+- vi: Cháo gà Indonesia
+- id: Bubur ayam
+- es: Bubur ayam (gachas de arroz con pollo)
+- pt: Bubur ayam (mingau de arroz com frango)
 
 Trạng thái: chờ duyệt
 
@@ -763,31 +989,45 @@ Nguyên liệu:
 - Peanuts, dry roasted, unsalted: 3–10 g (đậu nành hoặc đậu phộng rang)
 - Shrimp chips: 5–10 g (kerupuk)
 
-Mã duyệt: `1bd09413`
+Mã duyệt: `3b30a1aa`
 
-### c032 Rendang sapi / Bò rendang / Beef rendang
+### c032 Rendang sapi (tanpa nasi) / Bò rendang (chưa gồm cơm) / Beef rendang, without rice
+
+Tên trong app:
+
+- vi: Bò rendang (chưa gồm cơm)
+- id: Rendang sapi (tanpa nasi)
+- es: Rendang de res (sin arroz)
+- pt: Rendang de carne (sem arroz)
 
 Trạng thái: chờ duyệt
 
-- Một suất: 187 g
-- Năng lượng: **280–560 kcal**
-- Đạm: 21–33 g
-- Bột đường: 6–18 g
-- Chất béo: 19–42 g
+- Một suất: 202 g
+- Năng lượng: **360–710 kcal**
+- Đạm: 22–35 g
+- Bột đường: 8–20 g
+- Chất béo: 27–57 g
 
 Nguyên liệu:
 
 - Beef, brisket: 70–100 g (một đến hai miếng bò, không gồm cơm)
-- Coconut milk, used in cooking: 40–80 g (nước cốt dừa đã cạn thành sốt)
+- Nuts, coconut cream, raw (liquid expressed from grated meat): 50–100 g (nước cốt dừa đã cạn thành sốt: nước bay hơi nhưng chất béo còn lại, nên dùng kem dừa)
 - Nuts, coconut meat, raw: 5–15 g (dừa nạo rang (kerisik))
 - Vegetable oil: 0–5 g (dầu xào gia vị)
 - Shallots, raw: 10–20 g (hành, tỏi, gừng)
 - Peppers, hot, raw: 5–15 g (ớt)
 - Sugar, brown: 2–6 g (đường thốt nốt)
 
-Mã duyệt: `62eeda4e`
+Mã duyệt: `9c84354d`
 
-### c033 Sate ayam / Sa tế gà sốt đậu phộng / Chicken satay with peanut sauce
+### c033 Sate ayam (tanpa lontong) / Xiên gà nướng sốt đậu phộng (sate ayam) (chưa gồm cơm nén) / Chicken satay with peanut sauce, without rice cake
+
+Tên trong app:
+
+- vi: Xiên gà nướng sốt đậu phộng (sate ayam) (chưa gồm cơm nén)
+- id: Sate ayam (tanpa lontong)
+- es: Sate ayam (brochetas de pollo) (sin pastel de arroz)
+- pt: Sate ayam (espetinhos de frango) (sem bolo de arroz)
 
 Trạng thái: chờ duyệt
 
@@ -808,17 +1048,24 @@ Nguyên liệu:
 - Shallots, raw: 5–15 g (hành tím ăn kèm)
 - Cucumber, raw: 20–50 g (dưa leo)
 
-Mã duyệt: `983f40c8`
+Mã duyệt: `aa03b095`
 
 ### c034 Gado-gado / Gỏi rau sốt đậu phộng Indonesia / Gado-gado, vegetable salad with peanut sauce
 
+Tên trong app:
+
+- vi: Gỏi rau sốt đậu phộng Indonesia
+- id: Gado-gado
+- es: Gado-gado (ensalada con salsa de maní)
+- pt: Gado-gado (salada com molho de amendoim)
+
 Trạng thái: chờ duyệt
 
-- Một suất: 410 g
-- Năng lượng: **480–970 kcal**
-- Đạm: 25–44 g
-- Bột đường: 36–75 g
-- Chất béo: 29–61 g
+- Một suất: 485 g
+- Năng lượng: **480–1.170 kcal**
+- Đạm: 24–49 g
+- Bột đường: 35–117 g
+- Chất béo: 30–62 g
 
 Nguyên liệu:
 
@@ -833,11 +1080,19 @@ Nguyên liệu:
 - Peanuts, dry roasted, unsalted: 25–45 g (đậu phộng trong sốt)
 - Sugar, brown: 8–16 g (đường thốt nốt trong sốt)
 - Coconut milk, used in cooking: 0–20 g (nước cốt dừa trong sốt, có nơi không dùng)
+- Rice, white, cooked, no added fat: 0–150 g (lontong (cơm nén): gado-gado thường ăn kèm, có suất không gọi)
 - Shrimp chips: 5–15 g (kerupuk)
 
-Mã duyệt: `6b114acb`
+Mã duyệt: `060e69d3`
 
-### c035 Pecel / Rau trộn sốt đậu phộng pecel / Pecel, vegetables with peanut sauce
+### c035 Pecel (tanpa nasi) / Rau trộn sốt đậu phộng pecel (chưa gồm cơm) / Pecel, vegetables with peanut sauce (without rice)
+
+Tên trong app:
+
+- vi: Rau trộn sốt đậu phộng pecel (chưa gồm cơm)
+- id: Pecel (tanpa nasi)
+- es: Pecel (verduras con salsa de maní) (sin arroz)
+- pt: Pecel (legumes com molho de amendoim) (sem arroz)
 
 Trạng thái: chờ duyệt
 
@@ -859,9 +1114,16 @@ Nguyên liệu:
 - Shrimp chips: 10–20 g (rempeyek hoặc kerupuk)
 - Vegetable oil: 0–4 g (dầu trong sốt)
 
-Mã duyệt: `b8a5dd67`
+Mã duyệt: `99373d93`
 
 ### c036 Ketoprak / Bánh gạo đậu hũ sốt đậu phộng / Ketoprak, rice cake and tofu with peanut sauce
+
+Tên trong app:
+
+- vi: Bánh gạo đậu hũ sốt đậu phộng
+- id: Ketoprak
+- es: Ketoprak (arroz prensado y tofu)
+- pt: Ketoprak (bolinho de arroz e tofu)
 
 Trạng thái: chờ duyệt
 
@@ -883,9 +1145,16 @@ Nguyên liệu:
 - Water, tap: 30–60 g (nước pha sốt)
 - Shrimp chips: 8–15 g (kerupuk)
 
-Mã duyệt: `9e94700d`
+Mã duyệt: `4288517e`
 
 ### c037 Bakso / Bò viên nước Indonesia / Bakso, meatball soup
+
+Tên trong app:
+
+- vi: Bò viên nước Indonesia
+- id: Bakso
+- es: Bakso (sopa de albóndigas)
+- pt: Bakso (sopa de almôndegas)
 
 Trạng thái: chờ duyệt
 
@@ -906,9 +1175,16 @@ Nguyên liệu:
 - Vegetable oil: 2–6 g (dầu hành)
 - Lettuce, raw: 20–40 g (rau)
 
-Mã duyệt: `a432bfea`
+Mã duyệt: `7cce6a3a`
 
-### c038 Soto ayam / Súp gà nghệ Indonesia / Chicken turmeric soup
+### c038 Soto ayam (tanpa nasi) / Súp gà nghệ Indonesia (chưa gồm cơm) / Chicken turmeric soup, without rice
+
+Tên trong app:
+
+- vi: Súp gà nghệ Indonesia (chưa gồm cơm)
+- id: Soto ayam (tanpa nasi)
+- es: Soto ayam (sopa de pollo con cúrcuma) (sin arroz)
+- pt: Soto ayam (sopa de frango com cúrcuma) (sem arroz)
 
 Trạng thái: chờ duyệt
 
@@ -930,9 +1206,16 @@ Nguyên liệu:
 - Shallots, raw: 8–15 g (hành, tỏi, nghệ)
 - Potato, boiled, from fresh, peel not eaten, no added fat: 0–50 g (khoai tây, có nơi thêm)
 
-Mã duyệt: `928d24c7`
+Mã duyệt: `623c869b`
 
-### c039 Rawon / Súp bò đen Indonesia / Rawon, black beef soup
+### c039 Rawon (tanpa nasi) / Súp bò đen Indonesia (chưa gồm cơm) / Rawon, black beef soup (without rice)
+
+Tên trong app:
+
+- vi: Súp bò đen Indonesia (chưa gồm cơm)
+- id: Rawon (tanpa nasi)
+- es: Rawon (sopa negra de res) (sin arroz)
+- pt: Rawon (sopa preta de carne) (sem arroz)
 
 Trạng thái: chờ duyệt
 
@@ -952,55 +1235,76 @@ Nguyên liệu:
 - Bean sprouts, raw: 15–35 g (giá sống)
 - Sugar, brown: 1–4 g (đường)
 
-Mã duyệt: `2f48336c`
+Mã duyệt: `ec75f136`
 
-### c040 Gudeg / Mít non hầm Yogyakarta / Gudeg, young jackfruit stew
+### c040 Gudeg (tanpa nasi) / Mít non hầm Yogyakarta (chưa gồm cơm) / Gudeg, young jackfruit stew (without rice)
+
+Tên trong app:
+
+- vi: Mít non hầm Yogyakarta (chưa gồm cơm)
+- id: Gudeg (tanpa nasi)
+- es: Gudeg (estofado de jaca) (sin arroz)
+- pt: Gudeg (ensopado de jaca) (sem arroz)
 
 Trạng thái: chờ duyệt
 
-- Một suất: 345 g
-- Năng lượng: **410–820 kcal**
-- Đạm: 19–37 g
-- Bột đường: 37–67 g
-- Chất béo: 23–51 g
+- Một suất: 330 g
+- Năng lượng: **370–770 kcal**
+- Đạm: 20–39 g
+- Bột đường: 26–48 g
+- Chất béo: 23–52 g
 
 Nguyên liệu:
 
-- Jackfruit, raw: 100–160 g (CHƯA CHẮC: mít non nấu lâu, USDA chỉ có mít chín nên con số có thể cao hơn thực tế)
-- Coconut milk, used in cooking: 40–80 g (nước cốt dừa)
+- Artichokes, (globe or french), cooked, boiled, drained, without salt: 100–160 g (CHƯA CHẮC: USDA không có mít non; dùng atisô nấu (ít đường, gần với quả non) thay thế)
+- Nuts, coconut cream, raw (liquid expressed from grated meat): 30–60 g (nước cốt dừa ninh cạn: chất béo còn lại, nên dùng kem dừa)
 - Sugar, brown: 10–20 g (đường thốt nốt)
 - Egg, whole, boiled or poached: 50–55 g (1 quả trứng kho)
 - Chicken leg, drumstick and thigh, stewed, skin eaten: 30–70 g (một miếng gà, không gồm cơm)
 - Soybean curd, deep fried: 20–50 g (đậu hũ hoặc tempe)
 - Vegetable oil: 0–5 g (dầu xào gia vị)
 
-Mã duyệt: `6499da7d`
+Mã duyệt: `ccafd650`
 
 ## Nhóm 5: c041 đến c050
 
-### c041 Opor ayam / Gà nấu nước cốt dừa Indonesia / Chicken in coconut milk
+### c041 Opor ayam (tanpa nasi) / Gà nấu nước cốt dừa Indonesia (chưa gồm cơm) / Chicken in coconut milk, without rice
+
+Tên trong app:
+
+- vi: Gà nấu nước cốt dừa Indonesia (chưa gồm cơm)
+- id: Opor ayam (tanpa nasi)
+- es: Opor ayam (pollo en leche de coco) (sin arroz)
+- pt: Opor ayam (frango no leite de coco) (sem arroz)
 
 Trạng thái: chờ duyệt
 
 - Một suất: 293 g
-- Năng lượng: **410–750 kcal**
+- Năng lượng: **440–800 kcal**
 - Đạm: 24–38 g
-- Bột đường: 7–15 g
-- Chất béo: 33–63 g
+- Bột đường: 7–16 g
+- Chất béo: 36–68 g
 
 Nguyên liệu:
 
 - Chicken leg, drumstick and thigh, stewed, skin eaten: 100–150 g (một miếng đùi hoặc ức còn da, chỉ phần thịt)
-- Coconut milk, used in cooking: 60–110 g (nước cốt dừa trong sốt)
-- Water, tap: 30–80 g (nước sốt)
+- Coconut milk, used in cooking: 70–130 g (nước cốt dừa nấu cạn bớt, chất béo còn lại trong sốt)
+- Water, tap: 20–60 g (nước còn lại trong sốt)
 - Vegetable oil: 4–10 g (dầu xào gia vị)
 - Shallots, raw: 8–15 g (hành, tỏi)
 - Nuts, macadamia nuts, raw: 3–8 g (kemiri, dùng hạt macadamia thay)
 - Sugar, brown: 2–5 g (đường)
 
-Mã duyệt: `79016723`
+Mã duyệt: `717b0b9e`
 
-### c042 Ayam goreng / Gà chiên Indonesia / Indonesian fried chicken
+### c042 Ayam goreng (tanpa nasi) / Gà chiên Indonesia (chưa gồm cơm) / Indonesian fried chicken, without rice
+
+Tên trong app:
+
+- vi: Gà chiên Indonesia (chưa gồm cơm)
+- id: Ayam goreng (tanpa nasi)
+- es: Ayam goreng (pollo frito) (sin arroz)
+- pt: Ayam goreng (frango frito) (sem arroz)
 
 Trạng thái: chờ duyệt
 
@@ -1018,9 +1322,16 @@ Nguyên liệu:
 - Shallots, raw: 5–10 g (gia vị ướp)
 - Cucumber, raw: 0–40 g (rau sống ăn kèm)
 
-Mã duyệt: `e5874ecd`
+Mã duyệt: `e1bb1250`
 
-### c043 Ayam geprek / Gà chiên đập dập sốt ớt / Smashed fried chicken with chili
+### c043 Ayam geprek (tanpa nasi) / Gà chiên đập dập sốt ớt (chưa gồm cơm) / Smashed fried chicken with chili, without rice
+
+Tên trong app:
+
+- vi: Gà chiên đập dập sốt ớt (chưa gồm cơm)
+- id: Ayam geprek (tanpa nasi)
+- es: Ayam geprek (pollo frito aplastado) (sin arroz)
+- pt: Ayam geprek (frango frito amassado) (sem arroz)
 
 Trạng thái: chờ duyệt
 
@@ -1039,16 +1350,23 @@ Nguyên liệu:
 - Shallots, raw: 10–20 g (hành, tỏi)
 - Cucumber, raw: 20–40 g (dưa leo, rau)
 
-Mã duyệt: `4a6f3469`
+Mã duyệt: `30aa19d9`
 
-### c044 Sayur lodeh / Canh rau nước cốt dừa / Vegetables in coconut milk
+### c044 Sayur lodeh (tanpa nasi) / Canh rau nước cốt dừa (chưa gồm cơm) / Vegetables in coconut milk, without rice
+
+Tên trong app:
+
+- vi: Canh rau nước cốt dừa (chưa gồm cơm)
+- id: Sayur lodeh (tanpa nasi)
+- es: Sayur lodeh (verduras en leche de coco) (sin arroz)
+- pt: Sayur lodeh (legumes no leite de coco) (sem arroz)
 
 Trạng thái: chờ duyệt
 
 - Một suất: 420 g
-- Năng lượng: **220–450 kcal**
+- Năng lượng: **220–440 kcal**
 - Đạm: 8–16 g
-- Bột đường: 16–37 g
+- Bột đường: 16–33 g
 - Chất béo: 15–31 g
 
 Nguyên liệu:
@@ -1056,17 +1374,24 @@ Nguyên liệu:
 - Eggplant, cooked, no added fat: 40–60 g (cà tím)
 - Green beans, fresh, cooked, no added fat: 40–60 g (đậu que)
 - Cabbage, green, raw: 40–60 g (bắp cải)
-- Jackfruit, raw: 0–30 g (mít non, dùng mít chín thay)
+- Artichokes, (globe or french), cooked, boiled, drained, without salt: 0–30 g (mít non (có nơi không dùng); USDA không có, dùng atisô nấu thay thế)
 - Tempeh, cooked: 25–45 g (tempe)
-- Coconut milk, used in cooking: 50–80 g (nước cốt dừa: uống nửa đến hết)
+- Coconut milk, used in cooking: 50–80 g (nước cốt dừa: uống nửa đến hết, canh loãng nên không cạn nhiều)
 - Soup, broth: 100–180 g (nước canh)
 - Shallots, raw: 5–10 g (hành, tỏi)
 - Sugar, brown: 3–7 g (đường)
 - Vegetable oil: 0–5 g (dầu xào gia vị)
 
-Mã duyệt: `9922b46b`
+Mã duyệt: `771b21bb`
 
 ### c045 Tempe goreng / Tempeh chiên / Fried tempeh
+
+Tên trong app:
+
+- vi: Tempeh chiên
+- id: Tempe goreng
+- es: Tempe goreng (tempeh frito)
+- pt: Tempe goreng (tempeh frito)
 
 Trạng thái: chờ duyệt
 
@@ -1082,9 +1407,16 @@ Nguyên liệu:
 - Vegetable oil: 8–16 g (dầu chiên ngấm vào)
 - Garlic, raw: 2–5 g (tỏi muối ướp)
 
-Mã duyệt: `749fa86c`
+Mã duyệt: `39c456a0`
 
 ### c046 Tahu goreng / Đậu hũ chiên Indonesia / Fried tofu
+
+Tên trong app:
+
+- vi: Đậu hũ chiên Indonesia
+- id: Tahu goreng
+- es: Tahu goreng (tofu frito)
+- pt: Tahu goreng (tofu frito)
 
 Trạng thái: chờ duyệt
 
@@ -1101,9 +1433,16 @@ Nguyên liệu:
 - Soy sauce: 0–15 g (nước tương chấm)
 - Sugar, brown: 0–6 g (đường trong nước chấm)
 
-Mã duyệt: `49e8ae21`
+Mã duyệt: `a9806ef2`
 
 ### c047 Perkedel kentang / Bánh khoai tây chiên Indonesia / Potato fritters
+
+Tên trong app:
+
+- vi: Bánh khoai tây chiên Indonesia
+- id: Perkedel kentang
+- es: Perkedel (croquetas de papa)
+- pt: Perkedel (bolinhos de batata)
 
 Trạng thái: chờ duyệt
 
@@ -1121,9 +1460,16 @@ Nguyên liệu:
 - Shallots, raw: 3–8 g (hành phi)
 - Onions, green, raw: 2–6 g (hành lá)
 
-Mã duyệt: `6007315c`
+Mã duyệt: `ea9e458e`
 
 ### c048 Bakwan sayur / Bánh rau chiên Indonesia / Vegetable fritters
+
+Tên trong app:
+
+- vi: Bánh rau chiên Indonesia
+- id: Bakwan sayur
+- es: Bakwan (buñuelos de verduras)
+- pt: Bakwan (bolinhos de legumes)
 
 Trạng thái: chờ duyệt
 
@@ -1143,30 +1489,44 @@ Nguyên liệu:
 - Vegetable oil: 10–20 g (dầu chiên ngấm vào)
 - Cornstarch: 0–8 g (bột bắp cho giòn)
 
-Mã duyệt: `411d169a`
+Mã duyệt: `0ba2fae7`
 
 ### c049 Martabak telur / Bánh martabak trứng thịt / Martabak with egg and meat
+
+Tên trong app:
+
+- vi: Bánh martabak trứng thịt
+- id: Martabak telur
+- es: Martabak (tortilla rellena de huevo)
+- pt: Martabak (massa recheada com ovo)
 
 Trạng thái: chờ duyệt
 
 - Một suất: 254 g
-- Năng lượng: **430–790 kcal**
-- Đạm: 19–37 g
+- Năng lượng: **420–770 kcal**
+- Đạm: 19–36 g
 - Bột đường: 26–45 g
-- Chất béo: 27–52 g
+- Chất béo: 26–50 g
 
 Nguyên liệu:
 
-- Wonton wrappers (includes egg roll wrappers): 40–65 g (vỏ bột mỏng cho một phần vài miếng)
+- Wonton wrappers (includes egg roll wrappers): 40–65 g (CHƯA CHẮC: vỏ bột mỏng, dùng vỏ hoành thánh thay thế)
 - Egg, whole, boiled or poached: 60–100 g (trứng)
-- Pork, ground: 30–60 g (CHƯA CHẮC: thịt xay (thường là bò), dùng giá trị thịt heo xay)
+- Beef, ground: 30–60 g (thịt bò xay làm nhân)
 - Onions, green, raw: 20–40 g (hành lá)
 - Onions, raw: 15–35 g (hành tây)
 - Vegetable oil: 15–28 g (dầu chiên ngấm vào)
 
-Mã duyệt: `7e305b71`
+Mã duyệt: `3e36c49f`
 
-### c050 Siomay / Há cảo cá sốt đậu phộng / Siomay, steamed fish dumplings with peanut sauce
+### c050 Siomay / Xíu mại Indonesia sốt đậu phộng (siomay) / Siomay, steamed fish dumplings with peanut sauce
+
+Tên trong app:
+
+- vi: Xíu mại Indonesia sốt đậu phộng (siomay)
+- id: Siomay
+- es: Siomay (dumplings de pescado)
+- pt: Siomay (dumplings de peixe)
 
 Trạng thái: chờ duyệt
 
@@ -1189,4 +1549,4 @@ Nguyên liệu:
 - Soy sauce: 5–12 g (nước tương)
 - Water, tap: 30–60 g (nước pha sốt)
 
-Mã duyệt: `02e6ee6c`
+Mã duyệt: `018ecb66`

@@ -5,7 +5,7 @@ c001	u51107010	90	120	một ổ bánh mì nhỏ đến vừa
 c001	u25112200	15	30	một lớp pate phết mỏng
 c001	u83107000	8	18	bơ trứng hoặc mayonnaise
 c001	u22101000	30	55	thịt nướng hoặc xá xíu
-c001	u25230210	20	35	vài lát chả lụa, dùng ham luộc làm giá trị thay thế
+c001	s7029	20	35	vài lát chả lụa, dùng giăm bông thường (khoảng 11% mỡ) thay thế
 c001	u75111000	20	40	dưa leo
 c001	u73101010	15	30	đồ chua cà rốt, củ cải
 c001	u91101010	2	5	đường trong đồ chua và ướp thịt
@@ -32,13 +32,13 @@ c003	u75109550	15	30	rau thơm
 c004	u56117090	200	280	sợi bún to, một tô
 c004	u21417100	40	70	bắp, nạm bò
 c004	s10173	40	80	khoanh giò heo, chỉ tính phần ăn được
-c004	u25230210	20	40	chả Huế, dùng ham làm giá trị thay thế
+c004	s7029	20	40	chả Huế, dùng giăm bông thường thay thế
 c004	s6170	200	400	nước dùng: ít nhất uống nửa, nhiều nhất hết
 c004	u82101000	6	12	mỡ nổi và sa tế
 c004	u91101010	3	8	đường nêm nước dùng
 c004	u75101000	20	50	giá ăn kèm
 c004	u75109550	15	30	rau thơm
-c004	u27150210	5	10	mắm nêm nước dùng
+c004	u27150210	5	10	mắm ruốc và nước mắm nêm nước dùng; USDA không có mắm ruốc, dùng nước mắm
 c005	u56117090	160	240	bún tươi
 c005	u26305160	20	45	riêu cua, dùng thịt cua làm giá trị thay thế
 c005	u31105010	15	35	trứng trong riêu
@@ -91,7 +91,7 @@ c009	u27150210	3	8	nước mắm
 c010	u56117090	200	280	CHƯA CHẮC: sợi bánh canh dày, dùng bún gạo làm giá trị thay thế
 c010	u26305160	40	80	thịt cua
 c010	u26319130	20	45	tôm
-c010	u25230210	20	40	chả
+c010	s7029	20	40	chả, dùng giăm bông thường thay thế
 c010	s20027	8	16	bột làm nước sệt
 c010	u82101000	5	10	dầu màu điều
 c010	s6172	200	350	nước dùng: uống nửa đến hết
@@ -153,7 +153,7 @@ c016	u27150210	8	18	nước mắm chấm, ít đến hết
 c017	u56117090	180	260	CHƯA CHẮC: bánh ướt, dùng bún gạo chín làm giá trị thay thế
 c017	u22002000	35	60	thịt xay trong nhân
 c017	u75219011	15	30	mộc nhĩ
-c017	u25230210	20	45	chả lụa ăn kèm
+c017	s7029	20	45	chả lụa ăn kèm, dùng giăm bông thường thay thế
 c017	s11677	8	15	hành phi
 c017	u82101000	7	14	dầu phết bánh và phi hành
 c017	u75101000	20	50	giá, rau thơm
@@ -170,6 +170,7 @@ c019	u74101000	40	70	cà chua
 c019	u63141010	30	60	thơm
 c019	u75101000	20	40	giá
 c019	u75203028	20	50	bạc hà, dùng măng làm giá trị thay thế
+c019	u75220011	20	40	đậu bắp
 c019	u91101010	4	10	đường nêm
 c019	u82101000	2	6	dầu phi tỏi
 c019	u28340120	150	300	nước canh: uống nửa đến hết
@@ -254,7 +255,7 @@ c031	s18368	5	15	cakwe (bánh quẩy), dùng vỏ hoành thánh làm giá trị 
 c031	u42111210	3	10	đậu nành hoặc đậu phộng rang
 c031	u54406200	5	10	kerupuk
 c032	u21417100	70	100	một đến hai miếng bò, không gồm cơm
-c032	u42401010	40	80	nước cốt dừa đã cạn thành sốt
+c032	s12115	50	100	nước cốt dừa đã cạn thành sốt: nước bay hơi nhưng chất béo còn lại, nên dùng kem dừa
 c032	s12104	5	15	dừa nạo rang (kerisik)
 c032	u82101000	0	5	dầu xào gia vị
 c032	s11677	10	20	hành, tỏi, gừng
@@ -279,6 +280,7 @@ c034	u82101000	3	8	dầu chiên tempe
 c034	u42111210	25	45	đậu phộng trong sốt
 c034	u91102010	8	16	đường thốt nốt trong sốt
 c034	u42401010	0	20	nước cốt dừa trong sốt, có nơi không dùng
+c034	u56205008	0	150	lontong (cơm nén): gado-gado thường ăn kèm, có suất không gọi
 c034	u54406200	5	15	kerupuk
 c035	s11504	60	100	rau muống luộc
 c035	u75101000	30	60	giá
@@ -322,16 +324,16 @@ c039	s11677	10	20	hành, tỏi
 c039	s12131	3	8	kemiri, dùng hạt macadamia thay
 c039	u75101000	15	35	giá sống
 c039	u91102010	1	4	đường
-c040	s9144	100	160	CHƯA CHẮC: mít non nấu lâu, USDA chỉ có mít chín nên con số có thể cao hơn thực tế
-c040	u42401010	40	80	nước cốt dừa
+c040	s11008	100	160	CHƯA CHẮC: USDA không có mít non; dùng atisô nấu (ít đường, gần với quả non) thay thế
+c040	s12115	30	60	nước cốt dừa ninh cạn: chất béo còn lại, nên dùng kem dừa
 c040	u91102010	10	20	đường thốt nốt
 c040	u31103010	50	55	1 quả trứng kho
 c040	u24133210	30	70	một miếng gà, không gồm cơm
 c040	u41421010	20	50	đậu hũ hoặc tempe
 c040	u82101000	0	5	dầu xào gia vị
 c041	u24133210	100	150	một miếng đùi hoặc ức còn da, chỉ phần thịt
-c041	u42401010	60	110	nước cốt dừa trong sốt
-c041	u94000100	30	80	nước sốt
+c041	u42401010	70	130	nước cốt dừa nấu cạn bớt, chất béo còn lại trong sốt
+c041	u94000100	20	60	nước còn lại trong sốt
 c041	u82101000	4	10	dầu xào gia vị
 c041	s11677	8	15	hành, tỏi
 c041	s12131	3	8	kemiri, dùng hạt macadamia thay
@@ -350,9 +352,9 @@ c043	u75111000	20	40	dưa leo, rau
 c044	u75217010	40	60	cà tím
 c044	u75205021	40	60	đậu que
 c044	u75103000	40	60	bắp cải
-c044	s9144	0	30	mít non, dùng mít chín thay
+c044	s11008	0	30	mít non (có nơi không dùng); USDA không có, dùng atisô nấu thay thế
 c044	s16174	25	45	tempe
-c044	u42401010	50	80	nước cốt dừa: uống nửa đến hết
+c044	u42401010	50	80	nước cốt dừa: uống nửa đến hết, canh loãng nên không cạn nhiều
 c044	u28340120	100	180	nước canh
 c044	s11677	5	10	hành, tỏi
 c044	u91102010	3	7	đường
@@ -376,9 +378,9 @@ c048	u73101010	15	30	cà rốt
 c048	u75101000	10	30	giá
 c048	u82101000	10	20	dầu chiên ngấm vào
 c048	s20027	0	8	bột bắp cho giòn
-c049	s18368	40	65	vỏ bột mỏng cho một phần vài miếng
+c049	s18368	40	65	CHƯA CHẮC: vỏ bột mỏng, dùng vỏ hoành thánh thay thế
 c049	u31103010	60	100	trứng
-c049	u22002000	30	60	CHƯA CHẮC: thịt xay (thường là bò), dùng giá trị thịt heo xay
+c049	u21500100	30	60	thịt bò xay làm nhân
 c049	u75117010	20	40	hành lá
 c049	u75117020	15	35	hành tây
 c049	u82101000	15	28	dầu chiên ngấm vào

@@ -95,6 +95,8 @@ To take TACO out: remove `kTacoSource` from `kFoodSources` and delete
 estimates, and none reaches the app before a person has reviewed it.
 
 - `dishes.tsv`: id, names (vi / id / es / pt are machine-drafted) and approval.
+  A dish with pork says so in its `id` name, and a dish usually eaten with rice,
+  bread or rice cake that the recipe leaves out says so in every language.
 - `recipes.tsv`: dish, ingredient, low and high grams as eaten, and a short
   reason in Vietnamese. A reason starting with `CHƯA CHẮC` puts the dish on the
   sheet's "least sure" list. Amounts are our own judgement: never copy amounts or
@@ -114,8 +116,9 @@ Only after the reviewer has said yes to that dish:
 2. Run `dart run tool/foods/build.dart --dishes-only` and commit the changed
    files.
 
-The code covers the names, the recipe lines and the ingredient values: after any
-change to them the dish is pending again and leaves the app. To correct a
+The code covers the names, the recipe lines, the ingredient values and the row
+computed from them: after any change to one of them, or to the calculation, the
+dish is pending again and leaves the app. To correct a
 recipe, edit it first, rebuild, show the new sheet, then approve the new code.
 
 ## SR Legacy

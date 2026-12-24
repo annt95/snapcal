@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snapcal/features/estimate/domain/estimate_bounds.dart';
 import 'package:snapcal/features/estimate/domain/nutrient_range.dart';
 import 'package:snapcal/features/food_search/domain/food_meal.dart';
 import 'package:snapcal/features/food_search/domain/food_row.dart';
@@ -53,10 +54,12 @@ List<FoodRow> _allApproved() {
       m[1]!,
   ];
   var next = 0;
+  // The approval column of every dish, whether or not it already holds one, so
+  // this stays true once real approvals are committed.
   final built = _committed(
     (d) => d.replaceAllMapped(
-      RegExp(r'\tpending$', multiLine: true),
-      (_) => '\tAn 2026-12-24 ${codes[next++]}',
+      RegExp(r'^(c\d{3}\t.*\t)[^\t\r\n]+', multiLine: true),
+      (m) => '${m[1]}An 2026-12-24 ${codes[next++]}',
     ),
   );
   return parseFoodTable(built.asset).rows;
@@ -106,6 +109,37 @@ void main() {
       ]) {
         expect(parseFoodTable(built.asset).rows, isEmpty);
         expect(built.sheet, contains('chờ duyệt lại'));
+      }
+    });
+
+    test('an edited name, low amount or macro also drops the dish', () {
+      final approval = _approve(_one().sheet);
+      for (final name in ['Dish', 'M\u00f3n', 'Makanan', 'Plato', 'Prato']) {
+        final built = compileDishes(
+          dishes: 'c001\tDish\tM\u00f3n\tMakanan\tPlato\tPrato\t$approval\n'
+              .replaceFirst(name, '$name x'),
+          recipes: _recipes,
+          ingredients: _ingredients,
+        );
+        expect(parseFoodTable(built.asset).rows, isEmpty, reason: name);
+      }
+      for (final built in [
+        _one(approval: approval, recipes: _recipes.replaceFirst('100', '101')),
+        _one(
+          approval: approval,
+          ingredients: _ingredients.replaceFirst('\t10.0\t', '\t11.0\t'),
+        ),
+        _one(
+          approval: approval,
+          ingredients: _ingredients.replaceFirst('100.0', '99.0'),
+        ),
+        _one(
+          approval: approval,
+          ingredients: _ingredients.replaceFirst('40.0', '41.0'),
+        ),
+        _one(approval: approval, recipes: 'c001\tu1\t100\t200\tbase\n'),
+      ]) {
+        expect(parseFoodTable(built.asset).rows, isEmpty);
       }
     });
 
@@ -181,11 +215,116 @@ void main() {
     });
   });
 
+  // The words a reader relies on in the names. Both are about the committed
+  // files, so a recipe edit that adds pork or rice has to touch the name too.
+  group('the dish names', () {
+    final dishes = parseDishes(_read('tool/foods/dishes.tsv'));
+    final ingredients = parseIngredients(_read('tool/foods/ingredients.tsv'));
+    final recipes = parseRecipes(_read('tool/foods/recipes.tsv'));
+    bool uses(Dish dish, RegExp ingredient) => recipes.any(
+      (l) =>
+          l.dish == dish.id &&
+          ingredient.hasMatch(ingredients[l.ingredient]!.name),
+    );
+
+    test('say "babi" in Indonesian when the recipe has pork', () {
+      final pork = RegExp(r'\b(pork|ham|pate)\b', caseSensitive: false);
+      final withPork = dishes.where((d) => uses(d, pork)).toList();
+      expect(withPork, isNotEmpty);
+      for (final d in withPork) {
+        expect(d.names['id']!.toLowerCase(), contains('babi'), reason: d.id);
+      }
+    });
+
+    test('say in every language what is left out, and then leave rice out', () {
+      const without = {
+        'vi': 'chưa gồm',
+        'id': 'tanpa',
+        'en': 'without',
+        'es': '(sin ',
+        'pt': '(sem ',
+      };
+      for (final d in dishes) {
+        final said = {
+          for (final e in without.entries) d.names[e.key]!.contains(e.value),
+        };
+        expect(said, hasLength(1), reason: d.id);
+        if (said.single) {
+          expect(uses(d, RegExp('^Rice, white')), isFalse, reason: d.id);
+        }
+      }
+    });
+
+    test('fit the meal log without being cut', () {
+      for (final d in dishes) {
+        for (final name in d.names.values) {
+          expect(name.length, lessThanOrEqualTo(kMaxNameLength), reason: name);
+        }
+      }
+    });
+  });
+
+  // SR Legacy is not in the app's tables, so nothing else would notice a hand
+  // edit of these values. Compare new rows with the download before adding them.
+  test('golden SR Legacy rows', () {
+    final rows = [
+      for (final line in _read('tool/foods/ingredients.tsv').split('\n'))
+        if (line.startsWith('s')) line,
+    ];
+    expect(rows, _goldenSr);
+  });
+
+  test('a different computed row changes the hash', () {
+    final dish = parseDishes(
+      'c001\tDish\tMón\tMakanan\tPlato\tPrato\tpending\n',
+    );
+    final lines = parseRecipes(_recipes);
+    final values = parseIngredients(_ingredients);
+    FoodRow row(String kcal) =>
+        parseFoodRow('c001\tDish\t\t\t\t\t$kcal\t1.0\t1.0\t1.0\ttyp:155');
+    expect(
+      dishHash(dish.single, lines, values, row('100.0-200.0')),
+      isNot(dishHash(dish.single, lines, values, row('100.0-201.0'))),
+    );
+  });
+
   group('the build stops on', () {
+    test('text that could hide or format something on the sheet', () {
+      for (final bad in ['a\u200Bb', 'a\u0007b', '<b>', '[x](y)', 'a`b']) {
+        for (final build in [
+          () => _one(recipes: 'c001\tu1\t100\t200\t$bad\n'),
+          () => _one(ingredients: _ingredients.replaceFirst('Flour food', bad)),
+          () => compileDishes(
+            dishes: 'c001\t$bad\tMón\tMakanan\tPlato\tPrato\tpending\n',
+            recipes: _recipes,
+            ingredients: _ingredients,
+          ),
+          () => _one(approval: '$bad 2026-12-24 0123abcd'),
+        ]) {
+          expect(build, throwsA(isA<BuildException>()), reason: bad);
+        }
+      }
+    });
+
     test('an energy range wider than 2.5 times', () {
       expect(
         () => _one(recipes: 'c001\tu1\t40\t200\tbase\n'),
         _fails('too wide'),
+      );
+    });
+
+    test('an energy range just over 2.5 times, not one of exactly 2.5', () {
+      expect(_one(recipes: 'c001\tu1\t100\t250\tx\n').asset, isNotEmpty);
+      expect(
+        () => _one(recipes: 'c001\tu1\t100\t251\tx\n'),
+        _fails('too wide'),
+      );
+    });
+
+    test('a serving too large to be saved', () {
+      expect(
+        () => _one(recipes: 'c001\tu1\t2000\t3000\tx\n'),
+        _fails('too large'),
       );
     });
 
@@ -225,3 +364,23 @@ void main() {
     });
   });
 }
+
+const _goldenSr = [
+  's10173\tPork, fresh, variety meats and by-products, feet, cooked, simmered\t238.0\t21.94\t16.05\t0.0',
+  's11008\tArtichokes, (globe or french), cooked, boiled, drained, without salt\t53.0\t2.89\t0.34\t11.95',
+  's11504\tWater convolvulus, cooked, boiled, drained, without salt\t20.0\t2.08\t0.24\t3.7',
+  's11677\tShallots, raw\t72.0\t2.5\t0.1\t16.8',
+  's12104\tNuts, coconut meat, raw\t354.0\t3.33\t33.49\t15.23',
+  's12115\tNuts, coconut cream, raw (liquid expressed from grated meat)\t330.0\t3.63\t34.68\t6.65',
+  's12131\tNuts, macadamia nuts, raw\t718.0\t7.91\t75.77\t13.82',
+  's16081\tMung beans, mature seeds, cooked, boiled, without salt\t105.0\t7.02\t0.38\t19.15',
+  's16174\tTempeh, cooked\t195.0\t19.91\t11.38\t7.62',
+  's18368\tWonton wrappers (includes egg roll wrappers)\t291.0\t9.8\t1.5\t57.9',
+  's20027\tCornstarch\t381.0\t0.26\t0.05\t91.27',
+  's20054\tRice, white, glutinous, unenriched, uncooked\t370.0\t6.81\t0.55\t81.68',
+  's20061\tRice flour, white, unenriched\t366.0\t5.95\t1.42\t80.13',
+  's20081\tWheat flour, white, all-purpose, enriched, bleached\t364.0\t10.33\t0.98\t76.31',
+  's6170\tSoup, stock, beef, home-prepared\t13.0\t1.97\t0.09\t1.2',
+  's6172\tSoup, stock, chicken, home-prepared\t36.0\t2.52\t1.2\t3.53',
+  's7029\tHam, sliced, regular (approximately 11% fat)\t164.0\t16.6\t8.8\t3.63',
+];

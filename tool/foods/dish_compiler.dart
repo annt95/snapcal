@@ -55,6 +55,16 @@ typedef RecipeLine = ({
   String note,
 });
 
+final _markup = RegExp(r'[<\[`]');
+
+/// Text that goes on the review sheet must not hide anything from the reviewer
+/// or turn into a link or markup there.
+void _checkText(String text, String where) {
+  if (invisibleCharacters.hasMatch(text) || _markup.hasMatch(text)) {
+    throw BuildException('$where: unsafe text "${text.trim()}"');
+  }
+}
+
 /// The lines of a tool TSV file without comments, each split into [columns].
 List<List<String>> _table(String file, String text, int columns) {
   final rows = <List<String>>[];
@@ -89,7 +99,11 @@ List<Dish> parseDishes(String text) {
       for (var i = 0; i < kFoodLanguages.length; i++)
         kFoodLanguages[i]: c[i + 1],
     };
-    names.values.forEach(checkFoodName);
+    for (final name in names.values) {
+      checkFoodName(name);
+      _checkText(name, id);
+    }
+    _checkText(c[6], id);
     if (dishes.containsKey(id)) throw BuildException('dish $id twice');
     dishes[id] = (id: id, names: names, approval: c[6]);
   }
@@ -97,16 +111,20 @@ List<Dish> parseDishes(String text) {
   return dishes.values.toList()..sort((a, b) => a.id.compareTo(b.id));
 }
 
-List<RecipeLine> parseRecipes(String text) => [
-  for (final c in _table('recipes.tsv', text, 5))
-    (
+List<RecipeLine> parseRecipes(String text) {
+  final lines = <RecipeLine>[];
+  for (final c in _table('recipes.tsv', text, 5)) {
+    _checkText(c[4], 'recipe ${c[0]}');
+    lines.add((
       dish: c[0],
       ingredient: c[1],
       low: _amount(c[2], 'recipe ${c[0]}'),
       high: _amount(c[3], 'recipe ${c[0]}'),
       note: c[4],
-    ),
-];
+    ));
+  }
+  return lines;
+}
 
 Map<String, Ingredient> parseIngredients(String text) {
   final found = <String, Ingredient>{};
@@ -116,6 +134,7 @@ Map<String, Ingredient> parseIngredients(String text) {
       throw BuildException('bad ingredient id "$id"');
     }
     if (found.containsKey(id)) throw BuildException('ingredient $id twice');
+    _checkText(c[1], id);
     final kcal = _amount(c[2], id);
     final macros = [for (final v in c.skip(3)) _amount(v, id)];
     if (kcal > 902 || macros.any((m) => m > 100)) {
@@ -146,12 +165,14 @@ String formatIngredients(Iterable<Ingredient> ingredients) {
   ].join('\n');
 }
 
-/// FNV-1a, 32 bit, over everything a reviewer approved: names, recipe lines and
-/// the values of their ingredients.
+/// FNV-1a, 32 bit, over everything a reviewer approved: names, recipe lines, the
+/// values of their ingredients and the row computed from them, so that a change
+/// to the calculation cancels an approval too.
 String dishHash(
   Dish dish,
   List<RecipeLine> lines,
   Map<String, Ingredient> ingredients,
+  FoodRow row,
 ) {
   final text = [
     [dish.id, for (final l in kFoodLanguages) dish.names[l]].join('\t'),
@@ -167,6 +188,7 @@ String dishHash(
           i.fat,
           i.carbs,
         ].join('\t'),
+    formatFoodRow(row),
   ].join('\n');
   var hash = 0x811c9dc5;
   for (final byte in utf8.encode(text)) {
@@ -282,7 +304,7 @@ FoodRow _row(
         if (line.dish == dish.id) line,
     ];
     final row = _row(dish, own, values);
-    final hash = dishHash(dish, own, values);
+    final hash = dishHash(dish, own, values, row);
     compiled.add((
       dish: dish,
       lines: own,
@@ -365,6 +387,11 @@ String _sheet(List<_Compiled> dishes, Map<String, Ingredient> ingredients) {
     '## Cách đọc',
     '',
     '- Khối lượng là khối lượng lúc ăn (đã nấu chín).',
+    '- Ngoại lệ, tính khi còn sống hoặc khô: nếp, bột gạo, bột mì, bột năng,',
+    '  bột bắp, bánh tráng khô và vỏ hoành thánh. Nước chúng hút vào, nếu có,',
+    '  ghi ở dòng nước.',
+    '- Tên món ghi "chưa gồm cơm" (hoặc bánh mì, bún, cơm nén) thì những thứ',
+    '  đó không được tính.',
     '- Nước dùng: số thấp là uống một nửa, số cao là uống hết.',
     '- Nước chấm: từ chấm rất ít đến hết chén.',
     '- Các khoảng kcal, đạm, béo, bột đường giống hệt trên app.',
@@ -376,8 +403,11 @@ String _sheet(List<_Compiled> dishes, Map<String, Ingredient> ingredients) {
     '2. Có thiếu nguyên liệu nào không?',
     '3. Lượng dầu mỡ và đường có hợp lý không?',
     '',
-    'Trả lời ngắn trong PR hoặc trong chat là được.',
+    'Bạn chỉ cần trả lời ngắn trong tin nhắn.',
     'Ví dụ: "c001-c010 ok; c004 thêm dầu".',
+    '',
+    '"Mã duyệt" dưới mỗi món bạn không cần gửi lại. Nó chỉ dùng để: nếu món',
+    'bị sửa sau khi bạn đồng ý, lần duyệt đó tự mất hiệu lực.',
     '',
     '## Các món tôi ít chắc nhất',
     '',
@@ -400,6 +430,11 @@ String _sheet(List<_Compiled> dishes, Map<String, Ingredient> ingredients) {
     out.addAll([
       '',
       '### ${title(c)}',
+      '',
+      'Tên trong app:',
+      '',
+      for (final language in kFoodLanguages.skip(1))
+        '- $language: ${c.dish.names[language]}',
       '',
       if (c.approved)
         'Trạng thái: ĐÃ DUYỆT (${c.dish.approval})'

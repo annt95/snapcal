@@ -186,7 +186,8 @@ void main() {
 
   test('the bundled asset loads through the loader', () async {
     final foods = await loadFoodTable(rootBundle);
-    expect(foods, hasLength(5212 + 592));
+    final dishes = parseFoodTable(text(kDishSource)).rows.length;
+    expect(foods, hasLength(5212 + 592 + dishes));
   });
 }
 

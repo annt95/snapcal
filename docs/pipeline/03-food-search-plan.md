@@ -144,16 +144,20 @@ New code lives in `lib/features/food_search/`. It may import `estimate/domain`, 
 ## 4. The calculated dishes (PR 3)
 
 **Recipe rules.** One adult serving as sold at a stall or cooked at home.
-- Amounts are weights **as eaten**, using cooked ingredients (cooked rice, cooked noodles, grilled pork). This avoids yield and moisture factors, the least certain part of recipe calculation. Use a raw or dry ingredient (flour, sugar) only when no cooked form exists, plus a `water` line (0 kcal) for what it takes up.
-- Fat is always its own line: frying oil absorbed, coconut milk, the skin or fat on meat. Sugar too.
+- Amounts are weights **as eaten**, using cooked ingredients (cooked rice, cooked noodles, grilled pork). This avoids yield and moisture factors, the least certain part of recipe calculation. Use a raw or dry ingredient (flour, sugar) only when no cooked form exists, plus a `water` line (0 kcal) for what it takes up. Sticky rice is also used raw with water: USDA's cooked row is far wetter than steamed xôi.
+- Added fat is its own line (frying oil absorbed, coconut milk), sugar too. Two exceptions: fried tofu uses USDA's deep-fried row, which includes its oil, and the fat of a meat cut stays in the meat's row.
+- Coconut milk that is cooked down loses water, not fat: those dishes use a coconut cream row.
+- Where USDA has no row for an ingredient, the closest one stands in and the note says so (young jackfruit: cooked artichoke; chả lụa: regular sliced ham).
 - Broth is a line: the low end is half drunk, the high end all. Dips are 0 to a full dish.
 - `low_g`-`high_g` is the normal spread between cooks, not the extreme. `note` gives the reason in a few words. Never copy amounts or values from the Vietnamese or Indonesian official tables (no permission yet).
 
 **Range.** Serving low = sum of (low grams x value); high likewise. Serving weight = sum of the middle weights; it becomes `typ`. Values are stored per 100 g as `low-high`. `foodMeal()` then applies `widened()`, so **no dish is ever narrower than +-20%**. The compiler fails if high / low is over 2.5 (too vague to help) or kcal per 100 g is outside 20-600.
 
-**Not released until reviewed: enforced by the build.** `approval` is `pending` or `<reviewer> <yyyy-mm-dd> <hash>`. The hash is FNV-1a 32-bit over the dish's names, recipe lines and ingredient values, and is printed on the sheet. The tool writes only approved dishes to the asset. Editing an approved recipe changes the hash, which makes it pending again and drops it. CI rebuilds and compares, so a hand edit of the asset fails too. No runtime flag exists that a release could get wrong. Rejected: *a "not reviewed" badge in the app* (still shows users unchecked numbers).
+**Not released until reviewed: enforced by the build.** `approval` is `pending` or `<reviewer> <yyyy-mm-dd> <hash>`. The hash is FNV-1a 32-bit over the dish's names, recipe lines, ingredient values and the computed row, and is printed on the sheet. The tool writes only approved dishes to the asset. Editing an approved recipe changes the hash, which makes it pending again and drops it. CI rebuilds and compares, so a hand edit of the asset fails too. No runtime flag exists that a release could get wrong. Rejected: *a "not reviewed" badge in the app* (still shows users unchecked numbers).
 
-**Review sheet.** Five groups of 10. Per dish, narrow enough for a phone and without tables: local and English name; serving weight; kcal and macro ranges exactly as the app shows them (via `foodMeal`); ingredient bullets `name, low-high g (reason)`; hash. An answers in the PR or chat, e.g. "c001-c010 ok; c004 more oil"; the lead records it. The sheet asks: is the serving typical? is anything missing? is the oil or sugar believable?
+**Review sheet.** Five groups of 10. Per dish, narrow enough for a phone and without tables: local and English name, then the name in vi / id / es / pt; serving weight; kcal and macro ranges exactly as the app shows them (via `foodMeal`); ingredient bullets `name, low-high g (reason)`; hash. An answers in the PR or chat, e.g. "c001-c010 ok; c004 more oil"; the lead records it. The sheet asks: is the serving typical? is anything missing? is the oil or sugar believable?
+
+**Names.** A dish with pork says "babi" in its Indonesian name (tested); this says nothing about whether other dishes are halal. A dish usually eaten with rice, bread or rice cake that the recipe leaves out says so in all five languages ("chưa gồm cơm", "tanpa nasi"), tested.
 
 **The 50 dishes** (ids in this order):
 - **Vietnam, c001-c027:** bánh mì thịt, bánh mì trứng, bún chả, bún bò Huế, bún riêu, bún thịt nướng, bún đậu mắm tôm, mì Quảng, hủ tiếu, bánh canh cua, cơm tấm sườn bì chả, cơm gà, xôi xéo, gỏi cuốn, chả giò / nem rán, bánh xèo, bánh cuốn, bánh chưng, canh chua cá, cá kho tộ, thịt kho trứng, rau muống xào tỏi, đậu hũ sốt cà chua, bò kho, bò lúc lắc, chè đậu xanh, cà phê sữa đá.
