@@ -471,7 +471,7 @@ u23335100	Raccoon					253.0	29.0	14.4	0.0	typ:85|cup:135
 u23340100	Armadillo					159.0	28.1	4.3	0.0	typ:85|cup:135
 u23345100	Wild pig					159.0	28.1	4.3	0.0	typ:85|cup:135
 u23350100	Ostrich					174.0	25.9	7.0	0.0	typ:85|cup:135
-u24100000	Chicken					164.0	26.8	6.4	0.0	typ:85|piece:60|slice:60
+u24100000	Chicken	Gà (thịt gà)	Ayam (daging ayam)	Pollo	Frango	164.0	26.8	6.4	0.0	typ:85|piece:60|slice:60
 u24100010	Chicken, skin eaten					196.0	25.1	10.7	0.1	typ:85|piece:60|slice:60
 u24100020	Chicken, skin not eaten					164.0	26.8	6.4	0.0	typ:85|piece:50|slice:60
 u24102000	Chicken, baked, broiled, or roasted					165.0	27.3	5.3	0.0	typ:85|piece:60|slice:60
@@ -765,7 +765,7 @@ u25240110	Chicken salad spread					200.0	11.6	13.5	7.4	typ:42|cup:208
 u25240220	Ham salad spread					216.0	8.7	15.5	10.6	typ:42|cup:253
 u26100100	Fish, raw					94.0	17.2	2.3	0.0	typ:85|cup:135
 u26100110	Fish					238.0	19.3	14.5	6.6	typ:90|cup:135
-u26100120	Fish, baked or broiled	Cá nướng	Ikan panggang	Pescado al horno o a la plancha	Peixe assado ou grelhado	208.0	23.0	12.4	0.0	typ:90|cup:135
+u26100120	Fish, baked or broiled	Cá (nướng)	Ikan (panggang)	Pescado al horno o a la plancha	Peixe assado ou grelhado	208.0	23.0	12.4	0.0	typ:90|cup:135
 u26100130	Fish, baked or broiled, coated					223.0	20.7	11.7	7.8	typ:90|cup:135
 u26100140	Fish, fried	Cá chiên	Ikan goreng	Pescado frito	Peixe frito	269.0	16.1	17.2	11.7	typ:90|cup:135
 u26100160	Fish, steamed					171.0	23.4	8.1	0.0	typ:90|cup:135
@@ -903,7 +903,7 @@ u26317140	Scallops, fried					217.0	11.1	12.5	14.1	typ:85|cup:135
 u26319110	Shrimp					146.0	15.5	6.7	4.9	typ:85|cup:135
 u26319120	Shrimp, baked or broiled					129.0	16.9	5.8	1.1	typ:85|cup:135
 u26319123	Shrimp, grilled					110.0	17.3	3.5	1.2	typ:85|cup:135
-u26319130	Shrimp, steamed or boiled	Tôm luộc hoặc hấp	Udang rebus atau kukus	Camarón cocido o al vapor	Camarão cozido ou no vapor	90.0	17.2	1.3	1.1	typ:85|cup:135
+u26319130	Shrimp, steamed or boiled	Tôm (luộc hoặc hấp)	Udang (rebus atau kukus)	Camarón cocido o al vapor	Camarão cozido ou no vapor	90.0	17.2	1.3	1.1	typ:85|cup:135
 u26319140	Shrimp, fried	Tôm chiên	Udang goreng	Camarón frito	Camarão frito	218.0	12.3	12.9	12.4	typ:85|cup:135
 u26319160	Shrimp, baked or broiled, coated					154.0	15.6	5.9	8.7	typ:85|cup:135
 u26319170	Shrimp, dried					250.0	51.0	3.4	0.0	typ:85|cup:135

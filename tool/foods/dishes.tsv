@@ -9,15 +9,15 @@ c004	Bun bo Hue, spicy beef and pork noodle soup	Bún bò Huế	Bun bo Hue (sup 
 c005	Bun rieu, crab and pork noodle soup	Bún riêu	Bun rieu (sup mi kepiting dan babi)	Bun rieu (sopa de cangrejo, cerdo y fideos)	Bun rieu (sopa de caranguejo e porco com macarrão)	pending
 c006	Bun thit nuong, grilled pork noodle bowl	Bún thịt nướng	Bun thit nuong (mangkuk bihun babi panggang)	Bun thit nuong (fideos con cerdo a la brasa)	Bun thit nuong (macarrão com porco grelhado)	pending
 c007	Bun dau mam tom, noodles with fried tofu and pork	Bún đậu mắm tôm	Bun dau mam tom (bihun, tahu goreng dan babi)	Bun dau mam tom (fideos con tofu frito y cerdo)	Bun dau mam tom (macarrão com tofu frito e porco)	pending
-c008	Mi Quang noodles with pork and shrimp	Mì Quảng	Mi Quang (mi kuning khas Quang isi babi)	Fideos Mi Quang con cerdo y camarón	Macarrão Mi Quang com porco e camarão	pending
-c009	Hu tieu, pork and shrimp noodle soup	Hủ tiếu	Hu tieu (sup mi beras isi babi)	Sopa de fideos Hu tieu con cerdo	Sopa de macarrão Hu tieu com porco	pending
-c010	Banh canh cua, thick noodle soup with crab and pork	Bánh canh cua	Banh canh cua (sup mi tebal kepiting isi babi)	Banh canh cua (sopa espesa de cangrejo con cerdo)	Banh canh cua (sopa grossa de caranguejo com porco)	pending
-c011	Broken rice with pork chop	Cơm tấm sườn bì chả	Com tam (nasi pecah dengan iga babi)	Com tam (arroz partido con chuleta de cerdo)	Com tam (arroz quebrado com bisteca de porco)	pending
+c008	Mi Quang noodles with pork and shrimp	Mì Quảng	Mi Quang (mi kuning khas Quang isi babi dan udang)	Fideos Mi Quang con cerdo y camarón	Macarrão Mi Quang com porco e camarão	pending
+c009	Hu tieu, pork and shrimp noodle soup	Hủ tiếu	Hu tieu (sup mi beras isi babi dan udang)	Sopa de fideos Hu tieu con cerdo y camarón	Sopa de macarrão Hu tieu com porco e camarão	pending
+c010	Banh canh cua, thick noodle soup with crab and pork	Bánh canh cua	Banh canh cua (sup mi tebal isi kepiting, udang dan babi)	Banh canh cua (sopa espesa de cangrejo, camarón y cerdo)	Banh canh cua (sopa grossa de caranguejo, camarão e porco)	pending
+c011	Broken rice with pork chop	Cơm tấm sườn bì chả	Com tam (nasi pecah dengan daging babi panggang)	Com tam (arroz partido con chuleta de cerdo)	Com tam (arroz quebrado com bisteca de porco)	pending
 c012	Chicken rice	Cơm gà	Com ga (nasi ayam)	Com ga (arroz con pollo)	Com ga (arroz com frango)	pending
 c013	Xoi xeo, sticky rice with mung bean	Xôi xéo	Xoi xeo (ketan dengan kacang hijau)	Xoi xeo (arroz glutinoso con soja verde)	Xoi xeo (arroz glutinoso com feijão-mungo)	pending
 c014	Fresh spring rolls with pork and shrimp	Gỏi cuốn	Goi cuon (lumpia segar isi babi dan udang)	Goi cuon (rollos frescos de cerdo y camarón)	Goi cuon (rolinhos frescos de porco e camarão)	pending
 c015	Fried pork spring rolls	Chả giò / nem rán	Cha gio (lumpia goreng isi babi)	Cha gio (rollos fritos de cerdo)	Cha gio (rolinhos fritos de porco)	pending
-c016	Banh xeo, savory crepe with pork and shrimp	Bánh xèo	Banh xeo (dadar tepung beras isi babi)	Banh xeo (crepe salada con cerdo)	Banh xeo (crepe salgado com porco)	pending
+c016	Banh xeo, savory crepe with pork and shrimp	Bánh xèo	Banh xeo (dadar tepung beras isi babi dan udang)	Banh xeo (crepe salada con cerdo y camarón)	Banh xeo (crepe salgado com porco e camarão)	pending
 c017	Banh cuon, steamed pork rice rolls	Bánh cuốn	Banh cuon (gulungan beras kukus isi babi)	Banh cuon (rollitos de arroz al vapor con cerdo)	Banh cuon (rolinhos de arroz no vapor com porco)	pending
 c018	Banh chung, square sticky rice cake with pork	Bánh chưng	Banh chung (lontong ketan persegi isi babi)	Banh chung (pastel de arroz glutinoso con cerdo)	Banh chung (bolo de arroz glutinoso com porco)	pending
 c019	Sour fish soup, without rice	Canh chua cá (chưa gồm cơm)	Canh chua (sup ikan asam) (tanpa nasi)	Canh chua (sopa agria de pescado) (sin arroz)	Canh chua (sopa azeda de peixe) (sem arroz)	pending
@@ -41,7 +41,7 @@ c036	Ketoprak, rice cake and tofu with peanut sauce	Bánh gạo đậu hũ sốt
 c037	Bakso, meatball soup	Bò viên nước Indonesia	Bakso	Bakso (sopa de albóndigas)	Bakso (sopa de almôndegas)	pending
 c038	Chicken turmeric soup, without rice	Súp gà nghệ Indonesia (chưa gồm cơm)	Soto ayam (tanpa nasi)	Soto ayam (sopa de pollo con cúrcuma) (sin arroz)	Soto ayam (sopa de frango com cúrcuma) (sem arroz)	pending
 c039	Rawon, black beef soup (without rice)	Súp bò đen Indonesia (chưa gồm cơm)	Rawon (tanpa nasi)	Rawon (sopa negra de res) (sin arroz)	Rawon (sopa preta de carne) (sem arroz)	pending
-c040	Gudeg, young jackfruit stew (without rice)	Mít non hầm Yogyakarta (chưa gồm cơm)	Gudeg (tanpa nasi)	Gudeg (estofado de jaca) (sin arroz)	Gudeg (ensopado de jaca) (sem arroz)	pending
+c040	Gudeg, young jackfruit stew (without rice)	Mít non hầm Yogyakarta (chưa gồm cơm)	Gudeg (tanpa nasi)	Gudeg (estofado de jaca joven) (sin arroz)	Gudeg (ensopado de jaca verde) (sem arroz)	pending
 c041	Chicken in coconut milk, without rice	Gà nấu nước cốt dừa Indonesia (chưa gồm cơm)	Opor ayam (tanpa nasi)	Opor ayam (pollo en leche de coco) (sin arroz)	Opor ayam (frango no leite de coco) (sem arroz)	pending
 c042	Indonesian fried chicken, without rice	Gà chiên Indonesia (chưa gồm cơm)	Ayam goreng (tanpa nasi)	Ayam goreng (pollo frito) (sin arroz)	Ayam goreng (frango frito) (sem arroz)	pending
 c043	Smashed fried chicken with chili, without rice	Gà chiên đập dập sốt ớt (chưa gồm cơm)	Ayam geprek (tanpa nasi)	Ayam geprek (pollo frito aplastado) (sin arroz)	Ayam geprek (frango frito amassado) (sem arroz)	pending

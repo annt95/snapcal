@@ -93,7 +93,7 @@ void main() {
     }
   });
 
-  test('all 144 foods of the name list have their four names', () {
+  test('all 145 foods of the name list have their four names', () {
     final rows = {
       for (final row in parseFoodTable(text(kUsdaSource)).rows) row.id: row,
     };

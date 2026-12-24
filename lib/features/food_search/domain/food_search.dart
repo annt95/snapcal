@@ -3,25 +3,64 @@
 library;
 
 import 'package:snapcal/features/food_search/domain/food_row.dart';
+import 'package:snapcal/features/food_search/domain/food_source.dart';
 import 'package:snapcal/features/food_search/domain/food_text.dart';
 
 const int kMinQueryLength = 2;
 const int kMaxResults = 50;
 
+/// Text in parentheses: another name or a detail of the food, not part of how
+/// long its name is.
+final _aside = RegExp(r'\s*\(([^)]*)\)');
+
+/// What a calculated dish's name says it leaves out ("tanpa nasi"). Searching
+/// it would find the dish for the very food it does not hold.
+final _leftOut = RegExp(
+  r'\s*\((?:chưa gồm|tanpa|without|sin|sem)\b[^)]*\)|,\s*without\b.*$',
+);
+
+/// [text] as whole-name comparison sees it.
+String _whole(String text) => splitWords(foldText(text)).join(' ');
+
 /// One name of a food, pre-split so a query does not fold 5,000 names again.
 class _IndexedName {
-  _IndexedName(this.language, String name)
-    : length = name.length,
-      accented = _words(name.toLowerCase()),
-      folded = _words(foldText(name)),
+  factory _IndexedName(String language, String name, {required bool dish}) {
+    final text = dish ? name.replaceAll(_leftOut, '') : name;
+    final bare = text.replaceAll(_aside, '');
+    return _IndexedName._(
+      language,
+      bare.length,
+      _words(text.toLowerCase()),
+      _words(foldText(text)),
+      // A table food is also called what its parentheses say ("Gà (thịt
+      // gà)"); a dish only by its whole name.
+      {
+        _whole(bare),
+        if (!dish)
+          for (final m in _aside.allMatches(text)) _whole(m[1]!),
+      },
       // English puts the noun last: "Green peas, raw" is peas, "Pea salad"
       // is not.
-      head = language == 'en'
-          ? _words(foldText(name.split(',').first)).lastOrNull?.singular
-          : null;
+      language == 'en'
+          ? _words(foldText(text.split(',').first)).lastOrNull?.singular
+          : null,
+    );
+  }
+
+  _IndexedName._(
+    this.language,
+    this.length,
+    this.accented,
+    this.folded,
+    this.wholes,
+    this.head,
+  );
 
   final String language;
   final int length;
+
+  /// The names a query can be in full, without the parentheses.
+  final Set<String> wholes;
   final List<_Word> accented;
   final List<_Word> folded;
 
@@ -30,13 +69,16 @@ class _IndexedName {
 }
 
 class IndexedFood {
-  IndexedFood(this.row)
-    : _names = [
-        for (final e in row.names.entries) _IndexedName(e.key, e.value),
-      ];
+  IndexedFood(this.row) : _dish = row.id.startsWith(kDishSource.prefix) {
+    _names = [
+      for (final e in row.names.entries)
+        _IndexedName(e.key, e.value, dish: _dish),
+    ];
+  }
 
   final FoodRow row;
-  final List<_IndexedName> _names;
+  final bool _dish;
+  late final List<_IndexedName> _names;
 }
 
 /// The name to show in [language]: that language, else English, else the only
@@ -89,24 +131,50 @@ bool _starts(_Word query, _Word word) =>
 bool _prefixes(List<_Word> query, List<_Word> words) =>
     query.every((q) => words.any((w) => _starts(q, w)));
 
+/// Whether [words] begins with the query, word after word.
+bool _opens(List<_Word> query, List<_Word> words) {
+  if (words.length < query.length) return false;
+  for (var i = 0; i < query.length; i++) {
+    if (!_starts(query[i], words[i])) return false;
+  }
+  return true;
+}
+
 /// Lower sorts first; compared position by position.
 List<int> _rank(
   _IndexedName name,
   List<_Word> folded,
   List<_Word>? accented,
-  String language,
-) => [
-  name.language == language ? 0 : 1,
-  // Only a query typed with diacritics asks for them: it puts "bơ" before "bò".
-  accented != null && _prefixes(accented, name.accented) ? 0 : 1,
-  // The singular alone also starts other words ("peas": "peach"), which must
-  // not pass foods holding the word itself.
-  folded.every((q) => name.folded.any((w) => _matches(q, w))) ? 0 : 1,
-  name.head == folded.last.singular ? 0 : 1,
-  _starts(folded.first, name.folded.first) ? 0 : 1,
-  folded.every((q) => name.folded.any((w) => w.singular == q.singular)) ? 0 : 1,
-  name.length,
-];
+  String whole,
+  String language, {
+  required bool dish,
+}) {
+  final full = name.wholes.contains(whole);
+  return [
+    name.language == language ? 0 : 1,
+    // Only a query typed with diacritics asks for them: it puts "bơ" before
+    // "bò".
+    accented != null && _prefixes(accented, name.accented) ? 0 : 1,
+    // The singular alone also starts other words ("peas": "peach"), which must
+    // not pass foods holding the word itself.
+    folded.every((q) => name.folded.any((w) => _matches(q, w))) ? 0 : 1,
+    name.head == folded.last.singular ? 0 : 1,
+    full ? 0 : 1,
+    _starts(folded.first, name.folded.first) ? 0 : 1,
+    folded.every((q) => name.folded.any((w) => w.singular == q.singular))
+        ? 0
+        : 1,
+    _opens(folded, name.folded) ? 0 : 1,
+    // On a tie a table food comes before a calculated dish, unless the dish was
+    // asked for by its full name.
+    !dish
+        ? 1
+        : full
+        ? 0
+        : 2,
+    name.length,
+  ];
+}
 
 int _compare(List<int> a, List<int> b) {
   for (var i = 0; i < a.length; i++) {
@@ -128,12 +196,20 @@ int _compare(List<int> a, List<int> b) {
   final lower = composeVietnamese(query.toLowerCase());
   final folded = _words(foldText(lower));
   final accented = foldText(lower) == lower ? null : _words(lower);
+  final whole = _whole(lower);
   final hits = <(List<int>, FoodRow)>[];
   for (final food in foods) {
     List<int>? best;
     for (final name in food._names) {
       if (!_prefixes(folded, name.folded)) continue;
-      final rank = _rank(name, folded, accented, language);
+      final rank = _rank(
+        name,
+        folded,
+        accented,
+        whole,
+        language,
+        dish: food._dish,
+      );
       if (best == null || _compare(rank, best) < 0) best = rank;
     }
     if (best != null) hits.add((best, food.row));

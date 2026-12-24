@@ -25,6 +25,10 @@ const String kPending = 'pending';
 /// A note starting with this puts the dish on the sheet's "least sure" list.
 const String kUnsureMark = 'CHƯA CHẮC';
 
+/// Tap water. Alone it may have a negative amount: water that cooks off takes
+/// weight out of a serving and nothing else.
+const String kWaterId = 'u94000100';
+
 /// Values per 100 g of one row of the USDA ("u" + food code) or SR Legacy
 /// ("s" + NDB number) tables.
 class Ingredient {
@@ -79,9 +83,9 @@ List<List<String>> _table(String file, String text, int columns) {
   return rows;
 }
 
-double _amount(String text, String where) {
+double _amount(String text, String where, {bool negative = false}) {
   final value = double.tryParse(text);
-  if (value == null || !value.isFinite || value < 0) {
+  if (value == null || !value.isFinite || (value < 0 && !negative)) {
     throw BuildException('$where: bad number "$text"');
   }
   return value;
@@ -115,11 +119,12 @@ List<RecipeLine> parseRecipes(String text) {
   final lines = <RecipeLine>[];
   for (final c in _table('recipes.tsv', text, 5)) {
     _checkText(c[4], 'recipe ${c[0]}');
+    final water = c[1] == kWaterId;
     lines.add((
       dish: c[0],
       ingredient: c[1],
-      low: _amount(c[2], 'recipe ${c[0]}'),
-      high: _amount(c[3], 'recipe ${c[0]}'),
+      low: _amount(c[2], 'recipe ${c[0]}', negative: water),
+      high: _amount(c[3], 'recipe ${c[0]}', negative: water),
       note: c[4],
     ));
   }
@@ -243,7 +248,10 @@ FoodRow _row(
     final ingredient = ingredients[line.ingredient];
     if (ingredient == null) fail('unknown ingredient ${line.ingredient}');
     if (!seen.add(line.ingredient)) fail('${line.ingredient} twice');
-    if (line.low > line.high || line.high == 0) {
+    // A negative water line is negative at both ends.
+    if (line.low > line.high ||
+        line.high == 0 ||
+        (line.low < 0 && line.high > 0)) {
       fail('bad amount of ${line.ingredient}');
     }
     weight += (line.low + line.high) / 2;
@@ -251,6 +259,7 @@ FoodRow _row(
     high = add(high, ingredient, line.high);
   }
   if (lines.isEmpty) fail('no recipe');
+  if (weight < 1) fail('no weight left');
   if (high.kcal > low.kcal * kMaxDishKcalRatio) {
     fail('energy range too wide (${low.kcal.round()}-${high.kcal.round()})');
   }
@@ -390,6 +399,7 @@ String _sheet(List<_Compiled> dishes, Map<String, Ingredient> ingredients) {
     '- Ngoại lệ, tính khi còn sống hoặc khô: nếp, bột gạo, bột mì, bột năng,',
     '  bột bắp, bánh tráng khô và vỏ hoành thánh. Nước chúng hút vào, nếu có,',
     '  ghi ở dòng nước.',
+    '- Số âm ở dòng nước là nước bay hơi khi nấu: chỉ làm suất nhẹ đi.',
     '- Tên món ghi "chưa gồm cơm" (hoặc bánh mì, bún, cơm nén) thì những thứ',
     '  đó không được tính.',
     '- Nước dùng: số thấp là uống một nửa, số cao là uống hết.',
@@ -453,7 +463,8 @@ String _sheet(List<_Compiled> dishes, Map<String, Ingredient> ingredients) {
       '',
       for (final line in c.lines)
         '- ${ingredients[line.ingredient]!.name}: '
-            '${_plain(line.low)}–${_plain(line.high)} g (${line.note})',
+            '${line.high < 0 ? 'trừ ${_plain(-line.high)}–${_plain(-line.low)}' : '${_plain(line.low)}–${_plain(line.high)}'} '
+            'g (${line.note})',
       '',
       'Mã duyệt: `${c.hash}`',
     ]);

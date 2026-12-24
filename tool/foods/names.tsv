@@ -30,6 +30,7 @@ u31103010	Egg, whole, boiled or poached	Trứng luộc	Telur rebus	Huevo cocido	
 u31105005	Egg, whole, fried	Trứng chiên	Telur ceplok	Huevo frito	Ovo frito
 u32129990	Egg omelet or scrambled egg	Trứng tráng, trứng bác	Telur dadar atau orak-arik	Huevos revueltos o tortilla	Omelete ou ovo mexido
 u31201000	Duck egg, cooked	Trứng vịt chín có dầu mỡ	Telur bebek matang dengan minyak	Huevo de pato cocinado con grasa	Ovo de pata preparado com gordura
+u24100000	Chicken	Gà (thịt gà)	Ayam (daging ayam)	Pollo	Frango
 u24120120	Chicken breast, skin not eaten	Thịt ức gà bỏ da	Daging dada ayam tanpa kulit	Pechuga de pollo sin piel	Peito de frango sem pele
 u24150210	Chicken thigh, skin eaten	Thịt đùi gà còn da	Daging paha ayam dengan kulit	Muslo de pollo con piel	Coxa de frango com pele
 u24160110	Chicken wing	Cánh gà	Sayap ayam	Alita de pollo	Asa de frango
@@ -50,13 +51,13 @@ u25221400	Sausage	Xúc xích	Sosis	Salchicha	Linguiça ou salsicha
 u27564000	Hot dog sandwich, on white bun	Bánh mì kẹp xúc xích (hot dog)	Hot dog	Hot dog (perro caliente)	Cachorro-quente
 u25110140	Liver, beef	Gan bò chín	Hati sapi	Hígado de res	Fígado bovino
 u25110450	Liver, chicken	Gan gà chiên bột	Hati ayam goreng tepung	Hígado de pollo enharinado y frito	Fígado de frango empanado frito
-u26100120	Fish, baked or broiled	Cá nướng	Ikan panggang	Pescado al horno o a la plancha	Peixe assado ou grelhado
+u26100120	Fish, baked or broiled	Cá (nướng)	Ikan (panggang)	Pescado al horno o a la plancha	Peixe assado ou grelhado
 u26100140	Fish, fried	Cá chiên	Ikan goreng	Pescado frito	Peixe frito
 u26137120	Fish, salmon, baked or broiled	Cá hồi nướng	Ikan salmon panggang	Salmón al horno o a la plancha	Salmão assado ou grelhado
 u26158010	Fish, tilapia, baked or broiled	Cá rô phi nướng	Ikan nila panggang	Tilapia al horno o a la plancha	Tilápia assada ou grelhada
 u26107120	Fish, catfish, baked or broiled	Cá da trơn nướng (cá trê)	Ikan lele panggang	Bagre al horno o a la plancha	Bagre assado ou grelhado
 u26121110	Fish, mackerel	Cá thu	Ikan kembung atau tenggiri	Caballa	Cavala
-u26319130	Shrimp, steamed or boiled	Tôm luộc hoặc hấp	Udang rebus atau kukus	Camarón cocido o al vapor	Camarão cozido ou no vapor
+u26319130	Shrimp, steamed or boiled	Tôm (luộc hoặc hấp)	Udang (rebus atau kukus)	Camarón cocido o al vapor	Camarão cozido ou no vapor
 u26319140	Shrimp, fried	Tôm chiên	Udang goreng	Camarón frito	Camarão frito
 u26305160	Crab	Cua	Kepiting	Cangrejo	Caranguejo
 u41420010	Soybean curd	Đậu hũ non (đậu phụ non)	Tahu sutra	Tofu suave (queso de soya)	Tofu macio (queijo de soja)

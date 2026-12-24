@@ -256,6 +256,7 @@ c031	u42111210	3	10	đậu nành hoặc đậu phộng rang
 c031	u54406200	5	10	kerupuk
 c032	u21417100	70	100	một đến hai miếng bò, không gồm cơm
 c032	s12115	50	100	nước cốt dừa đã cạn thành sốt: nước bay hơi nhưng chất béo còn lại, nên dùng kem dừa
+c032	u94000100	-60	-30	nước bay hơi khi rim cạn: chỉ trừ khối lượng, không trừ chất dinh dưỡng
 c032	s12104	5	15	dừa nạo rang (kerisik)
 c032	u82101000	0	5	dầu xào gia vị
 c032	s11677	10	20	hành, tỏi, gừng
@@ -332,7 +333,7 @@ c040	u24133210	30	70	một miếng gà, không gồm cơm
 c040	u41421010	20	50	đậu hũ hoặc tempe
 c040	u82101000	0	5	dầu xào gia vị
 c041	u24133210	100	150	một miếng đùi hoặc ức còn da, chỉ phần thịt
-c041	u42401010	70	130	nước cốt dừa nấu cạn bớt, chất béo còn lại trong sốt
+c041	s12115	60	110	nước cốt dừa nấu cạn bớt: chất béo còn lại trong sốt, nên dùng kem dừa
 c041	u94000100	20	60	nước còn lại trong sốt
 c041	u82101000	4	10	dầu xào gia vị
 c041	s11677	8	15	hành, tỏi

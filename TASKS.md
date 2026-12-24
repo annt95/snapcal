@@ -33,6 +33,7 @@ Untagged items are open to the nightly task.
 - [x] [swarm] Food search, PR 1 of 4: USDA FNDDS table, build tool, search screen, sources text (plan `docs/pipeline/03-food-search-plan.md`; data sources chosen by An on 2026-12-23)
 - [x] [swarm] Food search, PR 2 of 4: TACO table and food names in vi / id / es / pt; restore "Common foods also have a name in your language" in `foodSearchLanguageNote`
 - [x] [swarm] Food search, PR 3 of 4: recipe pipeline and 50 VN / ID dishes, all pending review
+- [x] [swarm] Food search follow-up: plain table foods rank before calculated dishes, plain chicken, shrimp and crab named in dish names
 - [ ] [swarm] Food search, PR 4 of 4: switch on the approved dishes
 - [ ] [manual] Review the 50 calculated dishes (`docs/foods/dish-review.md`), best by someone who knows nutrition and cooks them; check the dish names in vi / id / es / pt too. PR 4 switches on the approved ones
 - [ ] [manual] Native-speaker review of the food names in `tool/foods/names.tsv` (vi / id / es / pt, machine-drafted), before production
