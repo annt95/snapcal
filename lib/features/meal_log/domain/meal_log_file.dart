@@ -11,9 +11,12 @@ sealed class MealLogDecode {
 }
 
 class MealLogOk extends MealLogDecode {
-  const MealLogOk(this.entries);
+  const MealLogOk(this.entries, {this.complete = true});
 
   final List<MealEntry> entries;
+
+  /// False when a damaged entry was left out.
+  final bool complete;
 }
 
 /// Written by a newer app: must be left exactly as it is.
@@ -43,16 +46,20 @@ MealLogDecode decodeMonth(String raw) {
   if (meals is! List) return const MealLogCorrupt();
   final entries = <MealEntry>[];
   final seen = <String>{};
+  var complete = true;
   for (final item in meals) {
-    if (item is! Map<String, dynamic>) continue;
+    if (item is! Map<String, dynamic>) {
+      complete = false;
+      continue;
+    }
     try {
       final entry = MealEntry.fromJson(item);
       if (seen.add(entry.id)) entries.add(entry);
     } on FormatException {
-      continue;
+      complete = false;
     }
   }
-  return MealLogOk(entries);
+  return MealLogOk(entries, complete: complete);
 }
 
 String encodeMonth(List<MealEntry> entries) => jsonEncode({

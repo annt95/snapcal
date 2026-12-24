@@ -260,5 +260,31 @@
   "foodUnitSlice": "1 slice",
   "foodSourceCalculated": "Calculated from a typical recipe",
   "foodSourcesTitle": "Food data sources",
-  "foodSourcesNote": "SnapCal shortened the food names, translated some of them and rounded the values into ranges. These institutions do not endorse the app."
+  "foodSourcesNote": "SnapCal shortened the food names, translated some of them and rounded the values into ranges. These institutions do not endorse the app.",
+  "exportLogTitle": "Export your log (CSV)",
+  "exportLogSubtitle": "Save your meals and their estimated ranges as a file. You choose where it goes.",
+  "exportLogSubtitleHidden": "Save your meals as a file, without calories or macros. You choose where it goes.",
+  "exportLogEmpty": "There are no meals to export yet.",
+  "exportLogDone": "Your log was saved as a file.",
+  "exportLogIncomplete": "Your log was saved as a file, but some meals couldn't be read and are missing from it.",
+  "exportLogNotSaved": "The file couldn't be saved, or is incomplete. Try again.",
+  "csvDate": "Date",
+  "csvTimeUtc": "Time eaten (UTC)",
+  "csvMealId": "Meal ID",
+  "csvConfidence": "Confidence",
+  "csvEstimatedFrom": "Estimated from",
+  "csvFood": "Food",
+  "csvPortion": "Portion (1 = as estimated, amounts already include it)",
+  "csvWeight": "Weight",
+  "csvCalories": "Calories",
+  "csvLowEstimate": "{name}: low estimate ({unit})",
+  "@csvLowEstimate": {
+    "description": "CSV column header, e.g. Protein: low estimate (g).",
+    "placeholders": {"name": {"type": "String"}, "unit": {"type": "String"}}
+  },
+  "csvHighEstimate": "{name}: high estimate ({unit})",
+  "@csvHighEstimate": {
+    "description": "CSV column header, e.g. Protein: high estimate (g).",
+    "placeholders": {"name": {"type": "String"}, "unit": {"type": "String"}}
+  }
 }

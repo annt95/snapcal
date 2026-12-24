@@ -8,6 +8,7 @@ import 'package:snapcal/core/widgets/medical_disclaimer.dart';
 import 'package:snapcal/features/estimate/presentation/range_format.dart';
 import 'package:snapcal/features/food_search/domain/food_source.dart';
 import 'package:snapcal/features/food_search/presentation/food_search_providers.dart';
+import 'package:snapcal/features/meal_log/presentation/export_log_tile.dart';
 import 'package:snapcal/features/onboarding/domain/help_resources.dart';
 import 'package:snapcal/features/onboarding/presentation/target_dialog.dart';
 import 'package:snapcal/features/pro/data/revenuecat_service.dart';
@@ -214,6 +215,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             subtitle: targetText == null ? null : Text(targetText),
             onTap: () => showTargetDialog(context),
           ),
+          const ExportLogTile(),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.info_outline),

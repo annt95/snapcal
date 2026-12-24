@@ -739,4 +739,67 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get foodSourcesNote =>
       'SnapCal menyingkat nama makanan, menerjemahkan sebagian, dan membulatkan nilai menjadi rentang. Lembaga-lembaga ini tidak mendukung atau mengesahkan aplikasi ini.';
+
+  @override
+  String get exportLogTitle => 'Ekspor catatan Anda (CSV)';
+
+  @override
+  String get exportLogSubtitle =>
+      'Simpan makanan Anda beserta rentang estimasinya sebagai file. Anda memilih lokasinya.';
+
+  @override
+  String get exportLogSubtitleHidden =>
+      'Simpan makanan Anda sebagai file, tanpa kalori atau makro. Anda memilih lokasinya.';
+
+  @override
+  String get exportLogEmpty => 'Belum ada makanan untuk diekspor.';
+
+  @override
+  String get exportLogDone => 'Catatan Anda telah disimpan sebagai file.';
+
+  @override
+  String get exportLogIncomplete =>
+      'Catatan Anda telah disimpan sebagai file, tetapi sebagian makanan tidak dapat dibaca dan tidak ada di dalamnya.';
+
+  @override
+  String get exportLogNotSaved =>
+      'File tidak dapat disimpan, atau tidak lengkap. Coba lagi.';
+
+  @override
+  String get csvDate => 'Tanggal';
+
+  @override
+  String get csvTimeUtc => 'Waktu makan (UTC)';
+
+  @override
+  String get csvMealId => 'ID catatan makan';
+
+  @override
+  String get csvConfidence => 'Tingkat keyakinan';
+
+  @override
+  String get csvEstimatedFrom => 'Sumber estimasi';
+
+  @override
+  String get csvFood => 'Makanan';
+
+  @override
+  String get csvPortion =>
+      'Porsi (1 = sesuai estimasi, jumlah sudah memperhitungkan porsi ini)';
+
+  @override
+  String get csvWeight => 'Berat';
+
+  @override
+  String get csvCalories => 'Kalori';
+
+  @override
+  String csvLowEstimate(String name, String unit) {
+    return '$name: estimasi rendah ($unit)';
+  }
+
+  @override
+  String csvHighEstimate(String name, String unit) {
+    return '$name: estimasi tinggi ($unit)';
+  }
 }

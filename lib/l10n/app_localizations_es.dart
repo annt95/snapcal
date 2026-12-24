@@ -740,4 +740,67 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get foodSourcesNote =>
       'SnapCal acortó los nombres, tradujo algunos y redondeó los valores en rangos. Estas instituciones no respaldan la aplicación.';
+
+  @override
+  String get exportLogTitle => 'Exportar tu registro (CSV)';
+
+  @override
+  String get exportLogSubtitle =>
+      'Guarda tus comidas y sus rangos estimados en un archivo. Tú eliges dónde.';
+
+  @override
+  String get exportLogSubtitleHidden =>
+      'Guarda tus comidas en un archivo, sin calorías ni macros. Tú eliges dónde.';
+
+  @override
+  String get exportLogEmpty => 'Aún no hay comidas para exportar.';
+
+  @override
+  String get exportLogDone => 'Tu registro se guardó en un archivo.';
+
+  @override
+  String get exportLogIncomplete =>
+      'Tu registro se guardó en un archivo, pero algunas comidas no se pudieron leer y no están incluidas.';
+
+  @override
+  String get exportLogNotSaved =>
+      'No se pudo guardar el archivo o está incompleto. Inténtalo de nuevo.';
+
+  @override
+  String get csvDate => 'Fecha';
+
+  @override
+  String get csvTimeUtc => 'Hora de la comida (UTC)';
+
+  @override
+  String get csvMealId => 'ID de la comida';
+
+  @override
+  String get csvConfidence => 'Confianza';
+
+  @override
+  String get csvEstimatedFrom => 'Origen de la estimación';
+
+  @override
+  String get csvFood => 'Alimento';
+
+  @override
+  String get csvPortion =>
+      'Porción (1 = según la estimación, las cantidades ya la incluyen)';
+
+  @override
+  String get csvWeight => 'Peso';
+
+  @override
+  String get csvCalories => 'Calorías';
+
+  @override
+  String csvLowEstimate(String name, String unit) {
+    return '$name: estimación baja ($unit)';
+  }
+
+  @override
+  String csvHighEstimate(String name, String unit) {
+    return '$name: estimación alta ($unit)';
+  }
 }
