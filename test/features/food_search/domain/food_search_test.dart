@@ -229,6 +229,12 @@ void main() {
     }
   });
 
+  test('one letter before the left-out wording is not a search', () {
+    final foods = [food('c001', 'Ayam (tanpa nasi)')];
+    expect(ids(foods, 'a tanpa nasi'), isEmpty);
+    expect(ids(foods, 'ay tanpa nasi'), ['c001']);
+  });
+
   test('what a dish leaves out does not find it', () {
     const names = {
       'vi': 'Cá kho (chưa gồm cơm)',
