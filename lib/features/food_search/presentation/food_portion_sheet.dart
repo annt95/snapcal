@@ -167,7 +167,8 @@ class _PortionSheetState extends ConsumerState<_PortionSheet> {
           if (name.language != language)
             Text(foodLanguageTag(l, name.language)),
           Text(
-            sourceOfFood(widget.food.id).shortCitation,
+            sourceOfFood(widget.food.id).shortCitation ??
+                l.foodSourceCalculated,
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: 16),

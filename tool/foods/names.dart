@@ -9,7 +9,7 @@ import 'package:snapcal/features/food_search/domain/food_row.dart';
 import 'usda_source.dart';
 
 /// Foods with names in other languages (Appendix A of the plan).
-const int kNamedFoods = 144;
+const int kNamedFoods = 145;
 
 /// [table] with the names added. Each line of [names] is `id en vi id es pt`;
 /// the English name has to be the table's own for that id, so a new release

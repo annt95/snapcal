@@ -221,6 +221,7 @@
   "foodUnitLarge": "1 unidade grande",
   "foodUnitPiece": "1 pedaço",
   "foodUnitSlice": "1 fatia",
+  "foodSourceCalculated": "Calculado a partir de uma receita comum",
   "foodSourcesTitle": "Fontes de dados de alimentos",
   "foodSourcesNote": "O SnapCal encurtou os nomes, traduziu alguns e arredondou os valores em faixas. Essas instituições não endossam o aplicativo.",
   "exportLogTitle": "Exportar seu registro (CSV)",

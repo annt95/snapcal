@@ -727,6 +727,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get foodUnitSlice => '1 lát';
 
   @override
+  String get foodSourceCalculated => 'Tính từ công thức thông thường';
+
+  @override
   String get foodSourcesTitle => 'Nguồn dữ liệu thực phẩm';
 
   @override

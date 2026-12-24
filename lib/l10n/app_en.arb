@@ -258,6 +258,7 @@
   "foodUnitLarge": "1 large",
   "foodUnitPiece": "1 piece",
   "foodUnitSlice": "1 slice",
+  "foodSourceCalculated": "Calculated from a typical recipe",
   "foodSourcesTitle": "Food data sources",
   "foodSourcesNote": "SnapCal shortened the food names, translated some of them and rounded the values into ranges. These institutions do not endorse the app.",
   "exportLogTitle": "Export your log (CSV)",

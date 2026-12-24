@@ -221,6 +221,7 @@
   "foodUnitLarge": "1 phần lớn",
   "foodUnitPiece": "1 miếng",
   "foodUnitSlice": "1 lát",
+  "foodSourceCalculated": "Tính từ công thức thông thường",
   "foodSourcesTitle": "Nguồn dữ liệu thực phẩm",
   "foodSourcesNote": "SnapCal đã rút gọn tên món, dịch một số tên và làm tròn số liệu thành khoảng. Các tổ chức này không bảo trợ hay chứng thực ứng dụng.",
   "exportLogTitle": "Xuất nhật ký (CSV)",

@@ -30,7 +30,9 @@ void main() {
         expect(ids.add(row.id), isTrue, reason: row.id);
       }
     }
-    expect(ids, hasLength(5212 + 592));
+    // Dishes appear as they are approved.
+    final dishes = parseFoodTable(text(kDishSource)).rows.length;
+    expect(ids, hasLength(5212 + 592 + dishes));
   });
 
   test('the tables stay inside the size budget', () {
@@ -91,7 +93,7 @@ void main() {
     }
   });
 
-  test('all 144 foods of the name list have their four names', () {
+  test('all 145 foods of the name list have their four names', () {
     final rows = {
       for (final row in parseFoodTable(text(kUsdaSource)).rows) row.id: row,
     };
@@ -184,7 +186,8 @@ void main() {
 
   test('the bundled asset loads through the loader', () async {
     final foods = await loadFoodTable(rootBundle);
-    expect(foods, hasLength(5212 + 592));
+    final dishes = parseFoodTable(text(kDishSource)).rows.length;
+    expect(foods, hasLength(5212 + 592 + dishes));
   });
 }
 

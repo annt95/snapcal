@@ -731,6 +731,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get foodUnitSlice => '1 iris';
 
   @override
+  String get foodSourceCalculated => 'Dihitung dari resep umum';
+
+  @override
   String get foodSourcesTitle => 'Sumber data makanan';
 
   @override

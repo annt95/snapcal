@@ -221,6 +221,7 @@
   "foodUnitLarge": "1 grande",
   "foodUnitPiece": "1 pieza",
   "foodUnitSlice": "1 rebanada",
+  "foodSourceCalculated": "Calculado a partir de una receta habitual",
   "foodSourcesTitle": "Fuentes de datos de alimentos",
   "foodSourcesNote": "SnapCal acortó los nombres, tradujo algunos y redondeó los valores en rangos. Estas instituciones no respaldan la aplicación.",
   "exportLogTitle": "Exportar tu registro (CSV)",

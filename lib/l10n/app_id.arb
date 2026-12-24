@@ -221,6 +221,7 @@
   "foodUnitLarge": "1 ukuran besar",
   "foodUnitPiece": "1 potong",
   "foodUnitSlice": "1 iris",
+  "foodSourceCalculated": "Dihitung dari resep umum",
   "foodSourcesTitle": "Sumber data makanan",
   "foodSourcesNote": "SnapCal menyingkat nama makanan, menerjemahkan sebagian, dan membulatkan nilai menjadi rentang. Lembaga-lembaga ini tidak mendukung atau mengesahkan aplikasi ini.",
   "exportLogTitle": "Ekspor catatan Anda (CSV)",
