@@ -199,10 +199,7 @@ void main() {
       ]) {
         await store.upsert(entry(id, dateKey: day));
       }
-      for (final name in [
-        'favourites.json',
-        '2026-10.json.tmp',
-      ]) {
+      for (final name in ['favourites.json', '2026-10.json.tmp']) {
         File('${root.path}/$name').writeAsStringSync('not a month');
       }
       final log = await store.all();
