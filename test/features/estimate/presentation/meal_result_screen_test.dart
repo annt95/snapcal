@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image/image.dart' as img;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:snapcal/core/prefs.dart';
 import 'package:snapcal/features/capture/domain/prepared_photo.dart';
@@ -29,10 +31,11 @@ Future<void> pumpResult(
   SharedPreferences? prefs,
   Locale locale = const Locale('en'),
   double textScale = 1.0,
+  PreparedPhoto? photo,
 }) async {
   await pumpScreen(
     tester,
-    MealResultScreen(photo: newPhoto()),
+    MealResultScreen(photo: photo ?? newPhoto()),
     estimator: estimator,
     overrides: overrides,
     prefs: prefs,
@@ -59,6 +62,74 @@ void main() {
     expect(find.text('Estimates only. Not medical advice.'), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
   });
+
+  testWidgets('a tall photo leaves room for the result', (tester) async {
+    final tall = PreparedPhoto(
+      jpeg: img.encodeJpg(img.Image(width: 30, height: 90)),
+      width: 30,
+      height: 90,
+    );
+    await pumpResult(tester, photo: tall);
+    // Zero high, so "offstage", until it is decoded, which needs real time.
+    final photo = find.byType(Image, skipOffstage: false);
+    await tester.runAsync(
+      () => precacheImage(
+        tester.widget<Image>(photo).image,
+        tester.element(photo),
+      ),
+    );
+    await tester.pump();
+    final screen = tester.getSize(find.byType(MealResultScreen));
+    expect(tester.getSize(photo).height, screen.height * 0.4);
+    expect(find.text('540–820 kcal').hitTestable(), findsOneWidget);
+  });
+
+  // (screen, photo width, photo height, shown height). Null photo size: bytes
+  // that are no image, so the fallback shows.
+  for (final (screen, width, height, shown) in const [
+    // Wider than tall: its own height, under the cap.
+    (Size(360, 640), 90, 30, 328 / 3),
+    // Landscape phone: 40% of 360.
+    (Size(740, 360), 30, 90, 144.0),
+    (Size(640, 320), null, null, 128.0),
+  ]) {
+    testWidgets(
+      'photo ${width}x$height on $screen is $shown high, large text',
+      (tester) async {
+        final photo = PreparedPhoto(
+          jpeg: width == null
+              ? Uint8List.fromList([1, 2, 3])
+              : img.encodeJpg(img.Image(width: width, height: height!)),
+          width: width ?? 1,
+          height: height ?? 1,
+        );
+        await pumpResult(tester, photo: photo, textScale: 2.0);
+        tester.view.physicalSize = screen;
+        tester.view.devicePixelRatio = 1;
+        await tester.pumpAndSettle();
+        final image = find.byType(Image, skipOffstage: false);
+        await tester.runAsync(
+          () => precacheImage(
+            tester.widget<Image>(image).image,
+            tester.element(image),
+            onError: (_, _) {},
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          tester.getSize(find.byType(ClipRRect).first).height,
+          moreOrLessEquals(shown, epsilon: 0.01),
+        );
+        expect(
+          find.byIcon(Icons.broken_image_outlined),
+          width == null ? findsOneWidget : findsNothing,
+        );
+        // The estimate is at least a scroll away, with nothing overflowing.
+        await tester.scrollUntilVisible(find.text('540–820 kcal'), 100);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 
   // The edit cards make the result taller than the default test screen.
   Future<void> tallScreen(WidgetTester tester) async {
