@@ -7,17 +7,25 @@ the input and rebuild. The row format is in
 
 ## Building
 
-Both tables are built together, from the repository root:
+Everything is built together, from the repository root:
 
 ```sh
-dart run tool/foods/build.dart --usda <folder holding food.csv> --taco <TACO text file>
+dart run tool/foods/build.dart --usda <folder holding food.csv> --taco <TACO text file> --sr <SR Legacy folder>
 flutter test test/tool test/features/food_search
+```
+
+Without `--sr`, the SR Legacy ingredient values already in `ingredients.tsv` are
+kept. After editing only dishes or recipes, no raw file is needed:
+
+```sh
+dart run tool/foods/build.dart --dishes-only
 ```
 
 The output has no timestamps: the same input gives the same bytes, so
 `git diff --stat assets/foods` after a rebuild shows nothing. The raw files stay
-out of git. CI has none of them, so it checks the committed assets (format,
-count, golden rows, names, size) and does not rebuild them.
+out of git. CI has none of them, so it checks the committed USDA and TACO assets
+(format, count, golden rows, names, size) and does not rebuild them. It does
+rebuild `dishes.tsv`, the review sheet and `ingredients.tsv`, and compares.
 
 ## usda.tsv
 
@@ -80,3 +88,43 @@ golden rows in `food_assets_test.dart` are the ones compared so far.
 
 To take TACO out: remove `kTacoSource` from `kFoodSources` and delete
 `assets/foods/taco.tsv`.
+
+## dishes.tsv (calculated dishes)
+
+50 Vietnamese and Indonesian dishes calculated from our own recipes. They are
+estimates, and none reaches the app before a person has reviewed it.
+
+- `dishes.tsv`: id, names (vi / id / es / pt are machine-drafted) and approval.
+  A dish with pork says so in its `id` name, and a dish usually eaten with rice,
+  bread or rice cake that the recipe leaves out says so in every language.
+- `recipes.tsv`: dish, ingredient, low and high grams as eaten, and a short
+  reason in Vietnamese. A reason starting with `CHƯA CHẮC` puts the dish on the
+  sheet's "least sure" list. Amounts are our own judgement: never copy amounts or
+  values from the Vietnamese or Indonesian official tables or from a website.
+- `ingredients.tsv`: generated, only the USDA (`u` + food code) and SR Legacy
+  (`s` + NDB number) rows the recipes use. A new ingredient needs a full build
+  (and `--sr` for an SR Legacy one).
+- `docs/foods/dish-review.md`: generated, the sheet the reviewer reads.
+
+### Approving a dish
+
+Only after the reviewer has said yes to that dish:
+
+1. In `dishes.tsv`, replace its `pending` with `<reviewer> <yyyy-mm-dd> <code>`,
+   where `<code>` is the "Mã duyệt" printed under the dish on the sheet, for
+   example `An 2027-01-05 1a2b3c4d`.
+2. Run `dart run tool/foods/build.dart --dishes-only` and commit the changed
+   files.
+
+The code covers the names, the recipe lines, the ingredient values and the row
+computed from them: after any change to one of them, or to the calculation, the
+dish is pending again and leaves the app. To correct a
+recipe, edit it first, rebuild, show the new sheet, then approve the new code.
+
+## SR Legacy
+
+USDA FoodData Central, SR Legacy, April 2018, CSV download. Licence: CC0 1.0.
+
+- URL: <https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip>
+- Release date: 2018-04
+- SHA-256: `b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0`

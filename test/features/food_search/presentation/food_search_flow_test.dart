@@ -109,6 +109,27 @@ void main() {
     expect(find.text('Save to log'), findsNothing);
   });
 
+  testWidgets('a calculated dish says so instead of naming a table', (
+    tester,
+  ) async {
+    final dish = IndexedFood(
+      parseFoodRow(
+        'c001\tDish soup\t\t\t\t\t80.0-120.0\t4.0-6.0\t2.0-3.0\t9.0-12.0'
+        '\ttyp:400',
+      ),
+    );
+    await pumpApp(
+      tester,
+      overrides: [
+        _loads([dish]),
+      ],
+    );
+    await _openSearch(tester);
+    await _search(tester, 'soup');
+    await _tap(tester, find.text('Dish soup'));
+    expect(find.text('Calculated from a typical recipe'), findsOneWidget);
+  });
+
   testWidgets('Home, search, chip, save: the meal is on Home as an estimate, '
       'and no scan is used', (tester) async {
     final store = FakeMealLogStore();

@@ -735,6 +735,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get foodUnitSlice => '1 fatia';
 
   @override
+  String get foodSourceCalculated => 'Calculado a partir de uma receita comum';
+
+  @override
   String get foodSourcesTitle => 'Fontes de dados de alimentos';
 
   @override

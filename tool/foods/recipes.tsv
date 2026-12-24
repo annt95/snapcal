@@ -1,0 +1,396 @@
+# One ingredient of one serving per line, in grams as eaten. Amounts are our own
+# judgement of a typical serving; note says why (shown on the review sheet).
+# dish	ingredient	low_g	high_g	note
+c001	u51107010	90	120	một ổ bánh mì nhỏ đến vừa
+c001	u25112200	15	30	một lớp pate phết mỏng
+c001	u83107000	8	18	bơ trứng hoặc mayonnaise
+c001	u22101000	30	55	thịt nướng hoặc xá xíu
+c001	s7029	20	35	vài lát chả lụa, dùng giăm bông thường (khoảng 11% mỡ) thay thế
+c001	u75111000	20	40	dưa leo
+c001	u73101010	15	30	đồ chua cà rốt, củ cải
+c001	u91101010	2	5	đường trong đồ chua và ướp thịt
+c001	u75109550	3	8	rau mùi
+c001	u41420300	3	8	nước tương hoặc nước sốt
+c002	u51107010	90	120	một ổ bánh mì
+c002	u31105010	90	110	2 quả trứng ốp la
+c002	u82101000	6	12	dầu chiên trứng ngấm vào
+c002	u83107000	0	10	có quán thêm bơ trứng
+c002	u75111000	20	40	dưa leo
+c002	u73101010	10	25	đồ chua
+c002	u75109550	3	8	rau mùi
+c002	u41420300	5	12	nước tương
+c003	u56117090	180	260	bún tươi một đĩa
+c003	u22002000	50	80	chả viên thịt xay
+c003	u22708020	35	60	chả miếng ba chỉ, mỡ đã có sẵn trong thịt
+c003	u82101000	3	8	dầu ướp nướng
+c003	u91101010	10	18	đường ướp thịt và trong nước chấm
+c003	u27150210	15	30	nước mắm trong nước chấm
+c003	u94000100	80	150	nước pha nước chấm, không có năng lượng
+c003	u73101010	20	40	đu đủ, cà rốt trong nước chấm (dùng cà rốt)
+c003	u75113000	30	60	xà lách ăn kèm
+c003	u75109550	15	30	rau thơm
+c004	u56117090	200	280	sợi bún to, một tô
+c004	u21417100	40	70	bắp, nạm bò
+c004	s10173	40	80	khoanh giò heo, chỉ tính phần ăn được
+c004	s7029	20	40	chả Huế, dùng giăm bông thường thay thế
+c004	s6170	200	400	nước dùng: ít nhất uống nửa, nhiều nhất hết
+c004	u82101000	6	12	mỡ nổi và sa tế
+c004	u91101010	3	8	đường nêm nước dùng
+c004	u75101000	20	50	giá ăn kèm
+c004	u75109550	15	30	rau thơm
+c004	u27150210	5	10	mắm ruốc và nước mắm nêm nước dùng; USDA không có mắm ruốc, dùng nước mắm
+c005	u56117090	160	240	bún tươi
+c005	u26305160	20	45	riêu cua, dùng thịt cua làm giá trị thay thế
+c005	u31105010	15	35	trứng trong riêu
+c005	u22002000	15	35	thịt xay trong riêu
+c005	u41421010	20	50	đậu hũ chiên, đã gồm dầu chiên
+c005	u82101000	5	10	dầu xào cà chua, màu điều
+c005	u74101000	40	80	cà chua
+c005	s6172	200	400	nước dùng: uống nửa đến hết
+c005	u75113000	20	50	rau ghém
+c005	u27150210	8	15	mắm tôm và nước mắm
+c006	u56117090	180	260	bún tươi
+c006	u22101000	70	110	thịt heo nướng
+c006	u82101000	4	10	dầu ướp nướng và mỡ hành
+c006	u91101010	12	22	đường ướp và trong nước mắm
+c006	u42111210	8	18	đậu phộng rang
+c006	u27150210	10	25	nước mắm chan
+c006	u94000100	40	90	nước pha nước mắm
+c006	u75111000	30	60	dưa leo
+c006	u75113000	30	60	xà lách, rau thơm
+c006	u75101000	20	40	giá
+c007	u56117090	130	220	bún lá
+c007	u41421010	100	170	đậu hũ chiên, đã gồm dầu chiên
+c007	s10173	0	50	thịt chân giò luộc, có suất không có
+c007	u22708020	20	50	thịt luộc
+c007	u27150210	8	20	CHƯA CHẮC: mắm tôm không có trong USDA, dùng nước mắm thay; chấm ít đến hết
+c007	u91101010	5	12	đường pha mắm
+c007	u82101000	3	8	dầu nóng rưới vào mắm
+c007	u75113000	40	80	rau sống
+c007	u75111000	30	60	dưa leo
+c008	u56117090	180	260	sợi mì Quảng làm từ gạo
+c008	u22101000	30	60	thịt heo
+c008	u26319130	30	60	tôm
+c008	u31103010	0	50	trứng cút hoặc nửa quả trứng
+c008	u42111210	8	15	đậu phộng rang
+c008	u82101000	7	14	dầu phi hành và xào nhân
+c008	u54319500	10	20	bánh tráng nướng bẻ ăn kèm
+c008	s6172	80	150	ít nước dùng, ăn gần hết
+c008	u91101010	3	7	đường nêm
+c008	u75113000	30	60	rau sống
+c009	u56117090	150	240	sợi hủ tiếu trụng
+c009	u22101000	30	50	thịt heo thái lát
+c009	u22002000	20	40	thịt bằm
+c009	u26319130	20	45	tôm
+c009	s6172	200	400	nước lèo: uống nửa đến hết
+c009	u82101000	4	9	tỏi phi, mỡ nổi
+c009	u91101010	3	7	đường nêm nước lèo
+c009	u75101000	20	50	giá, hẹ
+c009	u75113000	10	30	rau ăn kèm
+c009	u27150210	3	8	nước mắm
+c010	u56117090	200	280	CHƯA CHẮC: sợi bánh canh dày, dùng bún gạo làm giá trị thay thế
+c010	u26305160	40	80	thịt cua
+c010	u26319130	20	45	tôm
+c010	s7029	20	40	chả, dùng giăm bông thường thay thế
+c010	s20027	8	16	bột làm nước sệt
+c010	u82101000	5	10	dầu màu điều
+c010	s6172	200	350	nước dùng: uống nửa đến hết
+c010	u91101010	3	7	đường nêm
+c010	u75109550	5	15	hành ngò
+c010	u27150210	4	9	nước mắm
+c011	u56205008	220	300	cơm tấm một đĩa
+c011	u22101000	80	120	một miếng sườn nướng, chỉ phần thịt
+c011	u82101000	6	14	dầu ướp, mỡ hành
+c011	u91101010	8	18	đường ướp sườn và nước mắm
+c011	s10173	20	40	bì: da heo sợi, dùng chân giò luộc thay thế
+c011	u22002000	25	45	thịt trong chả trứng
+c011	u31105010	20	40	trứng trong chả
+c011	u27150210	8	18	nước mắm chan
+c011	u75111000	30	60	dưa leo
+c011	u74101000	20	40	cà chua và đồ chua
+c012	u56205008	220	300	cơm nấu bằng nước gà
+c012	u82101000	6	12	mỡ gà hoặc dầu trộn khi nấu cơm
+c012	u24133210	100	160	một phần đùi hoặc ức gà còn da, chỉ phần thịt
+c012	u75111000	30	60	dưa leo, rau răm
+c012	u75117020	15	35	hành tây bóp
+c012	u91101010	3	8	nước chấm gừng
+c012	u27150210	8	18	nước mắm gừng
+c013	s20054	70	100	CHƯA CHẮC: xôi đồ đặc hơn nếp nấu của USDA, nên tính từ nếp sống cộng nước
+c013	u94000100	60	100	nước nếp hút khi đồ
+c013	s16081	35	60	đậu xanh chín giã
+c013	s11677	10	20	hành phi (hành tím)
+c013	u82101000	8	15	mỡ hoặc dầu rưới lên xôi
+c013	u91101010	0	5	ít đường trong đậu
+c014	u54319500	24	33	3 cuốn, bánh tráng khô
+c014	u94000100	20	40	nước bánh tráng hút
+c014	u56117090	45	80	bún trong cuốn
+c014	u26319130	30	55	tôm luộc
+c014	u22708020	10	30	thịt ba chỉ luộc
+c014	u75113000	30	60	rau sống, hẹ
+c014	u75111000	20	40	dưa leo
+c014	u41420250	10	30	tương chấm, chấm ít đến hết
+c014	u42111210	5	12	đậu phộng trong tương chấm
+c015	u54319500	24	40	khoảng 4 đến 5 cái, bánh tráng
+c015	u22002000	50	80	thịt xay làm nhân
+c015	u56116990	20	40	miến
+c015	u75219011	10	20	mộc nhĩ
+c015	u73101010	15	30	cà rốt, củ đậu
+c015	u31103010	10	20	trứng trộn nhân
+c015	u82101000	12	22	dầu chiên ngấm vào
+c015	u91101010	5	10	đường trong nước chấm
+c015	u27150210	5	12	nước mắm chấm, ít đến hết
+c015	u75113000	20	50	rau sống gói kèm
+c016	s20061	50	70	bột gạo cho 1 đến 2 cái bánh
+c016	u94000100	100	160	nước pha bột
+c016	u42401010	20	45	nước cốt dừa
+c016	u82101000	12	22	dầu đổ bánh ngấm vào
+c016	u22708020	30	55	thịt ba chỉ
+c016	u26319130	30	55	tôm
+c016	u75101000	40	80	giá
+c016	u75113000	50	100	rau sống cuốn
+c016	u91101010	5	12	đường trong nước chấm
+c016	u27150210	8	18	nước mắm chấm, ít đến hết
+c017	u56117090	180	260	CHƯA CHẮC: bánh ướt, dùng bún gạo chín làm giá trị thay thế
+c017	u22002000	35	60	thịt xay trong nhân
+c017	u75219011	15	30	mộc nhĩ
+c017	s7029	20	45	chả lụa ăn kèm, dùng giăm bông thường thay thế
+c017	s11677	8	15	hành phi
+c017	u82101000	7	14	dầu phết bánh và phi hành
+c017	u75101000	20	50	giá, rau thơm
+c017	u91101010	5	12	đường trong nước chấm
+c017	u27150210	8	18	nước mắm chấm, ít đến hết
+c017	u94000100	30	70	nước pha nước chấm
+c018	s20054	60	90	một góc tư bánh cỡ vừa, nếp sống
+c018	u94000100	50	90	nước nếp hút khi luộc
+c018	s16081	25	50	đậu xanh chín
+c018	u22708020	25	50	thịt ba chỉ, mỡ đã có trong thịt
+c018	u75117010	0	5	hành nêm nhân
+c019	u26107160	60	100	cá một khúc (cá basa, cá lóc)
+c019	u74101000	40	70	cà chua
+c019	u63141010	30	60	thơm
+c019	u75101000	20	40	giá
+c019	u75203028	20	50	bạc hà, dùng măng làm giá trị thay thế
+c019	u75220011	20	40	đậu bắp
+c019	u91101010	4	10	đường nêm
+c019	u82101000	2	6	dầu phi tỏi
+c019	u28340120	150	300	nước canh: uống nửa đến hết
+c019	u27150210	5	10	nước mắm
+c020	u26107160	100	150	một đến hai khúc cá, chỉ phần thịt
+c020	u82101000	4	10	dầu hoặc mỡ khi kho
+c020	u91101010	8	15	đường thắng nước màu
+c020	u27150210	10	20	nước mắm kho, ăn cùng nước
+c020	s11677	8	15	hành, ớt
+c020	u94000100	20	50	nước kho còn lại
+c021	u22708020	80	130	thịt ba chỉ, mỡ đã có trong thịt
+c021	u31103010	50	55	1 quả trứng
+c021	u91101010	8	15	đường thắng nước màu
+c021	u27150210	8	18	nước mắm
+c021	u42403010	30	80	nước dừa trong nước kho, ăn ít đến nhiều
+c022	s11504	150	220	rau muống luộc hoặc xào chín, một đĩa nhỏ
+c022	u82101000	8	15	dầu xào
+c022	u75111500	5	12	tỏi
+c022	u27150210	3	8	nước mắm
+c022	u91101010	0	4	ít đường
+c023	u41421010	80	140	đậu rán trước, đã gồm dầu rán
+c023	u74101000	80	150	cà chua
+c023	u82101000	3	8	dầu xào sốt
+c023	u91101010	3	8	đường
+c023	u75117010	5	12	hành lá
+c023	u27150210	4	10	nước mắm
+c024	u21410000	90	140	thịt bò hầm
+c024	u73101010	50	90	cà rốt
+c024	u82101000	4	10	dầu xào thịt, màu điều
+c024	u91101010	4	9	đường nêm
+c024	u74101000	20	40	cà chua
+c024	s6170	100	200	nước sốt, ăn hết hoặc còn nửa
+c024	u27150210	4	9	nước mắm
+c025	u21102170	100	150	thịt bò nạc cắt khối
+c025	u82101000	8	15	dầu và bơ xào
+c025	u91101010	4	9	đường ướp
+c025	u41420300	8	15	nước tương, dầu hào
+c025	u75117020	30	60	hành tây
+c025	u74101000	30	60	cà chua, xà lách
+c025	u75113000	20	40	rau lót đĩa
+c026	s16081	60	100	đậu xanh đã nấu chín, một chén
+c026	u91101010	20	35	đường trong chè
+c026	u42401010	15	40	nước cốt dừa rưới
+c026	u94000100	100	180	nước chè
+c027	u92101000	40	60	cà phê pha phin đậm
+c027	u11220000	30	50	sữa đặc khoảng 1,5 đến 2,5 muỗng
+c027	u94000100	80	150	đá tan
+c028	u56205008	220	300	cơm một đĩa
+c028	u82101000	12	22	dầu chiên cơm ngấm vào
+c028	u31105010	45	55	một quả trứng
+c028	u24133220	30	60	gà xé
+c028	u41420300	10	20	kecap manis (nước tương ngọt), dùng nước tương thay
+c028	u91102010	6	12	đường trong kecap manis
+c028	s11677	10	20	hành tím, tỏi
+c028	u54406200	8	15	kerupuk (bánh phồng tôm) ăn kèm
+c028	u75111000	20	40	dưa leo, cà chua
+c029	u56112000	200	280	mì đã luộc
+c029	u82101000	12	22	dầu xào
+c029	u24133220	30	60	gà xé
+c029	u31103010	30	55	trứng
+c029	u75103000	40	80	cải bắp, cải ngọt
+c029	u41420300	10	20	kecap manis, dùng nước tương thay
+c029	u91102010	5	10	đường trong kecap manis
+c029	s11677	8	15	hành, tỏi
+c030	u56205008	180	240	cơm
+c030	u42401010	40	70	nước cốt dừa nấu cơm
+c030	s16174	30	50	tempe chiên
+c030	u82101000	6	12	dầu chiên tempe và trứng
+c030	u31103010	25	55	trứng tráng hoặc trứng luộc
+c030	u42111210	8	18	đậu phộng rang
+c030	s11677	8	15	hành phi
+c030	u54406200	5	10	kerupuk
+c030	u75111000	20	40	dưa leo
+c031	u56205008	110	170	cơm nấu thành cháo
+c031	u94000100	180	280	nước cháo
+c031	s6172	60	150	nước dùng gà chan
+c031	u24133220	40	70	gà xé
+c031	u41420300	6	12	nước tương
+c031	u82101000	3	8	dầu hành
+c031	s11677	5	10	hành phi
+c031	s18368	5	15	cakwe (bánh quẩy), dùng vỏ hoành thánh làm giá trị thay thế
+c031	u42111210	3	10	đậu nành hoặc đậu phộng rang
+c031	u54406200	5	10	kerupuk
+c032	u21417100	70	100	một đến hai miếng bò, không gồm cơm
+c032	s12115	50	100	nước cốt dừa đã cạn thành sốt: nước bay hơi nhưng chất béo còn lại, nên dùng kem dừa
+c032	s12104	5	15	dừa nạo rang (kerisik)
+c032	u82101000	0	5	dầu xào gia vị
+c032	s11677	10	20	hành, tỏi, gừng
+c032	u75121000	5	15	ớt
+c032	u91102010	2	6	đường thốt nốt
+c033	u24132231	100	160	khoảng 10 xiên gà nhỏ, chỉ phần thịt
+c033	u82101000	4	10	dầu phết nướng
+c033	u42111210	25	45	đậu phộng trong sốt
+c033	u91102010	8	18	đường thốt nốt trong sốt
+c033	u41420300	10	20	kecap manis, dùng nước tương thay
+c033	u94000100	20	50	nước pha sốt
+c033	s11677	5	15	hành tím ăn kèm
+c033	u75111000	20	50	dưa leo
+c034	u75103000	40	80	bắp cải
+c034	u75101000	30	60	giá trụng
+c034	u75205021	30	60	đậu que
+c034	u71103010	40	80	khoai tây luộc
+c034	u31103010	50	55	1 quả trứng luộc
+c034	u41421010	30	60	đậu hũ chiên, đã gồm dầu chiên
+c034	s16174	20	40	tempe
+c034	u82101000	3	8	dầu chiên tempe
+c034	u42111210	25	45	đậu phộng trong sốt
+c034	u91102010	8	16	đường thốt nốt trong sốt
+c034	u42401010	0	20	nước cốt dừa trong sốt, có nơi không dùng
+c034	u56205008	0	150	lontong (cơm nén): gado-gado thường ăn kèm, có suất không gọi
+c034	u54406200	5	15	kerupuk
+c035	s11504	60	100	rau muống luộc
+c035	u75101000	30	60	giá
+c035	u75205021	30	60	đậu que
+c035	u75103000	20	50	bắp cải
+c035	u42111210	35	55	đậu phộng trong sốt
+c035	u91102010	10	18	đường thốt nốt
+c035	u94000100	30	60	nước pha sốt
+c035	u54406200	10	20	rempeyek hoặc kerupuk
+c035	u82101000	0	4	dầu trong sốt
+c036	u56205008	100	160	lontong (cơm nén)
+c036	u56116990	40	80	bún, miến
+c036	u41421010	50	90	đậu hũ chiên, đã gồm dầu chiên
+c036	u75101000	30	60	giá trụng
+c036	u42111210	25	45	đậu phộng trong sốt
+c036	u91102010	8	16	đường thốt nốt
+c036	u41420300	8	15	kecap manis, dùng nước tương thay
+c036	u94000100	30	60	nước pha sốt
+c036	u54406200	8	15	kerupuk
+c037	u21410000	60	100	CHƯA CHẮC: thịt bò trong viên, USDA không có bò viên kiểu này
+c037	s20027	10	20	bột năng trong viên
+c037	u56117090	60	120	bún bihun
+c037	u56112000	0	80	mì vàng, có nơi không dùng
+c037	s6170	150	350	nước dùng: uống nửa đến hết
+c037	s11677	3	8	hành phi
+c037	u82101000	2	6	dầu hành
+c037	u75113000	20	40	rau
+c038	u24133220	50	90	gà xé, không gồm cơm
+c038	u31103010	25	55	nửa đến một quả trứng luộc
+c038	u56116990	30	60	miến
+c038	u75103000	20	50	bắp cải, giá
+c038	u75101000	20	40	giá
+c038	s6172	200	350	nước dùng: uống nửa đến hết
+c038	u82101000	5	12	dầu xào gia vị
+c038	s11677	8	15	hành, tỏi, nghệ
+c038	u71103010	0	50	khoai tây, có nơi thêm
+c039	u21417100	60	100	bò hầm, không gồm cơm
+c039	s6170	150	300	nước dùng đen: uống nửa đến hết
+c039	u82101000	4	10	dầu xào gia vị
+c039	s11677	10	20	hành, tỏi
+c039	s12131	3	8	kemiri, dùng hạt macadamia thay
+c039	u75101000	15	35	giá sống
+c039	u91102010	1	4	đường
+c040	s11008	100	160	CHƯA CHẮC: USDA không có mít non; dùng atisô nấu (ít đường, gần với quả non) thay thế
+c040	s12115	30	60	nước cốt dừa ninh cạn: chất béo còn lại, nên dùng kem dừa
+c040	u91102010	10	20	đường thốt nốt
+c040	u31103010	50	55	1 quả trứng kho
+c040	u24133210	30	70	một miếng gà, không gồm cơm
+c040	u41421010	20	50	đậu hũ hoặc tempe
+c040	u82101000	0	5	dầu xào gia vị
+c041	u24133210	100	150	một miếng đùi hoặc ức còn da, chỉ phần thịt
+c041	u42401010	70	130	nước cốt dừa nấu cạn bớt, chất béo còn lại trong sốt
+c041	u94000100	20	60	nước còn lại trong sốt
+c041	u82101000	4	10	dầu xào gia vị
+c041	s11677	8	15	hành, tỏi
+c041	s12131	3	8	kemiri, dùng hạt macadamia thay
+c041	u91102010	2	5	đường
+c042	u24133210	110	160	một đùi hoặc ức còn da đã nấu, chỉ phần thịt
+c042	u82101000	8	18	dầu chiên ngấm vào
+c042	s20081	0	8	ít bột nếu có
+c042	s11677	5	10	gia vị ướp
+c042	u75111000	0	40	rau sống ăn kèm
+c043	u24133210	100	150	một miếng gà, không gồm cơm
+c043	s20081	20	35	lớp bột chiên giòn
+c043	u82101000	15	28	dầu chiên ngấm vào bột và dầu trong sambal
+c043	u75121000	10	25	ớt trong sambal
+c043	s11677	10	20	hành, tỏi
+c043	u75111000	20	40	dưa leo, rau
+c044	u75217010	40	60	cà tím
+c044	u75205021	40	60	đậu que
+c044	u75103000	40	60	bắp cải
+c044	s11008	0	30	mít non (có nơi không dùng); USDA không có, dùng atisô nấu thay thế
+c044	s16174	25	45	tempe
+c044	u42401010	50	80	nước cốt dừa: uống nửa đến hết, canh loãng nên không cạn nhiều
+c044	u28340120	100	180	nước canh
+c044	s11677	5	10	hành, tỏi
+c044	u91102010	3	7	đường
+c044	u82101000	0	5	dầu xào gia vị
+c045	s16174	75	120	3 đến 4 miếng tempe
+c045	u82101000	8	16	dầu chiên ngấm vào
+c045	u75111500	2	5	tỏi muối ướp
+c046	u41421010	90	150	3 đến 4 miếng đậu chiên, đã gồm dầu chiên
+c046	u75121000	0	10	ớt ăn kèm
+c046	u41420300	0	15	nước tương chấm
+c046	u91102010	0	6	đường trong nước chấm
+c047	u71103010	90	140	2 viên khoai tây nghiền
+c047	u31103010	12	25	trứng nhúng và trộn
+c047	u82101000	7	14	dầu chiên ngấm vào
+c047	s11677	3	8	hành phi
+c047	u75117010	2	6	hành lá
+c048	s20081	35	55	bột cho 2 đến 3 cái
+c048	u94000100	45	75	nước pha bột
+c048	u75103000	30	55	bắp cải
+c048	u73101010	15	30	cà rốt
+c048	u75101000	10	30	giá
+c048	u82101000	10	20	dầu chiên ngấm vào
+c048	s20027	0	8	bột bắp cho giòn
+c049	s18368	40	65	CHƯA CHẮC: vỏ bột mỏng, dùng vỏ hoành thánh thay thế
+c049	u31103010	60	100	trứng
+c049	u21500100	30	60	thịt bò xay làm nhân
+c049	u75117010	20	40	hành lá
+c049	u75117020	15	35	hành tây
+c049	u82101000	15	28	dầu chiên ngấm vào
+c050	u26121121	50	80	cá trong nhân (cá thu)
+c050	s20027	15	30	bột năng
+c050	s18368	8	18	vỏ bọc
+c050	u71103010	30	60	khoai tây hấp ăn kèm
+c050	u75103000	30	60	bắp cải cuộn
+c050	u31103010	0	50	trứng luộc
+c050	u42111210	20	35	đậu phộng trong sốt
+c050	u91102010	6	14	đường thốt nốt
+c050	u41420300	5	12	nước tương
+c050	u94000100	30	60	nước pha sốt

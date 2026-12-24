@@ -283,7 +283,7 @@ class _FoodSources extends ConsumerWidget {
           // Unreadable tables: cite everything rather than nothing.
           if (foods == null ||
               foods.any((f) => f.row.id.startsWith(source.prefix))) ...[
-            Text(source.citation),
+            Text(source.citation ?? l.foodSourceCalculated),
             const SizedBox(height: 12),
           ],
         Text(l.foodSourcesNote),

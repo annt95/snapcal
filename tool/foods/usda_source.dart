@@ -29,7 +29,7 @@ class BuildException implements Exception {
 }
 
 /// The records of one CSV file, read by column name.
-List<Map<String, String>> _records(
+List<Map<String, String>> csvRecords(
   String file,
   String text,
   List<String> columns,
@@ -90,12 +90,17 @@ String cleanFoodName(String description) => description
     .trim();
 
 // Invisible in a name, or able to break or reorder a line.
-final _invisible = RegExp(r'[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]', unicode: true);
+final invisibleCharacters = RegExp(
+  r'[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]',
+  unicode: true,
+);
 
 /// Throws when [name] holds something the cleaning should have removed: a new
 /// release may word it in a way the rules above do not catch.
 void checkFoodName(String name) {
-  if (name.isEmpty || _unclean.hasMatch(name) || _invisible.hasMatch(name)) {
+  if (name.isEmpty ||
+      _unclean.hasMatch(name) ||
+      invisibleCharacters.hasMatch(name)) {
     throw BuildException('unclean food name "$name"');
   }
 }
@@ -112,11 +117,11 @@ void checkFoodName(String name) {
   int maxEnergyGaps = kUsdaMaxEnergyGaps,
 }) {
   final descriptions = {
-    for (final r in _records('food.csv', foodCsv, ['fdc_id', 'description']))
+    for (final r in csvRecords('food.csv', foodCsv, ['fdc_id', 'description']))
       r['fdc_id']!: r['description']!,
   };
   final categories = {
-    for (final r in _records('wweia_food_category.csv', categoryCsv, [
+    for (final r in csvRecords('wweia_food_category.csv', categoryCsv, [
       'wweia_food_category',
       'wweia_food_category_description',
     ]))
@@ -124,7 +129,7 @@ void checkFoodName(String name) {
   };
 
   final amounts = <String, Map<String, double>>{};
-  for (final r in _records('food_nutrient.csv', nutrientCsv, [
+  for (final r in csvRecords('food_nutrient.csv', nutrientCsv, [
     'fdc_id',
     'nutrient_id',
     'amount',
@@ -148,7 +153,7 @@ void checkFoodName(String name) {
 
   final portions = <String, List<({int order, FoodPortion portion})>>{};
   final units = {for (final u in FoodUnit.values) u.sourceText: u};
-  for (final r in _records('food_portion.csv', portionCsv, [
+  for (final r in csvRecords('food_portion.csv', portionCsv, [
     'fdc_id',
     'seq_num',
     'portion_description',
@@ -167,7 +172,7 @@ void checkFoodName(String name) {
     ));
   }
 
-  final survey = _records('survey_fndds_food.csv', surveyCsv, [
+  final survey = csvRecords('survey_fndds_food.csv', surveyCsv, [
     'fdc_id',
     'food_code',
     'wweia_category_number',

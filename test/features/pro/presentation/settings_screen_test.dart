@@ -202,6 +202,8 @@ void main() {
     for (final foods in [
       [for (final source in kFoodSources) row(source)],
       <IndexedFood>[],
+      // No approved dish yet: the two tables only.
+      [row(kUsdaSource), row(kTacoSource)],
     ]) {
       await pumpApp(
         tester,
@@ -214,8 +216,10 @@ void main() {
       await tester.pumpAndSettle();
       for (final source in kFoodSources) {
         expect(
-          find.text(source.citation),
-          foods.isEmpty ? findsNothing : findsOneWidget,
+          find.text(source.citation ?? 'Calculated from a typical recipe'),
+          foods.any((f) => f.row.id.startsWith(source.prefix))
+              ? findsOneWidget
+              : findsNothing,
         );
       }
       expect(find.textContaining('do not endorse'), findsOneWidget);
