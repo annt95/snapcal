@@ -9,8 +9,7 @@ import 'package:snapcal/features/food_search/domain/food_text.dart';
 const int kMinQueryLength = 2;
 const int kMaxResults = 50;
 
-/// Text in parentheses: another name or a detail of the food, not part of how
-/// long its name is.
+/// Text in parentheses: another name or a detail of the food.
 final _aside = RegExp(r'\s*\(([^)]*)\)');
 
 /// What a calculated dish's name says it leaves out ("tanpa nasi"). Searching
@@ -19,26 +18,41 @@ final _leftOut = RegExp(
   r'\s*\((?:chưa gồm|tanpa|without|sin|sem)\b[^)]*\)|,\s*without\b.*$',
 );
 
-/// [text] as whole-name comparison sees it.
-String _whole(String text) => splitWords(foldText(text)).join(' ');
+/// The same wording in a query, to the end of it: a dish's displayed name is
+/// typed with or without the parentheses, and Vietnamese also without marks.
+final _askedWithout = RegExp(
+  r'(?:^|[\s(,])(?:chưa gồm|chua gom|tanpa|without|sin|sem)(?=$|[\s)]).*$',
+);
+
+/// [words] as whole-name comparison sees them.
+String _whole(List<_Word> words) => words.map((w) => w.text).join(' ');
 
 /// One name of a food, pre-split so a query does not fold 5,000 names again.
 class _IndexedName {
   factory _IndexedName(String language, String name, {required bool dish}) {
-    final text = dish ? name.replaceAll(_leftOut, '') : name;
-    final bare = text.replaceAll(_aside, '');
+    // Most names have neither, and thousands are indexed on load.
+    final cut = dish && (name.contains('(') || name.contains(', without'))
+        ? [for (final m in _leftOut.allMatches(name)) m[0]!].join(' ')
+        : '';
+    final text = cut.isEmpty ? name : name.replaceAll(_leftOut, '');
+    final folded = _words(foldText(text));
     return _IndexedName._(
       language,
-      bare.length,
+      name.length,
       _words(text.toLowerCase()),
-      _words(foldText(text)),
-      // A table food is also called what its parentheses say ("Gà (thịt
-      // gà)"); a dish only by its whole name.
+      folded,
+      // Also without the parentheses, and a table food is called what they say
+      // too ("Gà (thịt gà)"); a dish only by its whole name.
       {
-        _whole(bare),
-        if (!dish)
-          for (final m in _aside.allMatches(text)) _whole(m[1]!),
+        _whole(folded),
+        if (text.contains('(')) ...[
+          _whole(_words(foldText(text.replaceAll(_aside, '')))),
+          if (!dish)
+            for (final m in _aside.allMatches(text))
+              _whole(_words(foldText(m[1]!))),
+        ],
       },
+      cut.isEmpty ? const [] : _words(foldText(cut)),
       // English puts the noun last: "Green peas, raw" is peas, "Pea salad"
       // is not.
       language == 'en'
@@ -53,14 +67,18 @@ class _IndexedName {
     this.accented,
     this.folded,
     this.wholes,
+    this.leftOut,
     this.head,
   );
 
   final String language;
   final int length;
 
-  /// The names a query can be in full, without the parentheses.
+  /// What a query can be to ask for this name in full.
   final Set<String> wholes;
+
+  /// The wording of what a dish leaves out; it is in none of the above.
+  final List<_Word> leftOut;
   final List<_Word> accented;
   final List<_Word> folded;
 
@@ -145,11 +163,10 @@ List<int> _rank(
   _IndexedName name,
   List<_Word> folded,
   List<_Word>? accented,
-  String whole,
   String language, {
   required bool dish,
 }) {
-  final full = name.wholes.contains(whole);
+  final full = name.wholes.contains(_whole(folded));
   return [
     name.language == language ? 0 : 1,
     // Only a query typed with diacritics asks for them: it puts "bơ" before
@@ -183,6 +200,15 @@ int _compare(List<int> a, List<int> b) {
   return 0;
 }
 
+/// The words of a lower-case query; `accented` when it has diacritics.
+({List<_Word> folded, List<_Word>? accented}) _query(String lower) {
+  final folded = foldText(lower);
+  return (
+    folded: _words(folded),
+    accented: folded == lower ? null : _words(lower),
+  );
+}
+
 /// The best [kMaxResults] foods for [query]; `more` when there were others.
 /// Every query word must start some word of one and the same name.
 ({List<FoodRow> foods, bool more}) searchFoods(
@@ -194,19 +220,33 @@ int _compare(List<int> a, List<int> b) {
     return (foods: const [], more: false);
   }
   final lower = composeVietnamese(query.toLowerCase());
-  final folded = _words(foldText(lower));
-  final accented = foldText(lower) == lower ? null : _words(lower);
-  final whole = _whole(lower);
+  final asked = _query(lower);
+  // "rendang sapi tanpa nasi": the dish is what comes before the wording.
+  final wording = _askedWithout.firstMatch(lower);
+  final before = wording == null ? null : lower.substring(0, wording.start);
+  final shortened = before != null && isSearchable(before)
+      ? _query(before)
+      : null;
+  final without = shortened == null
+      ? const <_Word>[]
+      : _words(foldText(wording![0]!));
   final hits = <(List<int>, FoodRow)>[];
   for (final food in foods) {
     List<int>? best;
     for (final name in food._names) {
-      if (!_prefixes(folded, name.folded)) continue;
+      // Only for the dish that leaves out what was typed: "tanpa santan" must
+      // not find a dish that says "tanpa nasi" and holds coconut milk.
+      final use =
+          shortened != null &&
+              name.leftOut.isNotEmpty &&
+              _prefixes(without, name.leftOut)
+          ? shortened
+          : asked;
+      if (!_prefixes(use.folded, name.folded)) continue;
       final rank = _rank(
         name,
-        folded,
-        accented,
-        whole,
+        use.folded,
+        use.accented,
         language,
         dish: food._dish,
       );

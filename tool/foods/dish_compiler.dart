@@ -142,6 +142,11 @@ Map<String, Ingredient> parseIngredients(String text) {
     _checkText(c[1], id);
     final kcal = _amount(c[2], id);
     final macros = [for (final v in c.skip(3)) _amount(v, id)];
+    // Water lines may be negative, which is only harmless while it holds
+    // nothing.
+    if (id == kWaterId && (kcal != 0 || macros.any((m) => m != 0))) {
+      throw BuildException('ingredient $id: water with a value');
+    }
     if (kcal > 902 || macros.any((m) => m > 100)) {
       throw BuildException('ingredient $id: impossible value');
     }

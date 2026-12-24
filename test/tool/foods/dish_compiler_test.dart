@@ -209,8 +209,8 @@ void main() {
       }
     });
 
-    // Shrimp chips are left out on purpose: the few grams of starch cracker
-    // on the side are not the shellfish the dish is made with.
+    // Shrimp chips and oyster sauce are left out on purpose: a cracker on the
+    // side or a seasoning is not the shellfish the dish is made with.
     test('name the shrimp or crab in id, es and pt', () {
       for (final (ingredient, words) in [
         (
@@ -228,6 +228,28 @@ void main() {
           for (final e in words.entries) {
             expect(d.names[e.key], contains(e.value), reason: d.id);
           }
+        }
+      }
+    });
+
+    // Shrimp paste has no row, so a fish sauce line stands in for it and the
+    // note is the only trace.
+    test('name the shrimp where the paste has a stand-in', () {
+      final marked = {
+        for (final l in recipes)
+          if (l.note.contains('(có tôm)')) l.dish,
+      };
+      expect(marked, ['c004', 'c005', 'c007']);
+      for (final d in dishes.where((d) => marked.contains(d.id))) {
+        for (final (language, word) in [
+          // "mắm ruốc", "mắm tôm": the paste, not whole shrimp in the bowl.
+          ('vi', 'mắm'),
+          ('en', 'shrimp'),
+          ('id', 'udang'),
+          ('es', 'camarón'),
+          ('pt', 'camarão'),
+        ]) {
+          expect(d.names[language], contains(word), reason: d.id);
         }
       }
     });
@@ -368,6 +390,31 @@ void main() {
         ),
         _fails('no weight left'),
       );
+    });
+
+    test('a water line that is negative at one end only', () {
+      const water = 'u94000100\tWater\t0.0\t0.0\t0.0\t0.0\n';
+      expect(
+        () => _one(
+          recipes: '${_recipes}c001\tu94000100\t-10\t10\tx\n',
+          ingredients: '$_ingredients$water',
+        ),
+        _fails('bad amount'),
+      );
+    });
+
+    test('a water row that holds something', () {
+      for (final values in [
+        '1.0\t0.0\t0.0\t0.0',
+        '0.0\t0.1\t0.0\t0.0',
+        '0.0\t0.0\t0.0\t0.1',
+      ]) {
+        expect(
+          () => _one(ingredients: '${_ingredients}u94000100\tWater\t$values\n'),
+          _fails('water with a value'),
+          reason: values,
+        );
+      }
     });
 
     test('an unknown or repeated ingredient', () {

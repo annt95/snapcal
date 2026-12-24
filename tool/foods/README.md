@@ -96,7 +96,9 @@ estimates, and none reaches the app before a person has reviewed it.
 
 - `dishes.tsv`: id, names (vi / id / es / pt are machine-drafted) and approval.
   A dish with pork says so in its `id` name, one with shrimp or crab in `id`,
-  `es` and `pt` (shrimp crackers on the side do not count), and a dish usually eaten with rice,
+  `es` and `pt` (shrimp crackers on the side and oyster sauce are exempt); a
+  line standing in for shrimp paste says `(có tôm)`, and that dish names shrimp
+  in all five languages. A dish usually eaten with rice,
   bread or rice cake that the recipe leaves out says so in every language.
 - `recipes.tsv`: dish, ingredient, low and high grams as eaten, and a short
   reason in Vietnamese. A reason starting with `CHƯA CHẮC` puts the dish on the

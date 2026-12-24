@@ -190,7 +190,7 @@ void main() {
     expect(ids(foods, 'nước dừa', 'vi'), ['u2', 'u1']);
   });
 
-  test('parentheses add no length, and can name a table food in full', () {
+  test('a table food can be asked in full with or without parentheses', () {
     final foods = [
       food('u1', 'x', vi: 'Cá thu'),
       food('u2', 'y', vi: 'Cá (nướng)'),
@@ -202,6 +202,31 @@ void main() {
     ];
     expect(ids(chicken, 'thịt gà', 'vi'), ['u2', 'u1']);
     expect(ids([food('u1', 'x', vi: 'Bắp (ngô)')], 'ngô', 'vi'), ['u1']);
+  });
+
+  test('a dish is found by its name with the left-out wording', () {
+    final foods = [
+      food('c001', 'x', vi: 'Cá kho (chưa gồm cơm)'),
+      food('c002', 'Sayur (tanpa nasi)'),
+    ];
+    for (final query in [
+      'Cá kho (chưa gồm cơm)',
+      'cá kho chưa gồm cơm',
+      'ca kho chua gom com',
+    ]) {
+      expect(ids(foods, query, 'vi'), ['c001'], reason: query);
+    }
+    expect(ids(foods, 'sayur tanpa nasi'), ['c002']);
+    // Not what this dish leaves out, and nothing but the wording.
+    for (final query in [
+      'sayur tanpa santan',
+      'tanpa nasi',
+      'tanpa',
+      '(tanpa nasi)',
+      'a tanpa nasi',
+    ]) {
+      expect(ids(foods, query), isEmpty, reason: query);
+    }
   });
 
   test('what a dish leaves out does not find it', () {
@@ -220,6 +245,23 @@ void main() {
     expect(ids(dish, 'cá kho', 'vi'), ['c001']);
     // A table food's words are all searchable.
     expect(ids([food('u1', 'Beans without salt')], 'salt'), ['u1']);
+  });
+
+  test('left-out wording is cut from dish names only', () {
+    final foods = [
+      food('u1', 'Milk, without lactose'),
+      food('u2', 'x', vi: 'Kopi (tanpa gula)'),
+    ];
+    expect(ids(foods, 'lactose'), ['u1']);
+    expect(ids(foods, 'gula', 'vi'), ['u2']);
+  });
+
+  test('parentheses do not name a dish in full', () {
+    final foods = [
+      food('c001', 'x', vi: 'Cơm gà (cơm)'),
+      food('u1', 'y', vi: 'Cơm trắng'),
+    ];
+    expect(ids(foods, 'cơm', 'vi'), ['u1', 'c001']);
   });
 
   group('the bundled table puts the plain food in the first five', () {
@@ -335,6 +377,8 @@ void main() {
         'ayam': 'Ayam (daging ayam)',
         'daging ayam': 'Ayam (daging ayam)',
         'nasi': 'Nasi putih',
+        'babi': 'Daging babi',
+        'roti': 'Roti bulat',
         'nasi goreng': 'Nasi goreng',
         'udang': 'Udang (rebus atau kukus)',
         'ikan': 'Ikan (panggang)',
@@ -389,6 +433,31 @@ void main() {
           });
         }
       }
+
+      test('"chá" finds an infusion first', () {
+        for (final foods in [table, all]) {
+          final first = searchFoods(foods, 'chá', 'pt').foods.first;
+          expect(foodName(first, 'pt').name, startsWith('Chá, '));
+          expect(foodName(first, 'pt').name, contains('infusão'));
+        }
+      });
+
+      test('every dish is first for its displayed name, typed with or '
+          'without parentheses', () {
+        final dishes = allApprovedDishes();
+        for (final dish in dishes) {
+          for (final language in kFoodLanguages) {
+            final name = dish.names[language]!;
+            for (final query in {name, name.replaceAll(RegExp('[(),]'), '')}) {
+              expect(
+                searchFoods(all, query, language).foods.firstOrNull?.id,
+                dish.id,
+                reason: '$language $query',
+              );
+            }
+          }
+        }
+      });
 
       test('a dish asked for by its full name comes first', () {
         for (final (query, language, id) in [

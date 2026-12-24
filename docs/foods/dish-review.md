@@ -41,7 +41,7 @@ bị sửa sau khi bạn đồng ý, lần duyệt đó tự mất hiệu lực.
 
 ## Các món tôi ít chắc nhất
 
-- c007 Bún đậu mắm tôm / Bun dau mam tom, noodles with fried tofu and pork
+- c007 Bún đậu mắm tôm / Bun dau mam tom, noodles with tofu, pork and shrimp paste
 - c010 Bánh canh cua / Banh canh cua, thick noodle soup with crab and pork
 - c013 Xôi xéo / Xoi xeo, sticky rice with mung bean
 - c017 Bánh cuốn / Banh cuon, steamed pork rice rolls
@@ -145,14 +145,14 @@ Nguyên liệu:
 
 Mã duyệt: `31c1b8f7`
 
-### c004 Bún bò Huế / Bun bo Hue, spicy beef and pork noodle soup
+### c004 Bún bò Huế (có mắm ruốc) / Bun bo Hue, spicy beef, pork and shrimp paste noodle soup
 
 Tên trong app:
 
-- vi: Bún bò Huế
-- id: Bun bo Hue (sup mi sapi dan babi pedas)
-- es: Bun bo Hue (sopa picante de res, cerdo y fideos)
-- pt: Bun bo Hue (sopa picante de carne e porco com macarrão)
+- vi: Bún bò Huế (có mắm ruốc)
+- id: Bun bo Hue (sup mi pedas sapi, babi dan terasi udang)
+- es: Bun bo Hue (sopa picante de res, cerdo, pasta de camarón y fideos)
+- pt: Bun bo Hue (sopa de carne, porco e pasta de camarão com macarrão)
 
 Trạng thái: chờ duyệt
 
@@ -173,18 +173,18 @@ Nguyên liệu:
 - Sugar, white, granulated or lump: 3–8 g (đường nêm nước dùng)
 - Bean sprouts, raw: 20–50 g (giá ăn kèm)
 - Cilantro, raw: 15–30 g (rau thơm)
-- Fish sauce: 5–10 g (mắm ruốc và nước mắm nêm nước dùng; USDA không có mắm ruốc, dùng nước mắm)
+- Fish sauce: 5–10 g (mắm ruốc (có tôm) và nước mắm nêm nước dùng; USDA không có mắm ruốc, dùng nước mắm)
 
-Mã duyệt: `2731e892`
+Mã duyệt: `f15d9930`
 
-### c005 Bún riêu / Bun rieu, crab and pork noodle soup
+### c005 Bún riêu (có mắm tôm) / Bun rieu, crab, pork and shrimp paste noodle soup
 
 Tên trong app:
 
-- vi: Bún riêu
-- id: Bun rieu (sup mi kepiting dan babi)
-- es: Bun rieu (sopa de cangrejo, cerdo y fideos)
-- pt: Bun rieu (sopa de caranguejo e porco com macarrão)
+- vi: Bún riêu (có mắm tôm)
+- id: Bun rieu (sup mi kepiting, babi dan terasi udang)
+- es: Bun rieu (sopa de cangrejo, cerdo, pasta de camarón y fideos)
+- pt: Bun rieu (sopa de caranguejo, porco e pasta de camarão)
 
 Trạng thái: chờ duyệt
 
@@ -205,9 +205,9 @@ Nguyên liệu:
 - Tomatoes, raw: 40–80 g (cà chua)
 - Soup, stock, chicken, home-prepared: 200–400 g (nước dùng: uống nửa đến hết)
 - Lettuce, raw: 20–50 g (rau ghém)
-- Fish sauce: 8–15 g (mắm tôm và nước mắm)
+- Fish sauce: 8–15 g (mắm tôm (có tôm) và nước mắm)
 
-Mã duyệt: `9c8fd706`
+Mã duyệt: `ab2f30be`
 
 ### c006 Bún thịt nướng / Bun thit nuong, grilled pork noodle bowl
 
@@ -241,14 +241,14 @@ Nguyên liệu:
 
 Mã duyệt: `b547a4a5`
 
-### c007 Bún đậu mắm tôm / Bun dau mam tom, noodles with fried tofu and pork
+### c007 Bún đậu mắm tôm / Bun dau mam tom, noodles with tofu, pork and shrimp paste
 
 Tên trong app:
 
 - vi: Bún đậu mắm tôm
-- id: Bun dau mam tom (bihun, tahu goreng dan babi)
-- es: Bun dau mam tom (fideos con tofu frito y cerdo)
-- pt: Bun dau mam tom (macarrão com tofu frito e porco)
+- id: Bun dau mam tom (bihun, tahu goreng, babi dan terasi udang)
+- es: Bun dau mam tom (fideos, tofu frito, cerdo y pasta de camarón)
+- pt: Bun dau mam tom (macarrão, tofu, porco e pasta de camarão)
 
 Trạng thái: chờ duyệt
 
@@ -264,13 +264,13 @@ Nguyên liệu:
 - Soybean curd, deep fried: 100–170 g (đậu hũ chiên, đã gồm dầu chiên)
 - Pork, fresh, variety meats and by-products, feet, cooked, simmered: 0–50 g (thịt chân giò luộc, có suất không có)
 - Pork, belly: 20–50 g (thịt luộc)
-- Fish sauce: 8–20 g (CHƯA CHẮC: mắm tôm không có trong USDA, dùng nước mắm thay; chấm ít đến hết)
+- Fish sauce: 8–20 g (CHƯA CHẮC: mắm tôm (có tôm) không có trong USDA, dùng nước mắm thay; chấm ít đến hết)
 - Sugar, white, granulated or lump: 5–12 g (đường pha mắm)
 - Vegetable oil: 3–8 g (dầu nóng rưới vào mắm)
 - Lettuce, raw: 40–80 g (rau sống)
 - Cucumber, raw: 30–60 g (dưa leo)
 
-Mã duyệt: `68032fb2`
+Mã duyệt: `c5046b0c`
 
 ### c008 Mì Quảng / Mi Quang noodles with pork and shrimp
 
@@ -1281,23 +1281,23 @@ Tên trong app:
 
 Trạng thái: chờ duyệt
 
-- Một suất: 278 g
-- Năng lượng: **470–860 kcal**
-- Đạm: 25–39 g
+- Một suất: 293 g
+- Năng lượng: **440–800 kcal**
+- Đạm: 24–38 g
 - Bột đường: 7–16 g
-- Chất béo: 40–75 g
+- Chất béo: 36–68 g
 
 Nguyên liệu:
 
 - Chicken leg, drumstick and thigh, stewed, skin eaten: 100–150 g (một miếng đùi hoặc ức còn da, chỉ phần thịt)
-- Nuts, coconut cream, raw (liquid expressed from grated meat): 60–110 g (nước cốt dừa nấu cạn bớt: chất béo còn lại trong sốt, nên dùng kem dừa)
+- Coconut milk, used in cooking: 70–130 g (nước cốt dừa trong món nhiều nước, không nấu cạn)
 - Water, tap: 20–60 g (nước còn lại trong sốt)
 - Vegetable oil: 4–10 g (dầu xào gia vị)
 - Shallots, raw: 8–15 g (hành, tỏi)
 - Nuts, macadamia nuts, raw: 3–8 g (kemiri, dùng hạt macadamia thay)
 - Sugar, brown: 2–5 g (đường)
 
-Mã duyệt: `7557d43e`
+Mã duyệt: `1c764975`
 
 ### c042 Ayam goreng (tanpa nasi) / Gà chiên Indonesia (chưa gồm cơm) / Indonesian fried chicken, without rice
 
